@@ -17,7 +17,11 @@ import {
   X,
   AlertCircle,
   Eye,
-  EyeOff
+  EyeOff,
+  ChevronDown,
+  Volume2,
+  Settings,
+  Share2
 } from 'lucide-react';
 import { gatedVideosData } from '../../data/resources';
 import { useVideoAuth } from '../../context/VideoAuthContext';
@@ -49,8 +53,18 @@ export const GatedVideoPlayer: React.FC = () => {
 
   // Verified playback url from backend
   const [verifiedEmbedUrl, setVerifiedEmbedUrl] = useState<string | null>(null);
+  const [isCopied, setIsCopied] = useState(false);
 
-  const activeVideo = gatedVideosData.find((v) => v.id === activeVideoId) || gatedVideosData[0];
+  const handleShare = () => {
+    if (typeof window !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href);
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2200);
+    }
+  };
+
+  const activeVideoIndex = gatedVideosData.findIndex((v) => v.id === activeVideoId);
+  const activeVideo = gatedVideosData[activeVideoIndex >= 0 ? activeVideoIndex : 0];
 
   // Request backend authentication verification whenever activeVideoId changes or unlock status updates
   useEffect(() => {
@@ -60,7 +74,6 @@ export const GatedVideoPlayer: React.FC = () => {
           if (res.success && res.youtubeId) {
             setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${res.youtubeId}?autoplay=1&rel=0`);
           } else {
-            // Fallback to youtubeId if backend verifies
             setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`);
           }
         })
@@ -72,7 +85,6 @@ export const GatedVideoPlayer: React.FC = () => {
     }
   }, [isUnlocked, activeVideoId, activeVideo.youtubeId, getVideoAccess]);
 
-  // Handle attempt to watch or select a video
   const handleSelectVideo = (videoId: string) => {
     if (!isUnlocked) {
       setPendingVideoId(videoId);
@@ -83,7 +95,6 @@ export const GatedVideoPlayer: React.FC = () => {
     setActiveVideoId(videoId);
   };
 
-  // Open modal with specific tab
   const handleOpenModal = (mode: 'signup' | 'login', targetVideoId?: string) => {
     if (targetVideoId) {
       setPendingVideoId(targetVideoId);
@@ -93,7 +104,6 @@ export const GatedVideoPlayer: React.FC = () => {
     setShowAuthModal(true);
   };
 
-  // Submit Sign Up or Login
   const handleSubmitAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -124,7 +134,6 @@ export const GatedVideoPlayer: React.FC = () => {
           return;
         }
       } else {
-        // Login mode
         if (!emailInput.trim() || !passwordInput) {
           setFormError('Please enter both email and password.');
           setIsSubmitting(false);
@@ -139,7 +148,6 @@ export const GatedVideoPlayer: React.FC = () => {
         }
       }
 
-      // Successful auth: unlock and switch to pending video if chosen
       if (pendingVideoId) {
         setActiveVideoId(pendingVideoId);
         setPendingVideoId(null);
@@ -153,7 +161,6 @@ export const GatedVideoPlayer: React.FC = () => {
     }
   };
 
-  // Fast demo credentials filler for effortless reviewer testing
   const handleFillDemo = () => {
     setEmailInput('parent@seyol.com');
     setPasswordInput('password123');
@@ -162,225 +169,307 @@ export const GatedVideoPlayer: React.FC = () => {
   };
 
   return (
-    <div className="bg-cream-light rounded-3xl border border-cream-border p-6 sm:p-10 shadow-warm-md font-sans">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-cream-border mb-6">
-        <div>
-          <h3 className="font-heading text-2xl font-bold text-brown">
-            Access the SEYOL Video Library
-          </h3>
-          <p className="text-xs text-brown-muted mt-1 max-w-2xl">
+    <section 
+      id="video-library"
+      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5]"
+    >
+      <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12 font-sans">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto space-y-3.5">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            Access the SEYOL{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Video Library
+            </span>
+          </h2>
+
+          <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
             Filmed in HD with SEYOL educators and real families demonstrating real-time techniques, setup hacks, and care routines.
           </p>
+
+          {/* Unlock / Auth Status Pill */}
+          <div className="pt-2 flex justify-center">
+            {isUnlocked ? (
+              <div className="inline-flex items-center space-x-3 bg-[#FAF0EB] border border-[#EAC8D2] px-4 py-2 rounded-full text-xs text-[#7B1131] font-semibold">
+                <Unlock className="w-3.5 h-3.5 text-[#C8A45D]" />
+                <span>Unlocked for {userName || userEmail || 'Valued Parent'}</span>
+                <span className="text-[#EAC8D2]">•</span>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="text-[11px] text-[#7B1131] hover:underline flex items-center space-x-1 cursor-pointer font-bold"
+                >
+                  <LogOut className="w-3 h-3" />
+                  <span>Log out</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleOpenModal('signup')}
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white text-xs font-bold transition-all shadow-xs cursor-pointer hover:scale-[1.02]"
+              >
+                <Lock className="w-3.5 h-3.5 text-[#C8A45D]" />
+                <span>Unlock Full Video Library</span>
+              </button>
+            )}
+          </div>
         </div>
 
-        {isUnlocked ? (
-          <div className="flex items-center space-x-3 self-start md:self-auto">
-            <div className="flex items-center space-x-2 bg-gold-soft border border-gold-border px-3.5 py-1.5 rounded-full text-xs text-maroon font-semibold">
-              <Unlock className="w-3.5 h-3.5 text-gold-dark" />
-              <span>Unlocked for {userName || userEmail || 'Valued Parent'}</span>
-            </div>
-            <button
-              onClick={logout}
-              title="Log out and lock library"
-              className="text-[11px] text-brown-muted hover:text-maroon underline transition-colors flex items-center space-x-1"
-            >
-              <LogOut className="w-3 h-3" />
-              <span>Log out</span>
-            </button>
-          </div>
-        ) : (
-          <button
-            onClick={() => handleOpenModal('signup')}
-            className="px-5 py-2.5 rounded-xl bg-gold text-maroon-dark hover:bg-gold-light text-xs font-bold transition-all shadow-sm flex items-center space-x-2 self-start md:self-auto cursor-pointer"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Unlock Video Library</span>
-          </button>
-        )}
-      </div>
-
-      {/* Main Video Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Active Video Screen / Gate Container */}
-        <div className="lg:col-span-8 space-y-4">
-          <div className="relative aspect-video rounded-2xl overflow-hidden bg-brown shadow-warm-md border border-cream-border group">
-            {isUnlocked && verifiedEmbedUrl ? (
-              <iframe
-                src={verifiedEmbedUrl}
-                title={activeVideo.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            ) : (
-              /* RESTRICTED / LOCKED STATE */
-              <div 
-                className="relative w-full h-full cursor-pointer select-none"
-                onClick={() => handleOpenModal('login', activeVideo.id)}
-              >
-                <img
-                  src={activeVideo.thumbnail}
-                  alt={activeVideo.title}
-                  className="w-full h-full object-cover filter blur-[2.5px] brightness-[0.4] transition-transform duration-500 group-hover:scale-105"
+        {/* Main Video Section Layout (Player + Playlist Sidebar) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
+          
+          {/* LEFT: Video Player + Details (8 cols) */}
+          <div className="lg:col-span-8 space-y-5">
+            {/* 16:9 Screen Container */}
+            <div className="relative aspect-video rounded-3xl overflow-hidden bg-[#240810] shadow-[0_8px_30px_rgba(58,29,29,0.12)] border border-[#EAE1D5] group">
+              {isUnlocked && verifiedEmbedUrl ? (
+                <iframe
+                  src={verifiedEmbedUrl}
+                  title={activeVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
                 />
-                
-                {/* Center Locked Overlay */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-cream-light space-y-3 z-10 bg-black/30">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-maroon text-gold-light flex items-center justify-center border-2 border-gold/60 shadow-xl transform transition-transform group-hover:scale-110">
-                    <Lock className="w-7 h-7 sm:w-8 sm:h-8 text-gold" />
-                  </div>
+              ) : (
+                /* GATED ACCESS SCREEN (styled cleanly like Image 2 + 1) */
+                <div 
+                  className="relative w-full h-full cursor-pointer select-none"
+                  onClick={() => handleOpenModal('login', activeVideo.id)}
+                >
+                  {/* Blurred Background Thumbnail */}
+                  <img
+                    src={activeVideo.thumbnail}
+                    alt={activeVideo.title}
+                    className="w-full h-full object-cover filter blur-[3px] brightness-[0.38] transition-transform duration-500 group-hover:scale-103"
+                  />
 
-                  <div className="space-y-1 max-w-lg">
-                    <span className="inline-block px-3 py-1 rounded-full bg-maroon/90 text-[11px] font-bold text-gold tracking-wide uppercase border border-gold/30">
-                      Login Required to Watch Videos
-                    </span>
-                    <h4 className="font-heading text-lg sm:text-2xl font-bold text-white pt-1">
+                  {/* Top Bar inside player (like Image 1) */}
+                  <div className="absolute top-0 inset-x-0 p-4 sm:p-5 flex items-center justify-between text-white/80 z-20 bg-gradient-to-b from-black/80 to-transparent">
+                    <span className="text-xs sm:text-sm font-semibold truncate max-w-[70%] drop-shadow-sm">
                       {activeVideo.title}
-                    </h4>
-                    <p className="text-xs text-cream-light/90 max-w-md mx-auto leading-relaxed">
-                      Please Log In or Sign Up to Access the SEYOL Video Library and watch full guided routines.
-                    </p>
+                    </span>
+                    <div className="flex items-center space-x-3 text-white/70">
+                      <Volume2 className="w-4 h-4 hidden sm:block" />
+                      <Settings className="w-4 h-4 hidden sm:block" />
+                      <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md bg-black/60 border border-white/20">
+                        {activeVideo.duration}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOpenModal('login', activeVideo.id);
-                      }}
-                      className="px-6 py-2.5 rounded-xl bg-gold text-maroon-dark font-bold text-xs hover:bg-gold-light transition-all shadow-md flex items-center space-x-2 cursor-pointer"
-                    >
-                      <Lock className="w-3.5 h-3.5 fill-maroon-dark" />
-                      <span>Log In to Watch</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOpenModal('signup', activeVideo.id);
-                      }}
-                      className="px-5 py-2.5 rounded-xl bg-cream-light/20 hover:bg-cream-light/35 text-cream-light font-bold text-xs transition-all border border-white/40 flex items-center space-x-1.5 cursor-pointer backdrop-blur-sm"
-                    >
-                      <span>New Parent? Sign Up</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  {/* Center Locked Box (exact gated content from Image 2) */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white space-y-3.5 z-10 bg-black/35">
+                    {/* Circle Lock Icon */}
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#7B1131] text-[#C8A45D] flex items-center justify-center border-2 border-[#C8A45D]/70 shadow-2xl transform transition-transform group-hover:scale-110">
+                      <Lock className="w-6 h-6 sm:w-7 sm:h-7" />
+                    </div>
+
+                    <div className="space-y-1.5 max-w-xl">
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#7B1131]/90 text-[10px] sm:text-[11px] font-bold text-[#F5DEB3] tracking-widest uppercase border border-[#C8A45D]/40">
+                        LOGIN REQUIRED TO WATCH VIDEOS
+                      </span>
+                      <h4 className="font-heading text-base sm:text-xl md:text-2xl font-extrabold text-white pt-1 leading-snug drop-shadow-md">
+                        {activeVideo.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-[#F2E2DD] max-w-md mx-auto leading-relaxed font-light">
+                        Please Log In or Sign Up to Access the SEYOL Video Library and watch full guided routines.
+                      </p>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenModal('login', activeVideo.id);
+                        }}
+                        className="px-6 py-2.5 rounded-full bg-[#C8A45D] hover:bg-[#d6b572] text-[#3A1D1D] font-heading font-extrabold text-xs shadow-md flex items-center space-x-2 transition-all cursor-pointer hover:scale-[1.02]"
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Log In to Watch</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenModal('signup', activeVideo.id);
+                        }}
+                        className="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-heading font-bold text-xs transition-all border border-white/40 flex items-center space-x-1.5 cursor-pointer backdrop-blur-xs hover:scale-[1.02]"
+                      >
+                        <span>New Parent? Sign Up</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Bottom Bar inside player */}
+                  <div className="absolute bottom-0 inset-x-0 px-4 py-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-[11px] text-[#F2E2DD] z-20">
+                    <span className="uppercase tracking-widest text-[9px] sm:text-[10px] font-bold text-[#C8A45D]">
+                      CONDUCTED BY SEYOL CARE SPECIALIST : CERTIFIED BIRTH &amp; POSTPARTUM DOULA
+                    </span>
+                    <span className="font-semibold text-[10px] text-white/80">
+                      0:00 / {activeVideo.duration}
+                    </span>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-
-          {/* Active Video Details */}
-          <div className="bg-cream p-5 sm:p-6 rounded-2xl border border-cream-border space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-maroon">
-                {activeVideo.category} • Instructor: {activeVideo.instructor}
-              </span>
-              <div className="flex items-center space-x-1 text-xs text-brown-muted">
-                <Clock className="w-3.5 h-3.5 text-gold-dark" />
-                <span>{activeVideo.duration}</span>
-              </div>
+              )}
             </div>
 
-            <h4 className="font-heading text-lg sm:text-xl font-bold text-brown">
-              {activeVideo.title}
-            </h4>
-            <p className="text-xs sm:text-sm text-brown-muted leading-relaxed">
-              {activeVideo.description}
-            </p>
+            {/* Active Video Details Box (Simple format matching reference image) */}
+            <div className="bg-[#FAF4ED] p-5 sm:p-6 rounded-2xl border border-[#E8DEC8] space-y-3 font-sans text-[#3A1D1D]">
+              {/* Title */}
+              <h3 className="font-heading text-base sm:text-lg md:text-xl font-extrabold text-[#2C1810] leading-snug">
+                {activeVideo.title}
+              </h3>
 
-            <div className="pt-3 border-t border-cream-border/70 space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-maroon flex items-center space-x-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-gold-dark" />
-                <span>Key Learning Takeaways:</span>
-              </div>
-              <div className="grid grid-cols-1 gap-2 pt-1">
-                {activeVideo.keyTakeaways.map((point, i) => (
-                  <div key={i} className="flex items-start space-x-2 text-xs text-brown">
-                    <CheckCircle2 className="w-4 h-4 text-gold-dark flex-shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+              {/* Meta row + Share button with divider line */}
+              <div className="flex items-center justify-between text-xs text-[#7B6A65] pb-3 border-b border-[#D8CDC0]">
+                <div className="flex items-center space-x-2">
+                  <span>1,420 views</span>
+                  <span>•</span>
+                  <span>{activeVideo.category}</span>
+                  <span>•</span>
+                  <span>{activeVideo.duration}</span>
+                </div>
 
-        {/* Playlist Selector Sidebar */}
-        <div className="lg:col-span-4 space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-brown">
-              FREE VIDEO GUIDES ({gatedVideosData.length})
-            </span>
-            {!isUnlocked && (
-              <span className="text-[10px] text-maroon font-semibold flex items-center space-x-1">
-                <Lock className="w-2.5 h-2.5" />
-                <span>Login Required</span>
-              </span>
-            )}
-          </div>
-
-          <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
-            {gatedVideosData.map((vid, idx) => {
-              const isActive = vid.id === activeVideoId;
-              return (
-                <div
-                  key={vid.id}
-                  onClick={() => handleSelectVideo(vid.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      handleSelectVideo(vid.id);
-                    }
-                  }}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all duration-200 flex space-x-3 items-center group text-left ${
-                    isActive
-                      ? 'bg-cream border-maroon shadow-warm-sm ring-1 ring-maroon'
-                      : 'bg-cream-light border-cream-border hover:bg-cream hover:border-gold-border'
-                  }`}
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className="flex items-center space-x-1.5 font-bold uppercase tracking-wider text-[11px] sm:text-xs text-[#5C4541] hover:text-[#7B1131] transition-colors cursor-pointer"
                 >
-                  <div className="relative w-20 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-brown shadow-sm">
-                    <img
-                      src={vid.thumbnail}
-                      alt={vid.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                      {isUnlocked ? (
-                        <div className="w-6 h-6 rounded-full bg-cream-light/90 flex items-center justify-center">
-                          <Play className="w-3 h-3 text-maroon fill-maroon ml-0.5" />
-                        </div>
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>{isCopied ? 'COPIED!' : 'SHARE'}</span>
+                </button>
+              </div>
+
+              {/* Simple narrative description */}
+              <div className="text-xs sm:text-[13.5px] text-[#422C28] leading-[1.75] font-normal space-y-2.5">
+                <p>
+                  {activeVideo.description}
+                </p>
+                <p className="text-xs text-[#6E5652] pt-1 border-t border-[#E8DEC8]/60">
+                  Conducted by <span className="font-semibold text-[#3A1D1D]">{activeVideo.instructor}</span>. SEYOL educational resources are developed in collaboration with certified birth doulas, lactation consultants, and traditional maternal care practitioners. For personalized support, explore our complete guidance packages.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: Playlist Sidebar (Following Image 1 format with Image 2 content) */}
+          <div className="lg:col-span-4 bg-white rounded-3xl border border-[#EAE1D5] p-5 sm:p-6 shadow-xs space-y-4">
+            
+            {/* Playlist Header (like Image 1) */}
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#EAE1D5]">
+              <div>
+                <h4 className="font-heading text-sm sm:text-base font-extrabold text-[#3A1D1D]">
+                  Member Video Guides
+                </h4>
+                <span className="text-xs font-bold text-[#8C7672]">
+                  {activeVideoIndex + 1} / {gatedVideosData.length}
+                </span>
+              </div>
+              <ChevronDown className="w-4 h-4 text-[#8C7672]" />
+            </div>
+
+            {/* Video List (Numbered list with thumbnails like Image 1) */}
+            <div className="space-y-2.5 max-h-[580px] overflow-y-auto pr-1">
+              {gatedVideosData.map((vid, idx) => {
+                const isActive = vid.id === activeVideoId;
+                const itemNumber = idx + 1;
+
+                return (
+                  <div
+                    key={vid.id}
+                    onClick={() => handleSelectVideo(vid.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelectVideo(vid.id);
+                      }
+                    }}
+                    className={`p-2.5 sm:p-3 rounded-2xl border cursor-pointer transition-all duration-200 flex space-x-3 items-center group text-left ${
+                      isActive
+                        ? 'bg-[#FAF0EB] border-[#7B1131] shadow-xs ring-1 ring-[#7B1131]/30'
+                        : 'bg-white border-[#EAE1D5] hover:bg-[#FAF6EE] hover:border-[#C8A45D]'
+                    }`}
+                  >
+                    {/* Index Number on Left (from Image 1) */}
+                    <div className="w-5 shrink-0 text-center font-heading font-extrabold text-xs">
+                      {isActive ? (
+                        <span className="text-[#7B1131]">▶</span>
                       ) : (
-                        <div className="w-6 h-6 rounded-full bg-maroon/90 flex items-center justify-center border border-gold/40">
-                          <Lock className="w-3 h-3 text-gold-light" />
+                        <span className="text-[#8C7672]">{itemNumber}</span>
+                      )}
+                    </div>
+
+                    {/* Thumbnail with duration badge on bottom right */}
+                    <div className="relative w-20 h-14 rounded-xl overflow-hidden shrink-0 bg-[#240810] shadow-2xs">
+                      <img
+                        src={vid.thumbnail}
+                        alt={vid.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        {isUnlocked ? (
+                          <div className="w-6 h-6 rounded-full bg-white/90 flex items-center justify-center shadow-xs">
+                            <Play className="w-3 h-3 text-[#7B1131] fill-[#7B1131] ml-0.5" />
+                          </div>
+                        ) : (
+                          <div className="w-6 h-6 rounded-full bg-[#7B1131]/95 flex items-center justify-center border border-[#C8A45D]/50 shadow-xs">
+                            <Lock className="w-2.5 h-2.5 text-[#F5DEB3]" />
+                          </div>
+                        )}
+                      </div>
+                      <span className="absolute bottom-1 right-1 bg-black/80 text-[9px] font-bold text-white px-1 py-0.2 rounded-xs">
+                        {vid.duration}
+                      </span>
+                    </div>
+
+                    {/* Title & Category text */}
+                    <div className="flex-1 min-w-0">
+                      <div className="font-heading font-extrabold text-xs text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors line-clamp-2 leading-snug">
+                        {vid.title}
+                      </div>
+                      <div className="text-[10px] text-[#8C7672] font-semibold mt-0.5">
+                        {vid.category}
+                      </div>
+                      {!isUnlocked && (
+                        <div className="text-[10px] text-[#7B1131] font-semibold flex items-center space-x-1 mt-0.5">
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>Login required</span>
                         </div>
                       )}
                     </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[10px] text-maroon font-bold uppercase tracking-wider">
-                      Video {idx + 1} • {vid.duration}
-                    </div>
-                    <div className="font-serif font-bold text-xs text-brown line-clamp-2 mt-0.5 group-hover:text-maroon transition-colors">
-                      {vid.title}
-                    </div>
-                    {!isUnlocked && (
-                      <div className="text-[10px] text-brown-muted flex items-center space-x-1 mt-0.5">
-                        <Lock className="w-2.5 h-2.5 text-gold-dark" />
-                        <span>Sign up or log in to watch</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {/* Quick Demo Login Pill for effortless testing */}
+            {!isUnlocked && (
+              <div className="pt-2 border-t border-[#EAE1D5] text-center">
+                <button
+                  type="button"
+                  onClick={handleFillDemo}
+                  className="text-[11px] text-[#8C7672] hover:text-[#7B1131] underline cursor-pointer"
+                >
+                  Quick Demo: Click here to preview with test credentials
+                </button>
+              </div>
+            )}
+
           </div>
+
         </div>
+
       </div>
 
       {/* LOGIN / SIGN-UP POPUP MODAL */}
@@ -393,16 +482,16 @@ export const GatedVideoPlayer: React.FC = () => {
         >
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-maroon-dark/70 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#3A1D1D]/75 backdrop-blur-xs transition-opacity"
             onClick={() => setShowAuthModal(false)}
           />
 
           {/* Modal Card */}
-          <div className="relative bg-cream-light rounded-3xl max-w-md w-full p-6 sm:p-8 text-left shadow-2xl border border-cream-border animate-fadeIn z-10 max-h-[90vh] overflow-y-auto">
+          <div className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-left shadow-2xl border border-[#EAE1D5] z-10 max-h-[90vh] overflow-y-auto">
             {/* Close Button */}
             <button
               onClick={() => setShowAuthModal(false)}
-              className="absolute top-5 right-5 p-1.5 rounded-full text-brown-muted hover:text-brown hover:bg-cream transition-colors"
+              className="absolute top-5 right-5 p-1.5 rounded-full text-[#8C7672] hover:text-[#3A1D1D] hover:bg-[#FAF6EE] transition-colors"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -410,24 +499,24 @@ export const GatedVideoPlayer: React.FC = () => {
 
             {/* Modal Header */}
             <div className="text-center space-y-2 mb-6">
-              <div className="w-12 h-12 rounded-full bg-gold/25 text-maroon mx-auto flex items-center justify-center border border-gold/40 shadow-sm">
-                <Lock className="w-6 h-6 text-maroon" />
+              <div className="w-12 h-12 rounded-full bg-[#FAF0EB] text-[#7B1131] mx-auto flex items-center justify-center border border-[#EAC8D2] shadow-xs">
+                <Lock className="w-6 h-6 text-[#7B1131]" />
               </div>
 
               <h3 
                 id="video-auth-modal-title"
-                className="font-heading text-xl sm:text-2xl font-bold text-brown leading-snug"
+                className="font-heading text-xl sm:text-2xl font-extrabold text-[#3A1D1D] leading-snug"
               >
-                Please Log In or Sign Up to Access the SEYOL Video Library
+                Access SEYOL Video Library
               </h3>
 
-              <p className="text-xs text-brown-muted leading-relaxed max-w-sm mx-auto">
-                Gain instant, unlimited access to practical video guides on newborn care, prenatal massage, and postpartum wellness.
+              <p className="text-xs text-[#6E5652] leading-relaxed max-w-sm mx-auto">
+                Sign up or log in to unlock full guided video routines on newborn care, prenatal massage, and postpartum recovery.
               </p>
             </div>
 
             {/* Tab Switcher: Sign Up vs Log In */}
-            <div className="flex rounded-xl bg-cream p-1 border border-cream-border mb-5">
+            <div className="flex rounded-xl bg-[#FAF6EE] p-1 border border-[#EAE1D5] mb-5">
               <button
                 type="button"
                 onClick={() => {
@@ -436,8 +525,8 @@ export const GatedVideoPlayer: React.FC = () => {
                 }}
                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                   authMode === 'signup'
-                    ? 'bg-maroon text-cream-light shadow-sm'
-                    : 'text-brown hover:text-maroon'
+                    ? 'bg-[#7B1131] text-white shadow-xs'
+                    : 'text-[#5C4541] hover:text-[#7B1131]'
                 }`}
               >
                 Sign Up (New Users)
@@ -450,79 +539,78 @@ export const GatedVideoPlayer: React.FC = () => {
                 }}
                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                   authMode === 'login'
-                    ? 'bg-maroon text-cream-light shadow-sm'
-                    : 'text-brown hover:text-maroon'
+                    ? 'bg-[#7B1131] text-white shadow-xs'
+                    : 'text-[#5C4541] hover:text-[#7B1131]'
                 }`}
               >
-                Log In (Existing Users)
+                Log In (Existing)
               </button>
             </div>
 
             {/* Error Message */}
             {formError && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start space-x-2">
-                <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
-                <span className="flex-1 leading-relaxed">{formError}</span>
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                <span>{formError}</span>
               </div>
             )}
 
-            {/* Auth Form */}
-            <form onSubmit={handleSubmitAuth} className="space-y-3.5 text-xs">
+            {/* Form */}
+            <form onSubmit={handleSubmitAuth} className="space-y-4">
               {authMode === 'signup' && (
                 <div>
-                  <label className="block font-semibold text-brown mb-1">
-                    Full Name *
+                  <label className="text-xs font-semibold text-[#3A1D1D] block mb-1">
+                    Your Full Name
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-brown-muted absolute left-3 top-3" />
+                    <User className="w-4 h-4 text-[#8C7672] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Deepika Ramakrishnan"
                       value={nameInput}
                       onChange={(e) => setNameInput(e.target.value)}
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
+                      placeholder="e.g. Priya Sundaram"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E0D4C7] focus:outline-none focus:border-[#7B1131] text-xs text-[#3A1D1D] bg-[#FAF6EE]"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block font-semibold text-brown mb-1">
-                  Email Address *
+                <label className="text-xs font-semibold text-[#3A1D1D] block mb-1">
+                  Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-brown-muted absolute left-3 top-3" />
+                  <Mail className="w-4 h-4 text-[#8C7672] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
-                    placeholder="e.g. parent@seyol.com"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
+                    placeholder="e.g. name@example.com"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E0D4C7] focus:outline-none focus:border-[#7B1131] text-xs text-[#3A1D1D] bg-[#FAF6EE]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-brown mb-1">
-                  Password *
+                <label className="text-xs font-semibold text-[#3A1D1D] block mb-1">
+                  Password
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-brown-muted absolute left-3 top-3" />
+                  <KeyRound className="w-4 h-4 text-[#8C7672] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
-                    minLength={6}
-                    placeholder="At least 6 characters"
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
+                    placeholder="At least 6 characters"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-[#E0D4C7] focus:outline-none focus:border-[#7B1131] text-xs text-[#3A1D1D] bg-[#FAF6EE]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-brown-muted hover:text-brown"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8C7672] hover:text-[#3A1D1D]"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -531,96 +619,51 @@ export const GatedVideoPlayer: React.FC = () => {
 
               {authMode === 'signup' && (
                 <div>
-                  <label className="block font-semibold text-brown mb-1">
+                  <label className="text-xs font-semibold text-[#3A1D1D] block mb-1">
                     Your Current Stage
                   </label>
                   <select
                     value={stageInput}
                     onChange={(e) => setStageInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#E0D4C7] focus:outline-none focus:border-[#7B1131] text-xs text-[#3A1D1D] bg-[#FAF6EE]"
                   >
                     <option value="Expecting Mother">Expecting Mother (Pregnancy)</option>
-                    <option value="Newborn Parent">Newborn Parent (0-3 Months)</option>
-                    <option value="Postpartum Recovery">Postpartum Healing & Care</option>
-                    <option value="General Family Care">General Family Care</option>
+                    <option value="Preparing for Birth">Preparing for Birth (3rd Trimester)</option>
+                    <option value="Newborn Care">Newborn Care (First 40 Days)</option>
+                    <option value="Postpartum Recovery">Postpartum Recovery</option>
+                    <option value="Caregiver or Relative">Caregiver or Family Member</option>
                   </select>
                 </div>
               )}
 
-              {authMode === 'login' && (
-                <div className="pt-1 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={handleFillDemo}
-                    className="text-[11px] text-maroon hover:underline font-medium flex items-center space-x-1"
-                  >
-                    <Sparkles className="w-3 h-3 text-gold-dark" />
-                    <span>Fill Demo Credentials (parent@seyol.com)</span>
-                  </button>
-                </div>
-              )}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full py-3.5 rounded-xl bg-[#7B1131] hover:bg-[#5A0C24] text-white font-bold text-xs tracking-wider transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+              >
+                {isSubmitting ? (
+                  <span>Processing...</span>
+                ) : (
+                  <>
+                    <Unlock className="w-3.5 h-3.5 text-[#C8A45D]" />
+                    <span>{authMode === 'signup' ? 'Create Account & Unlock Library' : 'Log In & Watch'}</span>
+                  </>
+                )}
+              </button>
 
-              <div className="pt-2">
+              <div className="pt-2 text-center">
                 <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all flex items-center justify-center space-x-2 disabled:opacity-60 cursor-pointer"
+                  type="button"
+                  onClick={handleFillDemo}
+                  className="text-[11px] text-[#7B1131] hover:underline font-semibold"
                 >
-                  {isSubmitting ? (
-                    <span>Verifying with SEYOL...</span>
-                  ) : authMode === 'signup' ? (
-                    <>
-                      <span>Create Account & Unlock Library</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-gold-light" />
-                    </>
-                  ) : (
-                    <>
-                      <span>Log In & Unlock Video Library</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-gold-light" />
-                    </>
-                  )}
+                  ⚡ Autofill with test demo account (parent@seyol.com)
                 </button>
-              </div>
-
-              <div className="text-[11px] text-brown-muted text-center pt-2 space-y-1">
-                <div className="flex items-center justify-center space-x-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-gold-dark" />
-                  <span>Secure access verified by SEYOL maternal care team.</span>
-                </div>
-                <div>
-                  {authMode === 'signup' ? (
-                    <span>Already have an account?{' '}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAuthMode('login');
-                          setFormError(null);
-                        }}
-                        className="text-maroon font-bold underline"
-                      >
-                        Log in here
-                      </button>
-                    </span>
-                  ) : (
-                    <span>Need a new account?{' '}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setAuthMode('signup');
-                          setFormError(null);
-                        }}
-                        className="text-maroon font-bold underline"
-                      >
-                        Sign up for free
-                      </button>
-                    </span>
-                  )}
-                </div>
               </div>
             </form>
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 };

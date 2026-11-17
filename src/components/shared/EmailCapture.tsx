@@ -192,12 +192,6 @@ export const EmailCapture: React.FC = () => {
           {/* ========================================================================= */}
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
             <div className="space-y-4">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0EB] border border-[#EAC8D2] text-[#7B1131] text-xs font-heading font-extrabold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#C8A45D]" />
-                <span>5-in-1 Complete Digital Pack • 100% Free</span>
-              </div>
-
               {/* Title & Subtitle */}
               <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3A1D1D] tracking-tight leading-tight">
                 Free New Parent Starter Pack
@@ -414,9 +408,6 @@ export const EmailCapture: React.FC = () => {
                       />
                       <span className="text-xs text-[#55403D] leading-relaxed">
                         Keep me updated with SEYOL resources, classes and occasional offers.
-                        <span className="block text-[11px] text-[#6E5652]/70 mt-0.5">
-                          (Optional. You will still receive your free pack if unchecked.)
-                        </span>
                       </span>
                     </label>
                   </div>

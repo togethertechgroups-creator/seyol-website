@@ -21,14 +21,16 @@ interface ActiveVideo {
 }
 
 interface TestimonialCarouselProps {
+  id?: string;
   filterStage?: string;
-  heading?: string;
+  heading?: React.ReactNode;
   subtitle?: string;
 }
 
 export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
+  id = 'trusted-by-families',
   filterStage = 'all',
-  heading = 'Trusted by Families at Every Stage',
+  heading,
   subtitle = 'Real experiences from families who have welcomed SEYOL into their motherhood and parenting journey.'
 }) => {
   const { testimonials } = useAdminData();
@@ -124,54 +126,64 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
 
   return (
     <section
-      id="trusted-by-families"
+      id={id}
       className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full font-sans relative overflow-hidden border-b border-cream-border/60"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Centered Heading and Subtitle */}
       <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
-        <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-4 py-1.5 rounded-full inline-block">
-          Parent &amp; Family Voices
-        </span>
-        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-          {heading}
-        </h2>
-        <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-2xl mx-auto leading-relaxed">
-          {subtitle}
-        </p>
-
-        {/* Navigation Arrows for Desktop & Tablet */}
-        <div className="flex items-center justify-center gap-3 pt-3">
-          <button
-            onClick={() => scroll('left')}
-            disabled={!canScrollLeft}
-            aria-label="Previous testimonials"
-            className={`w-11 h-11 rounded-full border shadow-sm flex items-center justify-center transition-all duration-200 cursor-pointer ${
-              canScrollLeft
-                ? 'bg-white hover:bg-[#7B1131] text-[#7B1131] hover:text-white border-[#EAE1D5] hover:scale-105 shadow-warm-sm'
-                : 'bg-white/50 text-[#C8A45D]/40 border-transparent cursor-not-allowed opacity-50'
-            }`}
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={() => scroll('right')}
-            disabled={!canScrollRight}
-            aria-label="Next testimonials"
-            className={`w-11 h-11 rounded-full border shadow-sm flex items-center justify-center transition-all duration-200 cursor-pointer ${
-              canScrollRight
-                ? 'bg-white hover:bg-[#7B1131] text-[#7B1131] hover:text-white border-[#EAE1D5] hover:scale-105 shadow-warm-sm'
-                : 'bg-white/50 text-[#C8A45D]/40 border-transparent cursor-not-allowed opacity-50'
-            }`}
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
+        {heading ? (
+          typeof heading === 'string' ? (
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+              {heading}
+            </h2>
+          ) : (
+            heading
+          )
+        ) : (
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            Trusted by Families{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              at Every Stage
+            </span>
+          </h2>
+        )}
+        {subtitle && (
+          <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-2xl mx-auto leading-relaxed">
+            {subtitle}
+          </p>
+        )}
       </div>
 
       {/* Horizontal Carousel Track with Peeking Edges */}
-      <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+      <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 group/track">
+        {/* Navigation Arrows for Desktop */}
+        <button
+          onClick={() => scroll('left')}
+          disabled={!canScrollLeft}
+          className={`hidden md:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 text-[#7B1131] border border-[#EAE1D5] shadow-warm-lg items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-white cursor-pointer ${
+            canScrollLeft ? 'opacity-90 hover:opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+          aria-label="Previous testimonial"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+
+        <button
+          onClick={() => scroll('right')}
+          disabled={!canScrollRight}
+          className={`hidden md:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 text-[#7B1131] border border-[#EAE1D5] shadow-warm-lg items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-white cursor-pointer ${
+            canScrollRight ? 'opacity-90 hover:opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+          aria-label="Next testimonial"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
         <div
           ref={scrollContainerRef}
           className="flex gap-5 sm:gap-6 overflow-x-auto scroll-smooth pb-6 pt-2 scrollbar-none snap-x snap-mandatory"
@@ -217,11 +229,31 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
               iconContainerClasses = 'bg-[#FAF0EB] text-[#7B1131] border-[#EAC8D2]';
             }
 
+            const handleCardClick = () => {
+              if (hasVideo && testimonial.youtubeUrl) {
+                setActiveVideo({
+                  url: testimonial.youtubeUrl,
+                  author: testimonial.author,
+                });
+              }
+            };
+
             return (
               <div
                 key={testimonial.id || idx}
                 data-testimonial-card
-                className={`snap-start w-[295px] sm:w-[335px] md:w-[355px] min-h-[490px] sm:min-h-[510px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-1.5 relative overflow-hidden ${cardClasses}`}
+                onClick={handleCardClick}
+                role={hasVideo ? 'button' : undefined}
+                tabIndex={hasVideo ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (hasVideo && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    handleCardClick();
+                  }
+                }}
+                className={`snap-start w-[295px] sm:w-[335px] md:w-[355px] min-h-[490px] sm:min-h-[510px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-1.5 relative overflow-hidden ${
+                  hasVideo ? 'cursor-pointer hover:shadow-warm-2xl' : ''
+                } ${cardClasses}`}
               >
                 {/* Subtle Decorative Arch / Watermark in Background */}
                 <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full opacity-5 pointer-events-none select-none bg-current" />
@@ -232,34 +264,21 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                     <img
                       src={imageSrc}
                       alt={testimonial.author}
-                      className="w-full h-full object-cover object-center group-hover/photo:scale-105 transition-transform duration-700 ease-out"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
                     {/* Video Play Button (Only displayed when video content is available) */}
                     {hasVideo && (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveVideo({
-                            url: testimonial.youtubeUrl!,
-                            author: testimonial.author,
-                          });
-                        }}
+                      <div
                         aria-label={`Watch video story of ${testimonial.author}`}
-                        className="absolute inset-0 m-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white flex items-center justify-center shadow-xl transition-all duration-200 hover:scale-110 cursor-pointer ring-4 ring-white/50 group/play z-10"
+                        className="absolute inset-0 m-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#7B1131] group-hover:bg-[#5A0C24] text-white flex items-center justify-center shadow-xl transition-all duration-200 group-hover:scale-110 ring-4 ring-white/50 z-10"
                       >
-                        <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5 group-hover/play:scale-110 transition-transform" />
-                      </button>
+                        <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5 group-hover:scale-110 transition-transform" />
+                      </div>
                     )}
 
-                    {/* Video Duration / Badge */}
-                    {hasVideo && (
-                      <span className="absolute top-3 right-3 bg-black/65 backdrop-blur-md text-white text-[10px] font-heading font-extrabold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm border border-white/20">
-                        <Video className="w-3 h-3 text-[#E8C574]" />
-                        <span>Video Story</span>
-                      </span>
-                    )}
+
 
                     {/* Verified Parent Pill Badge */}
                     {testimonial.verifiedParent && (

@@ -1,396 +1,436 @@
 /* ==========================================================================
    SEYOL FOOTER COMPONENT
-   Primary Colours: Maroon (#7B1131) and Cream (#F7F4EF)
-   Typography: Garet (Headings & Brand) + Lato (Body & Links)
-   Gold (#C8A45D): subtle accent highlights only
+   Redesigned strictly matching the reference design layout with
+   SEYOL's Signature Brand Colours:
+   - Primary BG: Signature Maroon (#7B1131)
+   - Inset Newsletter Card BG: Deep Maroon (#5A0C24)
+   - Navigation Headers: Soft Warm Gold (#E4CF9E)
+   - Body & Links: Pure Crisp Cream / Off-White (#FCFBFA)
+   - Hiring Badge: Champagne Gold (#C8A45D) with Deep Maroon text
+   - Wide, expansive island container with clean typography & legal row
    ========================================================================== */
 
-.seyol-footer {
+.seyol-footer-wrapper {
   width: 100%;
+  background-color: transparent;
+  padding: 0.5rem 0.5rem 1.25rem;
+  box-sizing: border-box;
+  position: relative;
+  font-family: 'Lato', var(--font-lato), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (min-width: 640px) {
+  .seyol-footer-wrapper {
+    padding: 0.75rem 0.75rem 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .seyol-footer-wrapper {
+    padding: 1rem 1rem 2rem;
+  }
+}
+
+/* Rounded Island Container - Expanded Width in Signature Maroon */
+.seyol-footer-island {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
   background-color: #7B1131;
-  color: #F7F4EF;
-  font-family: 'Lato', var(--font-lato), sans-serif;
-  border-top: 1px solid rgba(200, 164, 93, 0.25);
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+  color: #FCFBFA;
+  border-radius: 24px;
+  padding: 3rem 1.5rem 2.5rem;
+  box-sizing: border-box;
+  box-shadow: 0 20px 48px -12px rgba(90, 12, 36, 0.4);
   position: relative;
   overflow: hidden;
 }
 
-.seyol-footer-container {
-  width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 4.5rem 1.5rem 2.5rem;
-  box-sizing: border-box;
-}
-
-@media (min-width: 768px) {
-  .seyol-footer-container {
-    padding: 5.5rem 2rem 3rem;
+@media (min-width: 640px) {
+  .seyol-footer-island {
+    border-radius: 32px;
+    padding: 3.5rem 2.5rem 2.75rem;
   }
-}
-
-@media (min-width: 1200px) {
-  .seyol-footer-container {
-    padding: 6rem 2.5rem 3.5rem;
-  }
-}
-
-/* Main Footer: Links Grid + Newsletter */
-.seyol-footer-main {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.5rem;
-  padding-bottom: 3.5rem;
-  border-bottom: 1px solid rgba(247, 244, 239, 0.15);
 }
 
 @media (min-width: 1024px) {
-  .seyol-footer-main {
-    grid-template-columns: 1.7fr 1fr;
+  .seyol-footer-island {
+    border-radius: 36px;
+    padding: 4.5rem 4rem 3.25rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .seyol-footer-island {
+    padding: 5rem 5rem 3.5rem;
+  }
+}
+
+/* Top Section: Links (Left) + Right Panel (Newsletter & Reviews) */
+.seyol-footer-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .seyol-footer-top-grid {
+    grid-template-columns: 2.1fr 1fr;
     gap: 4rem;
-    align-items: start;
   }
 }
 
-@media (min-width: 1280px) {
-  .seyol-footer-main {
-    grid-template-columns: 2fr 1fr;
-    gap: 5rem;
+@media (min-width: 1440px) {
+  .seyol-footer-top-grid {
+    grid-template-columns: 2.3fr 1fr;
+    gap: 5.5rem;
   }
 }
 
-/* 4 Navigation Columns Grid */
-.seyol-footer-links {
+/* 4 Navigation Columns */
+.seyol-nav-columns {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2.25rem 1.5rem;
 }
 
-@media (min-width: 640px) {
-  .seyol-footer-links {
+@media (min-width: 768px) {
+  .seyol-nav-columns {
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem 1.25rem;
+    gap: 2.25rem 1.5rem;
   }
 }
 
-.seyol-footer-column h3 {
-  font-family: 'Garet', var(--font-garet), sans-serif !important;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #FCFBFA;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0 0 1.25rem 0;
-  line-height: 1.3;
+.seyol-nav-col {
+  display: flex;
+  flex-direction: column;
 }
 
-.seyol-footer-column ul {
+.seyol-col-title {
+  font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #E4CF9E;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.seyol-col-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
+  gap: 0.85rem;
+}
+
+.seyol-col-link {
+  font-size: 0.875rem;
+  color: #FCFBFA;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.45;
+  font-weight: 400;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.seyol-col-link:hover,
+.seyol-col-link:focus-visible {
+  color: #E4CF9E;
+}
+
+/* Hiring badge next to careers */
+.seyol-badge-hiring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #C8A45D;
+  color: #5A0C24;
+  font-size: 0.585rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  margin-left: 0.45rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Right Panel: Newsletter & Reviews */
+.seyol-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Newsletter Card */
+.seyol-newsletter-card {
+  background-color: #5A0C24;
+  border: 1px solid rgba(200, 164, 93, 0.25);
+  border-radius: 16px;
+  padding: 1.5rem 1.5rem 1.35rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
 }
 
-.seyol-footer-column ul li a {
-  color: rgba(247, 244, 239, 0.82);
-  text-decoration: none;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  transition: color 0.2s ease, transform 0.2s ease;
-  display: inline-block;
-}
-
-.seyol-footer-column ul li a:hover,
-.seyol-footer-column ul li a:focus-visible {
-  color: #C8A45D;
-  transform: translateX(2px);
-}
-
-/* Newsletter Column */
-.seyol-footer-newsletter {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(200, 164, 93, 0.2);
-  border-radius: 20px;
-  padding: 2rem;
-  backdrop-blur: 8px;
-}
-
-@media (min-width: 640px) {
-  .seyol-footer-newsletter {
-    padding: 2.25rem;
-  }
-}
-
-.seyol-footer-newsletter h3 {
-  font-family: 'Garet', var(--font-garet), sans-serif !important;
-  font-size: 1.35rem;
-  font-weight: 700;
+.seyol-newsletter-heading {
+  font-size: 0.95rem;
+  font-weight: 500;
   color: #FCFBFA;
-  margin: 0 0 0.5rem 0;
-  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.3;
 }
 
-.seyol-footer-newsletter p {
-  color: rgba(247, 244, 239, 0.85);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0 0 1.5rem 0;
-}
-
-.seyol-newsletter-input {
+.seyol-newsletter-form {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  width: 100%;
 }
 
-@media (min-width: 480px) {
-  .seyol-newsletter-input {
-    flex-direction: row;
-    align-items: center;
-    background: #FCFBFA;
-    border-radius: 9999px;
-    padding: 0.3rem 0.35rem 0.3rem 1.25rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-  }
+.seyol-newsletter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
 }
 
-.seyol-newsletter-input input {
-  flex: 1;
+.seyol-newsletter-input-field {
   background: transparent;
   border: none;
   outline: none;
-  color: #3A1D1D;
-  font-family: 'Lato', var(--font-lato), sans-serif;
-  font-size: 0.9rem;
-  padding: 0.75rem 1rem;
-}
-
-@media (max-width: 479px) {
-  .seyol-newsletter-input input {
-    background: #FCFBFA;
-    border-radius: 9999px;
-    padding: 0.85rem 1.25rem;
-  }
-}
-
-.seyol-newsletter-input input::placeholder {
-  color: #8C7878;
-}
-
-.seyol-newsletter-input button {
-  background: #7B1131;
   color: #FCFBFA;
+  font-family: inherit;
+  font-size: 0.875rem;
+  width: 100%;
+  padding: 0.4rem 0;
+}
+
+.seyol-newsletter-input-field::placeholder {
+  color: rgba(252, 251, 250, 0.55);
+}
+
+.seyol-newsletter-submit-btn {
+  background: transparent;
   border: none;
-  border-radius: 9999px;
-  font-family: 'Garet', var(--font-garet), sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.75rem 1.4rem;
+  outline: none;
+  color: #FCFBFA;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
+  padding: 0.4rem 0;
+  transition: color 0.15s ease, opacity 0.15s ease;
 }
 
-.seyol-newsletter-input button:hover:not(:disabled) {
-  background: #5A0C24;
-  transform: scale(1.02);
+.seyol-newsletter-submit-btn:hover:not(:disabled) {
+  color: #E4CF9E;
 }
 
-.seyol-newsletter-input button:disabled {
-  opacity: 0.65;
+.seyol-newsletter-submit-btn:disabled {
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-.seyol-newsletter-line {
+.seyol-newsletter-divider {
+  width: 100%;
   height: 1px;
-  background: rgba(247, 244, 239, 0.12);
-  margin: 1.25rem 0 0.85rem;
+  background-color: rgba(252, 251, 250, 0.2);
+  margin: 0.15rem 0 0.65rem 0;
 }
 
-.seyol-newsletter-consent {
-  font-size: 0.78rem;
-  color: rgba(247, 244, 239, 0.72);
-  line-height: 1.5;
-  display: block;
+.seyol-newsletter-disclaimer {
+  font-size: 0.725rem;
+  color: rgba(252, 251, 250, 0.8);
+  margin: 0;
+  line-height: 1.45;
 }
 
-.seyol-newsletter-consent a {
-  color: #C8A45D;
+.seyol-disclaimer-link {
+  color: #E4CF9E;
   text-decoration: underline;
   text-underline-offset: 2px;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 }
 
-.seyol-newsletter-consent a:hover {
-  color: #E4CF9E;
+.seyol-disclaimer-link:hover {
+  color: #FFFFFF;
 }
 
-.seyol-newsletter-success {
-  margin-top: 0.85rem;
-  font-size: 0.85rem;
+.seyol-feedback-success {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #86EFAC;
+  color: #86efac;
 }
 
-.seyol-newsletter-error {
-  margin-top: 0.85rem;
-  font-size: 0.85rem;
+.seyol-feedback-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #FCA5A5;
+  color: #fca5a5;
 }
 
-/* Social Media Section */
-.seyol-footer-social {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(247, 244, 239, 0.12);
-}
-
-.seyol-footer-social h4 {
-  font-family: 'Garet', var(--font-garet), sans-serif !important;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #FCFBFA;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin: 0 0 0.75rem 0;
-}
-
-.seyol-social-links {
+/* Reviews Rating Row */
+.seyol-rating-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.seyol-social-links a {
-  color: rgba(247, 244, 239, 0.8);
-  font-size: 0.85rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  padding: 0.25rem 0;
-}
-
-.seyol-social-links a:hover,
-.seyol-social-links a:focus-visible {
-  color: #C8A45D;
-}
-
-/* Brand Section (Middle) */
-.seyol-footer-brand {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding: 2.75rem 0 2.25rem;
   gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.seyol-stars {
+  color: #E4CF9E;
+  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.seyol-reviews-count {
+  font-size: 0.825rem;
+  color: #FCFBFA;
+  font-weight: 400;
+}
+
+/* Lower Section: Brand Logo */
+.seyol-brand-section {
+  padding-top: 3.5rem;
+  padding-bottom: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .seyol-footer-brand {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-    padding: 3rem 0 2.25rem;
+  .seyol-brand-section {
+    padding-top: 4.5rem;
   }
 }
 
-.seyol-footer-logo {
-  font-family: 'Garet', var(--font-garet), sans-serif;
-  font-size: 1.95rem;
-  font-weight: 900;
-  color: #FCFBFA;
-  letter-spacing: 0.18em;
+@media (min-width: 1024px) {
+  .seyol-brand-section {
+    padding-top: 5.5rem;
+    padding-bottom: 1.75rem;
+  }
+}
+
+.seyol-brand-link {
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
+  color: #FCFBFA;
   transition: opacity 0.2s ease;
 }
 
-.seyol-footer-logo:hover {
-  opacity: 0.9;
+.seyol-brand-link:hover {
+  opacity: 0.92;
 }
 
-.seyol-footer-brand p {
-  color: rgba(247, 244, 239, 0.78);
-  font-size: 0.925rem;
-  font-weight: 400;
-  margin: 0;
-  letter-spacing: 0.02em;
+.seyol-brand-text {
+  font-family: 'Garet', var(--font-garet), sans-serif;
+  font-size: 2.15rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #FCFBFA;
+  line-height: 1;
 }
 
-/* Bottom Legal Section */
-.seyol-footer-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(247, 244, 239, 0.12);
-  text-align: left;
-}
-
-@media (min-width: 992px) {
-  .seyol-footer-bottom {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
-    text-align: left;
+@media (min-width: 640px) {
+  .seyol-brand-text {
+    font-size: 2.75rem;
   }
 }
 
-.seyol-footer-legal {
+@media (min-width: 1024px) {
+  .seyol-brand-text {
+    font-size: 3.25rem;
+  }
+}
+
+/* Bottom Legal & Copyright Bar */
+.seyol-bottom-bar {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  line-height: 1.6;
+  gap: 1.25rem;
+  padding-top: 0.75rem;
 }
 
-.seyol-footer-legal-row {
+@media (min-width: 1120px) {
+  .seyol-bottom-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.seyol-legal-links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.35rem 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.785rem;
 }
 
-.seyol-footer-legal a {
-  color: rgba(247, 244, 239, 0.72);
-  font-size: 0.8rem;
+.seyol-legal-link {
+  color: rgba(252, 251, 250, 0.85);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
   white-space: nowrap;
 }
 
-.seyol-footer-legal a:hover,
-.seyol-footer-legal a:focus-visible {
-  color: #C8A45D;
+.seyol-legal-link:hover,
+.seyol-legal-link:focus-visible {
+  color: #FFFFFF;
 }
 
-.seyol-footer-legal .seyol-footer-admin-link {
-  color: #C8A45D;
-  font-weight: 700;
-}
-
-.seyol-footer-legal .seyol-footer-admin-link:hover {
+.seyol-admin-link {
   color: #E4CF9E;
-  text-decoration: underline;
+  font-weight: 600;
 }
 
-.seyol-footer-dot {
-  color: rgba(247, 244, 239, 0.4);
-  font-size: 0.75rem;
-  user-select: none;
-  padding: 0 0.15rem;
+.seyol-admin-link:hover {
+  color: #FFFFFF;
 }
 
 .seyol-copyright {
-  color: rgba(247, 244, 239, 0.55);
-  font-size: 0.8rem;
-  margin: 0;
+  font-size: 0.785rem;
+  color: rgba(252, 251, 250, 0.75);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
+/* Floating Accessibility Pill (Bottom Left) */
+.seyol-accessibility-pill {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 40;
+  width: 38px;
+  height: 38px;
+  background-color: #5A0C24;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  color: #FCFBFA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.seyol-accessibility-pill:hover {
+  transform: scale(1.08);
+  background-color: #7B1131;
+}
+
+.seyol-acc-icon {
+  width: 20px;
+  height: 20px;
+}

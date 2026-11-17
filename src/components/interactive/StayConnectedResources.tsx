@@ -64,8 +64,6 @@ export default function StayConnectedResources() {
     <section className="seyol-connect">
       <div className="sc-container">
         <div className="sc-newsletter">
-          <span className="sc-eyebrow">The SEYOL Community</span>
-
           <h2>Stay Connected with SEYOL</h2>
 
           <p className="sc-newsletter-intro">

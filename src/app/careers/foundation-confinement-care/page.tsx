@@ -75,7 +75,7 @@ const faqs = [
 ];
 
 export default function FoundationConfinementCare() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const applyNow = () => {
     window.location.href =

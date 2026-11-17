@@ -6,7 +6,7 @@ import './FindProductsForYourStage.css';
 
 interface StageItem {
   id: string;
-  number?: string;
+  number: string;
   title: string;
   subtitle: string;
   image: string;
@@ -17,42 +17,63 @@ interface StageItem {
 
 const stages: StageItem[] = [
   {
-    id: 'pregnancy',
-    title: 'Pregnancy',
-    subtitle: 'Nurture yourself through every change.',
+    id: 'pregnancy-prep',
+    number: '01',
+    title: 'Pregnancy & Preparing for Baby',
+    subtitle: 'Nurture your body through pregnancy and thoughtfully prepare your home and nursery.',
     image: '/assets4/stage-pregnancy.jpg',
     objectPosition: 'center 20%',
-    products: ['Body Care', 'Comfort Essentials', 'Daily Care'],
-    categoryTarget: 'mother-postpartum',
+    products: [
+      'Mother & Baby Complete Care Bundle',
+      'Baby Massage & Tummy Care Essentials Bundle',
+      'Mother’s Postpartum Comfort Bundle',
+    ],
+    categoryTarget: 'bundles',
   },
   {
-    id: 'postpartum',
-    title: 'Postpartum',
-    subtitle: 'Gentle care for your recovery journey.',
-    image: '/assets4/stage-postpartum.jpg',
-    objectPosition: 'center 35%',
-    products: ['Recovery Care', 'Body Care', 'Self-Care'],
-    categoryTarget: 'mother-postpartum',
-  },
-  {
-    id: 'baby',
-    title: 'Baby Care',
-    subtitle: 'Thoughtful essentials for little ones.',
+    id: 'newborn-baby-care',
+    number: '02',
+    title: 'Newborn & Baby Care',
+    subtitle: 'Pure, edible-grade botanicals and traditional bath rituals for your baby’s delicate care.',
     image: '/assets4/stage-baby-care.png',
     objectPosition: 'center 40%',
-    products: ['Bath Essentials', 'Skin Care', 'Daily Essentials'],
+    products: [
+      'Soothing Baby Massage Oil',
+      'Nourishing Baby Massage Oil',
+      'Gentle Baby Bath Powder',
+      'Tummy Comfort Roll-On',
+      'Ayurvedic Baby Kajal',
+      'Traditional Sambirani Care Set',
+      'Baby Massage & Tummy Care Essentials Bundle',
+    ],
     categoryTarget: 'baby-massage',
   },
   {
-    id: 'everyday',
-    title: 'Everyday Wellness',
-    subtitle: 'Make a little room for yourself.',
-    image: '/assets4/stage-wellness.jpg',
-    objectPosition: 'center 40%',
-    products: ['Body Rituals', 'Wellness Essentials', 'Self-Care'],
-    categoryTarget: 'bath-wellness',
+    id: 'postpartum-recovery',
+    number: '03',
+    title: 'Postpartum Recovery',
+    subtitle: 'Sacred confinement healing therapies, warming baths, and restorative tonics for new mothers.',
+    image: '/assets4/stage-postpartum.jpg',
+    objectPosition: 'center 35%',
+    products: [
+      'Traditional Prasava Legiyam',
+      'Restorative Mother Massage Oil',
+      'Rejuvenating Herbal Bath Sachet',
+      'Traditional Sambirani Care Set',
+      'Mother’s Postpartum Comfort Bundle',
+    ],
+    categoryTarget: 'mother-postpartum',
   },
 ];
+
+const productLinkMap: Record<string, string> = {
+  'Soothing Baby Massage Oil': '/products/soothing-baby-massage-oil',
+  'Nourishing Baby Massage Oil': '/products/nourishing-baby-massage-oil-traditional-herbal',
+  'Gentle Baby Bath Powder': '/products/gentle-baby-bath-powder-nalangu-maavu',
+  'Tummy Comfort Roll-On': '/products/colic-relief-tummy-roll-on',
+  'Restorative Mother Massage Oil': '/products/restorative-mother-postpartum-massage-oil',
+  'Rejuvenating Herbal Bath Sachet': '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
+};
 
 interface FindProductsForYourStageProps {
   onSelectCategory?: (category: string) => void;
@@ -80,7 +101,7 @@ export default function FindProductsForYourStage({ onSelectCategory }: FindProdu
     if (catalogEl) {
       catalogEl.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.location.href = `/products?stage=${stage.id}`;
+      window.location.href = `/products#products-catalog`;
     }
   };
 
@@ -88,12 +109,14 @@ export default function FindProductsForYourStage({ onSelectCategory }: FindProdu
     <section className="stage-section" aria-label="Find Products for Your Stage">
       <div className="stage-container">
         <div className="stage-heading">
-          <span className="stage-eyebrow">CARE THAT GROWS WITH YOU</span>
-
           <h2>
-            Find Products
-            <br />
-            <em>for Your Stage</em>
+            Find Products for Your{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Stage
+            </span>
           </h2>
 
           <p>
@@ -133,6 +156,7 @@ export default function FindProductsForYourStage({ onSelectCategory }: FindProdu
                   loading="lazy"
                   style={{ objectPosition: stage.objectPosition || 'center' }}
                 />
+                <span className="stage-number">{stage.number}</span>
               </div>
 
               <div className="stage-card-content">
@@ -142,9 +166,26 @@ export default function FindProductsForYourStage({ onSelectCategory }: FindProdu
                 </div>
 
                 <div className="stage-tags">
-                  {stage.products.map((product) => (
-                    <span key={product}>{product}</span>
-                  ))}
+                  {stage.products.map((product) => {
+                    const directLink = productLinkMap[product];
+                    if (directLink) {
+                      return (
+                        <Link key={product} href={directLink} className="stage-tag-link">
+                          {product}
+                        </Link>
+                      );
+                    }
+                    return (
+                      <span
+                        key={product}
+                        onClick={() => handleStageExplore(stage)}
+                        className="cursor-pointer"
+                        title={`Browse ${product}`}
+                      >
+                        {product}
+                      </span>
+                    );
+                  })}
                 </div>
 
                 <button
@@ -162,10 +203,11 @@ export default function FindProductsForYourStage({ onSelectCategory }: FindProdu
 
         <div className="stage-footer">
           <span>Not sure where to begin?</span>
-          <Link href="/contact">Let us help you find your routine ↗</Link>
+          <Link href="/book">Let us help you find your routine ↗</Link>
         </div>
       </div>
     </section>
   );
 }
+
 export { FindProductsForYourStage };

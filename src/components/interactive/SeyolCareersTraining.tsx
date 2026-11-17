@@ -129,38 +129,6 @@ export function SeyolCareersTraining() {
   return (
     <div className="seyol-careers">
 
-      {/* HERO */}
-      <section className="ct-hero">
-        <div className="ct-hero-content">
-          <span className="ct-eyebrow">
-            CAREERS & TRAINING
-          </span>
-
-          <h1>
-            Grow with Care.
-            <br />
-            <span>Build Your Future with SEYOL.</span>
-          </h1>
-
-          <p>
-            Discover learning opportunities, develop your
-            skills and explore ways to become part of the
-            SEYOL journey.
-          </p>
-
-          <a href="#ct-application" className="ct-primary-btn">
-            Explore Opportunities <span>→</span>
-          </a>
-        </div>
-
-        <div className="ct-hero-image">
-          <img
-            src="/images/seyol-careers-hero.jpg"
-            alt="Maternal and baby care professional"
-          />
-        </div>
-      </section>
-
       {/* SECTION 1: APPLICATION FORM */}
       <section className="ct-application" id="ct-application">
         <div className="ct-application-intro">

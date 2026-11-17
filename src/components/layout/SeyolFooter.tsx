@@ -9,58 +9,55 @@ const footerColumns = [
   {
     title: "Explore SEYOL",
     links: [
-      ["About Us", "/our-story"],
-      ["Our Story", "/our-story"],
-      ["Our Approach", "/our-story#method"],
-      ["Contact Us", "/book"],
-      ["Careers", "/careers"],
+      { label: "About Us", url: "/our-story" },
+      { label: "Our Story", url: "/our-story" },
+      { label: "Our Approach", url: "/our-story#method" },
+      { label: "Contact Us", url: "/book" },
+      { label: "Careers", url: "/careers", badge: "HIRING" },
     ],
   },
   {
     title: "Our Services",
     links: [
-      ["Pregnancy Care", "/services/pregnancy-care"],
-      ["Newborn Care", "/services/newborn-care"],
-      ["Postpartum Care", "/services/postpartum-care"],
-      ["Parenting Support", "/services"],
-      ["Classes & Workshops", "/classes"],
+      { label: "Pregnancy Care", url: "/services/pregnancy-care" },
+      { label: "Newborn Care", url: "/services/newborn-care" },
+      { label: "Postpartum Care", url: "/services/postpartum-care" },
+      { label: "Parenting Support", url: "/services" },
+      { label: "Classes & Workshops", url: "/classes" },
     ],
   },
   {
     title: "Shop & Learn",
     links: [
-      ["SEY Products", "/products"],
-      ["Resource Bundles", "/resources#seyol-bundles"],
-      ["Guides & Checklists", "/resources"],
-      ["Video Library", "/resources#video-library"],
-      ["Free Resources", "/resources"],
+      { label: "SEY Products", url: "/products" },
+      { label: "Resource Bundles", url: "/resources#seyol-bundles" },
+      { label: "Guides & Checklists", url: "/resources" },
+      { label: "Video Library", url: "/resources#video-library" },
+      { label: "Free Resources", url: "/resources" },
     ],
   },
   {
     title: "Training & Support",
     links: [
-      ["Training Pathway", "/careers"],
-      ["Join SEYOL", "/careers/apply"],
-      ["Teacher Resources", "/resources"],
-      ["FAQs", "/services#packages"],
-      ["Need Guidance?", "/book"],
+      { label: "Training Pathway", url: "/careers" },
+      { label: "Join SEYOL", url: "/careers/apply" },
+      { label: "Teacher Resources", url: "/resources" },
+      { label: "FAQs", url: "/services#packages" },
+      { label: "Need Guidance?", url: "/book" },
     ],
   },
 ];
 
-const legalLinksRow1 = [
-  ["Privacy Policy", "/legal/privacy-policy"],
-  ["Cookie Policy", "/legal/cookie-policy"],
-  ["Product Disclaimer", "/legal/product-disclaimer"],
-  ["Service Booking Terms", "/legal/service-booking-terms"],
-];
-
-const legalLinksRow2 = [
-  ["Class Terms", "/legal/class-terms"],
-  ["Digital Resource Terms", "/legal/digital-resource-terms"],
-  ["Employment Agency Terms", "/legal/employment-agency-terms"],
-  ["Careers & Training Disclaimer", "/legal/careers-and-training-disclaimer"],
-  ["Admin Portal", "/admin"],
+const legalLinks = [
+  { label: "Privacy Policy", url: "/legal/privacy-policy" },
+  { label: "Cookie Policy", url: "/legal/cookie-policy" },
+  { label: "Product Disclaimer", url: "/legal/product-disclaimer" },
+  { label: "Service Booking Terms", url: "/legal/service-booking-terms" },
+  { label: "Class Terms", url: "/legal/class-terms" },
+  { label: "Digital Resource Terms", url: "/legal/digital-resource-terms" },
+  { label: "Employment Agency Terms", url: "/legal/employment-agency-terms" },
+  { label: "Careers & Training Disclaimer", url: "/legal/careers-and-training-disclaimer" },
+  { label: "Admin Portal", url: "/admin" },
 ];
 
 const SeyolFooter: React.FC = () => {
@@ -101,22 +98,25 @@ const SeyolFooter: React.FC = () => {
   };
 
   return (
-    <footer className="seyol-footer">
-      <div className="seyol-footer-container">
-
-        {/* Main Footer */}
-        <div className="seyol-footer-main">
-
-          {/* Navigation Columns */}
-          <div className="seyol-footer-links">
-            {footerColumns.map((column) => (
-              <div className="seyol-footer-column" key={column.title}>
-                <h3>{column.title}</h3>
-
-                <ul>
-                  {column.links.map(([label, url]) => (
-                    <li key={label}>
-                      <Link href={url}>{label}</Link>
+    <footer className="seyol-footer-wrapper">
+      <div className="seyol-footer-island">
+        {/* Top Grid: Navigation Columns (Left) + Newsletter & Reviews (Right) */}
+        <div className="seyol-footer-top-grid">
+          
+          {/* Left: 4 Navigation Columns */}
+          <div className="seyol-nav-columns">
+            {footerColumns.map((col) => (
+              <div className="seyol-nav-col" key={col.title}>
+                <h3 className="seyol-col-title">{col.title}</h3>
+                <ul className="seyol-col-list">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.url} className="seyol-col-link">
+                        <span>{link.label}</span>
+                        {link.badge && (
+                          <span className="seyol-badge-hiring">{link.badge}</span>
+                        )}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -124,149 +124,110 @@ const SeyolFooter: React.FC = () => {
             ))}
           </div>
 
-          {/* Newsletter */}
-          <div className="seyol-footer-newsletter">
-            <h3>Stay Connected</h3>
+          {/* Right: Newsletter Card, Reviews, Socials & Certifications */}
+          <div className="seyol-right-panel">
+            {/* Newsletter Card */}
+            <div className="seyol-newsletter-card">
+              <h4 className="seyol-newsletter-heading">Stay in the loop</h4>
+              <form onSubmit={handleSubscribe} className="seyol-newsletter-form">
+                <div className="seyol-newsletter-row">
+                  <input
+                    type="email"
+                    placeholder="Enter your email*"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    aria-label="Email address"
+                    className="seyol-newsletter-input-field"
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="seyol-newsletter-submit-btn"
+                  >
+                    {loading ? "Subscribing..." : "Subscribe"}
+                  </button>
+                </div>
+                <div className="seyol-newsletter-divider" />
+                <p className="seyol-newsletter-disclaimer">
+                  By signing up, I agree with the{" "}
+                  <Link href="/legal/privacy-policy" className="seyol-disclaimer-link">
+                    data protection policy of SEYOL
+                  </Link>
+                  .
+                </p>
+              </form>
 
-            <p>
-              Get helpful parenting resources, updates and
-              inspiration from SEYOL.
-            </p>
+              {status === "success" && (
+                <p className="seyol-feedback-success" role="status">
+                  Thank you for subscribing!
+                </p>
+              )}
 
-            <form onSubmit={handleSubscribe}>
-              <div className="seyol-newsletter-input">
-                <input
-                  type="email"
-                  placeholder="Enter your email address *"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  aria-label="Email address"
-                />
-
-                <button type="submit" disabled={loading}>
-                  {loading ? "Sending..." : "Subscribe"}
-                </button>
-              </div>
-
-              <div className="seyol-newsletter-line" />
-
-              <label className="seyol-newsletter-consent">
-                By subscribing, you agree to our{" "}
-                <Link href="/legal/privacy-policy">Privacy Policy.</Link>
-              </label>
-            </form>
-
-            {status === "success" && (
-              <p className="seyol-newsletter-success" role="status">
-                Thank you for subscribing!
-              </p>
-            )}
-
-            {status === "error" && (
-              <p className="seyol-newsletter-error" role="alert">
-                Subscription failed. Please try again.
-              </p>
-            )}
-
-            {/* Social Media */}
-            <div className="seyol-footer-social">
-              <h4>Follow Our Journey</h4>
-
-              <div className="seyol-social-links">
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="SEYOL on Instagram"
-                >
-                  Instagram
-                </a>
-
-                <a
-                  href="https://www.facebook.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="SEYOL on Facebook"
-                >
-                  Facebook
-                </a>
-
-                <a
-                  href="https://www.youtube.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="SEYOL on YouTube"
-                >
-                  YouTube
-                </a>
-
-                <a
-                  href="https://www.tiktok.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="SEYOL on TikTok"
-                >
-                  TikTok
-                </a>
-              </div>
+              {status === "error" && (
+                <p className="seyol-feedback-error" role="alert">
+                  Subscription failed. Please try again.
+                </p>
+              )}
             </div>
+
           </div>
+
         </div>
 
-        {/* Logo and Brand */}
-        <div className="seyol-footer-brand">
-          <Link href="/" className="seyol-footer-logo" aria-label="SEYOL Home">
-            SEYOL
+        {/* Lower Section: Brand Logo */}
+        <div className="seyol-brand-section">
+          <Link href="/" className="seyol-brand-link" aria-label="SEYOL Home">
+            {/* SEYOL Typography */}
+            <span className="seyol-brand-text">SEYOL</span>
           </Link>
-
-          <p>
-            Supporting mothers. Nurturing families.
-          </p>
         </div>
 
-        {/* Bottom Legal Section */}
-        <div className="seyol-footer-bottom">
-          <div className="seyol-footer-legal">
-            <div className="seyol-footer-legal-row">
-              {legalLinksRow1.map(([label, url], index) => (
-                <React.Fragment key={label}>
-                  <Link
-                    href={url}
-                    className={label === "Admin Portal" ? "seyol-footer-admin-link" : ""}
-                  >
-                    {label}
-                  </Link>
-                  {index < legalLinksRow1.length - 1 && (
-                    <span className="seyol-footer-dot" aria-hidden="true">•</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
+        {/* Bottom Legal & Copyright Bar */}
+        <div className="seyol-bottom-bar">
+          <div className="seyol-legal-links">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.url}
+                className={link.label === "Admin Portal" ? "seyol-legal-link seyol-admin-link" : "seyol-legal-link"}
+              >
+                {link.label}
+              </Link>
+            ))}
 
-            <div className="seyol-footer-legal-row">
-              {legalLinksRow2.map(([label, url], index) => (
-                <React.Fragment key={label}>
-                  <Link
-                    href={url}
-                    className={label === "Admin Portal" ? "seyol-footer-admin-link" : ""}
-                  >
-                    {label}
-                  </Link>
-                  {index < legalLinksRow2.length - 1 && (
-                    <span className="seyol-footer-dot" aria-hidden="true">•</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
+
           </div>
 
-          <p className="seyol-copyright">
+          <div className="seyol-copyright">
             © {new Date().getFullYear()} SEYOL. All rights reserved.
-          </p>
+          </div>
         </div>
 
       </div>
+
+      {/* Floating Accessibility Widget (matches the circular badge on bottom left) */}
+      <button
+        type="button"
+        aria-label="Accessibility options"
+        className="seyol-accessibility-pill"
+        onClick={() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="seyol-acc-icon"
+        >
+          <circle cx="12" cy="4" r="2" fill="currentColor" stroke="none" />
+          <path d="M4 7h16M12 7v7m-3.5 5L12 14l3.5 5" />
+        </svg>
+      </button>
     </footer>
   );
 };

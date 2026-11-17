@@ -1,345 +1,283 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Check, X, Sparkles, ArrowRight, Clock, Video, GraduationCap, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 
-type ComparisonOption = 'newborn-vs-massage' | 'birth-vs-yoga' | 'single-vs-bundle';
+interface ClassComparisonRow {
+  criterion: string;
+  isQuote?: boolean;
+  birthPrep: string;
+  newbornCare: string;
+  babyMassage: string;
+  postpartum: string;
+  classPackage: string;
+}
+
+const CLASS_COMPARISON_DATA: ClassComparisonRow[] = [
+  {
+    criterion: 'Best if you...',
+    birthPrep: 'Want to prepare for labour and birth',
+    newbornCare: 'Want practical newborn-care skills',
+    babyMassage: 'Want to learn baby massage and bathing',
+    postpartum: 'Want to prepare for recovery and confinement',
+    classPackage: 'Want to cover several topics together',
+  },
+  {
+    criterion: 'Main focus',
+    birthPrep: 'Labour, birth, comfort measures and partner support',
+    newbornCare: 'Handling, diapering, burping, soothing and everyday newborn care',
+    babyMassage: 'Traditional massage techniques, bathing and care routine',
+    postpartum: 'Postpartum care, confinement preparation and mother support',
+    classPackage: 'A broader combination of birth, newborn and postpartum learning',
+  },
+  {
+    criterion: 'When to take it',
+    birthPrep: 'During pregnancy',
+    newbornCare: 'Before or after baby arrives',
+    babyMassage: 'Before or after baby arrives',
+    postpartum: 'Before delivery',
+    classPackage: 'During pregnancy / before baby arrives',
+  },
+  {
+    criterion: 'Best suited for',
+    birthPrep: 'Expecting parents',
+    newbornCare: 'New or first-time parents',
+    babyMassage: 'Parents wanting practical baby-care skills',
+    postpartum: 'Mothers and families preparing for postpartum',
+    classPackage: 'Parents wanting a more complete preparation pathway',
+  },
+  {
+    criterion: 'Choose this when...',
+    isQuote: true,
+    birthPrep: '“I want to prepare for birth.”',
+    newbornCare: '“I want to know how to care for my newborn.”',
+    babyMassage: '“I want to confidently massage and bathe my baby.”',
+    postpartum: '“I want to prepare for postpartum and confinement.”',
+    classPackage: '“I want to learn several areas together.”',
+  },
+];
 
 export const ClassComparisonCards: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ComparisonOption>('newborn-vs-massage');
   const { openEnquiry } = useQuickEnquiry();
 
   return (
-    <div className="w-full font-sans space-y-8">
-      {/* Selector Tabs */}
-      <div className="flex justify-center">
-        <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-cream border border-cream-border gap-1.5">
-          <button
-            onClick={() => setActiveTab('newborn-vs-massage')}
-            className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'newborn-vs-massage'
-                ? 'bg-maroon text-cream-light shadow-sm'
-                : 'text-brown hover:text-maroon hover:bg-white/60'
-            }`}
-          >
-            Baby Massage vs Newborn Essentials
-          </button>
-          <button
-            onClick={() => setActiveTab('birth-vs-yoga')}
-            className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'birth-vs-yoga'
-                ? 'bg-maroon text-cream-light shadow-sm'
-                : 'text-brown hover:text-maroon hover:bg-white/60'
-            }`}
-          >
-            Childbirth Prep vs Prenatal Yoga
-          </button>
-          <button
-            onClick={() => setActiveTab('single-vs-bundle')}
-            className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'single-vs-bundle'
-                ? 'bg-maroon text-cream-light shadow-sm'
-                : 'text-brown hover:text-maroon hover:bg-white/60'
-            }`}
-          >
-            Individual Class vs Master Bundle
-          </button>
-        </div>
+    <div className="w-full font-sans">
+      {/* Mobile Swipe Hint */}
+      <div className="flex md:hidden items-center justify-end px-2 pb-2 text-[11px] font-sans text-brown-muted gap-1.5">
+        <span>Swipe horizontally to compare</span>
+        <ArrowRight className="w-3 h-3 text-maroon animate-pulse" />
       </div>
 
-      {/* Comparison 1: Baby Massage vs Newborn Essentials */}
-      {activeTab === 'newborn-vs-massage' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
-          {/* Card A */}
-          <div className="bg-cream-light rounded-3xl border border-cream-border p-6 sm:p-8 flex flex-col justify-between shadow-warm-sm">
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brown-muted block">
-                Hands-On Infant Touch & Bath
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-brown">
-                Traditional Baby Massage & Bath Workshop
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                Focused practical training on oil selection, head shaping strokes, colic relief sequences, and safe bucket bathing techniques.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹1,800 <span className="text-xs font-sans font-normal text-brown-muted">/ Couple Pass</span>
-              </div>
+      {/* Main Comparison Table Card in Rich SEYOL Maroon / Deep Black (Matching Homepage & Services Page) */}
+      <div className="w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#4A0A1C] via-[#3E0716] to-[#2B0510] text-[#F7F4EF] border border-[#7B1131]/60 shadow-warm-xl relative">
+        {/* Ambient Glow */}
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#7B1131]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>2.5 Hours Interactive Doll Simulation</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Includes free SEY 100ml Cold-Pressed Baby Oil</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>In-Person Studio (Chennai) or Zoom Live</span>
-                </div>
-                <div className="flex items-center space-x-2 text-brown-muted">
-                  <X className="w-4 h-4 text-brown-muted/50 shrink-0" />
-                  <span className="line-through">Labour preparation or birth breathing</span>
-                </div>
-              </div>
-            </div>
+        {/* Responsive Horizontal Scroll Wrapper */}
+        <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+          <table className="w-full min-w-[1020px] text-left border-collapse">
+            
+            {/* ── Table Header: 5 Class Columns + 1 Criteria Column ── */}
+            <thead>
+              <tr className="border-b border-white/15 bg-[#300511]/90 backdrop-blur-sm">
+                
+                {/* Column 1: Sticky Top-Left Corner Header (Criteria Label) */}
+                <th
+                  scope="col"
+                  className="sticky left-0 z-30 bg-[#300511] px-5 sm:px-6 py-5 sm:py-6 w-[180px] min-w-[165px] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
+                />
 
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'Class Pass: Traditional Baby Massage & Bath Workshop' })}
-                className="w-full py-3 rounded-xl bg-cream border border-cream-border hover:bg-maroon hover:text-cream-light font-bold text-xs transition-colors cursor-pointer"
-              >
-                Reserve Baby Massage Pass
-              </button>
-            </div>
-          </div>
+                {/* Column 2: Birth Preparation Class */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[20%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Birth Preparation Class
+                  </h3>
+                </th>
 
-          {/* Card B */}
-          <div className="bg-cream-light rounded-3xl border-2 border-gold p-6 sm:p-8 flex flex-col justify-between shadow-warm-md relative">
-            <div className="absolute -top-3 right-6 bg-gold text-maroon-dark text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-              Broadest 0-100 Days Coverage
-            </div>
+                {/* Column 3: Newborn Care Class for New Parents */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[20%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Newborn Care Class for New Parents
+                  </h3>
+                </th>
 
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-maroon block">
-                Complete First 3 Months Guide
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-maroon">
-                Newborn Care Essentials Masterclass
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                Covers everything from decoding crying cues, burping, swaddling, room temperature, safe sleep, and nursery setup to diaper rash care.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹1,500 <span className="text-xs font-sans font-normal text-brown-muted">/ Couple Pass</span>
-              </div>
+                {/* Column 4: Traditional Baby Massage & Bath Class */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[20%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Traditional Baby Massage &amp; Bath Class
+                  </h3>
+                </th>
 
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>2 Hours Comprehensive Clinical Guidance</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Includes printable first 100-day diaper & sleep log</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Interactive Q&A with Neonatal Clinical Nurse</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Lifetime HD Recording Access</span>
-                </div>
-              </div>
-            </div>
+                {/* Column 5: Postpartum & Confinement Preparation Class */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[20%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Postpartum &amp; Confinement Preparation Class
+                  </h3>
+                </th>
 
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'Class Pass: Newborn Care Essentials Masterclass' })}
-                className="w-full py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shimmer-button"
-              >
-                <span>Reserve Newborn Care Pass</span>
-                <ArrowRight className="w-4 h-4 text-gold-light" />
-              </button>
-            </div>
-          </div>
+                {/* Column 6: Class Package */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[20%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Class Package
+                  </h3>
+                </th>
+
+              </tr>
+            </thead>
+
+            {/* ── Table Body: 5 Comparison Rows ── */}
+            <tbody className="divide-y divide-white/10 text-xs sm:text-[13px] font-sans">
+              {CLASS_COMPARISON_DATA.map((row, idx) => (
+                <tr
+                  key={row.criterion}
+                  className={`transition-colors ${
+                    idx % 2 === 0 ? 'bg-white/[0.02]' : 'bg-transparent'
+                  } hover:bg-white/[0.06]`}
+                >
+                  {/* Sticky Column Header (Row Label) */}
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-20 bg-[#350613] px-5 sm:px-6 py-4 sm:py-5 font-heading font-bold text-[#E8C574] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)] align-top whitespace-nowrap"
+                  >
+                    {row.criterion}
+                  </th>
+
+                  {/* Birth Preparation Class */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 align-top leading-relaxed ${
+                      row.isQuote ? 'italic text-[#F7F4EF] font-medium' : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.birthPrep}
+                  </td>
+
+                  {/* Newborn Care Class */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 align-top leading-relaxed ${
+                      row.isQuote ? 'italic text-[#F7F4EF] font-medium' : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.newbornCare}
+                  </td>
+
+                  {/* Traditional Baby Massage & Bath */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 align-top leading-relaxed ${
+                      row.isQuote ? 'italic text-[#F7F4EF] font-medium' : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.babyMassage}
+                  </td>
+
+                  {/* Postpartum & Confinement Prep */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 align-top leading-relaxed ${
+                      row.isQuote ? 'italic text-[#F7F4EF] font-medium' : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.postpartum}
+                  </td>
+
+                  {/* Class Package */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 align-top leading-relaxed ${
+                      row.isQuote ? 'italic text-[#F7F4EF] font-medium' : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.classPackage}
+                  </td>
+                </tr>
+              ))}
+
+              {/* ── Action / Navigation Row ── */}
+              <tr className="border-t-2 border-white/20 bg-[#2B0510]/90">
+                <th
+                  scope="row"
+                  className="sticky left-0 z-20 bg-[#2B0510] px-5 sm:px-6 py-5 font-heading font-bold text-xs uppercase tracking-wider text-[#E8C574] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
+                >
+                  Explore Offerings
+                </th>
+
+                {/* Birth Preparation Class CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/classes/preparing-for-birth-with-seyol"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Birth Prep</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+
+                {/* Newborn Care Class CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/classes/newborn-care-essentials-for-modern-parents"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Newborn Care</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+
+                {/* Baby Massage & Bath CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/classes/traditional-baby-massage-and-bath-workshop"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Baby Massage</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+
+                {/* Postpartum Prep CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/classes/postpartum-and-confinement-preparation"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Postpartum</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+
+                {/* Class Package CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/classes/birth-newborn-care-and-postpartum-preparation-package"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Packages</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
         </div>
-      )}
 
-      {/* Comparison 2: Childbirth Prep vs Prenatal Yoga */}
-      {activeTab === 'birth-vs-yoga' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
-          {/* Card A */}
-          <div className="bg-cream-light rounded-3xl border-2 border-gold p-6 sm:p-8 flex flex-col justify-between shadow-warm-md relative">
-            <div className="absolute -top-3 right-6 bg-gold text-maroon-dark text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-              Couples’ Favourite
-            </div>
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-maroon block">
-                Labour & Delivery Mastery
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-maroon">
-                Childbirth Preparation Masterclass
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                2-part weekend masterclass teaching labour stages, natural pain management, epidural facts, and partner hands-on counterpressure.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹4,999 <span className="text-xs font-sans font-normal text-brown-muted">/ Couple Pass (2 Sessions)</span>
-              </div>
-
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>2x 3-Hour live cohorts with senior doulas</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Includes Hospital Bag Checklist & Birth Plan template</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Partner learns active hip squeeze & breathing cues</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'Class Pass: Childbirth Preparation Masterclass' })}
-                className="w-full py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shimmer-button"
-              >
-                <span>Reserve Childbirth Prep Pass</span>
-                <ArrowRight className="w-4 h-4 text-gold-light" />
-              </button>
-            </div>
+        {/* ── Bottom Guided Advisory Strip ── */}
+        <div className="px-6 py-4 bg-[#23040D] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F7F4EF]/80">
+          <div className="flex items-center gap-2 text-center sm:text-left">
+            <span className="w-2 h-2 rounded-full bg-[#E8C574] shrink-0" />
+            <span>Still debating which class or package fits your EDD or baby stage?</span>
           </div>
-
-          {/* Card B */}
-          <div className="bg-cream-light rounded-3xl border border-cream-border p-6 sm:p-8 flex flex-col justify-between shadow-warm-sm">
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brown-muted block">
-                Ongoing Physical Movement
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-brown">
-                Prenatal Yoga & Pelvic Mobility (4-Week Series)
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                Weekly movement classes designed to alleviate sciatica, open pelvic joints, and build stamina for birth through gentle Asanas.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹3,500 <span className="text-xs font-sans font-normal text-brown-muted">/ 4-Week Series</span>
-              </div>
-
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>4x 60-Minute live guided yoga classes</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Pelvic floor toning & diaphragmatic breathwork</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Trimester-safe posture adaptations</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'Series Pass: Prenatal Yoga & Pelvic Mobility' })}
-                className="w-full py-3 rounded-xl bg-cream border border-cream-border hover:bg-maroon hover:text-cream-light font-bold text-xs transition-colors cursor-pointer"
-              >
-                Join 4-Week Yoga Series
-              </button>
-            </div>
-          </div>
+          <button
+            onClick={() => openEnquiry({ serviceTitle: 'Class Comparison & Selection Guidance' })}
+            className="text-[#E8C574] hover:text-white font-bold underline transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Speak with our Care Team
+          </button>
         </div>
-      )}
 
-      {/* Comparison 3: Individual Class vs Master Bundle */}
-      {activeTab === 'single-vs-bundle' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
-          {/* Card A */}
-          <div className="bg-cream-light rounded-3xl border border-cream-border p-6 sm:p-8 flex flex-col justify-between shadow-warm-sm">
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brown-muted block">
-                Targeted Single Topic
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-brown">
-                Single Workshop Pass
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                Choose any specific masterclass (e.g. only Baby Massage, or only Lactation Guidance) to resolve your immediate care query.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹1,500 - ₹2,000 <span className="text-xs font-sans font-normal text-brown-muted">/ Workshop</span>
-              </div>
-
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Full access to 1 chosen live workshop cohort</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Partner attends free</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Lifetime replay of that session</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'Single Workshop Pass' })}
-                className="w-full py-3 rounded-xl bg-cream border border-cream-border hover:bg-maroon hover:text-cream-light font-bold text-xs transition-colors cursor-pointer"
-              >
-                Select 1 Workshop
-              </button>
-            </div>
-          </div>
-
-          {/* Card B */}
-          <div className="bg-cream-light rounded-3xl border-2 border-gold p-6 sm:p-8 flex flex-col justify-between shadow-warm-md relative">
-            <div className="absolute -top-3 right-6 bg-gold text-maroon-dark text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-              Save 35% • All-Access Pass
-            </div>
-            <div className="space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-maroon block">
-                Ultimate Parenthood Preparation
-              </span>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-maroon">
-                All-Access Parenthood Master Bundle
-              </h3>
-              <p className="text-xs text-brown-muted leading-relaxed">
-                Includes all 4 flagship masterclasses (Childbirth Prep, Newborn Care, Baby Massage & Bath, Lactation & Latch) + SEY Baby Care Starter Kit.
-              </p>
-              <div className="font-serif font-bold text-xl text-maroon pt-1">
-                ₹6,999 <span className="text-xs font-sans line-through text-brown-muted">₹10,500</span> <span className="text-xs font-bold text-green-700 font-sans">(35% OFF)</span>
-              </div>
-
-              <div className="space-y-2 pt-3 border-t border-cream-border text-xs text-brown">
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>All 4 live masterclasses with senior educators</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Free SEY Botanical Baby Oil & Care Kit delivered home</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Direct WhatsApp group access for instructor Q&A</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Check className="w-4 h-4 text-maroon shrink-0" />
-                  <span>Printable workbook library and lifetime video vault</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-cream-border">
-              <button
-                onClick={() => openEnquiry({ serviceTitle: 'All-Access Parenthood Master Bundle' })}
-                className="w-full py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shimmer-button"
-              >
-                <span>Unlock All-Access Bundle</span>
-                <ArrowRight className="w-4 h-4 text-gold-light" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };
+
+export default ClassComparisonCards;

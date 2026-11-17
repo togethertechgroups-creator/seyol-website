@@ -41,6 +41,7 @@ import { YourStageNextStep } from '../components/interactive/YourStageNextStep';
 import { MostParentsStartHere } from '../components/interactive/MostParentsStartHere';
 import { SupportModeTabs } from '../components/interactive/SupportModeTabs';
 import { ShopByRoutine } from '../components/interactive/ShopByRoutine';
+import { RotatingTrustPills } from '../components/interactive/RotatingTrustPills';
 import { ComparisonCards } from '../components/interactive/ComparisonCards';
 import { WhyFamiliesBeginWithSeyol } from '../components/shared/WhyFamiliesBeginWithSeyol';
 import { TestimonialCarousel } from '../components/shared/TestimonialCarousel';
@@ -197,12 +198,15 @@ export default function HomePage() {
             </div>
 
             {/* Left-Aligned Slide Content */}
-            <div className="relative z-10 max-w-xl lg:max-w-2xl xl:max-w-3xl px-5 sm:px-10 lg:px-14 pt-14 sm:pt-16 pb-6 sm:pb-8 text-left text-cream-light space-y-2.5 sm:space-y-3.5 w-full">
+            <div className="relative z-20 max-w-xl lg:max-w-2xl xl:max-w-3xl px-5 sm:px-10 lg:px-14 pt-14 sm:pt-16 pb-6 sm:pb-8 text-left text-cream-light space-y-2.5 sm:space-y-3.5 w-full">
 
               {/* Slide Heading in Primary Garet font */}
               <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
                 {activeSlide.headingSans}{' '}
-                <span className="text-gold-light font-extrabold">
+                <span 
+                  className="text-gold-light italic"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
                   {activeSlide.headingSerif}
                 </span>
               </h1>
@@ -256,7 +260,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION: HOW WOULD YOU LIKE SEYOL TO SUPPORT YOU? (5-Way Tabs)            */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
+      <section id="support-options" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60 scroll-mt-20">
         <SupportModeTabs />
       </section>
 
@@ -267,7 +271,7 @@ export default function HomePage() {
       <ScrollExpand
         src="/assets4/video_project_8.mp4"
         mediaType="video"
-        title="Ancient Traditions. Sacred Maternal Care."
+        title="Traditional Care. For Every New Beginning"
         scrollHint="SCROLL DOWN TO EXPAND SANCTUARY"
       >
         <div className="space-y-5 sm:space-y-6 max-w-3xl text-center text-cream-light px-4">
@@ -299,7 +303,7 @@ export default function HomePage() {
                   window.location.hash = 'your-stage-next-step';
                 }
               }}
-              className="px-8 py-3.5 rounded-full bg-[#160307]/75 hover:bg-[#160307]/95 text-cream-light border border-gold/50 backdrop-blur-md font-bold text-xs sm:text-sm tracking-wide hover:scale-105 transition-all duration-200 shadow-warm-lg inline-flex items-center justify-center cursor-pointer"
+              className="px-8 py-3.5 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white border border-[#991840]/60 font-bold text-xs sm:text-sm tracking-wide hover:scale-105 transition-all duration-200 shadow-warm-lg inline-flex items-center justify-center cursor-pointer"
             >
               Find Your Next Step
             </a>
@@ -328,230 +332,229 @@ export default function HomePage() {
 
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-4 py-1.5 rounded-full inline-block">
-              Our Care Philosophy
-            </span>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.14]">
-              The SEYOL Method
+              The SEYOL{' '}
+              <span
+                className="italic font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Method
+              </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-xl mx-auto leading-relaxed">
               Rooted in ancestral tradition, professionally delivered, and thoughtfully shaped for modern family life.
             </p>
           </div>
 
-          {/* 6-Card Bento Grid (3 Columns on Desktop, 2 on Tablet, 1 on Mobile) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-stretch">
+          {/* 6-Card Bento Grid Matching Maven Clinic Staggered Heights (Short/Tall rhythm) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-start">
 
-            {/* Card 1: Traditional Care at the Core (Slot 1, Top-Left - Photo Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
-              <Image
-                src={heroBg3}
-                alt="Traditional Care at the Core"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              {/* Dark gradient overlay for text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/45 to-[#1A0308]/20 pointer-events-none" />
+            {/* ========================================================================= */}
+            {/* COLUMN 1: Short Card (Top) + Tall Card (Bottom)                            */}
+            {/* ========================================================================= */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
 
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2 max-w-sm">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
-                  Traditional Care at the Core
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                  Rooted in familiar Indian mother and baby care practices passed through generations.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2: Professionally Delivered (Slot 2, Top-Center - 3D Stacked Pills Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#7B1131]/30 bg-gradient-to-br from-[#8C1B3C] via-[#7B1131] to-[#550A1F] text-white">
-              {/* Ambient radial glow */}
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-gold/15 rounded-full blur-2xl pointer-events-none" />
-
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
-                  Professionally Delivered
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/85 leading-relaxed max-w-xs">
-                  Certified Doulas, Licensed Employment Agency, ACRA-Registered Company.
-                </p>
-              </div>
-
-              {/* 3D Stacked Floating Pills Graphic */}
-              <div className="relative z-10 w-full flex flex-col items-center justify-center pt-6 pb-2 space-y-2.5">
-                {/* Pill 1: Certified Doulas */}
-                <div className="w-[88%] max-w-[270px] bg-[#4E081B]/85 border border-white/20 rounded-2xl px-3.5 py-2.5 shadow-md flex items-center gap-3 backdrop-blur-sm -mb-1 transform scale-[0.93] transition-transform duration-300 group-hover:scale-95">
-                  <div className="w-7 h-7 rounded-full bg-[#7B1131] border border-white/30 flex items-center justify-center shrink-0 shadow-inner">
-                    <Flower2 className="w-3.5 h-3.5 text-cream-light" />
-                  </div>
-                  <span className="text-xs font-heading font-bold text-white tracking-wide truncate">
-                    Certified Doulas
-                  </span>
-                </div>
-
-                {/* Pill 2: Licensed Employment Agency (Featured White Pill in Front) */}
-                <div className="w-[98%] max-w-[290px] bg-white text-[#3A1D1D] rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3 border border-white/90 z-20 transform transition-transform duration-300 group-hover:scale-105">
-                  <div className="w-8 h-8 rounded-full bg-[#FAF0EB] text-[#7B1131] flex items-center justify-center shrink-0 shadow-sm">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-xs sm:text-[13px] font-heading font-extrabold text-[#7B1131] tracking-wide truncate">
-                      Licensed Employment Agency
-                    </span>
-                    <span className="text-[10px] font-sans text-[#7B1131]/70 leading-none">
-                      MOM Licensed &amp; Verified
-                    </span>
-                  </div>
-                </div>
-
-                {/* Pill 3: ACRA-Registered Company */}
-                <div className="w-[90%] max-w-[275px] bg-gradient-to-r from-[#FAF6EE] to-[#EFE5D8] text-[#3A1D1D] border border-white/60 rounded-2xl px-3.5 py-2.5 shadow-md flex items-center gap-3 -mt-1 z-10 transform scale-[0.95] transition-transform duration-300 group-hover:scale-100">
-                  <div className="w-7 h-7 rounded-full bg-[#C8A45D]/25 text-[#7B1131] flex items-center justify-center shrink-0">
-                    <Award className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs font-heading font-bold text-[#3A1D1D] tracking-wide truncate">
-                    ACRA-Registered Company
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Adapted for Modern Families (Slot 3, Top-Right - Concentric Radar Arcs Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#E2D8CF] bg-gradient-to-b from-[#F7F2EC] via-[#EFE7DE] to-[#E5DCD2] text-[#3A1D1D]">
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
-                  Adapted for Modern Families
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-[#55403D] leading-relaxed max-w-xs">
-                  Care shaped around today’s homes, schedules, routines and family needs.
-                </p>
-              </div>
-
-              {/* Concentric Radar Rings & Sweeping Beam in Maroon/Gold */}
-              <div className="relative w-full h-40 sm:h-44 overflow-hidden mt-4">
-                {/* Concentric Circular Arcs */}
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full border border-[#7B1131]/15" />
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full border border-[#7B1131]/20" />
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full border border-[#7B1131]/25" />
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full border border-[#C8A45D]/40" />
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full border border-[#C8A45D]/60 bg-[#7B1131]/15" />
-                <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#7B1131] shadow-[0_0_10px_rgba(123,17,49,0.5)]" />
-
-                {/* Radar Sweeping Beam */}
-                <div
-                  className="absolute -bottom-10 left-1/2 origin-bottom -translate-x-1/2 w-56 h-56 pointer-events-none transition-transform duration-1000 ease-out group-hover:rotate-45"
-                  style={{
-                    background: 'conic-gradient(from 180deg at 50% 100%, rgba(200,164,93,0.35) 0deg, rgba(123,17,49,0.15) 25deg, transparent 55deg)',
-                    borderRadius: '50% 50% 0 0'
-                  }}
+              {/* Card 1: Traditional Care at the Core (Col 1 Top - SHORT Photo Card) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
+                <Image
+                  src={heroBg3}
+                  alt="Traditional Care at the Core"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
+                {/* Dark gradient overlay for text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/50 to-[#1A0308]/20 pointer-events-none" />
 
-                {/* Radar Scanner Line with Glowing Node */}
-                <div className="absolute -bottom-10 left-1/2 origin-bottom w-[1.5px] h-36 bg-gradient-to-t from-[#7B1131] via-[#C8A45D]/60 to-transparent rotate-[32deg] group-hover:rotate-[65deg] transition-transform duration-1000 ease-out">
-                  <div className="absolute top-5 -left-1 w-2.5 h-2.5 rounded-full bg-[#C8A45D] shadow-[0_0_8px_#C8A45D]" />
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-2 max-w-sm">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
+                    Traditional Care at the Core
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
+                    Rooted in familiar Indian mother and baby care practices passed through generations.
+                  </p>
                 </div>
               </div>
+
+              {/* Card 4: Adapted for Modern Families (Col 1 Bottom - TALL Concentric Radar Card) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#3D0A18] bg-gradient-to-b from-[#24050E] via-[#1A030A] to-[#100206] text-white">
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-2">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
+                    Adapted for Modern Families
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed max-w-xs">
+                    Care shaped around today’s homes, schedules, routines and family needs.
+                  </p>
+                </div>
+
+                {/* Concentric Radar Rings & Sweeping Beam in Maroon/Gold */}
+                <div className="relative w-full h-56 sm:h-64 overflow-hidden mt-auto">
+                  {/* Concentric Circular Arcs */}
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border border-[#C8A45D]/15" />
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full border border-[#E8C574]/20" />
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full border border-[#C8A45D]/25" />
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border border-[#E8C574]/40" />
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border border-[#E8C574]/60 bg-[#7B1131]/40" />
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#E8C574] shadow-[0_0_12px_#E8C574]" />
+
+                  {/* Radar Sweeping Beam */}
+                  <div
+                    className="absolute -bottom-10 left-1/2 origin-bottom -translate-x-1/2 w-64 h-64 pointer-events-none transition-transform duration-1000 ease-out group-hover:rotate-45"
+                    style={{
+                      background: 'conic-gradient(from 180deg at 50% 100%, rgba(232,197,116,0.35) 0deg, rgba(123,17,49,0.2) 28deg, transparent 60deg)',
+                      borderRadius: '50% 50% 0 0'
+                    }}
+                  />
+
+                  {/* Radar Scanner Line with Glowing Node */}
+                  <div className="absolute -bottom-10 left-1/2 origin-bottom w-[1.5px] h-44 bg-gradient-to-t from-[#7B1131] via-[#E8C574]/70 to-transparent rotate-[32deg] group-hover:rotate-[65deg] transition-transform duration-1000 ease-out">
+                    <div className="absolute top-6 -left-1 w-2.5 h-2.5 rounded-full bg-[#E8C574] shadow-[0_0_10px_#E8C574]" />
+                  </div>
+                </div>
+              </div>
+
             </div>
 
-            {/* Card 4: Care Through Every Stage (Slot 4, Bottom-Left - Wireframe 3D Sphere Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#3A0715] bg-gradient-to-b from-[#380715] via-[#2A040F] to-[#1A0208] text-white">
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
-                  Care Through Every Stage
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed max-w-xs">
-                  Support that can continue from preconception and pregnancy through birth, postpartum recovery and the early months with baby.
-                </p>
-              </div>
+            {/* ========================================================================= */}
+            {/* COLUMN 2: Tall Card (Top) + Short Card (Bottom)                            */}
+            {/* ========================================================================= */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
 
-              {/* 3D Wireframe Globe with Floating Stage Tags */}
-              <div className="relative w-full h-44 sm:h-48 flex items-center justify-center pt-2">
-                <svg
-                  className="w-40 h-40 sm:w-44 sm:h-44 transition-transform duration-700 ease-out group-hover:rotate-12"
-                  viewBox="0 0 200 200"
-                  fill="none"
-                >
-                  {/* Outer border sphere */}
-                  <circle cx="100" cy="100" r="85" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 3" opacity="0.25" />
-                  {/* Latitudes */}
-                  <ellipse cx="100" cy="100" rx="85" ry="55" stroke="#C8A45D" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
-                  <ellipse cx="100" cy="100" rx="85" ry="24" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                  {/* Equator / Central Horizon */}
-                  <line x1="15" y1="100" x2="185" y2="100" stroke="#C8A45D" strokeWidth="1.2" strokeDasharray="2 2" opacity="0.6" />
-                  {/* Longitudes */}
-                  <ellipse cx="100" cy="100" rx="55" ry="85" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-                  <ellipse cx="100" cy="100" rx="24" ry="85" stroke="#C8A45D" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
-                  <line x1="100" y1="15" x2="100" y2="185" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 3" opacity="0.25" />
-                </svg>
+              {/* Card 2: Professionally Delivered (Col 2 Top - TALL 3D Rotating Stacked Pills) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#7B1131]/30 bg-gradient-to-br from-[#8C1B3C] via-[#7B1131] to-[#550A1F] text-white">
+                {/* Ambient radial glow */}
+                <div className="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-gold/15 rounded-full blur-2xl pointer-events-none" />
 
-                {/* Floating Stage Tags Anchored on the Sphere */}
-                <div className="absolute top-[32%] left-[8%] bg-[#500C1F]/90 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1 text-[10px] font-heading font-bold text-white shadow-md flex items-center gap-1 group-hover:-translate-y-1 transition-transform">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D]" />
-                  Preconception
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-2">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
+                    Professionally Delivered
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-white/85 leading-relaxed max-w-xs">
+                    Certified Doulas, Licensed Employment Agency, ACRA-Registered Company.
+                  </p>
                 </div>
 
-                <div className="absolute top-[48%] right-[6%] bg-[#500C1F]/90 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1 text-[10px] font-heading font-bold text-white shadow-md flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E8C574]" />
-                  Pregnancy &amp; Birth
-                </div>
-
-                <div className="absolute bottom-[8%] left-[26%] bg-[#7B1131] text-white border border-[#C8A45D]/60 rounded-full px-3 py-1 text-[10px] font-heading font-bold shadow-lg flex items-center gap-1 group-hover:scale-105 transition-transform">
-                  <Sparkles className="w-3 h-3 text-[#E8C574]" />
-                  Postpartum &amp; Early Months
+                {/* Rotating 3D Stacked Floating Pills Graphic centered */}
+                <div className="my-auto py-4 w-full flex items-center justify-center">
+                  <RotatingTrustPills />
                 </div>
               </div>
+
+              {/* Card 5: Care That Works in Real Life (Col 2 Bottom - SHORT Speech Bubbles Card) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAD5CD] bg-gradient-to-br from-[#FAF2EC] via-[#F6E9DF] to-[#EEDFD2] text-[#3A1D1D]">
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-2">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
+                    Care That Works in Real Life
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-[#55403D] leading-relaxed max-w-xs">
+                    Care designed to be easy to understand, follow and use at home.
+                  </p>
+                </div>
+
+                {/* Overlapping Speech Bubbles Motif (matching Maven Clinic Bottom Center) */}
+                <div className="relative z-10 mt-auto pt-2 flex flex-col items-end gap-2 pr-1 pb-1">
+                  {/* Primary Chat Bubble */}
+                  <div className="bg-[#7B1131] text-white px-3.5 py-2 rounded-2xl rounded-br-xs shadow-md flex items-center gap-2 transform group-hover:-translate-y-1 transition-transform">
+                    <MessageSquare className="w-3.5 h-3.5 text-[#E8C574] shrink-0" />
+                    <span className="text-[11px] font-heading font-semibold tracking-wide">
+                      How did baby sleep today?
+                    </span>
+                  </div>
+                  {/* Secondary Chat Bubble with Heart */}
+                  <div className="bg-white border border-[#EAC8D2] text-[#3A1D1D] px-3.5 py-1.5 rounded-2xl rounded-bl-xs shadow-lg flex items-center gap-2 transform translate-x-2 group-hover:translate-x-1 transition-transform">
+                    <Heart className="w-3.5 h-3.5 fill-[#7B1131] text-[#7B1131] shrink-0" />
+                    <span className="text-[11px] font-heading font-bold text-[#7B1131]">
+                      Gentle, supported &amp; calm
+                    </span>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
-            {/* Card 5: Care That Works in Real Life (Slot 5, Bottom-Center - Photo Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
-              <Image
-                src={realLifeFamilyImg}
-                alt="Care That Works in Real Life"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              {/* Dark gradient overlay for text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/45 to-[#1A0308]/20 pointer-events-none" />
+            {/* ========================================================================= */}
+            {/* COLUMN 3: Short Card (Top) + Tall Card (Bottom)                            */}
+            {/* ========================================================================= */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7 md:col-span-2 lg:col-span-1">
 
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2 max-w-sm">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
-                  Care That Works in Real Life
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed max-w-xs drop-shadow-sm">
-                  Care designed to be easy to understand, follow and use at home.
-                </p>
+              {/* Card 3: Care Through Every Stage (Col 3 Top - SHORT 3D Wireframe Globe Card) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#DDD0BF] bg-gradient-to-br from-[#F5EFE6] via-[#EEE5D8] to-[#E5D9C8] text-[#3A1D1D]">
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-1.5">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
+                    Care Through Every Stage
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-[#55403D] leading-relaxed max-w-xs">
+                    Support that continues from preconception to birth and early months.
+                  </p>
+                </div>
+
+                {/* 3D Wireframe Globe with Floating Stage Tags */}
+                <div className="relative w-full h-32 sm:h-36 flex items-center justify-center mt-auto">
+                  <svg
+                    className="w-32 h-32 transition-transform duration-700 ease-out group-hover:rotate-12"
+                    viewBox="0 0 200 200"
+                    fill="none"
+                  >
+                    {/* Outer border sphere */}
+                    <circle cx="100" cy="100" r="85" stroke="#7B1131" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    {/* Latitudes */}
+                    <ellipse cx="100" cy="100" rx="85" ry="55" stroke="#C8A45D" strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
+                    <ellipse cx="100" cy="100" rx="85" ry="24" stroke="#7B1131" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
+                    {/* Equator / Central Horizon */}
+                    <line x1="15" y1="100" x2="185" y2="100" stroke="#7B1131" strokeWidth="1.2" strokeDasharray="2 2" opacity="0.5" />
+                    {/* Longitudes */}
+                    <ellipse cx="100" cy="100" rx="55" ry="85" stroke="#7B1131" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                    <ellipse cx="100" cy="100" rx="24" ry="85" stroke="#C8A45D" strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
+                    <line x1="100" y1="15" x2="100" y2="185" stroke="#7B1131" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
+                  </svg>
+
+                  {/* Floating Stage Tags Anchored on the Sphere */}
+                  <div className="absolute top-[18%] left-[2%] bg-white/95 backdrop-blur-md border border-[#E2D4C3] rounded-full px-2.5 py-0.5 text-[9px] font-heading font-bold text-[#3A1D1D] shadow-sm flex items-center gap-1 group-hover:-translate-y-1 transition-transform">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D]" />
+                    Preconception
+                  </div>
+
+                  <div className="absolute top-[38%] right-[0%] bg-white/95 backdrop-blur-md border border-[#E2D4C3] rounded-full px-2.5 py-0.5 text-[9px] font-heading font-bold text-[#3A1D1D] shadow-sm flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7B1131]" />
+                    Pregnancy &amp; Birth
+                  </div>
+
+                  <div className="absolute bottom-[4%] left-[22%] bg-[#7B1131] text-white border border-[#C8A45D]/60 rounded-full px-3 py-1 text-[9px] font-heading font-bold shadow-md flex items-center gap-1 group-hover:scale-105 transition-transform">
+                    <Sparkles className="w-2.5 h-2.5 text-[#E8C574]" />
+                    Postpartum &amp; Early Months
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Card 6: Mother & Baby Considered Together (Slot 6, Bottom-Right - Photo Card) */}
-            <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
-              <Image
-                src={motherBabyMethodImg}
-                alt="Mother & Baby Considered Together"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              {/* Dark gradient overlay for text contrast */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/45 to-[#1A0308]/20 pointer-events-none" />
+              {/* Card 6: Mother & Baby Considered Together (Col 3 Bottom - TALL Photo Card) */}
+              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
+                <Image
+                  src={motherBabyMethodImg}
+                  alt="Mother & Baby Considered Together"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                {/* Dark gradient overlay for text contrast */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/40 to-[#1A0308]/75 pointer-events-none" />
 
-              {/* Text Content at Top */}
-              <div className="relative z-10 space-y-2 max-w-sm">
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
-                  Mother &amp; Baby Considered Together
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
-                  Care that considers the mother’s recovery alongside baby’s everyday needs.
-                </p>
+                {/* Text Content at Top */}
+                <div className="relative z-10 space-y-2 max-w-sm">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
+                    Mother &amp; Baby Considered Together
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow-sm">
+                    Care that considers the mother’s recovery alongside baby’s everyday needs.
+                  </p>
+                </div>
               </div>
+
             </div>
 
           </div>
@@ -564,11 +567,14 @@ export default function HomePage() {
       <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
         <div className="space-y-8 sm:space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs sm:text-sm font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-4 py-1.5 rounded-full inline-block">
-              Support Comparison
-            </span>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-              Not Sure Which Option Fits?
+              Not Sure Which{' '}
+              <span
+                className="italic font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Option Fits?
+              </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-xl mx-auto leading-relaxed">
               Compare our services, classes, nanny support, hourly care, and consultations side-by-side to choose the right fit for your family.
@@ -595,8 +601,14 @@ export default function HomePage() {
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="text-center space-y-2.5">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-brown tracking-tight leading-[1.18]">
-              Your First SEYOL Resource
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+              Your First SEYOL{' '}
+              <span
+                className="italic font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Resource
+              </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
               Claim our comprehensive Free New Parent Starter Pack — featuring 5 essential checklists, feeding logs, and postpartum guides.
@@ -613,8 +625,14 @@ export default function HomePage() {
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full font-sans">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Still Unsure? We’ll Guide You.
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+              Still Unsure?{' '}
+              <span
+                className="italic font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                We’ll Guide You.
+              </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-xl mx-auto leading-relaxed">
               Tell us what support you need, and our senior care team will connect you with the right doulas, educators, or specialists.

@@ -7,7 +7,7 @@ import { FAQItem } from '../../types';
 
 export const SmartFAQAccordion: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'services' | 'products' | 'classes' | 'traditions' | 'booking-policies'>('all');
-  const [openId, setOpenId] = useState<string | null>(faqsData[0]?.id || null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const categories = [
     { id: 'all', label: 'All FAQs' },

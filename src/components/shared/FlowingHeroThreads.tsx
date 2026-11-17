@@ -8,72 +8,57 @@ export interface FlowingHeroThreadsProps {
   className?: string;
 }
 
-interface ThreadDefinition {
+interface ThreadConfig {
   id: string;
   name: string;
   label: string;
   color: string;
-  restingPath: string;
-  restingEndX: number;
-  restingEndY: number;
-  extendedPath: string;
-  extendedEndX: number;
-  extendedEndY: number;
+  path: string;
+  restingRatio: number; // Percentage along path for resting endpoint (~420px x-coord)
+  badgeWidth: number;
 }
 
-// 4 distinct flowing threads matching the 4 hero slides with high-curvature, organic Maven Clinic wave design:
-// Slide 0: Certified Doulas (Teal / Cyan)
-// Slide 1: Licensed Employment Agency (Gold / Honey)
-// Slide 2: Registered Company (Lilac / Purple)
-// Slide 3: Years of Hands-On Care Experience (Coral / Rose)
-const THREADS: ThreadDefinition[] = [
+// 4 organic flowing threads positioned BELOW the CTA buttons (Y range: 535 - 635):
+// Slide 0: Certified Doulas (Teal)
+// Slide 1: Licensed Employment Agency (Gold)
+// Slide 2: Registered Company (Purple)
+// Slide 3: Years of Hands-On Care Experience (Coral)
+const THREADS: ThreadConfig[] = [
   {
     id: 'thread-doulas',
     name: 'Teal',
     label: 'Certified Doulas',
-    color: '#2dd4bf', // Crisp Teal / Cyan
-    restingPath: 'M 0 460 C 120 520, 240 420, 360 465 C 390 475, 410 470, 425 460',
-    restingEndX: 425,
-    restingEndY: 460,
-    extendedPath: 'M 0 460 C 180 540, 340 400, 520 465 C 680 520, 840 380, 1020 425',
-    extendedEndX: 1020,
-    extendedEndY: 425,
+    color: '#2dd4bf', // Crisp Teal
+    path: 'M 0 535 C 160 585, 320 495, 480 540 C 640 585, 800 485, 960 530 C 1000 540, 1030 535, 1060 525',
+    restingRatio: 0.38,
+    badgeWidth: 152,
   },
   {
     id: 'thread-agency',
     name: 'Gold',
     label: 'Licensed Employment Agency',
     color: '#facc15', // Vibrant Gold
-    restingPath: 'M 0 490 C 130 420, 260 540, 390 485 C 420 475, 435 480, 450 490',
-    restingEndX: 450,
-    restingEndY: 490,
-    extendedPath: 'M 0 490 C 200 410, 380 560, 580 475 C 740 410, 900 540, 1060 470',
-    extendedEndX: 1060,
-    extendedEndY: 470,
+    path: 'M 0 560 C 170 505, 340 615, 510 560 C 670 500, 830 605, 990 550 C 1025 540, 1055 550, 1080 560',
+    restingRatio: 0.39,
+    badgeWidth: 226,
   },
   {
     id: 'thread-company',
     name: 'Purple',
     label: 'Registered Company',
     color: '#c084fc', // Lilac / Purple
-    restingPath: 'M 0 525 C 130 580, 270 460, 400 520 C 425 530, 440 525, 455 520',
-    restingEndX: 455,
-    restingEndY: 520,
-    extendedPath: 'M 0 525 C 190 590, 380 440, 570 525 C 750 595, 910 450, 1040 510',
-    extendedEndX: 1040,
-    extendedEndY: 510,
+    path: 'M 0 585 C 160 640, 330 540, 490 585 C 650 640, 810 525, 970 580 C 1010 595, 1045 585, 1075 575',
+    restingRatio: 0.38,
+    badgeWidth: 168,
   },
   {
     id: 'thread-experience',
     name: 'Coral',
     label: 'Years of Hands-On Care Experience',
     color: '#fb7185', // Warm Coral / Rose
-    restingPath: 'M 0 555 C 120 490, 250 590, 370 545 C 400 535, 415 540, 430 550',
-    restingEndX: 430,
-    restingEndY: 550,
-    extendedPath: 'M 0 555 C 180 480, 360 610, 550 535 C 720 470, 890 585, 1025 545',
-    extendedEndX: 1025,
-    extendedEndY: 545,
+    path: 'M 0 610 C 150 555, 310 650, 470 600 C 620 545, 790 650, 960 600 C 1000 585, 1035 600, 1065 610',
+    restingRatio: 0.39,
+    badgeWidth: 278,
   },
 ];
 
@@ -81,150 +66,231 @@ export const FlowingHeroThreads: React.FC<FlowingHeroThreadsProps> = ({
   activeSlideIndex = 0,
   className = '',
 }) => {
-  const [animationStarted, setAnimationStarted] = useState(false);
-  const [threadPhase, setThreadPhase] = useState<'extending' | 'holding' | 'retracting'>('extending');
-  const phaseTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setAnimationStarted(true);
-    }, 50);
-    return () => clearTimeout(timer);
-  }, []);
+  // Animation state for active thread
+  // progress: 0 = resting length, 1 = fully extended length
+  const [activeProgress, setActiveProgress] = useState(0);
+  const [activeDot, setActiveDot] = useState<{ x: number; y: number }>({ x: 420, y: 540 });
+  const [badgeOpacity, setBadgeOpacity] = useState(0);
 
-  // When activeSlideIndex changes (each slide lasts ~6000ms):
-  // 1. Immediately extend the thread (0ms to 1200ms)
-  // 2. Hold at peak with text visible (1200ms to 4200ms)
-  // 3. Smoothly retract back into resting position (4200ms to 5800ms)
-  useEffect(() => {
-    if (!animationStarted) return;
-
-    if (phaseTimerRef.current) {
-      clearTimeout(phaseTimerRef.current);
-    }
-
-    // Phase 1: Extending
-    setThreadPhase('extending');
-
-    // Phase 2: Holding after 1.2s
-    const holdTimer = setTimeout(() => {
-      setThreadPhase('holding');
-    }, 1200);
-
-    // Phase 3: Retracting after 4.2s (smoothly recoils back into position)
-    const retractTimer = setTimeout(() => {
-      setThreadPhase('retracting');
-    }, 4200);
-
-    return () => {
-      clearTimeout(holdTimer);
-      clearTimeout(retractTimer);
-    };
-  }, [activeSlideIndex, animationStarted]);
-
-  if (!animationStarted) {
-    return null;
-  }
+  // Resting endpoints for all 4 threads
+  const [restingPoints, setRestingPoints] = useState<{ x: number; y: number }[]>([]);
+  const [pathLengths, setPathLengths] = useState<number[]>([]);
 
   const activeIdx = activeSlideIndex % THREADS.length;
   const activeThread = THREADS[activeIdx];
-  const isRetracting = threadPhase === 'retracting';
+
+  // Measure path lengths and calculate initial resting points
+  useEffect(() => {
+    setMounted(true);
+    const lengths: number[] = [];
+    const rPoints: { x: number; y: number }[] = [];
+
+    pathRefs.current.forEach((pathEl, idx) => {
+      if (pathEl) {
+        const total = pathEl.getTotalLength();
+        lengths[idx] = total;
+        const restLen = total * THREADS[idx].restingRatio;
+        const pt = pathEl.getPointAtLength(restLen);
+        rPoints[idx] = { x: pt.x, y: pt.y };
+      }
+    });
+
+    setPathLengths(lengths);
+    setRestingPoints(rPoints);
+  }, []);
+
+  // Maven Clinic Lifecycle per 6000ms Slide:
+  // 0ms - 1300ms: Smoothly extend forward from resting (progress 0 -> 1)
+  // 1300ms - 4500ms: Hold extended (progress = 1)
+  // 4500ms - 5800ms: Retract backward from right to left (progress 1 -> 0)
+  // 5800ms - 6000ms: Resting at resting length (progress = 0)
+  useEffect(() => {
+    if (!mounted || pathLengths.length === 0) return;
+
+    let animationFrameId: number;
+    const startTime = performance.now();
+    const EXTEND_DURATION = 1300;
+    const HOLD_START = 1300;
+    const RETRACT_START = 4400;
+    const RETRACT_DURATION = 1400;
+
+    const pathEl = pathRefs.current[activeIdx];
+    const totalLen = pathLengths[activeIdx] || 1100;
+    const restLen = totalLen * THREADS[activeIdx].restingRatio;
+    const activeSpan = totalLen - restLen;
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+
+      let currentProg = 0;
+      let opacity = 0;
+
+      if (elapsed < EXTEND_DURATION) {
+        // 1. Extending forward (easeOutCubic)
+        const t = Math.min(1, elapsed / EXTEND_DURATION);
+        currentProg = 1 - Math.pow(1 - t, 3);
+        opacity = Math.max(0, Math.min(1, (t - 0.2) / 0.5));
+      } else if (elapsed < RETRACT_START) {
+        // 2. Holding extended
+        currentProg = 1;
+        opacity = 1;
+      } else if (elapsed < RETRACT_START + RETRACT_DURATION) {
+        // 3. Retracting backward from right to left (easeInOutQuad)
+        // No line opacity fading: the line stays 100% solid and physically shortens!
+        const t = Math.min(1, (elapsed - RETRACT_START) / RETRACT_DURATION);
+        const easedRetract = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        currentProg = 1 - easedRetract;
+        // Badge scales and fades as it reaches resting position
+        opacity = Math.max(0, Math.min(1, (1 - t) * 1.6));
+      } else {
+        // 4. Fully retracted back to resting position
+        currentProg = 0;
+        opacity = 0;
+      }
+
+      setActiveProgress(currentProg);
+      setBadgeOpacity(opacity);
+
+      // Compute exact real-time point along the curve for dot and badge
+      if (pathEl) {
+        const curDist = restLen + currentProg * activeSpan;
+        const pt = pathEl.getPointAtLength(curDist);
+        setActiveDot({ x: pt.x, y: pt.y });
+      }
+
+      if (elapsed < RETRACT_START + RETRACT_DURATION + 200) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [activeIdx, mounted, pathLengths]);
 
   return (
     <div
-      className={`pointer-events-none absolute inset-0 z-10 overflow-hidden transition-opacity duration-700 ${className}`}
+      className={`pointer-events-none absolute inset-0 z-[2] overflow-hidden ${className}`}
       aria-hidden="true"
     >
       <svg
         className="w-full h-full"
-        viewBox="0 0 1440 650"
+        viewBox="0 0 1440 680"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
       >
         {THREADS.map((thread, idx) => {
           const isActive = activeIdx === idx;
-          const isExtended = isActive && !isRetracting;
+          const totalLen = pathLengths[idx] || 1100;
+          const restLen = totalLen * thread.restingRatio;
+          const curDist = isActive
+            ? restLen + activeProgress * (totalLen - restLen)
+            : restLen;
+
+          // Resting dot coordinates
+          const rPt = restingPoints[idx] || { x: 420, y: 540 };
 
           return (
             <g key={thread.id} className="maven-thread-group">
-              {/* Resting Base Path (Always subtly anchored) */}
+              {/* Invisible full path used for DOM measurement */}
               <path
-                d={thread.restingPath}
-                stroke={thread.color}
-                strokeWidth={1.2}
-                strokeLinecap="round"
-                strokeOpacity={isActive ? 0.35 : 0.6}
-                className="maven-line-static"
+                ref={(el) => {
+                  pathRefs.current[idx] = el;
+                }}
+                d={thread.path}
+                stroke="transparent"
+                strokeWidth={0}
+                fill="none"
               />
 
-              {/* Extended Dynamic Path with smooth extending & retracting animation */}
-              {isActive && (
-                <path
-                  key={`${thread.id}-active-${threadPhase}-${activeIdx}`}
-                  d={thread.extendedPath}
-                  stroke={thread.color}
-                  strokeWidth={1.75}
-                  strokeLinecap="round"
-                  className={
-                    threadPhase === 'retracting'
-                      ? 'maven-line-retracting'
-                      : 'maven-line-extending'
-                  }
-                />
-              )}
+              {/* Drawn Path:
+                  - Inactive threads remain static at resting length (opacity 0.45)
+                  - Active thread extends forward then physically retracts backward (opacity 0.95, no fade-out!)
+              */}
+              <path
+                d={thread.path}
+                stroke={thread.color}
+                strokeWidth={isActive ? 1.6 : 1.2}
+                strokeLinecap="round"
+                strokeDasharray={`${totalLen} ${totalLen}`}
+                strokeDashoffset={totalLen - curDist}
+                strokeOpacity={isActive ? 0.95 : 0.45}
+                className={isActive ? 'maven-thread-active' : 'maven-thread-resting'}
+              />
 
-              {/* Terminal Resting Dot */}
-              {!isActive && (
+              {/* Resting dot for non-active threads */}
+              {!isActive && mounted && (
                 <circle
-                  cx={thread.restingEndX}
-                  cy={thread.restingEndY}
+                  cx={rPt.x}
+                  cy={rPt.y}
                   r="2.5"
                   fill={thread.color}
-                  className="maven-dot-static"
-                />
-              )}
-
-              {/* Active Terminal Dot */}
-              {isActive && (
-                <circle
-                  cx={threadPhase === 'retracting' ? thread.restingEndX : thread.extendedEndX}
-                  cy={threadPhase === 'retracting' ? thread.restingEndY : thread.extendedEndY}
-                  r="3.5"
-                  fill={thread.color}
-                  className={
-                    threadPhase === 'retracting'
-                      ? 'maven-dot-retracting'
-                      : 'maven-dot-active'
-                  }
+                  opacity={0.8}
                 />
               )}
             </g>
           );
         })}
-      </svg>
 
-      {/* Text label beside the terminal dot with semi-transparent background for readability */}
-      {activeThread && (
-        <div
-          key={`text-${activeThread.id}-${activeIdx}-${threadPhase}`}
-          className={`maven-text-container absolute flex items-center pointer-events-none transition-all duration-500 ${
-            threadPhase === 'retracting'
-              ? 'opacity-0 scale-95 translate-x-[-10px]'
-              : 'opacity-100 scale-100 translate-x-0 maven-text-reveal'
-          }`}
-          style={{
-            left: `${(activeThread.extendedEndX / 1440) * 100}%`,
-            top: `${(activeThread.extendedEndY / 650) * 100}%`,
-            transform: 'translate(12px, -50%)',
-          }}
-        >
-          {/* Subtle semi-transparent white background badge to maximize readability */}
-          <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/20 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-heading font-extrabold text-[10.5px] sm:text-xs md:text-[13px] tracking-wider uppercase whitespace-nowrap shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
-            {activeThread.label}
-          </span>
-        </div>
-      )}
+        {/* Active Tip Dot:
+            Physically glides forward along the curve when extending,
+            and glides BACKWARD along the curve when retracting!
+        */}
+        {mounted && (
+          <circle
+            cx={activeDot.x}
+            cy={activeDot.y}
+            r="3.5"
+            fill={activeThread.color}
+            className="maven-active-tip-dot"
+          />
+        )}
+
+        {/* Retractable Pill Label Badge:
+            Rides with the tip of the thread in exact SVG coordinates,
+            moving backward with the thread as it retracts!
+        */}
+        {mounted && (
+          <g
+            transform={`translate(${activeDot.x + 10}, ${activeDot.y - 13})`}
+            opacity={badgeOpacity}
+            style={{
+              transition: 'opacity 0.1s linear',
+            }}
+          >
+            {/* Frosted Glass Pill Background */}
+            <rect
+              x="0"
+              y="0"
+              width={activeThread.badgeWidth}
+              height="26"
+              rx="13"
+              fill="rgba(30, 5, 13, 0.65)"
+              stroke="rgba(255, 255, 255, 0.4)"
+              strokeWidth="1.2"
+            />
+            {/* Pill Label Text */}
+            <text
+              x={activeThread.badgeWidth / 2}
+              y="17"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="11"
+              fontWeight="800"
+              letterSpacing="0.06em"
+              fontFamily="'Garet', var(--font-garet), sans-serif"
+            >
+              {activeThread.label.toUpperCase()}
+            </text>
+          </g>
+        )}
+      </svg>
     </div>
   );
 };

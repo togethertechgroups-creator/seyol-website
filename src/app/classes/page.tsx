@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { 
   Sparkles, 
   Calendar, 
@@ -20,6 +21,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { LearningNeedFinder } from '../../components/interactive/LearningNeedFinder';
+import { LearningStage } from '../../components/interactive/LearningStage';
 import { ClassFinder } from '../../components/interactive/ClassFinder';
 import { PopularClassesShowcase } from '../../components/interactive/PopularClassesShowcase';
 import { ClassComparisonCards } from '../../components/interactive/ClassComparisonCards';
@@ -30,7 +32,8 @@ import { ClassRegistrationSteps } from '../../components/interactive/ClassRegist
 import { AccordionFAQ } from '../../components/shared/AccordionFAQ';
 import { TestimonialCarousel } from '../../components/shared/TestimonialCarousel';
 import { ContactForm } from '../../components/shared/ContactForm';
-import { EmailCapture } from '../../components/shared/EmailCapture';
+import { SeyolEnquiryForm } from '../../components/seyol/SeyolEnquiryForm';
+import { YourFirstSeyolResource } from '../../components/interactive/YourFirstSeyolResource';
 import { JourneyStage } from '../../types';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 
@@ -53,45 +56,29 @@ export default function ClassesPage() {
 
 
           <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-md">
-            Master the Sacred Art of <br className="hidden sm:inline" />
-            <span className="text-gold-light">Newborn Care &amp; Birth Wisdom</span>
+            Learn What to Do and <br className="hidden sm:inline" />
+            <span className="text-gold-light">How to Do It</span>
           </h1>
 
           <p className="font-sans text-sm sm:text-base md:text-lg text-cream-light/95 max-w-2xl mx-auto leading-relaxed">
-            Replace fear and sleepless anxiety with joyful confidence. Learn traditional infant bodywork, colic soothing, physiological birth mechanics, and breastfeeding latches in live interactive cohorts.
+            Practical classes for pregnancy, birth, postpartum and newborn care, designed to help parents and families understand what to expect and feel more prepared for everyday parenting.
           </p>
-
-          {/* Value Badges Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-cream-light font-medium pt-2">
-            <div className="flex items-center space-x-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-gold/30">
-              <CheckCircle2 className="w-4 h-4 text-gold" />
-              <span>Partner Admitted Free with Every Pass</span>
-            </div>
-            <div className="flex items-center space-x-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-gold/30">
-              <CheckCircle2 className="w-4 h-4 text-gold" />
-              <span>Weighted Doll Simulation &amp; Live Form Check</span>
-            </div>
-            <div className="flex items-center space-x-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-gold/30">
-              <CheckCircle2 className="w-4 h-4 text-gold" />
-              <span>Lifetime HD Recording &amp; Printable Blueprints</span>
-            </div>
-          </div>
 
           {/* Hero Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
-              href="#calendar"
+              href="#directory"
               className="px-8 py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-white border border-gold/40 font-extrabold text-xs sm:text-sm tracking-wide shadow-warm-lg hover:scale-105 transition-all cursor-pointer"
             >
-              Browse Upcoming Calendar
+              Explore Our Classes
             </a>
 
-            <button
-              onClick={() => openEnquiry({ serviceTitle: 'Masterclass Consultation' })}
+            <a
+              href="#calendar"
               className="px-8 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-cream-light border border-gold/50 backdrop-blur-md font-bold text-xs sm:text-sm tracking-wide transition-all cursor-pointer"
             >
-              Consult an Educator
-            </button>
+              View Upcoming Classes
+            </a>
           </div>
         </div>
       </section>
@@ -99,55 +86,7 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 2: CHOOSE BY LEARNING STAGE                                       */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
-        <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-
-            <h2 className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Choose by Learning Stage
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed max-w-xl mx-auto">
-              Select where you are in your parenthood timeline to view classes tailored to your exact milestone.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
-            {[
-              { id: 'all', label: 'All Learning Stages', icon: Sparkles, desc: 'Complete course catalog' },
-              { id: 'pregnancy', label: 'Pregnancy & Birth Prep', icon: Heart, desc: 'Trimester 2 & 3 cohorts' },
-              { id: 'newborn', label: 'Newborn Bath & Care', icon: Baby, desc: '0–6 months infant skills' },
-              { id: 'postpartum', label: 'Postpartum Healing', icon: Flower2, desc: 'Sacred 40-day recovery' },
-            ].map((st) => {
-              const Icon = st.icon;
-              const isActive = activeStageFilter === st.id;
-              return (
-                <button
-                  key={st.id}
-                  onClick={() => {
-                    setActiveStageFilter(st.id as JourneyStage);
-                    document.getElementById('directory')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between space-y-2 cursor-pointer ${
-                    isActive
-                      ? 'bg-maroon text-cream-light border-maroon shadow-warm-sm scale-[1.02]'
-                      : 'bg-cream-light text-brown border-cream-border hover:bg-cream-dark'
-                  }`}
-                >
-                  <div className={`p-2 rounded-xl w-fit ${isActive ? 'bg-white/10 text-gold-light' : 'bg-cream text-maroon'}`}>
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-xs sm:text-sm leading-snug">{st.label}</h3>
-                    <p className={`text-[10px] mt-0.5 ${isActive ? 'text-cream-light/80' : 'text-brown-muted'}`}>
-                      {st.desc}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <LearningStage />
 
       {/* ========================================================================= */}
       {/* SECTION 3: TELL US WHAT YOU WANT TO LEARN (Interactive Need Matcher)       */}
@@ -164,11 +103,8 @@ export default function ClassesPage() {
           <div className="text-center max-w-2xl mx-auto space-y-2">
 
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Explore SEYOL Classes
+              Explore SEYOL <span className="font-serif italic font-normal text-maroon" style={{ fontFamily: '"Times New Roman", Times, serif' }}>Classes</span>
             </h2>
-            <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed max-w-xl mx-auto">
-              Search by keyword, filter by live online format or in-person Chennai studio cohorts.
-            </p>
           </div>
 
           <ClassFinder externalStageFilter={activeStageFilter} />
@@ -190,10 +126,10 @@ export default function ClassesPage() {
           <div className="text-center max-w-2xl mx-auto space-y-3">
 
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Not Sure Which Class Fits?
+              Not Sure Which <span className="font-serif italic font-normal text-maroon" style={{ fontFamily: '"Times New Roman", Times, serif' }}>Class Fits?</span>
             </h2>
             <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed max-w-xl mx-auto">
-              Compare our practical workshops and bundle passes to pick the best path for your family.
+              Interactive comparison to help visitors choose between similar classes or bundles.
             </p>
           </div>
 
@@ -216,7 +152,7 @@ export default function ClassesPage() {
           <div className="text-center max-w-2xl mx-auto space-y-3">
 
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Class Calendar &amp; Online Registration
+              Class Calendar &amp; <span className="font-serif italic font-normal text-maroon" style={{ fontFamily: '"Times New Roman", Times, serif' }}>Online Registration</span>
             </h2>
             <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed max-w-xl mx-auto">
               Select your preferred date, view remaining seat availability, and lock in your couple pass instantly.
@@ -230,8 +166,25 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 9: WHAT MAKES SEYOL CLASSES DIFFERENT (Teaching Philosophy)       */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
-        <ClassMethodDifference />
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF7F2] border-t border-b border-[#ECE5DD] font-sans" id="seyol-difference">
+        <div className="max-w-[1240px] mx-auto space-y-10 sm:space-y-12">
+          <header className="text-center max-w-3xl mx-auto space-y-3">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-[46px] lg:text-5xl font-bold text-[#651F32] tracking-tight leading-[1.18]">
+              What Makes SEYOL Classes{' '}
+              <span
+                className="italic font-serif text-[#651F32]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Different
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm md:text-base text-[#796A61] leading-relaxed max-w-2xl mx-auto">
+              Short brand trust section introducing SEYOL’s teaching method and why classes are different from generic online advice.
+            </p>
+          </header>
+
+          <ClassMethodDifference />
+        </div>
       </section>
 
       {/* ========================================================================= */}
@@ -244,50 +197,79 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 11: TRUSTED BY PARENTS AND LEARNERS (Facilitators & Reviews)      */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60 space-y-12">
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60 space-y-12">
         
         {/* Facilitators Spotlight */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Trusted by Parents and Learners
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+              Trusted by Parents and{' '}
+              <span
+                className="italic font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Learners
+              </span>
             </h2>
-            <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed max-w-xl mx-auto">
+            <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed max-w-xl mx-auto">
               Learn directly from certified childbirth educators, registered midwives, and master infant touch specialists.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Instructor 1 */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cream-border flex space-x-4 items-start shadow-warm-sm hover:border-gold/60 transition-all">
-              <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300"
-                alt="Ms Jemma Francis"
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-gold/40 shrink-0"
-              />
-              <div className="space-y-1 text-xs">
-                <h3 className="font-heading text-lg sm:text-xl font-bold text-maroon">Ms. Jemma Francis</h3>
-                <div className="font-semibold text-brown">Co-Founder &amp; Master Infant Touch Educator</div>
-                <div className="text-gold-dark font-medium">Certified IAIM Educator • 18+ Years Experience</div>
-                <p className="text-brown-muted pt-1 leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            {/* Instructor 1: Ms. Jemma Francis */}
+            <div className="bg-white p-6 sm:p-7 lg:p-8 rounded-3xl border border-[#EAE1D5] flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-5 items-start shadow-warm-sm hover:shadow-warm-md hover:border-[#7B1131]/30 transition-all duration-300 group">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#EAE1D5] shadow-2xs shrink-0 bg-[#FAF7F2]">
+                <Image
+                  src="/images/our-story/founder.png"
+                  alt="Ms Jemma Francis"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="space-y-1.5 flex-1 text-left">
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-[#7B1131] group-hover:text-[#600D26] transition-colors leading-tight">
+                  Ms. Jemma Francis
+                </h3>
+                <div className="font-semibold text-xs sm:text-[13px] text-[#2D2422]">
+                  Co-Founder &amp; Master Infant Touch Educator
+                </div>
+                <div>
+                  <span className="inline-flex items-center text-[11px] font-semibold text-[#8B6E3F] bg-[#FAF5EE] border border-[#EAE1D5] px-2.5 py-0.5 rounded-full">
+                    Certified IAIM Educator • 18+ Years Experience
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#55403D] pt-1 leading-relaxed font-sans">
                   Pioneer in modernising traditional Indian infant touch and postnatal confinement bodywork. Has trained over 3,000+ parents and certified 200+ confinement matrons.
                 </p>
               </div>
             </div>
 
-            {/* Instructor 2 */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-cream-border flex space-x-4 items-start shadow-warm-sm hover:border-gold/60 transition-all">
-              <img
-                src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&q=80&w=300"
-                alt="Ms Janet Francis"
-                className="w-20 h-20 rounded-2xl object-cover border-2 border-gold/40 shrink-0"
-              />
-              <div className="space-y-1 text-xs">
-                <h3 className="font-heading text-lg sm:text-xl font-bold text-maroon">Ms. Janet Francis</h3>
-                <div className="font-semibold text-brown">Co-Founder &amp; Clinical Midwife Specialist</div>
-                <div className="text-gold-dark font-medium">Registered Midwife &amp; IBCLC Lactation Consultant</div>
-                <p className="text-brown-muted pt-1 leading-relaxed">
+            {/* Instructor 2: Ms. Janet Francis */}
+            <div className="bg-white p-6 sm:p-7 lg:p-8 rounded-3xl border border-[#EAE1D5] flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-5 items-start shadow-warm-sm hover:shadow-warm-md hover:border-[#7B1131]/30 transition-all duration-300 group">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#EAE1D5] shadow-2xs shrink-0 bg-[#FAF7F2]">
+                <Image
+                  src="/images/our-story/co-founder.png"
+                  alt="Ms Janet Francis"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="space-y-1.5 flex-1 text-left">
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-[#7B1131] group-hover:text-[#600D26] transition-colors leading-tight">
+                  Ms. Janet Francis
+                </h3>
+                <div className="font-semibold text-xs sm:text-[13px] text-[#2D2422]">
+                  Co-Founder &amp; Clinical Midwife Specialist
+                </div>
+                <div>
+                  <span className="inline-flex items-center text-[11px] font-semibold text-[#8B6E3F] bg-[#FAF5EE] border border-[#EAE1D5] px-2.5 py-0.5 rounded-full">
+                    Registered Midwife &amp; IBCLC Lactation Consultant
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#55403D] pt-1 leading-relaxed font-sans">
                   Over two decades of clinical labour ward experience in India and abroad, championing calm physiological birth, partner coaching, and gentle lactation mechanics.
                 </p>
               </div>
@@ -304,58 +286,44 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 12: QUICK ANSWERS BEFORE YOU REGISTER (Accordion FAQ)              */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="text-center space-y-3">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-4xl font-extrabold text-brown tracking-tight leading-[1.18]">
-              Quick Answers Before You Register
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed">
-              Everything you need to know regarding ticket passes, replay access, simulation materials, and partner attendance.
-            </p>
-          </div>
-
-          <AccordionFAQ defaultCategory="classes" />
+      <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-8 border-b border-cream-border/60">
+        <div className="text-center space-y-2">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-bold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            Quick Answers{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Before You Register
+            </span>
+          </h2>
         </div>
+
+        <AccordionFAQ 
+          hideCategories={true}
+          categoryFilter={['classes', 'booking-policies']}
+        />
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 13: NEED HELP CHOOSING A CLASS? SEYOL WILL GUIDE YOU (Contact)     */}
+      {/* SECTION 13: NEED HELP CHOOSING A CLASS? SEYOL WILL GUIDE YOU (Enquiry)     */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60 font-sans">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Need Help Choosing a Class? SEYOL Will Guide You.
-            </h2>
-            <p className="text-xs sm:text-sm md:text-base text-brown-muted">
-              Tell us your due date, baby age, or topics of interest, and our education coordinators will guide you to the ideal cohort.
-            </p>
-          </div>
-
-          <ContactForm />
-        </div>
-      </section>
+      <SeyolEnquiryForm
+        id="registration-form"
+        title={
+          <h2>
+            Need Help Choosing a Class?
+            <br />
+            <em style={{ fontFamily: "'Times New Roman', Times, serif" }}>SEYOL Will Guide You.</em>
+          </h2>
+        }
+        subtitle="Tell us a little about yourself and what you need. Our team will help you find the right class or package for your motherhood journey."
+      />
 
       {/* ========================================================================= */}
-      {/* SECTION 14: YOUR FIRST SEYOL RESOURCE (Free E-Books & Checklists)         */}
+      {/* SECTION 14: YOUR FIRST SEYOL RESOURCE (Free Starter Pack)                 */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full">
-        <div className="max-w-4xl mx-auto space-y-6">
-          <div className="text-center space-y-2">
-
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-4xl font-extrabold text-brown leading-[1.18]">
-              Your First SEYOL Resource
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-brown-muted leading-relaxed">
-              Download our expert-crafted checklists, newborn bath guides, and postpartum recovery handbooks.
-            </p>
-          </div>
-
-          <EmailCapture />
-        </div>
-      </section>
+      <YourFirstSeyolResource />
 
     </div>
   );

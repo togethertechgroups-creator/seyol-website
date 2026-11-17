@@ -238,27 +238,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
             /* ENQUIRY FORM VIEW                                                         */
             /* ========================================================================= */
             <form onSubmit={handleSubmit} className="space-y-8" noValidate>
-              
-              {/* Form Header */}
-              <div className="border-b border-[#EAE1D5]/80 pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF0EB] border border-[#EAC8D2] text-[#7B1131] text-xs font-heading font-extrabold uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C8A45D]" />
-                    <span>Personalised Guidance &amp; Consultation</span>
-                  </div>
-                  <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D] tracking-tight">
-                    Tell Us What Support You Need
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-[#55403D]">
-                    Our senior care matrons and doulas will review your request and connect you with the appropriate SEYOL team within 2 to 4 business hours.
-                  </p>
-                </div>
-
-                <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 border border-[#EAE1D5] text-xs text-[#55403D] font-medium shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#7B1131]" />
-                  <span>Confidential &amp; ACRA Registered</span>
-                </div>
-              </div>
 
               {/* Error Alert Banner */}
               {errorMessage && (
@@ -532,11 +511,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                                       {group.category}
                                     </span>
                                   </div>
-                                  {group.description && (
-                                    <span className="text-[10px] text-[#55403D]/60 hidden md:inline">
-                                      {group.description}
-                                    </span>
-                                  )}
                                 </div>
 
                                 {/* Options List */}
@@ -737,10 +711,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                 <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#55403D]/80 text-center">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#7B1131]" />
-                    <span>Directly routed to SEYOL Clinical &amp; Care Coordination Team</span>
+                    <span>Sent directly to SEYOL Customer Care Team</span>
                   </span>
                   <span>•</span>
-                  <span>Response time: 2–4 business hours</span>
+                  <span>We’ll respond within 2–4 business hours</span>
                 </div>
               </div>
 

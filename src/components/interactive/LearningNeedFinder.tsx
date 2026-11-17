@@ -1,253 +1,267 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { 
-  Sparkles, 
-  CheckCircle2, 
-  ArrowRight, 
-  Calendar, 
-  Clock, 
-  Users, 
-  Video, 
-  Award,
-  Baby,
-  Heart,
-  Flower2,
-  BookOpen
-} from 'lucide-react';
-import { classesData } from '../../data/classes';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-interface LearningNeed {
+interface LearningNeedItem {
   id: string;
-  label: string;
-  icon: any;
-  subtext: string;
-  matchedClassId: string;
-  keyBenefit: string;
+  needStatement: string;
+  className: string;
+  href: string;
+  image: string;
 }
 
-const LEARNING_NEEDS: LearningNeed[] = [
-  {
-    id: 'baby-bath-massage',
-    label: 'Baby Massage, Bath & Colic Relief',
-    icon: Baby,
-    subtext: 'Learn traditional Indian infant massage strokes, safe bucket bath & colic soothing.',
-    matchedClassId: 'class-baby-massage',
-    keyBenefit: 'Master safe neonatal handling and daily sleep-inducing massage routines using simulation dolls.'
-  },
+const LEARNING_NEEDS_ITEMS: LearningNeedItem[] = [
   {
     id: 'birth-prep',
-    label: 'Labour Breathing & Birth Preparation',
-    icon: Heart,
-    subtext: 'Understand physiological birth, labour stages, partner counterpressure & breathing.',
-    matchedClassId: 'class-birth-prep',
-    keyBenefit: 'Replace birth fear with calm confidence and equip your birth partner with practical coaching skills.'
+    needStatement: 'I want to prepare for labour & birth',
+    className: 'Birth Preparation Class',
+    href: '/classes/preparing-for-birth-with-seyol',
+    image: '/images/training-maternity-support.jpg',
   },
   {
-    id: 'breastfeeding-latch',
-    label: 'Painless Breastfeeding & Milk Supply',
-    icon: Flower2,
-    subtext: 'Master deep latch mechanics, burping, engorgement prevention & feeding schedules.',
-    matchedClassId: 'class-breastfeeding-latch',
-    keyBenefit: 'Achieve a pain-free, comfortable latch from day one with guidance from an IBCLC lactation specialist.'
+    id: 'newborn-care',
+    needStatement: 'I want to learn how to care for a newborn',
+    className: 'Newborn Care Class for New Parents',
+    href: '/classes/newborn-care-essentials-for-modern-parents',
+    image: '/images/training-newborn-care.jpg',
   },
   {
-    id: 'newborn-first-100-days',
-    label: 'Newborn Care & First 100 Days Routine',
-    icon: Sparkles,
-    subtext: 'Swaddling, burping, diapering, decoding infant cries, room temperature & safe sleep.',
-    matchedClassId: 'class-newborn-essentials',
-    keyBenefit: 'Zero-confusion roadmap for the first 3 months of life without sleep-deprived guesswork.'
+    id: 'baby-massage-bath',
+    needStatement: 'I want to learn baby massage & bathing',
+    className: 'Traditional Baby Massage & Bath Class',
+    href: '/classes/traditional-baby-massage-and-bath-workshop',
+    image: '/images/training-infant-massage.jpg',
   },
   {
-    id: 'postpartum-recovery-prep',
-    label: 'Postpartum Recovery & Confinement Wisdom',
-    icon: Award,
-    subtext: 'Plan your 40-day healing, Kizhi fomentation, nutrition, and maternal mental wellness.',
-    matchedClassId: 'class-postpartum-prep',
-    keyBenefit: 'Prepare your postpartum sanctuary, establish boundaries, and plan traditional healing decoctions.'
+    id: 'breastfeeding-bottle',
+    needStatement: 'I want to learn breastfeeding & bottle feeding',
+    className: 'Breastfeeding & Bottle Feeding Class',
+    href: '/classes/breastfeeding-and-bottle-feeding-basics',
+    image: '/images/preparing-for-baby.jpg',
   },
   {
-    id: 'prenatal-yoga-pelvis',
-    label: 'Prenatal Yoga & Pelvic Mobility',
-    icon: BookOpen,
-    subtext: 'Trimester-safe stretches, pelvic opening postures & breathwork to ease back pain.',
-    matchedClassId: 'class-prenatal-yoga',
-    keyBenefit: 'Maintain pelvic flexibility and prepare your body biomechanically for an easier vaginal delivery.'
-  }
+    id: 'postpartum-prep',
+    needStatement: 'I want to prepare for postpartum & confinement',
+    className: 'Postpartum & Confinement Preparation Class',
+    href: '/classes/postpartum-and-confinement-preparation',
+    image: '/images/preparing-postpartum.jpg',
+  },
+  {
+    id: 'prenatal-movement',
+    needStatement: 'I want movement & comfort techniques for pregnancy',
+    className: 'Prenatal Movement & Comfort Class',
+    href: '/classes/prenatal-movement-and-pelvic-comfort',
+    image: '/images/during-pregnancy.jpg',
+  },
+  {
+    id: 'pregnancy-nutrition',
+    needStatement: 'I want to learn about pregnancy & postpartum nutrition',
+    className: 'Pregnancy & Postpartum Nutrition Class',
+    href: '/classes/pregnancy-to-postpartum-traditional-nourishment',
+    image: '/images/sey-ingredients.jpg',
+  },
+  {
+    id: 'family-helper-prep',
+    needStatement: 'I want my partner, family or helper to learn baby care',
+    className: 'Family & Helper Newborn Care Class',
+    href: '/classes/partner-and-family-preparation-for-baby',
+    image: '/images/learning-family.jpg',
+  },
 ];
 
 export const LearningNeedFinder: React.FC = () => {
-  const [activeNeedId, setActiveNeedId] = useState<string>('baby-bath-massage');
-  const { openEnquiry } = useQuickEnquiry();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activePageIndex, setActivePageIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const currentNeed = LEARNING_NEEDS.find(n => n.id === activeNeedId) || LEARNING_NEEDS[0];
-  const matchedClass = classesData.find(c => c.id === currentNeed.matchedClassId) || classesData[0];
+  const totalItems = LEARNING_NEEDS_ITEMS.length;
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+
+    const card = el.querySelector<HTMLElement>('[data-need-card]');
+    if (card) {
+      const cardWidth = card.offsetWidth + 16;
+      const index = Math.round(el.scrollLeft / cardWidth);
+      setActivePageIndex(Math.min(Math.max(index, 0), totalItems - 1));
+    }
+  }, [totalItems]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateScrollState();
+    el.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      el.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState]);
+
+  const scroll = (direction: 'left' | 'right') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('[data-need-card]');
+    const cardWidth = card ? card.offsetWidth + 20 : 320;
+    el.scrollBy({
+      left: direction === 'left' ? -cardWidth : cardWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToIndex = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('[data-need-card]');
+    const cardWidth = card ? card.offsetWidth + 20 : 320;
+    el.scrollTo({
+      left: index * cardWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  // Horizontal auto-scrolling (pauses on hover)
+  useEffect(() => {
+    if (isHovered) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const interval = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const card = el.querySelector<HTMLElement>('[data-need-card]');
+        const cardWidth = card ? card.offsetWidth + 20 : 320;
+        el.scrollBy({ left: cardWidth, behavior: 'smooth' });
+      }
+    }, 3800);
+
+    return () => clearInterval(interval);
+  }, [isHovered]);
 
   return (
-    <div className="w-full bg-cream-light rounded-3xl sm:rounded-[36px] border border-gold/40 shadow-warm-lg p-6 sm:p-10 lg:p-12 space-y-8 font-sans">
-      
+    <div className="w-full font-sans">
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <h3 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brown tracking-tight">
-          Tell Us What You Want to Learn
-        </h3>
-        <p className="text-xs sm:text-sm text-brown-muted">
-          Click your primary learning goal below to reveal the tailored SEYOL masterclass and upcoming cohort seats.
+      <div className="text-center max-w-3xl mx-auto space-y-2 mb-8 sm:mb-10">
+        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+          Tell Us What You{' '}
+          <span
+            className="italic font-serif text-[#7B1131]"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            Want to Learn
+          </span>
+        </h2>
+        <p className="font-sans text-sm sm:text-base text-[#6E5652] max-w-xl mx-auto leading-relaxed">
+          Select what you want to learn most and find the class tailored for your journey.
         </p>
       </div>
 
-      {/* Grid of Learning Need Pills */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {LEARNING_NEEDS.map((need) => {
-          const Icon = need.icon;
-          const isActive = activeNeedId === need.id;
-          return (
-            <button
-              key={need.id}
-              onClick={() => setActiveNeedId(need.id)}
-              className={`p-4 rounded-2xl text-left transition-all duration-200 border flex flex-col justify-between space-y-2 cursor-pointer ${
-                isActive
-                  ? 'bg-gradient-to-br from-maroon to-[#5a0c24] text-cream-light border-maroon shadow-warm-md scale-[1.02] ring-2 ring-gold/50'
-                  : 'bg-white text-brown border-cream-border hover:border-gold/60 hover:bg-cream/40'
-              }`}
+      {/* Seamless Carousel Container without dark background box */}
+      <div
+        className="relative w-full group/slider"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* Left Arrow Button */}
+        <button
+          type="button"
+          onClick={() => scroll('left')}
+          disabled={!canScrollLeft}
+          aria-label="Previous class"
+          className={`hidden sm:flex absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 text-[#7B1131] border border-[#EAE1D5] shadow-warm-lg items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-white cursor-pointer ${
+            canScrollLeft ? 'opacity-90 hover:opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+
+        {/* Right Arrow Button */}
+        <button
+          type="button"
+          onClick={() => scroll('right')}
+          disabled={!canScrollRight}
+          aria-label="Next class"
+          className={`hidden sm:flex absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 text-[#7B1131] border border-[#EAE1D5] shadow-warm-lg items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-white cursor-pointer ${
+            canScrollRight ? 'opacity-90 hover:opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Horizontal Track of 3-per-view Cards */}
+        <div
+          ref={scrollRef}
+          className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-4 pt-1 scrollbar-none snap-x snap-mandatory px-1"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {LEARNING_NEEDS_ITEMS.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              data-need-card
+              className="snap-start w-[84vw] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] min-h-[220px] sm:min-h-[240px] md:min-h-[260px] aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden relative group/card flex-shrink-0 border border-[#EAE1D5] shadow-warm-md hover:shadow-warm-xl transition-all duration-300 block"
             >
-              <div className="flex items-center justify-between w-full">
-                <div className={`p-2 rounded-xl ${isActive ? 'bg-white/10 text-gold-light' : 'bg-cream text-maroon'}`}>
-                  <Icon className="w-4 h-4" />
-                </div>
-                {isActive && (
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-gold-light">Selected</span>
-                )}
+              {/* Background Photo */}
+              <img
+                src={item.image}
+                alt={item.className}
+                className="w-full h-full object-cover object-center group-hover/card:scale-105 transition-transform duration-700 ease-out"
+              />
+
+              {/* Dark Gradient Overlay for legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/10 pointer-events-none" />
+
+              {/* Bottom Text Content */}
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col justify-end z-10">
+                {/* Tag as pure text (no background box or pill) */}
+                <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#F9DF88] mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                  {item.className}
+                </span>
+
+                <h3 className="font-heading font-bold text-base sm:text-lg md:text-[19px] text-white leading-snug group-hover/card:text-[#FDFBF7] transition-colors line-clamp-2 drop-shadow-md">
+                  {item.needStatement}
+                </h3>
               </div>
-              <div>
-                <h4 className={`font-serif font-bold text-sm leading-snug ${isActive ? 'text-cream-light' : 'text-brown'}`}>
-                  {need.label}
-                </h4>
-                <p className={`text-[11px] line-clamp-2 mt-1 ${isActive ? 'text-cream-light/80' : 'text-brown-muted'}`}>
-                  {need.subtext}
-                </p>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+            </Link>
+          ))}
+        </div>
 
-      {/* Dynamic Matched Class Showcase Box */}
-      <div className="bg-white rounded-3xl border border-cream-border p-6 sm:p-8 shadow-warm-sm animate-fadeIn">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Details */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-gold/20 text-maroon text-[11px] font-bold uppercase tracking-wider">
-                ✓ Best Matched Workshop
-              </span>
-              <span className="text-xs font-bold text-brown-muted flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-gold-dark" />
-                <span>{matchedClass.duration}</span>
-              </span>
-              <span className="text-xs font-bold text-brown-muted flex items-center gap-1">
-                <Video className="w-3.5 h-3.5 text-maroon" />
-                <span>{matchedClass.format}</span>
-              </span>
-            </div>
-
-            <h4 className="font-heading text-2xl sm:text-3xl font-extrabold text-brown tracking-tight">
-              {matchedClass.title}
-            </h4>
-
-            <p className="text-xs sm:text-sm text-brown leading-relaxed">
-              {matchedClass.summary}
-            </p>
-
-            <div className="p-3.5 rounded-xl bg-cream-light border border-cream-border text-xs text-brown space-y-1">
-              <strong className="text-maroon font-bold">Why This Fits You: </strong>
-              <span>{currentNeed.keyBenefit}</span>
-            </div>
-
-            {/* Inclusions */}
-            <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-brown-muted block">
-                What You’ll Master in this Session:
-              </span>
-              {matchedClass.whatYouLearn.slice(0, 3).map((item, idx) => (
-                <div key={idx} className="flex items-start space-x-2 text-xs text-brown">
-                  <CheckCircle2 className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Action & Schedule Card */}
-          <div className="lg:col-span-5 bg-cream p-6 rounded-2xl border border-cream-border flex flex-col justify-between space-y-5">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between pb-3 border-b border-cream-border">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-brown-muted block">Tuition / Couple Pass</span>
-                  <span className="font-serif font-bold text-2xl text-maroon">
-                    ₹{matchedClass.pricing.toLocaleString()}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-gold-dark bg-gold/20 px-2 py-0.5 rounded-full block">
-                    Partner Free
-                  </span>
-                  <span className="text-[11px] text-brown-muted mt-1 block">Live Q&A + Replay</span>
-                </div>
-              </div>
-
-              {/* Instructor Preview */}
-              <div className="flex items-center space-x-3 text-xs pt-1">
-                <img
-                  src={matchedClass.instructor.avatar}
-                  alt={matchedClass.instructor.name}
-                  className="w-10 h-10 rounded-full object-cover border border-gold"
-                />
-                <div>
-                  <div className="font-bold text-brown">{matchedClass.instructor.name}</div>
-                  <div className="text-brown-muted text-[11px]">{matchedClass.instructor.role}</div>
-                </div>
-              </div>
-
-              {/* Next upcoming slot */}
-              {matchedClass.scheduleUpcoming && matchedClass.scheduleUpcoming[0] && (
-                <div className="p-3 rounded-xl bg-white border border-cream-border text-xs space-y-1">
-                  <div className="font-bold text-maroon flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Next Cohort: {matchedClass.scheduleUpcoming[0].date}</span>
-                  </div>
-                  <div className="text-[11px] text-brown-muted">
-                    {matchedClass.scheduleUpcoming[0].time} • <strong className="text-red-700">{matchedClass.scheduleUpcoming[0].seatsLeft} seats left</strong>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-2 pt-2">
+        {/* Pagination Dots at Bottom */}
+        <div className="flex items-center justify-center gap-2 pt-4">
+          {Array.from({ length: totalItems }).map((_, idx) => {
+            const isActive = activePageIndex === idx;
+            return (
               <button
-                onClick={() => openEnquiry({ serviceTitle: `Enrollment: ${matchedClass.title}` })}
-                className="w-full py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs shadow-warm-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shimmer-button"
-              >
-                <span>Reserve Couple Pass</span>
-                <ArrowRight className="w-4 h-4 text-gold-light" />
-              </button>
-
-              <Link
-                href={`/classes/${matchedClass.slug}`}
-                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-cream-dark text-brown font-bold text-xs border border-cream-border text-center block transition-all"
-              >
-                View Full Syllabus
-              </Link>
-            </div>
-          </div>
-
+                key={idx}
+                type="button"
+                onClick={() => scrollToIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? 'w-6 h-2 rounded-full bg-[#7B1131] shadow-xs'
+                    : 'w-2 h-2 rounded-full bg-[#D6C7BC] hover:bg-[#A39185]'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
-
     </div>
   );
 };
+
+export default LearningNeedFinder;

@@ -381,5 +381,131 @@ export const classesData: ClassWorkshop[] = [
     ],
     whoShouldAttend: 'Spouses, partners, and primary support persons expecting a baby.',
     relatedServiceIds: ['birth-doula-support']
+  },
+  {
+    id: 'package-birth-newborn-postpartum',
+    slug: 'birth-newborn-care-and-postpartum-preparation-package',
+    title: 'Birth, Newborn Care & Postpartum Preparation Package',
+    stages: ['pregnancy', 'birth', 'postpartum', 'newborn'],
+    category: 'practical-skills',
+    tagline: 'The complete 3-in-1 foundation bundle from labour through postpartum recovery and newborn soothing.',
+    summary: 'An all-inclusive bundle covering physiological childbirth preparation, hands-on newborn care essentials, and sacred 40-day postpartum confinement recovery.',
+    whatYouLearn: [
+      'Physiological birth mechanics, labour stages & active comfort measures',
+      'Practical newborn handling, swaddling, burping & safe sleep guidelines',
+      'Sacred 40-day maternal healing, herbal bath rituals & belly binding',
+      'Partner labour coaching, birth sanctuary setup & postpartum team preparation'
+    ],
+    format: 'Live Interactive Online & In-Person Studio (Hybrid Cohorts)',
+    duration: '7.5 Hours (3 Comprehensive Masterclasses)',
+    pricing: 4500,
+    currency: 'INR',
+    instructor: {
+      name: 'Ms Janet & Ms Jemma Francis',
+      role: 'Co-Founders & Maternal Educators',
+      avatar: '/images/founder-jemma-francis.jpg',
+      credentials: 'Master Infant Massage Educator & Registered Midwife'
+    },
+    scheduleUpcoming: [
+      {
+        date: '2026-08-30',
+        time: '10:00 AM - 4:00 PM IST',
+        seatsLeft: 5,
+        totalSeats: 12,
+        format: 'Hybrid Studio & Online'
+      }
+    ],
+    materialsIncluded: [
+      'All 3 Workshop Blueprints & Waterproof Sequence Charts',
+      'Lifetime HD Recording Access to All 3 Classes',
+      'Priority Q&A with Senior Postnatal Matrons',
+      '15% Off SEY Traditional Postpartum Care Products'
+    ],
+    whoShouldAttend: 'Expectant couples in 2nd or 3rd trimester wanting complete end-to-end preparation for birth, newborn care, and postpartum.',
+    relatedServiceIds: ['mother-baby-combo', 'birth-doula-support']
+  },
+  {
+    id: 'package-premium-holistic',
+    slug: 'premium-birth-newborn-care-and-postpartum-nutrition-package',
+    title: 'Premium Birth, Newborn Care & Postpartum Nutrition Package',
+    stages: ['pregnancy', 'birth', 'postpartum', 'newborn'],
+    category: 'practical-skills',
+    tagline: 'The ultimate 4-part masterclass suite: Birth, Newborn Care, Maternal Confinement, and Restorative Nutrition.',
+    summary: 'Our most comprehensive flagship curriculum. Covers physiological childbirth readiness, day-to-day infant care, maternal recovery, and traditional Ayurvedic & Siddha culinary healing.',
+    whatYouLearn: [
+      'Complete birth preparation with partner counter-pressure & breathing mechanics',
+      'Essential infant care, paediatric soothing, bath rituals & sleep safety',
+      'Sacred fourth trimester healing roadmap, herbs, and emotional recovery',
+      'Authentic confinement meal planning, galactagogue broths & restorative spices'
+    ],
+    format: 'Live Interactive Online & In-Person Studio (Hybrid Cohorts)',
+    duration: '9.5 Hours (4 Full Masterclasses)',
+    pricing: 5800,
+    currency: 'INR',
+    instructor: {
+      name: 'Ms Janet & Ms Jemma Francis',
+      role: 'Co-Founders & Maternal Educators',
+      avatar: '/images/founder-jemma-francis.jpg',
+      credentials: 'Midwifery Specialist & Traditional Nutritionist'
+    },
+    scheduleUpcoming: [
+      {
+        date: '2026-09-02',
+        time: '10:00 AM - 5:00 PM IST',
+        seatsLeft: 4,
+        totalSeats: 10,
+        format: 'Hybrid Studio & Online'
+      }
+    ],
+    materialsIncluded: [
+      'All 4 Masterclass Manuals & Step-by-Step Video Archive',
+      '40-Day Traditional Postpartum Recipe Book (PDF)',
+      '1-on-1 Virtual Care Plan Consultation with Lead Educator',
+      'Complimentary SEY Botanical Care Sample Gift Box'
+    ],
+    whoShouldAttend: 'Families desiring complete holistic care covering birth readiness, newborn handling, maternal confinement, and restorative nutrition.',
+    relatedServiceIds: ['confinement-nanny', 'postpartum-massage-wrap', 'infant-massage-bath']
+  },
+  {
+    id: 'package-newborn-massage-bath-feeding',
+    slug: 'newborn-care-massage-bath-and-feeding-class-package',
+    title: 'Newborn Care, Massage, Bath & Feeding Class Package',
+    stages: ['pregnancy', 'newborn', 'postpartum'],
+    category: 'practical-skills',
+    tagline: 'Master every daily newborn routine: traditional massage, soothing baths, safe sleep, and confident feeding.',
+    summary: 'Tailored specifically for parents wanting complete mastery of early infant care. Combines traditional newborn bodywork and bath rituals with evidence-based sleep, soothing, and feeding mastery.',
+    whatYouLearn: [
+      'Traditional Ayurvedic & Siddha newborn massage & colic-relief strokes',
+      'Safe warm bath holds, herbal cleansers & umbilical cord hygiene',
+      'Decoding infant hunger cues, burping, swaddling & sleep shaping',
+      'Pain-free breastfeeding latch mechanics & paced bottle feeding techniques'
+    ],
+    format: 'Live Interactive Online & In-Person Studio (Hybrid Cohorts)',
+    duration: '6.5 Hours (3 Essential Masterclasses)',
+    pricing: 4200,
+    currency: 'INR',
+    instructor: {
+      name: 'Ms Jemma Francis',
+      role: 'Master Infant Touch Educator',
+      avatar: '/images/founder-jemma-francis.jpg',
+      credentials: 'Certified Infant Massage Instructor (IAIM) & Lactation Mentor'
+    },
+    scheduleUpcoming: [
+      {
+        date: '2026-09-05',
+        time: '10:30 AM - 3:30 PM IST',
+        seatsLeft: 6,
+        totalSeats: 12,
+        format: 'Hybrid Studio & Online'
+      }
+    ],
+    materialsIncluded: [
+      'Waterproof Bath & Infant Massage Sequence Cards',
+      'Bottle Feeding & Latch Visual Quick Reference Sheet',
+      '100ml Cold-Pressed SEY Baby Massage Oil Bottle',
+      'Lifetime Access to Video Demonstration Library'
+    ],
+    whoShouldAttend: 'New parents and expectant couples focused entirely on practical, hands-on day-to-day infant care, bathing, massage, and feeding.',
+    relatedServiceIds: ['infant-massage-bath', 'mother-baby-combo']
   }
 ];

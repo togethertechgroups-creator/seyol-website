@@ -196,8 +196,8 @@ export const servicesData: Service[] = [
   {
     id: 'infant-massage-bath',
     slug: 'infant-massage-and-bath',
-    title: 'Infant Massage & Traditional Bath',
-    shortTitle: 'Infant Massage & Traditional Bath',
+    title: 'Signature Infant Massage & Bath',
+    shortTitle: 'Signature Infant Massage & Bath',
     tagline: 'Expert newborn bodywork, rhythmic stroke sequences, and calming traditional bath routines.',
     stages: ['newborn', 'postpartum'],
     category: 'hands-on-care',
@@ -238,8 +238,8 @@ export const servicesData: Service[] = [
   {
     id: 'mother-baby-combo',
     slug: 'mother-and-baby-combo-packages',
-    title: 'Mother & Baby Postpartum Combo',
-    shortTitle: 'Mother & Baby Postpartum Combo',
+    title: 'Mother & Baby Combo Packages',
+    shortTitle: 'Mother & Baby Combo Packages',
     tagline: 'Our flagship integrated confinement care — nurturing mother and baby side by side in harmony.',
     stages: ['postpartum', 'newborn'],
     category: 'hands-on-care',
@@ -277,8 +277,8 @@ export const servicesData: Service[] = [
   {
     id: 'confinement-nanny',
     slug: 'stay-in-confinement-nanny-support',
-    title: '24/7 Stay-In Confinement Nanny Care',
-    shortTitle: '24/7 Stay-In Confinement Nanny Care',
+    title: 'Stay-In Confinement Nanny Support',
+    shortTitle: 'Stay-In Confinement Nanny Support',
     tagline: 'Expert, compassionate round-the-clock postpartum and newborn guidance in the comfort of your home.',
     stages: ['postpartum', 'newborn'],
     category: 'nanny-confinement',

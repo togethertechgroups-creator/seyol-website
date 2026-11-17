@@ -2,16 +2,18 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
+import planningStageImg from '../../assets4/guid servicepg.jpg';
 import pregnancyStageImg from '../../assets4/preganancy servicepg.JPG';
-import newbornStageImg from '../../assets4/newborn servicepg.jpg';
+import birthStageImg from '../../assets4/Birth Doula Support.JPG';
 import postpartumStageImg from '../../assets4/post service pg.jpg';
-import growingTogetherStageImg from '../../assets4/guid servicepg.jpg';
+import newbornStageImg from '../../assets4/newborn servicepg.jpg';
 
 interface StageCardItem {
   id: string;
   title: string;
-  description: string;
+  services: string;
   imgSrc: any;
   imgAlt: string;
   href: string;
@@ -20,40 +22,49 @@ interface StageCardItem {
 
 const STAGE_CARDS: StageCardItem[] = [
   {
-    id: 'pregnancy',
-    title: 'Pregnancy',
-    description: 'Prepare for birth with nurturing guidance and support throughout pregnancy.',
-    imgSrc: pregnancyStageImg,
-    imgAlt: 'Pregnancy journey',
+    id: 'planning',
+    title: 'Planning for Pregnancy',
+    services: 'Preconception Support, General Consultation',
+    imgSrc: planningStageImg,
+    imgAlt: 'Planning for Pregnancy Care',
     href: '/services/preconception-support',
-    objectPosition: 'center 55%',
+    objectPosition: 'center 20%',
   },
   {
-    id: 'newborn',
-    title: 'Newborn Care',
-    description: 'Learn the basics of newborn care, feeding and everyday baby routines.',
-    imgSrc: newbornStageImg,
-    imgAlt: 'Newborn and parent care',
+    id: 'pregnancy',
+    title: 'Pregnancy',
+    services: 'Prenatal Massage, Birth Doula Support, General Consultation',
+    imgSrc: pregnancyStageImg,
+    imgAlt: 'Pregnancy Care & Prenatal Massage',
+    href: '/services/prenatal-massage-therapy',
+    objectPosition: 'center 50%',
+  },
+  {
+    id: 'birth',
+    title: 'Preparing for Birth',
+    services: 'Birth Doula Support, General Consultation',
+    imgSrc: birthStageImg,
+    imgAlt: 'Preparing for Birth Doula Support',
     href: '/services/birth-doula-support',
-    objectPosition: 'center 15%',
+    objectPosition: 'center 30%',
   },
   {
     id: 'postpartum',
-    title: 'Postpartum',
-    description: 'Find support for maternal recovery, wellbeing and adjusting to life after birth.',
+    title: 'Postpartum Recovery',
+    services: 'Postpartum Massage & Wrap, Mother & Baby Combo Packages, Stay-In Confinement Nanny Support, Lactation & Feeding Support, General Consultation',
     imgSrc: postpartumStageImg,
-    imgAlt: 'Motherhood and self-care',
+    imgAlt: 'Postpartum Recovery & Confinement Care',
     href: '/services/postpartum-massage-and-wrap',
-    objectPosition: 'center 8%',
+    objectPosition: 'center 15%',
   },
   {
-    id: 'parenting',
-    title: 'Growing Together',
-    description: 'Build parenting confidence with practical skills for your growing family.',
-    imgSrc: growingTogetherStageImg,
-    imgAlt: 'Family and parenting journey',
-    href: '/services/holistic-care-guidance-consultation',
-    objectPosition: 'center 20%',
+    id: 'newborn',
+    title: 'Newborn & Baby Care',
+    services: 'SEYOL Signature Infant Massage & Bath, Hourly Newborn Support, Stay-In Confinement Nanny Support, Mother & Baby Combo Packages, Lactation & Feeding Support, General Consultation',
+    imgSrc: newbornStageImg,
+    imgAlt: 'Newborn and Infant Care & Massage',
+    href: '/services/infant-massage-and-bath',
+    objectPosition: 'center 15%',
   },
 ];
 
@@ -62,14 +73,17 @@ export const FindYourCare: React.FC = () => {
     <div className="w-full font-sans">
       {/* SECTION: CHOOSE BY STAGE */}
       <section className="w-full bg-[#FAF6EE] text-[#70152B] py-16 sm:py-20 lg:py-24 border-b border-[#EAE1D5]" id="choose-stage">
-        <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[98%] xl:max-w-[96%] 2xl:max-w-[1780px] mx-auto px-4 sm:px-6 lg:px-8">
           
           <header className="text-center max-w-[680px] mx-auto mb-10 sm:mb-14">
-            <div className="text-[#70152B] text-xs font-bold tracking-[3px] uppercase mb-3 sm:mb-4">
-              Care for Every Chapter
-            </div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#70152B] leading-[1.2] mb-4 tracking-tight">
-              Choose by Stage
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#70152B] leading-[1.2] mb-3 tracking-tight">
+              Choose by{' '}
+              <span
+                className="italic font-serif text-[#70152B]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Stage
+              </span>
             </h2>
             <p className="text-[#6E5652] text-sm sm:text-base leading-[1.8]">
               Wherever you are in your motherhood journey, find
@@ -77,38 +91,35 @@ export const FindYourCare: React.FC = () => {
             </p>
           </header>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {/* 5 Stage Cards in Maven Clinic Format */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
             {STAGE_CARDS.map((card) => (
               <Link
                 key={card.id}
                 href={card.href}
-                className="group bg-white border border-[#EAE1D5] hover:border-[#70152B] rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-warm-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden h-[450px] sm:h-[480px] lg:h-[470px] xl:h-[500px] shadow-warm-md hover:shadow-warm-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-end p-6 sm:p-7 border border-white/20 select-none cursor-pointer"
               >
-                <div>
-                  <div className="h-[280px] sm:h-[260px] lg:h-[295px] xl:h-[305px] relative overflow-hidden bg-[#FAF0EB]">
-                    <img
-                      src={typeof card.imgSrc === 'string' ? card.imgSrc : card.imgSrc.src}
-                      alt={card.imgAlt}
-                      loading="lazy"
-                      style={{ objectPosition: card.objectPosition || 'center top' }}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5 sm:p-6 pb-2">
-                    <h3 className="font-heading text-xl sm:text-[22px] font-semibold text-[#70152B] group-hover:text-[#580F21] transition-colors mb-2.5">
-                      {card.title}
-                    </h3>
-                    <p className="text-[#6E5652] text-xs sm:text-[13px] leading-[1.8] min-h-[52px]">
-                      {card.description}
-                    </p>
-                  </div>
-                </div>
+                {/* Full-bleed Photo Background */}
+                <Image
+                  src={card.imgSrc}
+                  alt={card.imgAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
+                  style={{ objectPosition: card.objectPosition || 'center top' }}
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
 
-                <div className="p-5 sm:p-6 pt-2">
-                  <div className="inline-flex items-center gap-1.5 text-[#70152B] font-bold text-xs sm:text-[13px] group-hover:gap-2.5 transition-all">
-                    <span>Explore This Stage</span>
-                    <span className="text-sm font-bold">↗</span>
-                  </div>
+                {/* Multi-Stop Scrim for Maximum Text Contrast (matching Maven Clinic reference) */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none group-hover:from-black/95 transition-colors duration-500" />
+
+                {/* Bottom Content: Stage Title + Services */}
+                <div className="relative z-10 space-y-2 text-left">
+                  <h3 className="font-heading font-extrabold text-xl sm:text-[22px] text-white tracking-tight leading-snug drop-shadow-sm group-hover:text-[#E8C574] transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-[12.5px] text-white/90 leading-relaxed drop-shadow-sm">
+                    {card.services}
+                  </p>
                 </div>
               </Link>
             ))}

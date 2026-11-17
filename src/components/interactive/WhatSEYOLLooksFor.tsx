@@ -1,144 +1,84 @@
 'use client';
 
-import React from "react";
-import "./WhatSEYOLLooksFor.css";
-
-const qualities = [
-  {
-    number: "01",
-    icon: "♡",
-    title: "Compassion & Empathy",
-    description:
-      "Treat every mother, baby and family with kindness, patience and respect.",
-  },
-  {
-    number: "02",
-    icon: "♢",
-    title: "Safety First",
-    description:
-      "Follow hygiene standards, safe care practices and professional boundaries.",
-  },
-  {
-    number: "03",
-    icon: "✧",
-    title: "Willingness to Learn",
-    description:
-      "Stay open to training, constructive feedback and continuous improvement.",
-  },
-  {
-    number: "04",
-    icon: "☏",
-    title: "Communication",
-    description:
-      "Listen carefully, communicate clearly and respect family privacy.",
-  },
-];
-
-const expectations = [
-  "Demonstrate reliability and a responsible attitude.",
-  "Respect cultural differences and individual family preferences.",
-  "Follow instructions and seek guidance when unsure.",
-  "Recognise when qualified medical support is needed.",
-];
+import React from 'react';
+import Image from 'next/image';
+import './WhatSEYOLLooksFor.css';
 
 export default function WhatSEYOLLooksFor() {
-  const handleExploreTraining = () => {
-    const el = document.getElementById("choose-path") || document.getElementById("training-courses");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.href = "/careers/training";
-    }
-  };
-
   return (
-    <section className="seyol-expectations">
-      <div className="seyol-expectations-container">
-        <header className="seyol-expectations-heading">
-          <span className="seyol-expectations-eyebrow">
-            Your Journey With SEYOL
-          </span>
-
-          <h2>What SEYOL Looks For</h2>
-
-          <p>
-            We value compassionate caregivers who are committed to
-            safe practices, continuous learning and respectful
-            support for mothers and babies.
-          </p>
-        </header>
-
-        <div className="seyol-quality-grid">
-          {qualities.map((quality) => (
-            <article
-              className="seyol-quality-card"
-              key={quality.number}
-            >
-              <div className="seyol-quality-icon" aria-hidden="true">
-                {quality.icon}
-              </div>
-
-              <h3>{quality.title}</h3>
-              <p>{quality.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="seyol-expectations-panel">
-          <div>
-            <span className="seyol-expectations-eyebrow">
-              Our Expectations
-            </span>
-
-            <h3>
-              Care begins with compassion and responsibility.
-            </h3>
-
-            <p>
-              A professional caregiving journey is built on empathy,
-              continuous learning, safe practices and respect for
-              every family.
-            </p>
-          </div>
-
-          <div className="seyol-expectations-list">
-            {expectations.map((expectation) => (
-              <div
-                className="seyol-expectation-item"
-                key={expectation}
+    <section className="seyol-looks-for-section" id="what-seyol-looks-for">
+      <div className="seyol-looks-for-container">
+        <div className="seyol-looks-for-grid">
+          
+          {/* Left Column: Heading & Expectation-Setting Copy */}
+          <div className="space-y-6">
+            <h2 className="seyol-looks-for-heading font-heading">
+              What SEYOL{' '}
+              <span
+                className="italic font-serif"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
               >
-                <span
-                  className="seyol-expectation-check"
-                  aria-hidden="true"
-                >
-                  ✓
-                </span>
+                Looks For
+              </span>
+            </h2>
 
-                <p>{expectation}</p>
-              </div>
-            ))}
+            <div className="seyol-looks-for-text">
+              <p>
+                At SEYOL, we look beyond training and experience. We look for caregivers who are dependable, respectful and genuinely committed to supporting mothers, newborns and families during an important stage of their lives.
+              </p>
+
+              <p>
+                Practical care skills matter, but so do attitude and professionalism. We value applicants who communicate clearly, respect family privacy and boundaries, take responsibility for their work and remain open to learning, guidance and feedback as they grow in their role.
+              </p>
+            </div>
           </div>
+
+          {/* Right Column: Visual Photo Card with Twin Background Curved Arcs */}
+          <div className="seyol-looks-for-visual">
+            {/* Background Twin Concentric Graphic Arcs (Faithful to Reference Image) */}
+            <svg
+              className="seyol-arcs-svg"
+              viewBox="0 0 700 550"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Outer Arc Band (starts further left, curves wider) */}
+              <path
+                d="M 300 -20 L 300 260 A 220 220 0 0 0 520 480 L 750 480"
+                stroke="#E7D8C8"
+                strokeWidth="28"
+                strokeLinecap="square"
+              />
+              {/* Inner Arc Band (concentric) */}
+              <path
+                d="M 360 -20 L 360 260 A 160 160 0 0 0 520 420 L 750 420"
+                stroke="#E7D8C8"
+                strokeWidth="28"
+                strokeLinecap="square"
+              />
+            </svg>
+
+            {/* Photo Card */}
+            <div className="seyol-photo-wrapper">
+              <Image
+                src="/images/seyol-join-team.jpg"
+                alt="SEYOL Caregiver and Mother"
+                fill
+                sizes="(max-width: 768px) 100vw, 520px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+
         </div>
 
-        <div className="seyol-expectations-cta">
-          <div>
-            <h3>Do these values resonate with you?</h3>
-            <p>
-              Explore SEYOL's training pathways and discover your
-              next learning step.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="seyol-expectations-button"
-            onClick={handleExploreTraining}
-          >
-            Explore Training Pathways <span>→</span>
-          </button>
+        {/* Subtle Bottom Separation Line with Accent Circle */}
+        <div className="seyol-looks-for-footer-divider">
+          <span className="seyol-accent-circle" aria-hidden="true" />
         </div>
       </div>
     </section>
   );
 }
-

@@ -2,68 +2,66 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Calendar, BookOpen, Heart, Clock, MessageSquare } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 
 interface ComparisonRow {
   criterion: string;
   isQuote?: boolean;
-  services: string;
-  classes: string;
-  nanny: string;
-  hourly: string;
-  consultation: string;
+  postpartumMassage: string;
+  infantMassage: string;
+  motherBabyCombo: string;
+  confinementNanny: string;
+  hourlyNewborn: string;
+  generalConsultation: string;
 }
 
 const comparisonData: ComparisonRow[] = [
   {
     criterion: 'Best if you...',
-    services: 'Want SEYOL to provide the care',
-    classes: 'Want to learn how to do it yourself',
-    nanny: 'Need ongoing support after birth',
-    hourly: 'Need help for a few hours',
-    consultation: 'Need personalised guidance',
+    postpartumMassage: 'Want dedicated postpartum recovery support',
+    infantMassage: 'Want hands-on massage and bathing care for baby',
+    motherBabyCombo: 'Want mother and baby cared for together',
+    confinementNanny: 'Need ongoing support at home after birth',
+    hourlyNewborn: 'Need extra newborn help for a few hours',
+    generalConsultation: 'Are unsure which support is right for you',
+  },
+  {
+    criterion: 'Main focus',
+    postpartumMassage: 'Mother’s postpartum care and recovery',
+    infantMassage: 'Baby massage, bathing and care routine',
+    motherBabyCombo: 'Coordinated mother + baby care',
+    confinementNanny: 'Daily newborn and postpartum support',
+    hourlyNewborn: 'Flexible newborn care support',
+    generalConsultation: 'Personalised guidance and recommendations',
   },
   {
     criterion: 'How support works',
-    services: 'Scheduled care sessions',
-    classes: 'Guided learning and demonstrations',
-    nanny: 'Live-in daily support',
-    hourly: 'Flexible hourly care',
-    consultation: 'One-to-one discussion',
-  },
-  {
-    criterion: 'Time commitment',
-    services: 'Single or package sessions',
-    classes: 'One or multiple classes',
-    nanny: '28 days or longer',
-    hourly: 'Book by the hour',
-    consultation: '30–60 minutes',
-  },
-  {
-    criterion: 'Where',
-    services: 'Mainly at home',
-    classes: 'Online or in-person, depending on class',
-    nanny: 'Your home',
-    hourly: 'Your home',
-    consultation: 'Online / consultation format',
+    postpartumMassage: 'Scheduled home sessions',
+    infantMassage: 'Scheduled home sessions',
+    motherBabyCombo: 'Both services during the same home visit',
+    confinementNanny: 'Live-in care',
+    hourlyNewborn: 'Booked by the hour',
+    generalConsultation: 'One-to-one consultation',
   },
   {
     criterion: 'Best suited for',
-    services: 'Pregnancy, postpartum, mother & baby care',
-    classes: 'Preparing before or after baby arrives',
-    nanny: 'Early postpartum period',
-    hourly: 'Families needing extra newborn help',
-    consultation: 'When you are unsure what support you need',
+    postpartumMassage: 'Postpartum mothers',
+    infantMassage: 'Newborns and young babies',
+    motherBabyCombo: 'Families needing support for both mother and baby',
+    confinementNanny: 'Families wanting continuous help',
+    hourlyNewborn: 'Families needing occasional support',
+    generalConsultation: 'Families needing help planning their care',
   },
   {
     criterion: 'Choose this when...',
     isQuote: true,
-    services: '“I want someone experienced to care for me or my baby.”',
-    classes: '“I want to learn and feel confident doing it myself.”',
-    nanny: '“I need someone with us every day.”',
-    hourly: '“I only need extra help at certain times.”',
-    consultation: '“I need help deciding what comes next.”',
+    postpartumMassage: '“I want support focused on my recovery.”',
+    infantMassage: '“I want experienced help with my baby’s massage and bath.”',
+    motherBabyCombo: '“I want care for both me and my baby.”',
+    confinementNanny: '“I need someone with us every day.”',
+    hourlyNewborn: '“I need an extra pair of hands at certain times.”',
+    generalConsultation: '“I need help deciding what comes next.”',
   },
 ];
 
@@ -86,86 +84,61 @@ export const ComparisonCards: React.FC = () => {
 
         {/* Responsive Horizontal Scroll Wrapper */}
         <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-          <table className="w-full min-w-[880px] text-left border-collapse">
-            {/* Table Header: 5 Support Columns + 1 Criteria Column */}
+          <table className="w-full min-w-[1080px] text-left border-collapse">
+            {/* Table Header: 6 Service Columns + 1 Criteria Column */}
             <thead>
               <tr className="border-b border-white/15 bg-[#300511]/90 backdrop-blur-sm">
-                {/* Column 1: Comparison Criteria Heading */}
+                {/* Column 1: Sticky Top-Left Corner Header (Clean Blank Cell) */}
                 <th
                   scope="col"
-                  className="sticky left-0 z-30 bg-[#300511] px-5 sm:px-6 py-5 sm:py-6 w-[200px] min-w-[190px] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
-                >
-                  <span className="text-[11px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-[#E8C574]">
-                    Comparison
-                  </span>
-                  <div className="text-white font-heading font-bold text-sm sm:text-base mt-1">
-                    Support Features
-                  </div>
+                  className="sticky left-0 z-30 bg-[#300511] px-5 sm:px-6 py-5 sm:py-6 w-[190px] min-w-[175px] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
+                />
+
+                {/* Column 2: Postpartum Massage & Wrap */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[165px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Postpartum Massage &amp; Wrap
+                  </h3>
                 </th>
 
-                {/* Column 2: Services */}
-                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[18%] min-w-[160px] align-top">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-[#E8C574]/80">
-                      In-Home Care
-                    </span>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white leading-tight">
-                      Services
-                    </h3>
-                  </div>
+                {/* Column 3: SEYOL Signature Infant Massage & Bath */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[17%] min-w-[175px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    SEYOL Signature Infant Massage &amp; Bath
+                  </h3>
                 </th>
 
-                {/* Column 3: Classes */}
-                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[18%] min-w-[160px] align-top">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-[#E8C574]/80">
-                      Guided Learning
-                    </span>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white leading-tight">
-                      Classes
-                    </h3>
-                  </div>
+                {/* Column 4: Mother & Baby Combo Packages */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[165px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Mother &amp; Baby Combo Packages
+                  </h3>
                 </th>
 
-                {/* Column 4: Confinement Nanny */}
-                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[18%] min-w-[165px] align-top">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-[#E8C574]/80">
-                      28+ Days Daily
-                    </span>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white leading-tight">
-                      Confinement Nanny
-                    </h3>
-                  </div>
+                {/* Column 5: Stay-In Confinement Nanny Support */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[17%] min-w-[170px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Stay-In Confinement Nanny Support
+                  </h3>
                 </th>
 
-                {/* Column 5: Hourly Newborn Support */}
-                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[18%] min-w-[170px] align-top">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-[#E8C574]/80">
-                      Flexible Hours
-                    </span>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white leading-tight">
-                      Hourly Newborn Support
-                    </h3>
-                  </div>
+                {/* Column 6: Hourly Newborn Support */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[160px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    Hourly Newborn Support
+                  </h3>
                 </th>
 
-                {/* Column 6: Consultation */}
-                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[18%] min-w-[160px] align-top">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-heading font-semibold uppercase tracking-wider text-[#E8C574]/80">
-                      Personal Guidance
-                    </span>
-                    <h3 className="font-heading font-bold text-base sm:text-lg text-white leading-tight">
-                      Consultation
-                    </h3>
-                  </div>
+                {/* Column 7: General Consultation */}
+                <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[160px] align-top">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                    General Consultation
+                  </h3>
                 </th>
               </tr>
             </thead>
 
-            {/* Table Body: 6 Comparison Criteria Rows */}
+            {/* Table Body: 5 Comparison Criteria Rows */}
             <tbody className="divide-y divide-white/10 font-sans">
               {comparisonData.map((row, idx) => (
                 <tr
@@ -184,7 +157,7 @@ export const ComparisonCards: React.FC = () => {
                     {row.criterion}
                   </th>
 
-                  {/* Services Column */}
+                  {/* Postpartum Massage & Wrap */}
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
@@ -192,10 +165,10 @@ export const ComparisonCards: React.FC = () => {
                         : 'text-[#F7F4EF]/90'
                     }`}
                   >
-                    {row.services}
+                    {row.postpartumMassage}
                   </td>
 
-                  {/* Classes Column */}
+                  {/* SEYOL Signature Infant Massage & Bath */}
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
@@ -203,10 +176,10 @@ export const ComparisonCards: React.FC = () => {
                         : 'text-[#F7F4EF]/90'
                     }`}
                   >
-                    {row.classes}
+                    {row.infantMassage}
                   </td>
 
-                  {/* Confinement Nanny Column */}
+                  {/* Mother & Baby Combo Packages */}
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
@@ -214,10 +187,10 @@ export const ComparisonCards: React.FC = () => {
                         : 'text-[#F7F4EF]/90'
                     }`}
                   >
-                    {row.nanny}
+                    {row.motherBabyCombo}
                   </td>
 
-                  {/* Hourly Newborn Support Column */}
+                  {/* Stay-In Confinement Nanny Support */}
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
@@ -225,10 +198,10 @@ export const ComparisonCards: React.FC = () => {
                         : 'text-[#F7F4EF]/90'
                     }`}
                   >
-                    {row.hourly}
+                    {row.confinementNanny}
                   </td>
 
-                  {/* Consultation Column */}
+                  {/* Hourly Newborn Support */}
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
@@ -236,7 +209,18 @@ export const ComparisonCards: React.FC = () => {
                         : 'text-[#F7F4EF]/90'
                     }`}
                   >
-                    {row.consultation}
+                    {row.hourlyNewborn}
+                  </td>
+
+                  {/* General Consultation */}
+                  <td
+                    className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
+                      row.isQuote
+                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
+                        : 'text-[#F7F4EF]/90'
+                    }`}
+                  >
+                    {row.generalConsultation}
                   </td>
                 </tr>
               ))}
@@ -254,24 +238,35 @@ export const ComparisonCards: React.FC = () => {
                   </span>
                 </th>
 
-                {/* Services CTA */}
+                {/* Postpartum Massage CTA */}
                 <td className="px-4 sm:px-6 py-5">
                   <Link
-                    href="/services"
+                    href="/services/postpartum-massage-and-wrap"
                     className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
                   >
-                    <span>Explore Services</span>
+                    <span>Explore Recovery</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </td>
 
-                {/* Classes CTA */}
+                {/* Infant Massage CTA */}
                 <td className="px-4 sm:px-6 py-5">
                   <Link
-                    href="/classes"
+                    href="/services/infant-massage-and-bath"
                     className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
                   >
-                    <span>Explore Classes</span>
+                    <span>Explore Baby Care</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </td>
+
+                {/* Mother & Baby Combo CTA */}
+                <td className="px-4 sm:px-6 py-5">
+                  <Link
+                    href="/services/mother-and-baby-combo-packages"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                  >
+                    <span>Explore Combo</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </td>
@@ -316,4 +311,5 @@ export const ComparisonCards: React.FC = () => {
     </div>
   );
 };
+
 export default ComparisonCards;

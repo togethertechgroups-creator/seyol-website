@@ -62,7 +62,7 @@ const faqs = [
 ];
 
 export default function PracticalConfinementCare() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const applyNow = () => {
     window.location.href =

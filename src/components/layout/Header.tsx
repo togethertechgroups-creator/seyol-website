@@ -34,6 +34,14 @@ import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 import { useAuth } from '../../context/AuthContext';
 import { SmartSearch } from '../seyol/SmartSearch';
 
+interface NavLinkItem {
+  name: string;
+  href: string;
+  key?: string;
+  shortName?: string;
+  longName?: string;
+}
+
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -85,7 +93,7 @@ export const Header: React.FC = () => {
         return 'left-0';
       case 'classes':
         return 'left-0';
-      case 'careers':
+      case 'products':
         return 'left-1/2 -translate-x-1/2';
       case 'resources':
         return 'right-0';
@@ -94,13 +102,13 @@ export const Header: React.FC = () => {
     }
   };
 
-  const navLinks = [
+  const navLinks: NavLinkItem[] = [
     { name: 'Start Here', href: '/' },
     { name: 'Services', href: '/services', key: 'services' },
     { name: 'Classes', href: '/classes', key: 'classes' },
-    { name: 'Products', href: '/products' },
-    { name: 'Careers', shortName: 'Careers', longName: 'Careers & Training', href: '/careers', key: 'careers' },
-    { name: 'Resources', href: '/resources', key: 'resources' },
+    { name: 'Products', href: '/products', key: 'products' },
+    { name: 'Careers & Training', shortName: 'Careers', longName: 'Careers & Training', href: '/careers' },
+    { name: 'Resources', href: '/resources' },
     { name: 'Our Story', href: '/our-story' },
   ];
 
@@ -171,7 +179,7 @@ export const Header: React.FC = () => {
                         ) : (
                           link.name
                         )}
-                        {isCurrentRoute && (
+                        {isCurrentRoute && !isDropdownOpen && (
                           <span className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] bg-[#7B1131] rounded-full" />
                         )}
                       </span>
@@ -186,13 +194,13 @@ export const Header: React.FC = () => {
                         isDropdownOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2 pointer-events-none'
                       }`}
                     >
-                      {/* Services Dropdown */}
+                      {/* Services Dropdown (Clean 1 Column matching Classes) */}
                       {link.key === 'services' && (
                         <div
-                          className="w-[540px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-5 text-left"
+                          className="w-[460px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-4 text-left"
                           style={{ backgroundColor: '#ffffff' }}
                         >
-                          <div className="grid grid-cols-2 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+                          <div className="space-y-0.5 max-h-[480px] overflow-y-auto pr-1">
                             {[
                               { name: 'Preconception Support', href: '/services/preconception-support' },
                               { name: 'Prenatal Massage', href: '/services/prenatal-massage-therapy' },
@@ -209,9 +217,11 @@ export const Header: React.FC = () => {
                                 key={svc.name}
                                 href={svc.href}
                                 onClick={() => setActiveDropdown(null)}
-                                className="px-3 py-2 text-xs text-neutral-900 hover:text-[#7B1131] hover:bg-[#FAF6EE] rounded-xl transition-all font-semibold flex items-center group/item"
+                                className="px-3.5 py-2 hover:bg-[#FAF6EE] rounded-xl transition-all block group/item"
                               >
-                                <span className="truncate group-hover/item:translate-x-0.5 transition-transform">{svc.name}</span>
+                                <div className="text-xs sm:text-[13px] font-bold text-neutral-900 group-hover/item:text-[#7B1131] transition-colors leading-snug">
+                                  {svc.name}
+                                </div>
                               </Link>
                             ))}
                           </div>
@@ -221,31 +231,63 @@ export const Header: React.FC = () => {
                       {/* Classes Dropdown */}
                       {link.key === 'classes' && (
                         <div
-                          className="w-[500px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-5 text-left"
+                          className="w-[460px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-4 text-left"
                           style={{ backgroundColor: '#ffffff' }}
                         >
-                          <div className="space-y-1 max-h-[460px] overflow-y-auto pr-1">
+                          <div className="space-y-0.5 max-h-[480px] overflow-y-auto pr-1">
                             {[
-                              { name: 'Traditional Baby Massage & Bath Workshop', desc: 'Indian newborn bodywork, safe head holding & warm bath rituals', href: '/classes/traditional-baby-massage-and-bath-workshop' },
-                              { name: 'Newborn Care Essentials', desc: 'Paediatric sleep, soothing, swaddling & newborn hygiene', href: '/classes/newborn-care-essentials-for-modern-parents' },
-                              { name: 'Postpartum & Confinement Preparation', desc: 'Sacred fourth trimester healing, recovery & maternal nourishment', href: '/classes/postpartum-and-confinement-preparation' },
-                              { name: 'Preparing for Birth with SEYOL', desc: 'Comfort techniques, labour physiology & confident birth support', href: '/classes/preparing-for-birth-with-seyol' },
-                              { name: 'Breastfeeding & Bottle Feeding Basics', desc: 'Pain-free latching, milk supply establishment & bottle feeding', href: '/classes/breastfeeding-and-bottle-feeding-basics' },
-                              { name: 'Prenatal Movement & Comfort', desc: 'Pelvic alignment, gentle movement & pregnancy tension relief', href: '/classes/prenatal-movement-and-pelvic-comfort' },
-                              { name: 'Pregnancy to Postpartum Nourishment', desc: 'Ayurvedic & Siddha confinement nutrition, herbs & healing foods', href: '/classes/pregnancy-to-postpartum-traditional-nourishment' },
-                              { name: 'Partner & Family Preparation', desc: 'Hands-on partner labour support, newborn bonding & home setup', href: '/classes/partner-and-family-preparation-for-baby' },
+                              { name: 'Traditional Baby Massage & Bath Class', href: '/classes/traditional-baby-massage-and-bath-workshop' },
+                              { name: 'Newborn Care Class for New Parents', href: '/classes/newborn-care-essentials-for-modern-parents' },
+                              { name: 'Postpartum & Confinement Preparation Class', href: '/classes/postpartum-and-confinement-preparation' },
+                              { name: 'Birth Preparation Class', href: '/classes/preparing-for-birth-with-seyol' },
+                              { name: 'Breastfeeding & Bottle Feeding Class', href: '/classes/breastfeeding-and-bottle-feeding-basics' },
+                              { name: 'Prenatal Movement & Comfort Class', href: '/classes/prenatal-movement-and-pelvic-comfort' },
+                              { name: 'Pregnancy & Postpartum Nutrition Class', href: '/classes/pregnancy-to-postpartum-traditional-nourishment' },
+                              { name: 'Family & Helper Newborn Care Class', href: '/classes/partner-and-family-preparation-for-baby' },
+                              { name: 'Birth, Newborn Care & Postpartum Preparation Package', href: '/classes/birth-newborn-care-and-postpartum-preparation-package' },
+                              { name: 'Premium Birth, Newborn Care & Postpartum Nutrition Package', href: '/classes/premium-birth-newborn-care-and-postpartum-nutrition-package' },
+                              { name: 'Newborn Care, Massage, Bath & Feeding Class Package', href: '/classes/newborn-care-massage-bath-and-feeding-class-package' },
                             ].map((cls) => (
                               <Link
                                 key={cls.name}
                                 href={cls.href}
                                 onClick={() => setActiveDropdown(null)}
-                                className="p-2 hover:bg-[#FAF6EE] rounded-xl transition-all block group/item"
+                                className="px-3.5 py-2 hover:bg-[#FAF6EE] rounded-xl transition-all block group/item"
                               >
-                                <div className="text-xs font-bold text-neutral-900 group-hover/item:text-[#7B1131] transition-colors">
+                                <div className="text-xs sm:text-[13px] font-bold text-neutral-900 group-hover/item:text-[#7B1131] transition-colors leading-snug">
                                   {cls.name}
                                 </div>
-                                <div className="text-[11px] text-neutral-500 truncate">
-                                  {cls.desc}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Products Dropdown */}
+                      {link.key === 'products' && (
+                        <div
+                          className="w-[460px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-4 text-left"
+                          style={{ backgroundColor: '#ffffff' }}
+                        >
+                          <div className="space-y-0.5 max-h-[480px] overflow-y-auto pr-1">
+                            {[
+                              { name: 'Soothing Baby Massage Oil', href: '/products/soothing-baby-massage-oil' },
+                              { name: 'Nourishing Baby Massage Oil', href: '/products/nourishing-baby-massage-oil-traditional-herbal' },
+                              { name: 'Gentle Baby Bath Powder (Nalangu Maavu)', href: '/products/gentle-baby-bath-powder-nalangu-maavu' },
+                              { name: 'Colic Relief Tummy Roll-On', href: '/products/colic-relief-tummy-roll-on' },
+                              { name: 'Restorative Mother Massage Oil', href: '/products/restorative-mother-postpartum-massage-oil' },
+                              { name: 'Warming Mother Herbal Bath Sachet (Vethu Kuli)', href: '/products/warming-mother-herbal-bath-sachet-vethu-kuli' },
+                              { name: 'Curated Routine Combos & Bundles', href: '/products#products-catalog' },
+                              { name: 'Explore All Products', href: '/products' },
+                            ].map((prod) => (
+                              <Link
+                                key={prod.name}
+                                href={prod.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="px-3.5 py-2 hover:bg-[#FAF6EE] rounded-xl transition-all block group/item"
+                              >
+                                <div className="text-xs sm:text-[13px] font-bold text-neutral-900 group-hover/item:text-[#7B1131] transition-colors leading-snug">
+                                  {prod.name}
                                 </div>
                               </Link>
                             ))}
@@ -284,37 +326,6 @@ export const Header: React.FC = () => {
                           </div>
                         </div>
                       )}
-
-                      {/* Careers & Training Dropdown */}
-                      {link.key === 'careers' && (
-                        <div
-                          className="w-[480px] bg-white border border-neutral-200 shadow-[0_25px_60px_rgba(0,0,0,0.22)] rounded-3xl p-5 text-left"
-                          style={{ backgroundColor: '#ffffff' }}
-                        >
-                          <div className="space-y-1">
-                            {[
-                              { name: 'Certified Doula Training Program', desc: 'Comprehensive maternal advocacy and birth support accreditation', href: '/careers' },
-                              { name: 'Postpartum Care Specialist Certification', desc: 'Mastering the sacred 40-day care, massage & herbal cooking', href: '/careers' },
-                              { name: 'Join SEYOL Certified Caregiver Network', desc: 'For practicing confinement nannies, doulas and therapists', href: '/careers' },
-                              { name: 'Employment Agency (EA) Licensing & Standards', desc: 'Licensed Singapore employment agency ensuring ethical placement', href: '/careers' },
-                            ].map((cr) => (
-                              <Link
-                                key={cr.name}
-                                href={cr.href}
-                                onClick={() => setActiveDropdown(null)}
-                                className="p-2.5 hover:bg-[#FAF6EE] rounded-xl transition-all block group/item"
-                              >
-                                <div className="text-xs font-bold text-neutral-900 group-hover/item:text-[#7B1131] transition-colors">
-                                  {cr.name}
-                                </div>
-                                <div className="text-[11px] text-neutral-500 truncate">
-                                  {cr.desc}
-                                </div>
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      )}
                     </div>
                   </div>
                 );
@@ -332,7 +343,14 @@ export const Header: React.FC = () => {
                   }`}
                 >
                   <span className="relative whitespace-nowrap">
-                    {link.name}
+                    {link.longName ? (
+                      <>
+                        <span className="hidden xl:inline">{link.longName}</span>
+                        <span className="xl:hidden">{link.shortName}</span>
+                      </>
+                    ) : (
+                      link.name
+                    )}
                     {isCurrentRoute && (
                       <span className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] bg-[#7B1131] rounded-full" />
                     )}
@@ -340,48 +358,22 @@ export const Header: React.FC = () => {
                 </Link>
               );
             })}
-
-            {/* Subtle Divider */}
-            <div className="h-4 w-px bg-neutral-200 mx-1 xl:mx-1.5 self-center shrink-0" />
-
-            {/* Shopping Cart Icon in Navigation */}
-            <Link
-              href="/cart"
-              aria-label="Shopping Cart"
-              className="relative w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#7B1131] hover:bg-[#FAF6EE] transition-all cursor-pointer shrink-0"
-              title="View Shopping Cart"
-            >
-              <ShoppingCart className="w-4 h-4" />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#7B1131] text-white text-[9px] font-bold min-w-[16px] h-[16px] px-0.5 rounded-full flex items-center justify-center ring-1.5 ring-white shadow-2xs leading-none">
-                  {totalItems > 99 ? '99+' : totalItems}
-                </span>
-              )}
-            </Link>
-
-            {/* Search Button */}
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#7B1131] hover:bg-[#FAF6EE] transition-all cursor-pointer shrink-0"
-              title="Search SEYOL Care"
-            >
-              <Search className="w-4 h-4" />
-            </button>
           </nav>
 
-          {/* ── Right: Action Buttons (Profile, Book, Calendar/Cart) matching design mockup ── */}
+          {/* ── Right: Action Buttons (Search, Profile, Cart, CTA) ── */}
           <div className="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
             
-            {/* Mobile Search Button */}
+            {/* 1. Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              aria-label="Search"
-              className="lg:hidden w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] flex items-center justify-center rounded-full bg-[#FAF6EE] text-[#7B1131] border border-[#7B1131]/20 transition-colors duration-200 shrink-0 cursor-pointer"
+              aria-label="Search SEYOL Care"
+              className="w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] lg:w-8 lg:h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#7B1131] hover:bg-[#FAF6EE] transition-all cursor-pointer shrink-0"
+              title="Search SEYOL Care"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </button>
 
-            {/* 1. User Profile Pill Button */}
+            {/* 2. User Profile Pill Button */}
             {isAuthenticated && user ? (
               <div className="relative group/profile flex items-center shrink-0">
                 <Link
@@ -447,7 +439,22 @@ export const Header: React.FC = () => {
               </button>
             )}
 
-            {/* 2. Book a 15-Minute Call Button */}
+            {/* 3. Shopping Cart Button */}
+            <Link
+              href="/cart"
+              aria-label="View Shopping Cart"
+              className="relative w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] lg:w-8 lg:h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-[#7B1131] hover:bg-[#FAF6EE] transition-all cursor-pointer shrink-0"
+              title="Shopping Cart"
+            >
+              <ShoppingCart className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#7B1131] text-white text-[9px] font-bold min-w-[16px] h-[16px] px-0.5 rounded-full flex items-center justify-center ring-1.5 ring-white shadow-2xs leading-none">
+                  {totalItems > 99 ? '99+' : totalItems}
+                </span>
+              )}
+            </Link>
+
+            {/* 4. Book a 15-Minute Call Button */}
             <button
               onClick={() => openCallBooking()}
               aria-label="Book a 15-Minute Call"
@@ -456,22 +463,7 @@ export const Header: React.FC = () => {
               <span>Book a 15-Minute Call</span>
             </button>
 
-            {/* 3. Mobile-only Shopping Cart Icon (desktop cart is in navigation menu) */}
-            <Link
-              href="/cart"
-              aria-label="View Shopping Cart"
-              className="lg:hidden relative w-[30px] h-[30px] sm:w-[32px] sm:h-[32px] rounded-full border border-neutral-300 hover:border-[#7B1131] text-[#7B1131] hover:bg-[#FAF6EE] transition-all duration-150 shrink-0 cursor-pointer flex items-center justify-center shadow-2xs bg-white"
-              title="Shopping Cart"
-            >
-              <ShoppingCart className="w-3.5 h-3.5 text-[#7B1131]" />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#7B1131] text-white text-[9px] font-bold min-w-[16px] h-[16px] px-0.5 rounded-full flex items-center justify-center ring-1.5 ring-white shadow-xs leading-none">
-                  {totalItems > 99 ? '99+' : totalItems}
-                </span>
-              )}
-            </Link>
-
-            {/* Mobile Hamburger Toggle */}
+            {/* 5. Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"

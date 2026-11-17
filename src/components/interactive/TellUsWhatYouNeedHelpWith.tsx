@@ -1,309 +1,154 @@
 'use client';
 
 import React, { useState } from "react";
-import Link from "next/link";
-import "./YourStageNextStep.css";
+import "./TellUsWhatYouNeedHelpWith.css";
 
-type StageId = "pregnancy" | "newborn" | "postpartum" | "parenting";
-
-interface StageOption {
-  id: StageId;
-  title: string;
+interface CareCardData {
+  id: string;
   icon: string;
-}
-
-interface RecommendationItem {
-  type: string;
   title: string;
-  description: string;
-  link: string;
+  services: string[];
 }
 
-const stageOptions: StageOption[] = [
-  { id: "pregnancy", title: "I'm Pregnant", icon: "♡" },
-  { id: "newborn", title: "Newborn Care", icon: "♧" },
-  { id: "postpartum", title: "Postpartum", icon: "✿" },
-  { id: "parenting", title: "Everyday Parenting", icon: "⌂" },
+const careCards: CareCardData[] = [
+  {
+    id: "postpartum-recovery",
+    icon: "🌸",
+    title: "Postpartum Recovery & Herbal Bodywork",
+    services: [
+      "Postpartum Herbal Massage & Organic Cotton Belly Binding (Kattu)",
+      "Traditional Herbal Poultice (Kizhi) & Restorative Confinement Care",
+      "Pelvic Floor Healing, Uterine Involution & Muscle Restoration",
+    ],
+  },
+  {
+    id: "birth-doula",
+    icon: "🌿",
+    title: "Labour Support & Birth Doula Advocacy",
+    services: [
+      "Continuous One-on-One Physical & Emotional Labour Presence",
+      "Evidence-Based Pain Management, Breathwork & Comfort Measures",
+      "Partner Coaching, Birth Plan Advocacy & Early Postpartum Latch",
+    ],
+  },
+  {
+    id: "infant-care",
+    icon: "🤱",
+    title: "Signature Infant Care, Massage & Bathing",
+    services: [
+      "SEYOL Signature Warm Herbal Infant Bath & Traditional Oil Massage",
+      "Gentle Soothing Techniques for Colic, Reflux & Restful Sleep",
+      "Certified Lactation Supervision, Feeding Comfort & Routine Setting",
+    ],
+  },
+  {
+    id: "confinement-nanny",
+    icon: "🏡",
+    title: "Confinement Nanny & In-Home Family Support",
+    services: [
+      "24/7 Stay-In Confinement Nanny or Daytime Postnatal Matron Care",
+      "Nutrient-Dense Confinement Nourishment & Herbal Broth Preparation",
+      "Hourly Newborn Respite & Mother-and-Baby Coordinated Packages",
+    ],
+  },
 ];
 
-const recommendations: Record<StageId, RecommendationItem[]> = {
-  pregnancy: [
-    {
-      type: "CARE & SERVICES",
-      title: "Pregnancy Care Support",
-      description: "Explore thoughtful care for your pregnancy journey.",
-      link: "/services/prenatal-massage-therapy",
-    },
-    {
-      type: "CLASSES",
-      title: "Preparing for Baby",
-      description: "Learn the essentials before welcoming your little one.",
-      link: "/classes",
-    },
-    {
-      type: "RESOURCES",
-      title: "Pregnancy Guide",
-      description: "Helpful information for every stage of pregnancy.",
-      link: "/resources",
-    },
-  ],
-  newborn: [
-    {
-      type: "CARE & SERVICES",
-      title: "Newborn Care Support",
-      description: "Discover gentle support for your baby's early days.",
-      link: "/services/infant-massage-and-bath",
-    },
-    {
-      type: "CLASSES",
-      title: "Baby Care Learning",
-      description: "Build confidence in everyday newborn care.",
-      link: "/classes",
-    },
-    {
-      type: "RESOURCES",
-      title: "Newborn Essentials Checklist",
-      description: "A useful checklist for your baby's needs.",
-      link: "/resources",
-    },
-  ],
-  postpartum: [
-    {
-      type: "CARE & SERVICES",
-      title: "Postpartum Care",
-      description: "Explore support for your recovery and wellbeing.",
-      link: "/services/postpartum-healing-bodywork-herbal-wrap",
-    },
-    {
-      type: "CLASSES",
-      title: "Mother & Baby Care",
-      description: "Learn about caring for yourself and your baby.",
-      link: "/classes",
-    },
-    {
-      type: "RESOURCES",
-      title: "Postpartum Guide",
-      description: "Helpful resources for your postpartum journey.",
-      link: "/resources",
-    },
-  ],
-  parenting: [
-    {
-      type: "CARE & SERVICES",
-      title: "Everyday Family Care",
-      description: "Find support for your growing family's needs.",
-      link: "/services",
-    },
-    {
-      type: "RESOURCES",
-      title: "Parenting Resources",
-      description: "Explore practical guides and helpful information.",
-      link: "/resources",
-    },
-    {
-      type: "SHOP",
-      title: "Care Essentials",
-      description: "Discover products for your family's daily routine.",
-      link: "/products",
-    },
-  ],
-};
-
 export function TellUsWhatYouNeedHelpWith() {
-  const [stage, setStage] = useState<StageId>("pregnancy");
-  const [week, setWeek] = useState<string>("24");
-  const [edd, setEdd] = useState<string>("");
-  const [babyAge, setBabyAge] = useState<string>("0–3 months");
-  const [showResults, setShowResults] = useState<boolean>(false);
+  const [selectedCards, setSelectedCards] = useState<string[]>([]);
 
-  const handleStageChange = (newStage: StageId) => {
-    setStage(newStage);
-    setShowResults(false);
+  const toggleCard = (id: string) => {
+    setSelectedCards((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
-  const handleFindSupport = () => {
-    setShowResults(true);
-  };
-
-  const getStageDescription = () => {
-    if (stage === "pregnancy") {
-      return `Pregnancy · ${week} weeks`;
+  const handleContinue = () => {
+    const target = document.getElementById("explore-seyol-services");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
     }
-    if (stage === "newborn") {
-      return `Newborn · ${babyAge}`;
-    }
-    if (stage === "postpartum") {
-      return `Postpartum · ${babyAge}`;
-    }
-    return "Everyday Parenting";
   };
 
   return (
-    <section className="seyol-stage-section">
-      <div className="seyol-stage-container">
-
-        {/* Section Heading */}
-        <div className="seyol-stage-heading">
-          <span className="seyol-eyebrow">
-            YOUR JOURNEY, YOUR WAY
-          </span>
-
-          <h2>Tell Us What You Need Help With</h2>
-
+    <section className="tell-us-section" id="tell-us-what-you-need">
+      <div className="tell-us-container">
+        {/* Heading */}
+        <div className="tell-us-heading">
+          <h2>
+            Tell Us What You <em>Need Help With</em>
+          </h2>
           <p>
-            Choose what feels right for you. We&apos;ll help you find the right care.
+            Select the support areas that fit your family’s current journey.
+            Our care team will recommend the right services, doulas, and care specialists.
           </p>
         </div>
 
-        <div className="seyol-stage-layout">
-
-          {/* Left Image */}
-          <div className="seyol-stage-image">
-            <img
-              src="/images/seyol-mother-baby.jpg"
-              alt="Mother holding her newborn baby"
-            />
-
-            <div className="seyol-image-caption">
-              <span>CARE FOR EVERY CHAPTER</span>
-              <h3>Every little step deserves thoughtful care.</h3>
-            </div>
-          </div>
-
-          {/* Right Interactive Form */}
-          <div className="seyol-stage-form">
-
-            <h3>Where are you in your journey?</h3>
-
-            <div className="seyol-stage-options">
-              {stageOptions.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`seyol-stage-option ${
-                    stage === item.id ? "active" : ""
-                  }`}
-                  onClick={() => handleStageChange(item.id)}
-                >
-                  <span className="stage-icon">{item.icon}</span>
-                  <span>{item.title}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* Pregnancy Fields */}
-            {stage === "pregnancy" && (
-              <div className="seyol-stage-fields">
-                <label>Expected Due Date (Optional)</label>
-
-                <input
-                  type="date"
-                  value={edd}
-                  onChange={(e) => setEdd(e.target.value)}
-                />
-
-                <div className="seyol-or">
-                  <span>OR</span>
+        {/* 2-Column Care Cards Grid */}
+        <div className="care-grid">
+          {careCards.map((card) => {
+            const isSelected = selectedCards.includes(card.id);
+            return (
+              <div
+                key={card.id}
+                className={`care-card ${isSelected ? "selected" : ""}`}
+                onClick={() => toggleCard(card.id)}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleCard(card.id);
+                  }
+                }}
+              >
+                <div className="care-card-top">
+                  <span className="care-icon">{card.icon}</span>
+                  <div className="selection-indicator">
+                    {isSelected ? "✓" : ""}
+                  </div>
                 </div>
 
-                <label>How many weeks pregnant are you?</label>
+                <h3>{card.title}</h3>
 
-                <select
-                  value={week}
-                  onChange={(e) => {
-                    setWeek(e.target.value);
-                    setShowResults(false);
-                  }}
-                >
-                  <option value="8">1–12 weeks</option>
-                  <option value="16">13–20 weeks</option>
-                  <option value="24">21–27 weeks</option>
-                  <option value="30">28–32 weeks</option>
-                  <option value="34">33–36 weeks</option>
-                  <option value="38">37–40+ weeks</option>
-                </select>
+                <div className="care-divider" />
+
+                <div className="service-list">
+                  {card.services.map((service, idx) => (
+                    <div key={idx} className="service-item">
+                      <span>✦</span>
+                      <p>{service}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            )}
-
-            {/* Baby Age Fields */}
-            {(stage === "newborn" || stage === "postpartum") && (
-              <div className="seyol-stage-fields">
-                <label>How old is your baby?</label>
-
-                <select
-                  value={babyAge}
-                  onChange={(e) => {
-                    setBabyAge(e.target.value);
-                    setShowResults(false);
-                  }}
-                >
-                  <option>0–3 months</option>
-                  <option>3–6 months</option>
-                  <option>6–9 months</option>
-                  <option>9–12 months</option>
-                  <option>12+ months</option>
-                </select>
-              </div>
-            )}
-
-            {stage === "parenting" && (
-              <div className="seyol-parenting-note">
-                <p>
-                  Let&apos;s discover helpful resources, family care
-                  services and everyday essentials for you.
-                </p>
-              </div>
-            )}
-
-            <button
-              type="button"
-              className="seyol-find-button"
-              onClick={handleFindSupport}
-            >
-              Find My SEYOL Support
-              <span>→</span>
-            </button>
-
-          </div>
+            );
+          })}
         </div>
 
-        {/* Recommendation Results */}
-        {showResults && (
-          <div className="seyol-results">
-            <div className="seyol-results-heading">
-              <span>YOUR PERSONAL GUIDE</span>
-              <h3>A next step for your journey</h3>
-              <p>{getStageDescription()}</p>
-            </div>
+        {/* Footer with selection state & Continue button */}
+        <div className="care-footer">
+          <p>
+            {selectedCards.length === 0
+              ? "Select one or more care options above to get started."
+              : `${selectedCards.length} care ${
+                  selectedCards.length === 1 ? "option" : "options"
+                } selected`}
+          </p>
 
-            <div className="seyol-recommendation-grid">
-              {recommendations[stage].map((item, index) => (
-                <Link
-                  href={item.link}
-                  className="seyol-recommendation-card"
-                  key={index}
-                >
-                  <span className="seyol-card-type">{item.type}</span>
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
-                  <span className="seyol-card-link">
-                    Explore More →
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="seyol-stage-footer">
-          <span>♡</span>
-          Thoughtful care for every stage of your journey.
+          <button
+            type="button"
+            className="continue-btn"
+            disabled={selectedCards.length === 0}
+            onClick={handleContinue}
+          >
+            Continue
+            <span>→</span>
+          </button>
         </div>
-
       </div>
     </section>
   );
 }
 
 export default TellUsWhatYouNeedHelpWith;
-

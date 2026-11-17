@@ -1,288 +1,157 @@
 'use client';
 
-import React, { useState } from "react";
-import "./SeyolTrainingSections.css";
+import React from 'react';
+import { 
+  BookOpen, 
+  Award, 
+  Briefcase, 
+  Star, 
+  ArrowRight 
+} from 'lucide-react';
 
-const pathwaySteps = [
+export const TRAINING_PATHWAY_STEPS = [
   {
-    number: "01",
-    title: "Discover Your Training",
-    subtitle: "Start Your Journey",
-    description:
-      "Explore available training programs, course options and learning requirements.",
-    detail:
-      "Find a training pathway that matches your interests and career goals.",
-    icon: "✦",
+    stepNum: '01',
+    title: "Enrol in SEYOL's Training Course",
+    desc: 'Register for the Indian Caregiver (Confinement Nanny) Course to begin structured learning.',
+    icon: BookOpen,
   },
   {
-    number: "02",
-    title: "Learn Practical Skills",
-    subtitle: "Build Your Knowledge",
-    description:
-      "Learn through guided lessons, demonstrations and practical learning activities.",
-    detail:
-      "Develop your understanding of mother and baby care through structured learning.",
-    icon: "♡",
+    stepNum: '02',
+    title: 'Complete Your Training',
+    desc: 'Undertake 12 hours of hybrid instruction, mastering newborn handling, mother recovery and hygiene standards.',
+    icon: Award,
   },
   {
-    number: "03",
-    title: "Complete Your Assessment",
-    subtitle: "Demonstrate Your Skills",
-    description:
-      "Show your understanding and practical abilities through the relevant assessments.",
-    detail:
-      "Receive feedback on your learning progress and assessment performance.",
-    icon: "✓",
+    stepNum: '03',
+    title: 'Apply to Work as a SEYOL Confinement Nanny',
+    desc: 'Submit your caregiver profile and assessment results to join SEYOL’s accredited confinement care network.',
+    icon: Briefcase,
   },
   {
-    number: "04",
-    title: "Explore Career Opportunities",
-    subtitle: "Take Your Next Step",
-    description:
-      "Explore relevant SEYOL career opportunities based on your skills and eligibility.",
-    detail:
-      "Discover potential opportunities subject to available roles and requirements.",
-    icon: "↗",
+    stepNum: '04',
+    title: 'Receive Priority Consideration When Shortlisting Profiles for Clients',
+    desc: 'Gain verified priority status for placement with premium private households in Singapore, Malaysia and beyond.',
+    icon: Star,
   },
 ];
-
-const learningSkills = [
-  {
-    id: 1,
-    title: "Newborn Care",
-    description:
-      "Understand newborn handling, everyday care and essential routines.",
-    image: "/images/training-newborn-care.jpg",
-    number: "01",
-  },
-  {
-    id: 2,
-    title: "Infant Massage",
-    description:
-      "Explore gentle massage techniques through practical demonstrations.",
-    image: "/images/training-infant-massage.jpg",
-    number: "02",
-  },
-  {
-    id: 3,
-    title: "Maternity Support",
-    description:
-      "Understand maternal needs and supportive care practices.",
-    image: "/images/training-maternity-support.jpg",
-    number: "03",
-  },
-  {
-    id: 4,
-    title: "Baby Bathing",
-    description:
-      "Learn bath preparation, hygiene and appropriate handling techniques.",
-    image: "/images/training-baby-bathing.jpg",
-    number: "04",
-  },
-  {
-    id: 5,
-    title: "Baby Dressing & Swaddling",
-    description:
-      "Explore practical dressing and wrapping techniques for babies.",
-    image: "/images/training-baby-dressing.jpg",
-    number: "05",
-  },
-  {
-    id: 6,
-    title: "Family Communication",
-    description:
-      "Build communication skills and understand family support needs.",
-    image: "/images/training-family-communication.jpg",
-    number: "06",
-  },
-];
-
-function TrainingPathway() {
-  const [activeStep, setActiveStep] = useState(0);
-
-  const step = pathwaySteps[activeStep];
-
-  return (
-    <section className="sey-training-pathway">
-      <div className="sey-training-container">
-
-        <div className="sey-training-heading">
-          <span className="sey-training-eyebrow">
-            YOUR JOURNEY STARTS HERE
-          </span>
-
-          <h2>
-            The SEYOL <span>Training Pathway</span>
-          </h2>
-
-          <p>
-            From learning essential skills to exploring opportunities
-            with SEYOL, discover the steps along your journey.
-          </p>
-        </div>
-
-        <div className="sey-pathway-layout">
-
-          {/* Left visual */}
-          <div className="sey-pathway-visual">
-            <img
-              src="/images/seyol-training-pathway.jpg"
-              alt="SEYOL practical training"
-            />
-
-            <div className="sey-pathway-image-overlay">
-              <span>LEARN · PRACTICE · GROW</span>
-              <h3>
-                Every new skill
-                <br />
-                opens a new possibility.
-              </h3>
-            </div>
-          </div>
-
-          {/* Right pathway */}
-          <div className="sey-pathway-content">
-            <div className="sey-pathway-timeline">
-              {pathwaySteps.map((item, index) => (
-                <button
-                  key={item.number}
-                  type="button"
-                  className={`sey-pathway-step ${
-                    activeStep === index ? "active" : ""
-                  }`}
-                  onClick={() => setActiveStep(index)}
-                >
-                  <span className="sey-pathway-number">
-                    {item.number}
-                  </span>
-
-                  <span className="sey-pathway-step-text">
-                    <small>{item.subtitle}</small>
-                    <strong>{item.title}</strong>
-                  </span>
-
-                  <span className="sey-pathway-arrow">
-                    {activeStep === index ? "−" : "+"}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="sey-pathway-detail">
-              <span className="sey-pathway-detail-icon">
-                {step.icon}
-              </span>
-
-              <div>
-                <span className="sey-pathway-detail-label">
-                  STEP {step.number}
-                </span>
-
-                <h3>{step.title}</h3>
-
-                <p>{step.description}</p>
-
-                <small>{step.detail}</small>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="sey-pathway-cta">
-          <div>
-            <span>YOUR NEXT CHAPTER BEGINS HERE</span>
-            <h3>Ready to begin your learning journey?</h3>
-            <p>
-              Explore training options and discover where
-              your skills can take you.
-            </p>
-          </div>
-
-          <a href="#in-house-training">
-            Explore SEYOL Training <span>→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhatYouCanLearn() {
-  const [selectedSkill, setSelectedSkill] = useState<number | null>(null);
-
-  return (
-    <section className="sey-learn-skills">
-      <div className="sey-training-container">
-
-        <div className="sey-training-heading">
-          <span className="sey-training-eyebrow">
-            BUILD PRACTICAL KNOWLEDGE
-          </span>
-
-          <h2>
-            What You Can <span>Learn</span>
-          </h2>
-
-          <p>
-            Explore practical learning areas designed around
-            mother and baby care.
-          </p>
-        </div>
-
-        <div className="sey-skills-grid">
-          {learningSkills.map((skill) => (
-            <article
-              className={`sey-skill-card ${
-                selectedSkill === skill.id ? "selected" : ""
-              }`}
-              key={skill.id}
-              onMouseEnter={() => setSelectedSkill(skill.id)}
-              onMouseLeave={() => setSelectedSkill(null)}
-            >
-              <div className="sey-skill-image">
-                <img src={skill.image} alt={skill.title} />
-
-                <span className="sey-skill-number">
-                  {skill.number}
-                </span>
-
-                <span className="sey-skill-image-arrow">↗</span>
-              </div>
-
-              <div className="sey-skill-content">
-                <h3>{skill.title}</h3>
-
-                <p>{skill.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="sey-skills-bottom">
-          <div>
-            <span>LEARNING WITH PURPOSE</span>
-            <h3>Turn knowledge into practical skills.</h3>
-            <p>
-              Discover the training options available at SEYOL.
-            </p>
-          </div>
-
-          <a href="#in-house-training">
-            Explore Training Programs <span>→</span>
-          </a>
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 export default function SeyolTrainingSections() {
+  const handleGetStarted = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const formEl = document.getElementById('apply-wizard') || document.getElementById('registration-form');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const input = formEl.querySelector('input, select, textarea') as HTMLElement;
+        if (input) input.focus();
+      }, 400);
+    } else {
+      window.location.href = '/careers/apply';
+    }
+  };
+
   return (
-    <>
-      <TrainingPathway />
-      <WhatYouCanLearn />
-    </>
+    <section id="training-pathway" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-t border-[#EAE1D5]">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12 font-sans">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            The SEYOL{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Training Pathway
+            </span>
+          </h2>
+          <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-xl mx-auto leading-relaxed">
+            From hands-on learning to verified career opportunities, discover how learners progress with SEYOL.
+          </p>
+        </div>
+
+        {/* 4 Steps Process Container (Horizontal on Desktop, Vertical on Mobile) */}
+        <div className="flex flex-col lg:flex-row items-stretch justify-center gap-3 sm:gap-4 lg:gap-5">
+          {TRAINING_PATHWAY_STEPS.map((st, idx) => {
+            return (
+              <React.Fragment key={st.stepNum}>
+                {/* Step Card */}
+                <div className="flex-1 w-full bg-white rounded-3xl p-6 sm:p-7 border border-[#EAE1D5] shadow-warm-sm hover:shadow-warm-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4 group">
+                  {/* Top Row: Step Number */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#7B1131] text-white font-serif font-black text-lg sm:text-xl flex items-center justify-center shadow-xs group-hover:bg-[#5A0C24] transition-colors">
+                      {st.stepNum}
+                    </div>
+                  </div>
+
+                  {/* Step Title & Details */}
+                  <div className="space-y-1.5 pt-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8A45D]">
+                      Step {st.stepNum}
+                    </span>
+                    <h3 className="font-heading font-bold text-base sm:text-lg text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
+                      {st.title}
+                    </h3>
+                    <p className="text-xs text-[#6E5652] leading-relaxed pt-0.5">
+                      {st.desc}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Connecting Arrow between cards */}
+                {idx < TRAINING_PATHWAY_STEPS.length - 1 && (
+                  <div 
+                    className="flex items-center justify-center shrink-0 self-center py-1 lg:py-0 px-0.5 text-[#C8A45D]"
+                    aria-hidden="true"
+                  >
+                    {/* Desktop Right Arrow */}
+                    <svg 
+                      className="hidden lg:block w-6 h-6 text-[#C8A45D] opacity-80" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 12h16" />
+                      <path d="m14 6 6 6-6 6" />
+                    </svg>
+
+                    {/* Mobile Down Arrow for Vertical Stack */}
+                    <svg 
+                      className="lg:hidden w-5 h-5 text-[#C8A45D] opacity-80 my-1" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 4v16" />
+                      <path d="m6 14 6 6 6-6" />
+                    </svg>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+
+        {/* Action Button: Get started */}
+        <div className="text-center pt-2">
+          <a
+            href="#apply-wizard"
+            onClick={handleGetStarted}
+            className="inline-flex items-center justify-center gap-2 px-9 py-3.5 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          >
+            <span>Get started</span>
+            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+          </a>
+        </div>
+
+      </div>
+    </section>
   );
 }
-

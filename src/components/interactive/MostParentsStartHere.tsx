@@ -76,14 +76,16 @@ export const MostParentsStartHere: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header with Heading: "Your Journey, Our Care" */}
+        {/* Section Header with Heading: "Most Parents Start Here" */}
         <header className="text-center max-w-[760px] mx-auto mb-12 sm:mb-16">
-          <div className="text-[#7B1131] text-xs font-heading font-extrabold tracking-[3px] uppercase mb-3">
-            MOST PARENTS START HERE
-          </div>
-          
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-extrabold text-[#7B1131] leading-[1.15] mb-4 tracking-tight">
-            Your Journey, Our Care
+            Most Parents{' '}
+            <span
+              className="italic font-serif"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Start Here
+            </span>
           </h2>
           
           <p className="text-[#6E5652] text-sm sm:text-base leading-[1.8] max-w-2xl mx-auto">
@@ -154,21 +156,22 @@ export const MostParentsStartHere: React.FC = () => {
 
         {/* Section Footer: Supporting Links */}
         <div className="mt-12 sm:mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <Link
-            href="/services"
+          <a
+            href="#support-options"
+            onClick={(e) => {
+              e.preventDefault();
+              const target = document.getElementById('support-options');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else {
+                window.location.hash = 'support-options';
+              }
+            }}
             className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] cursor-pointer"
           >
             <span>Explore Your Options</span>
             <ArrowRight className="w-4 h-4" />
-          </Link>
-          
-          <Link
-            href="/classes"
-            className="inline-flex items-center gap-2 bg-transparent hover:bg-[#FAF0EB] text-[#7B1131] border border-[#7B1131]/40 hover:border-[#7B1131] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 cursor-pointer"
-          >
-            <span>Browse All 8 Workshops</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          </a>
         </div>
 
       </div>

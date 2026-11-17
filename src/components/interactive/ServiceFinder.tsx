@@ -14,9 +14,20 @@ export const ServiceFinder: React.FC = () => {
   const { openEnquiry } = useQuickEnquiry();
   const allServices: Service[] = (services && services.length > 0) ? services : servicesData;
 
+  const POPULAR_SLUGS = [
+    'infant-massage-and-bath',
+    'postpartum-massage-and-wrap',
+    'mother-and-baby-combo-packages',
+    'stay-in-confinement-nanny-support',
+  ];
+
+  const popularServices = POPULAR_SLUGS.map((slug) => {
+    return allServices.find((s) => s.slug === slug) || servicesData.find((s) => s.slug === slug);
+  }).filter((s): s is Service => Boolean(s));
+
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const filteredServices = allServices.filter((service) => {
+  const filteredServices = popularServices.filter((service) => {
     const query = searchQuery.trim().toLowerCase();
     if (!query) return true;
     return (
@@ -26,15 +37,32 @@ export const ServiceFinder: React.FC = () => {
     );
   });
 
+  const renderTitle = () => {
+    const title = servicesSettings?.sectionTitle || 'Popular Ways Families Begin';
+    if (title.includes('Begin')) {
+      const parts = title.split('Begin');
+      return (
+        <>
+          {parts[0]}
+          <span
+            className="italic font-serif"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            Begin
+          </span>
+          {parts.slice(1).join('Begin')}
+        </>
+      );
+    }
+    return title;
+  };
+
   return (
     <div className="w-full space-y-8 font-sans">
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-2.5">
-        <div className="text-[#70152B] text-xs font-bold tracking-[2.5px] uppercase">
-          {servicesSettings?.sectionBadge || 'YOUR JOURNEY, YOUR WAY'}
-        </div>
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#3A1D1D] tracking-tight">
-          {servicesSettings?.sectionTitle || 'Popular Ways Families Begin'}
+        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold text-[#651F32] tracking-tight leading-[1.25]">
+          {renderTitle()}
         </h2>
         <p className="text-xs sm:text-sm text-[#6E5652] leading-relaxed">
           {servicesSettings?.sectionSubtitle || "Choose what feels right for you. We'll help you find the right care."}
@@ -77,7 +105,7 @@ export const ServiceFinder: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}

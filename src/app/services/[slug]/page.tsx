@@ -184,8 +184,8 @@ export default function ServiceDetailPage() {
   const { openEnquiry } = useQuickEnquiry();
   const { openBooking } = useBookingModal();
 
-  const [openPostpartumFaq, setOpenPostpartumFaq] = useState<number | null>(0);
-  const [openLactationFaq, setOpenLactationFaq] = useState<number | null>(0);
+  const [openPostpartumFaq, setOpenPostpartumFaq] = useState<number | null>(null);
+  const [openLactationFaq, setOpenLactationFaq] = useState<number | null>(null);
   const [selectedNannyDuration, setSelectedNannyDuration] = useState<string>('28 Days');
 
   const isPostpartumPage =
@@ -417,13 +417,6 @@ export default function ServiceDetailPage() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/60 text-xs text-brown font-medium flex items-center justify-between shadow-md">
-                <span className="flex items-center space-x-1.5">
-                  <Sparkles className="w-4 h-4 text-gold-dark" />
-                  <span className="font-bold text-xs text-brown">{service.shortTitle}</span>
-                </span>
-                <span className="font-bold text-maroon text-xs">Certified Postnatal Matrons</span>
-              </div>
             </div>
           </div>
 

@@ -66,13 +66,14 @@ const SeyolGuidanceForm = () => {
 
         {/* Centre Aligned Heading */}
         <div className="seyol-guidance-heading">
-          <span className="seyol-eyebrow">
-            WE ARE HERE TO HELP
-          </span>
-
           <h2>
-            Need Guidance?
-            <span> SEYOL Will Guide You.</span>
+            Need Guidance?{' '}
+            <span
+              className="italic font-serif"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              SEYOL Will Guide You.
+            </span>
           </h2>
 
           <p>

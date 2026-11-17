@@ -219,10 +219,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
           <div className="p-5 sm:p-7 max-h-[88vh] overflow-y-auto">
             {/* Header info */}
             <div className="text-left space-y-1.5 pb-4 border-b border-[#E8DFD0]">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FAF5F7] border border-[#E8D7DC] text-[#7B1131] text-[11px] font-bold font-heading">
-                <Clock className="w-3 h-3 text-[#7B1131]" />
-                15-Minute Dedicated Call
-              </div>
               <h2 id="modal-title" className="font-heading text-2xl sm:text-3xl font-extrabold text-[#7B1131] tracking-tight">
                 Book a 15-Minute Call
               </h2>
@@ -397,14 +393,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                   placeholder="Describe any specific questions, postpartum concerns, or topics you would like to discuss during the 15-minute call (optional)..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all resize-none"
                 />
-              </div>
-
-              {/* Callout Notice */}
-              <div className="p-3 rounded-xl bg-[#FAF5F7] border border-[#E8D7DC] text-[11px] text-neutral-700 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#7B1131] shrink-0" />
-                <span>
-                  <strong>Consultation Duration: 15 Minutes.</strong> You will receive a WhatsApp and email confirmation with your specialist details.
-                </span>
               </div>
 
               {/* Action Buttons */}

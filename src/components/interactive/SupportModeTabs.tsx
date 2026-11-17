@@ -10,15 +10,11 @@ import {
   Award, 
   Compass, 
   ArrowRight, 
-  CheckCircle2, 
   Calendar,
   PhoneCall,
   MessageSquare,
-  ArrowDownCircle,
   ExternalLink
 } from 'lucide-react';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
-
 // Import authentic images from assets
 import infantMassageImg from '../../assets4/baby massage.JPG';
 import babyMassageCopyImg from '../../assets4/baby massage copy.JPG';
@@ -413,7 +409,6 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
 
 export const SupportModeTabs: React.FC = () => {
   const [activeTabId, setActiveTabId] = useState<SupportTabId>('care');
-  const { openEnquiry } = useQuickEnquiry();
 
   const activeCategory = SUPPORT_CATEGORIES.find(cat => cat.id === activeTabId) || SUPPORT_CATEGORIES[0];
 
@@ -436,7 +431,13 @@ export const SupportModeTabs: React.FC = () => {
       {/* Header Section */}
       <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 px-4">
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-          How Would You <span className="italic text-[#7B1131]">Like SEYOL</span> to Support You?
+          How Would You Like SEYOL{' '}
+          <span
+            className="italic font-serif text-[#7B1131]"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            to Support You?
+          </span>
         </h2>
         <p className="font-sans text-sm sm:text-base md:text-lg text-[#7A6363] max-w-2xl mx-auto leading-relaxed">
           From hands-on maternal healing and live-in nannies to empowering classes and professional doula training — choose the support format that fits your life.
@@ -451,7 +452,6 @@ export const SupportModeTabs: React.FC = () => {
           className="flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 p-2 bg-[#F7F4EF] rounded-2xl sm:rounded-full border border-[#E8E0D2] overflow-x-auto scrollbar-none shadow-warm-xs"
         >
           {SUPPORT_CATEGORIES.map((tab) => {
-            const Icon = tab.icon;
             const isActive = activeTabId === tab.id;
             return (
               <button
@@ -459,13 +459,12 @@ export const SupportModeTabs: React.FC = () => {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTabId(tab.id)}
-                className={`flex-shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-heading font-bold transition-all duration-300 flex items-center space-x-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7B1131] ${
+                className={`flex-shrink-0 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-heading font-bold transition-all duration-300 inline-block text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7B1131] ${
                   isActive
                     ? 'bg-[#7B1131] text-white shadow-warm-md scale-[1.02]'
                     : 'text-[#3A1D1D] hover:text-[#7B1131] hover:bg-white/80'
                 }`}
               >
-                <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-[#E4CF9E]' : 'text-[#A6833D]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -479,31 +478,6 @@ export const SupportModeTabs: React.FC = () => {
         role="tabpanel"
         className="bg-white rounded-3xl sm:rounded-[36px] border border-[#E8E0D2] p-6 sm:p-8 lg:p-10 shadow-warm-md space-y-8 sm:space-y-10 animate-fadeIn"
       >
-        {/* Top Feature Narrative Bar */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center border-b border-[#E8E0D2]/80 pb-8">
-          <div className="lg:col-span-7 space-y-3">
-            <span className="text-[11px] sm:text-xs font-heading font-extrabold uppercase tracking-widest text-[#A6833D]">
-              {activeCategory.sublabel}
-            </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D] tracking-tight leading-snug">
-              {activeCategory.heroTitle}
-            </h3>
-            <p className="font-sans text-xs sm:text-sm text-[#7A6363] leading-relaxed max-w-xl">
-              {activeCategory.heroDesc}
-            </p>
-          </div>
-
-          {/* Feature Bullets */}
-          <div className="lg:col-span-5 bg-[#FCFBFA] p-5 sm:p-6 rounded-2xl border border-[#E8E0D2] space-y-2.5">
-            {activeCategory.features.map((feat, i) => (
-              <div key={i} className="flex items-start space-x-2.5 text-xs font-sans text-[#3A1D1D]">
-                <CheckCircle2 className="w-4 h-4 text-[#7B1131] shrink-0 mt-0.5" />
-                <span className="leading-snug">{feat}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Display Items Grid */}
         {activeCategory.id === 'guide' ? (
           // Category 5 (Guide Me): 3 Distinct Clear Action Cards
@@ -546,7 +520,6 @@ export const SupportModeTabs: React.FC = () => {
                         className="w-full py-3 px-4 rounded-xl bg-[#7B1131] hover:bg-[#5A0C24] text-white text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-sm hover:shadow-warm-md flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <span>{card.actionText}</span>
-                        <ArrowDownCircle className="w-4 h-4" />
                       </button>
                     ) : (
                       <Link
@@ -557,15 +530,6 @@ export const SupportModeTabs: React.FC = () => {
                         <span>{card.actionText}</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </Link>
-                    )}
-
-                    {card.enquiryService && (
-                      <button
-                        onClick={() => openEnquiry({ serviceTitle: card.enquiryService })}
-                        className="w-full py-2 px-3 text-[11px] font-heading font-semibold text-[#7B1131] hover:text-[#5A0C24] hover:bg-[#FBF0F3] rounded-lg transition-colors cursor-pointer text-center"
-                      >
-                        Or Send Direct Enquiry →
-                      </button>
                     )}
                   </div>
                 </div>
@@ -604,7 +568,7 @@ export const SupportModeTabs: React.FC = () => {
                 </div>
 
                 {/* Card Action */}
-                <div className="pt-4 border-t border-[#E8E0D2]/80 mt-5 space-y-2">
+                <div className="pt-4 border-t border-[#E8E0D2]/80 mt-5">
                   <Link
                     href={card.linkHref}
                     className="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-[#7B1131] text-[#7B1131] hover:text-white border border-[#7B1131]/30 hover:border-[#7B1131] text-xs font-heading font-bold transition-all duration-200 shadow-warm-xs flex items-center justify-center gap-1.5 group-hover:bg-[#7B1131] group-hover:text-white"
@@ -612,43 +576,22 @@ export const SupportModeTabs: React.FC = () => {
                     <span>{card.actionText}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
-
-                  {card.enquiryService && (
-                    <button
-                      onClick={() => openEnquiry({ serviceTitle: card.enquiryService })}
-                      className="w-full py-1.5 text-[11px] font-heading font-semibold text-[#7A6363] hover:text-[#7B1131] transition-colors cursor-pointer text-center block"
-                    >
-                      Quick Enquiry
-                    </button>
-                  )}
                 </div>
               </article>
             ))}
           </div>
         )}
 
-        {/* Section Footer: Primary & Secondary CTAs */}
-        {(activeCategory.primaryCta || activeCategory.secondaryCta) && (
+        {/* Section Footer: Primary CTA */}
+        {activeCategory.primaryCta && (
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-            {activeCategory.primaryCta && (
-              <Link
-                href={activeCategory.primaryCta.href}
-                className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] cursor-pointer"
-              >
-                <span>{activeCategory.primaryCta.text}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            )}
-
-            {activeCategory.secondaryCta && (
-              <Link
-                href={activeCategory.secondaryCta.href}
-                className="inline-flex items-center gap-2 bg-transparent hover:bg-[#FAF0EB] text-[#7B1131] border border-[#7B1131]/40 hover:border-[#7B1131] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 cursor-pointer"
-              >
-                <span>{activeCategory.secondaryCta.text}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            )}
+            <Link
+              href={activeCategory.primaryCta.href}
+              className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] cursor-pointer"
+            >
+              <span>{activeCategory.primaryCta.text}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         )}
 

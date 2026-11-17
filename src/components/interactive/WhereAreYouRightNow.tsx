@@ -3,12 +3,7 @@
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  ArrowRight, 
-  Clock 
-} from 'lucide-react';
-import { useFifteenMinuteCall } from '../../context/FifteenMinuteCallContext';
+import { ArrowRight } from 'lucide-react';
 
 export type StageId = 
   | 'planning' 
@@ -290,39 +285,40 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
 };
 
 export const WhereAreYouRightNow: React.FC = () => {
-  const [selectedStage, setSelectedStage] = useState<StageId>('delivered');
+  const [selectedStage, setSelectedStage] = useState<StageId | null>(null);
   const recommendationsRef = useRef<HTMLDivElement>(null);
-  const { openCallBooking } = useFifteenMinuteCall();
 
   const handleSelectStage = (id: StageId) => {
     setSelectedStage(id);
 
-    // Smoothly scroll down to the recommendations container
+    // Smoothly scroll down to the recommendations container once opened
     setTimeout(() => {
       recommendationsRef.current?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
-    }, 60);
+    }, 100);
   };
 
-  const activeRecommendation = RECOMMENDATIONS[selectedStage];
+  const activeRecommendation = selectedStage ? RECOMMENDATIONS[selectedStage] : null;
 
   return (
     <section id="where-are-you" className="w-full py-12 sm:py-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       
       {/* ── Section Header ── */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
-        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 text-white border border-white/20 text-xs font-heading font-bold tracking-widest uppercase">
-          Where Are You Right Now?
-        </span>
-
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
-          Select Your Current Stage
+          Where Are You{' '}
+          <span
+            className="italic font-serif"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            Right Now?
+          </span>
         </h2>
 
         <p className="text-sm sm:text-base text-cream-light/90 font-sans max-w-2xl mx-auto leading-relaxed">
-          Tap any of the five stages below to instantly reveal tailored clinical services, workshops, and traditional care paths designed specifically for you.
+          Tap any of the five stages below to instantly reveal tailored clinical services, workshops, and traditional care paths designed specifically for you. Tap a card to see the SEYOL options that fit your needs right now.
         </p>
       </div>
 
@@ -382,20 +378,17 @@ export const WhereAreYouRightNow: React.FC = () => {
         })}
       </div>
 
-      {/* ── Dynamic Suggested Care Path Recommendations Section ── */}
-      <div
-        ref={recommendationsRef}
-        id="care-path-recommendations"
-        className="mt-12 sm:mt-16 scroll-mt-24 animate-fadeIn"
-      >
-        <div className="bg-[#FAF6EE] rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E8DFD0] shadow-warm-xl text-neutral-900 space-y-8">
-          
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E8DFD0]">
-            <div className="space-y-1.5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF5F7] border border-[#E8D7DC] text-[#7B1131] text-xs font-heading font-extrabold uppercase tracking-wider">
-                Suggested Care Path • {activeRecommendation.stageName}
-              </span>
+      {/* ── Dynamic Suggested Care Path Recommendations Section (Opens upon tapping any stage) ── */}
+      {selectedStage && activeRecommendation && (
+        <div
+          ref={recommendationsRef}
+          id="care-path-recommendations"
+          className="mt-12 sm:mt-16 scroll-mt-24 animate-fadeIn"
+        >
+          <div className="bg-[#FAF6EE] rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#E8DFD0] shadow-warm-xl text-neutral-900 space-y-8">
+            
+            {/* Header */}
+            <div className="space-y-1.5 pb-6 border-b border-[#E8DFD0]">
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#7B1131] tracking-tight">
                 {activeRecommendation.headline}
               </h3>
@@ -404,71 +397,46 @@ export const WhereAreYouRightNow: React.FC = () => {
               </p>
             </div>
 
-            {/* Quick 15-Minute Consultation Trigger */}
-            <button
-              onClick={() => openCallBooking()}
-              className="px-5 py-3 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all shrink-0 cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.02]"
+            {/* Journey Stage Recommendations Grid */}
+            <div
+              className={`grid grid-cols-1 ${
+                activeRecommendation.items.length === 1
+                  ? 'max-w-md mx-auto sm:max-w-lg'
+                  : activeRecommendation.items.length === 2
+                    ? 'sm:grid-cols-2 max-w-3xl mx-auto'
+                    : 'sm:grid-cols-2 lg:grid-cols-3'
+              } gap-5`}
             >
-              <Clock className="w-4 h-4 text-white" />
-              <span>Book a 15-Minute Call</span>
-            </button>
-          </div>
+              {activeRecommendation.items.map((item, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E8DFD0] flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
+                >
+                  <div className="space-y-2.5">
+                    <h4 className="font-heading text-lg font-bold text-neutral-900 leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-neutral-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
 
-          {/* Journey Stage Recommendations Grid */}
-          <div
-            className={`grid grid-cols-1 ${
-              activeRecommendation.items.length === 1
-                ? 'max-w-md mx-auto sm:max-w-lg'
-                : activeRecommendation.items.length === 2
-                  ? 'sm:grid-cols-2 max-w-3xl mx-auto'
-                  : 'sm:grid-cols-2 lg:grid-cols-3'
-            } gap-5`}
-          >
-            {activeRecommendation.items.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E8DFD0] flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
-              >
-                <div className="space-y-2.5">
-                  <h4 className="font-heading text-lg font-bold text-neutral-900 leading-snug">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <div className="pt-5">
+                    <Link
+                      href={item.href}
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#FAF6EE] hover:bg-[#7B1131] text-[#7B1131] hover:text-white font-heading font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                    >
+                      <span>{item.ctaText}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
-
-                <div className="pt-5">
-                  <Link
-                    href={item.href}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#FAF6EE] hover:bg-[#7B1131] text-[#7B1131] hover:text-white font-heading font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
-                  >
-                    <span>{item.ctaText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Supportive Help Footer Link */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 border-t border-[#E8DFD0]">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#7B1131]" />
-              <span>Evidence-informed clinical oversight vetted by certified matrons &amp; doulas.</span>
+              ))}
             </div>
 
-            <button
-              onClick={() => openCallBooking()}
-              className="text-[#7B1131] hover:underline font-bold inline-flex items-center gap-1 cursor-pointer"
-            >
-              <span>Not sure what support is right for you?</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
-
         </div>
-      </div>
+      )}
 
     </section>
   );

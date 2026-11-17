@@ -274,44 +274,6 @@ export default function OurStoryPage() {
 
           </div>
 
-          {/* Bottom 3 Feature Highlights (Care · Knowledge · Community) */}
-          <div className="mt-12 pt-8 sm:mt-14 sm:pt-10 border-t border-[#EAE1D5] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center">
-            
-            {/* 1. Care */}
-            <div className="flex flex-col items-center space-y-1.5 p-3 rounded-2xl hover:bg-[#FAF0E4]/60 transition-colors">
-              <Heart className="w-6 h-6 text-[#721832] stroke-[1.75]" />
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#3A1D1D]">
-                Care
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6E5652]">
-                At the heart of everything
-              </p>
-            </div>
-
-            {/* 2. Knowledge */}
-            <div className="flex flex-col items-center space-y-1.5 p-3 rounded-2xl hover:bg-[#FAF0E4]/60 transition-colors">
-              <BookOpen className="w-6 h-6 text-[#721832] stroke-[1.75]" />
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#3A1D1D]">
-                Knowledge
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6E5652]">
-                Guidance that empowers
-              </p>
-            </div>
-
-            {/* 3. Community */}
-            <div className="flex flex-col items-center space-y-1.5 p-3 rounded-2xl hover:bg-[#FAF0E4]/60 transition-colors">
-              <Users className="w-6 h-6 text-[#721832] stroke-[1.75]" />
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#3A1D1D]">
-                Community
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6E5652]">
-                Growing together
-              </p>
-            </div>
-
-          </div>
-
         </div>
 
       </section>

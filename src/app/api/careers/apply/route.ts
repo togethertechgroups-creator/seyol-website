@@ -14,7 +14,22 @@ export async function POST(request: Request) {
       }
     }
 
-    const { fullName, email, phone, interest, experience, message, consent } = body;
+    const {
+      fullName,
+      email,
+      phone,
+      currentCityCountry,
+      preferredCategory,
+      caregivingExperience,
+      preferredWorkLocation,
+      availableFrom,
+      languagesSpoken,
+      workAuthorisation,
+      interest,
+      experience,
+      message,
+      consent
+    } = body;
 
     if (!fullName || !email) {
       return NextResponse.json(
@@ -28,14 +43,19 @@ export async function POST(request: Request) {
       fullName,
       email,
       phone: phone || 'Not provided',
-      interest: interest || 'Training Programme',
-      experience: experience || 'Not specified',
+      currentCityCountry: currentCityCountry || 'Not specified',
+      preferredCategory: preferredCategory || interest || 'Stay-in Confinement Nanny',
+      caregivingExperience: caregivingExperience || experience || 'Not specified',
+      preferredWorkLocation: preferredWorkLocation || 'Flexible',
+      availableFrom: availableFrom || 'Immediately',
+      languagesSpoken: languagesSpoken || 'Not specified',
+      workAuthorisation: workAuthorisation || 'Not specified',
       message: message || '',
       consent: !!consent,
       recipientEmail: 'hello@seyolpregnancycare.com'
     };
 
-    console.log('[SEYOL CAREERS & TRAINING APPLICATION RECEIVED]:', applicationDetails);
+    console.log('[SEYOL RECRUITMENT APPLICATION RECEIVED]:', applicationDetails);
 
     if (process.env.RESEND_API_KEY) {
       try {
@@ -48,15 +68,20 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from: 'SEYOL Careers <noreply@seyolpregnancycare.com>',
             to: ['hello@seyolpregnancycare.com'],
-            subject: `New SEYOL Career/Training Application from ${fullName} (${interest})`,
+            subject: `New SEYOL Caregiver Application from ${fullName} (${applicationDetails.preferredCategory})`,
             html: `
-              <h2>New SEYOL Career & Training Application</h2>
+              <h2>New SEYOL Recruitment Application</h2>
               <p><strong>Name:</strong> ${fullName}</p>
               <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-              <p><strong>Interest:</strong> ${interest}</p>
-              <p><strong>Experience:</strong> ${experience || 'N/A'}</p>
-              <p><strong>Background & Goals:</strong></p>
+              <p><strong>Phone / WhatsApp:</strong> ${phone || 'N/A'}</p>
+              <p><strong>Current Location:</strong> ${currentCityCountry || 'N/A'}</p>
+              <p><strong>Preferred Category:</strong> ${applicationDetails.preferredCategory}</p>
+              <p><strong>Experience:</strong> ${applicationDetails.caregivingExperience}</p>
+              <p><strong>Preferred Work Location:</strong> ${applicationDetails.preferredWorkLocation}</p>
+              <p><strong>Available From:</strong> ${applicationDetails.availableFrom}</p>
+              <p><strong>Languages Spoken:</strong> ${applicationDetails.languagesSpoken}</p>
+              <p><strong>Work Authorisation:</strong> ${applicationDetails.workAuthorisation}</p>
+              <p><strong>Applicant Message:</strong></p>
               <blockquote>${message || 'None provided'}</blockquote>
               <p><small>Submitted on ${new Date().toLocaleString()}</small></p>
             `
@@ -69,7 +94,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Your application has been received. Our team will review your enquiry shortly.',
+      message: 'Your application has been received. Our recruitment team will review your details and contact suitable candidates shortly.',
       data: applicationDetails
     });
   } catch (error: any) {

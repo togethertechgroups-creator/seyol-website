@@ -10,7 +10,8 @@ import {
   Calendar, 
   CheckCircle2, 
   ArrowRight,
-  Tag
+  Tag,
+  PhoneCall
 } from 'lucide-react';
 import { ServiceFinder } from '../../components/interactive/ServiceFinder';
 import { FindYourCare } from '../../components/interactive/FindYourCare';
@@ -61,14 +62,14 @@ export default function ServicesPage() {
             
             {/* Two-Tone Distinctive H1 Headline */}
             <h1 className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
-              <span className="block text-[#70152B]">Traditional Postpartum,</span>
-              <span className="block text-[#9E6947]">Doula &amp; Infant Care Services</span>
+              <span className="block text-[#70152B]">Complete Mother &amp; Baby Care,</span>
+              <span className="block text-[#9E6947]">All in One Place</span>
             </h1>
 
             {/* Subtitle with Heart Doodle */}
-            <div className="relative max-w-lg">
+            <div className="relative max-w-xl">
               <p className="text-sm sm:text-base text-[#4A2626] leading-relaxed font-normal font-sans">
-                From preconception preparation and prenatal massage to sacred 40-day postpartum confinement, 24/7 stay-in nannies, and gentle newborn bathing.
+                From prenatal massage and birth doula support to postpartum recovery, newborn care, feeding support, confinement nanny services and consultations, explore SEYOL’s full range of care for families.
               </p>
               {/* Whimsical Heart Doodle from mockup */}
               <div className="hidden sm:block absolute -right-10 top-0 pointer-events-none select-none">
@@ -80,20 +81,19 @@ export default function ServicesPage() {
 
             {/* Action Buttons */}
             <div className="pt-1 flex flex-wrap items-center gap-3 sm:gap-3.5">
-              <Link
-                href="/book"
+              <a
+                href="#explore-seyol-services"
                 className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#70152B] hover:bg-[#580F21] text-white font-bold text-xs sm:text-sm shadow-warm-md hover:scale-[1.02] transition-all duration-200 cursor-pointer flex items-center space-x-2"
               >
-                <Calendar className="w-4 h-4 text-white" />
-                <span>Book Care Journey Online</span>
+                <span>Explore Our Services</span>
                 <ArrowRight className="w-4 h-4 text-white/90" />
-              </Link>
+              </a>
               <button
-                onClick={() => openEnquiry({ serviceTitle: 'Free Price Quotation' })}
+                onClick={() => openEnquiry({ serviceTitle: 'Book a 15-Minute Call' })}
                 className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white hover:bg-[#FAF4F2] text-[#70152B] font-bold text-xs sm:text-sm border border-[#D9B8B2] hover:border-[#70152B] shadow-xs transition-all cursor-pointer flex items-center space-x-2"
               >
-                <Tag className="w-4 h-4 text-[#70152B]" />
-                <span>Quick Price Quote</span>
+                <PhoneCall className="w-4 h-4 text-[#70152B]" />
+                <span>Book a 15-Minute Call</span>
               </button>
             </div>
           </div>
@@ -119,7 +119,13 @@ export default function ServicesPage() {
         <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Not Sure Which Support Fits?
+              Not Sure Which{' '}
+              <span
+                className="italic font-serif"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Support Fits?
+              </span>
             </h2>
             <p className="text-sm sm:text-base text-brown-muted max-w-xl mx-auto leading-relaxed">
               Review inclusions, daily hours, and care scope to find the right match for your family.
@@ -145,15 +151,21 @@ export default function ServicesPage() {
       {/* Services FAQ */}
       <section className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-8">
         <div className="text-center space-y-2">
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-brown tracking-tight leading-[1.18]">
-            Quick Answers Before You Begin
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-bold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            Quick Answers{' '}
+            <span
+              className="italic font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Before You Begin
+            </span>
           </h2>
-          <p className="text-sm sm:text-base text-brown-muted max-w-xl mx-auto leading-relaxed">
-            Got questions about care start dates, caesarean healing, or caregiver vetting?
-          </p>
         </div>
 
-        <AccordionFAQ defaultCategory="services" />
+        <AccordionFAQ 
+          hideCategories={true}
+          categoryFilter={['services', 'booking-policies']}
+        />
       </section>
 
       {/* Need Help Choosing? SEYOL Will Guide You Section */}

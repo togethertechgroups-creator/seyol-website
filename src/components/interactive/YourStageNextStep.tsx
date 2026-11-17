@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { useFifteenMinuteCall } from "../../context/FifteenMinuteCallContext";
 import "./YourStageNextStep.css";
 
 interface RecommendationItem {
@@ -357,7 +356,6 @@ export function YourStageNextStep() {
   const [error, setError] = useState<string>("");
 
   const resultsRef = useRef<HTMLDivElement>(null);
-  const { openCallBooking } = useFifteenMinuteCall();
 
   const stage = useMemo(() => {
     if (!showResults) return null;
@@ -416,7 +414,7 @@ export function YourStageNextStep() {
         {/* Header - No full stop */}
         <div className="stage-heading">
           <h2>
-            Your Stage, <span>Your Next Step</span>
+            Your Stage, <span>Your Next Stage</span>
           </h2>
 
           <p>
@@ -431,8 +429,6 @@ export function YourStageNextStep() {
 
           <div className="stage-visual">
             <div className="stage-visual-content">
-              <span>CARE FOR EVERY LITTLE MOMENT</span>
-
               <h3>
                 Growing together,
                 <br />
@@ -447,9 +443,7 @@ export function YourStageNextStep() {
           </div>
 
           <div className="stage-form-area">
-            <h3>Where are you right now?</h3>
-
-            <p className="stage-form-subtitle">
+            <p className="stage-form-subtitle !mt-0">
               Choose an option to discover your next step.
             </p>
 
@@ -460,7 +454,7 @@ export function YourStageNextStep() {
                 className={mode === "edd" ? "active" : ""}
                 onClick={() => handleModeChange("edd")}
               >
-                I&apos;m Expecting
+                Estimated Due Date
               </button>
 
               <button
@@ -571,28 +565,6 @@ export function YourStageNextStep() {
               <button className="stage-submit cursor-pointer" type="submit">
                 Find My Next Step <span>→</span>
               </button>
-
-              {/* Clear Supporting Link with "Not sure what support is right for you?" */}
-              <div className="pt-3.5 text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm">
-                  <span className="font-bold text-[#3A1D1D]">Not sure what support is right for you?</span>
-                  <button
-                    type="button"
-                    onClick={() => openCallBooking()}
-                    className="font-bold text-[#7B1131] hover:text-[#5A0C24] underline hover:no-underline inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>Book a 15-Minute Call →</span>
-                  </button>
-                  <span className="text-neutral-400 hidden sm:inline">•</span>
-                  <Link
-                    href="/contact"
-                    className="font-semibold text-[#A6833D] hover:text-[#7B1131] hover:underline"
-                  >
-                    Send Guidance Enquiry
-                  </Link>
-                </div>
-              </div>
-
             </form>
           </div>
         </div>
@@ -663,39 +635,8 @@ export function YourStageNextStep() {
                 </p>
               )}
             </div>
-
-            <p className="stage-disclaimer">
-              Recommendations are clinical suggestions based on
-              the stage provided. Please consult with our care leads or check individual
-              service details before booking.
-            </p>
           </div>
         )}
-
-        {/* Bottom CTA with "Not sure what support is right for you?" */}
-        <div className="stage-bottom">
-          <div>
-            <span>CARE GUIDANCE &amp; CONSULTATION</span>
-            <h3>Not sure what support is right for you?</h3>
-            <p>Our care matrons are here to help match the ideal clinical service, parent workshop, or herbal routine for your family.</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => openCallBooking()}
-              className="stage-contact cursor-pointer"
-            >
-              Book a 15-Minute Call <span>→</span>
-            </button>
-            <Link
-              href="/contact"
-              className="px-6 py-3.5 rounded-full bg-white text-[#7B1131] border border-[#7B1131]/30 hover:border-[#7B1131] font-heading font-bold text-xs tracking-wider transition-all duration-200 cursor-pointer shadow-xs hover:scale-[1.02]"
-            >
-              General Enquiry
-            </Link>
-          </div>
-        </div>
 
       </div>
     </section>

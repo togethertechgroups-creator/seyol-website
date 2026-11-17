@@ -25,7 +25,7 @@
 }
 
 .stage-container {
-  max-width: 1600px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -166,9 +166,9 @@
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   .stage-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.75rem;
   }
 }
@@ -283,7 +283,9 @@
   margin-top: 0.25rem;
 }
 
-.stage-tags span {
+.stage-tags span,
+.stage-tags a,
+.stage-tag-link {
   font-size: 0.725rem;
   font-weight: 600;
   color: #7B1131;
@@ -292,6 +294,17 @@
   padding: 0.28rem 0.7rem;
   border-radius: 9999px;
   line-height: 1.2;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.stage-tags a:hover,
+.stage-tags span:hover,
+.stage-tag-link:hover {
+  background-color: #7B1131;
+  color: #FFFFFF;
+  border-color: #7B1131;
 }
 
 /* Action button / link */
