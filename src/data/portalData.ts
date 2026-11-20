@@ -649,5 +649,190 @@ export const mockClientPortals: Record<string, ClientPortalProfile> = {
         downloadUrl: '#download-consent-sg'
       }
     ]
+  },
+
+  'usr_seyol_bala': {
+    id: 'portal_bala_01',
+    clientId: 'usr_seyol_bala',
+    clientName: 'Bala',
+    clientEmail: 'bala@seyol.com',
+    clientPhone: '+91 98400 88221',
+    stage: 'postpartum',
+    babyNameOrEdd: 'Baby Kavin (3 Weeks Old)',
+    location: 'Adyar, Chennai',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300',
+
+    // 1. Dashboard Active Package
+    activePackage: {
+      id: 'pkg-postpartum-28day-bala',
+      title: '28-Day Sacred Postpartum Confinement & Kattu Package',
+      startDate: '2026-08-10',
+      endDate: '2026-09-07',
+      status: 'in-progress',
+      totalSessions: 28,
+      completedSessions: 14,
+      nextSessionDate: '2026-08-31T09:30:00+05:30',
+      assignedMatron: {
+        name: 'Mrs. Revathi Meenakshi',
+        role: 'Senior Postpartum Matron & Thokkanam Specialist (15+ Yrs Exp)',
+        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+        phone: '+91 98401 99887'
+      }
+    },
+
+    // 1. Dashboard Upcoming Appointment
+    upcomingAppointment: {
+      id: 'appt-today-bala-session15',
+      serviceTitle: 'Daily In-Home Postnatal Herbal Bodywork & Cotton Kattu Binding',
+      packageTitle: '28-Day Sacred Postpartum Confinement Care',
+      sessionNumber: 15,
+      totalSessions: 28,
+      date: '2026-08-31',
+      time: '09:30 AM – 12:30 PM (IST)',
+      format: 'In-Home',
+      assignedMatron: {
+        name: 'Mrs. Revathi Meenakshi',
+        role: 'Senior Postpartum Matron',
+        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+        phone: '+91 98401 99887'
+      },
+      status: 'confirmed',
+      prepSummary: 'Please keep 2 dry cotton towels and warm boiled water ready for the herbal compress.'
+    },
+
+    // 1. Dashboard Latest Session Update
+    latestSessionUpdate: {
+      date: 'Yesterday, 11:15 AM',
+      matronName: 'Mrs. Revathi Meenakshi',
+      sessionNumber: 14,
+      notes: 'Session 14 completed smoothly. Abdominal tone is restoring very well; fundus well retracted. Kattu wrap reapplied with warm Dhanwantharam herbal tailam.',
+      recoveryProgress: 'Mother reporting improved sleep quality and relaxed shoulders. Lochia normal.',
+      recommendation: 'Continue sipping warm jeera-saunf water infusion throughout the day. Rest comfortably.'
+    },
+
+    // 1. Dashboard Next Step from SEYOL
+    nextStepFromSeyol: {
+      currentMilestone: 'Week 3 Involution & Belly Binding (Sessions 14–20)',
+      nextMilestoneTitle: 'Week 4 Pelvic Floor Toning & Traditional Herbal Steam Baths',
+      targetTimeline: 'Starting September 4, 2026',
+      description: 'Gradual introduction of gentle pelvic floor stabilization and traditional herbal fomentation.'
+    },
+
+    // 2. My Care Calendar
+    calendarEvents: [
+      {
+        id: 'cal-b1',
+        type: 'confirmed_appointment',
+        title: 'Session 15: Herbal Bodywork & Kattu',
+        date: '2026-08-31',
+        time: '09:30 AM',
+        duration: '3 Hours',
+        status: 'confirmed',
+        location: 'In-Home (Adyar)',
+        matronName: 'Mrs. Revathi M.',
+        notes: 'Full-body massage, hot compress, abdominal binding.'
+      },
+      {
+        id: 'cal-b2',
+        type: 'confirmed_appointment',
+        title: 'Session 16: Herbal Bodywork & Baby Massage',
+        date: '2026-09-01',
+        time: '09:30 AM',
+        duration: '3 Hours',
+        status: 'confirmed',
+        location: 'In-Home (Adyar)',
+        matronName: 'Mrs. Revathi M.'
+      },
+      {
+        id: 'cal-b3',
+        type: 'package_session',
+        title: 'Session 17: Milestone Assessment & Wrap Adjust',
+        date: '2026-09-02',
+        time: '09:30 AM',
+        status: 'confirmed',
+        location: 'In-Home'
+      }
+    ],
+
+    // 3. Invoices
+    invoices: [
+      {
+        id: 'inv-bala-1',
+        invoiceNumber: 'INV-2026-0814',
+        date: '2026-08-10',
+        dueDate: '2026-08-10',
+        packageTitle: '28-Day Sacred Postpartum Confinement & Kattu Package',
+        totalAmount: 64000,
+        paidAmount: 64000,
+        balanceDue: 0,
+        status: 'paid',
+        receiptNumber: 'RCPT-2026-0814',
+        paymentMethodUsed: 'UPI / Net Banking',
+        receiptUrl: '#download-receipt-bala-1'
+      }
+    ],
+
+    // 4. Preparation List
+    preparationItems: [
+      {
+        id: 'prep-b1',
+        category: 'traditional_herbs',
+        title: '2 Large 100% Cotton Towels (Washed & Dry)',
+        description: 'For warm herbal compress and gentle covering during thokkanam.',
+        isCompleted: true,
+        essentialLevel: 'mandatory'
+      },
+      {
+        id: 'prep-b2',
+        category: 'mother_comfort',
+        title: 'Loose Cotton Nightwear / Front-Open Kurti',
+        description: 'Allows easy skin-to-skin and effortless post-bodywork feeding.',
+        isCompleted: true,
+        essentialLevel: 'recommended'
+      },
+      {
+        id: 'prep-b3',
+        category: 'newborn_essentials',
+        title: 'Baby Mustard Pillow (Kadugu Thalagani)',
+        description: 'Placed ready in nursery cot for gentle infant head shaping support.',
+        isCompleted: true,
+        essentialLevel: 'recommended'
+      }
+    ],
+
+    scnCheckIns: [],
+
+    // 5. Messages
+    messages: [
+      {
+        id: 'msg-b1',
+        type: 'booking_confirmed',
+        title: 'Welcome to SEYOL Care — Package Active',
+        body: 'Your 28-day sacred postpartum confinement package is active with Senior Matron Mrs. Revathi Meenakshi. Your dedicated care dashboard is ready.',
+        timestamp: 'Aug 10, 2026 • 10:00 AM',
+        isRead: true,
+        categoryTag: 'Welcome & Booking'
+      },
+      {
+        id: 'msg-b2',
+        type: 'appointment_changed',
+        title: 'Daily Care Session 15 Scheduled for Tomorrow',
+        body: 'Matron Mrs. Revathi will arrive at 09:30 AM for herbal bodywork and cotton wrap renewal.',
+        timestamp: 'Aug 30, 2026 • 06:30 PM',
+        isRead: false,
+        categoryTag: 'Appointment Update'
+      }
+    ],
+
+    documents: [
+      {
+        id: 'doc-b1',
+        title: 'Sacred Postpartum Care Consent & Agreement',
+        category: 'medical_disclaimer',
+        signedDate: '2026-08-10',
+        status: 'signed',
+        downloadUrl: '#download-consent-bala'
+      }
+    ]
   }
 };

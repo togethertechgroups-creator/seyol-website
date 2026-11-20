@@ -14,7 +14,7 @@ export interface CustomerCredentials {
   customerName: string;
 }
 
-const DEFAULT_CREDENTIALS: Record<string, CustomerCredentials> = {
+export const DEFAULT_CREDENTIALS: Record<string, CustomerCredentials> = {
   'usr_seyol_8819': {
     username: 'ananya@seyol',
     password: 'seyol123',
@@ -26,6 +26,12 @@ const DEFAULT_CREDENTIALS: Record<string, CustomerCredentials> = {
     password: 'seyol123',
     clientId: 'usr_seyol_9921',
     customerName: 'Priya Sharma',
+  },
+  'usr_seyol_bala': {
+    username: 'bala@seyol',
+    password: 'seyol123',
+    clientId: 'usr_seyol_bala',
+    customerName: 'Bala',
   },
 };
 
@@ -58,12 +64,16 @@ export const PortalDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     try {
       const savedData = localStorage.getItem(PORTAL_DATA_KEY);
       if (savedData) {
-        setAllClientData(JSON.parse(savedData));
+        setAllClientData({ ...mockClientPortals, ...JSON.parse(savedData) });
+      } else {
+        setAllClientData({ ...mockClientPortals });
       }
 
       const savedCreds = localStorage.getItem(CREDENTIALS_KEY);
       if (savedCreds) {
-        setCustomerCredentials(JSON.parse(savedCreds));
+        setCustomerCredentials({ ...DEFAULT_CREDENTIALS, ...JSON.parse(savedCreds) });
+      } else {
+        setCustomerCredentials({ ...DEFAULT_CREDENTIALS });
       }
     } catch (e) {
       console.warn('PortalDataContext: could not load from storage', e);

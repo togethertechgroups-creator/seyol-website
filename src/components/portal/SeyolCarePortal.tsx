@@ -104,15 +104,21 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
 
   const { allClientData, updateClientData: persistClientUpdate } = usePortalData();
 
+  // Active client ID to display
+  const activeClientId = !isAdminView && user?.id ? user.id : selectedClientId;
+
   const [clientData, setClientData] = useState<ClientPortalProfile>(
-    allClientData[selectedClientId] || mockClientPortals['usr_seyol_8819']
+    allClientData[activeClientId] || mockClientPortals[activeClientId] || mockClientPortals['usr_seyol_bala'] || mockClientPortals['usr_seyol_8819']
   );
 
-  // Sync clientData from shared context whenever selectedClientId or allClientData changes
+  // Sync clientData from shared context whenever activeClientId or allClientData changes
   React.useEffect(() => {
-    const fresh = allClientData[selectedClientId];
-    if (fresh) setClientData(fresh);
-  }, [selectedClientId, allClientData]);
+    const currentId = !isAdminView && user?.id ? user.id : selectedClientId;
+    const fresh = allClientData[currentId] || mockClientPortals[currentId];
+    if (fresh) {
+      setClientData(fresh);
+    }
+  }, [selectedClientId, allClientData, user, isAdminView]);
 
   // Sync with auth user on mount/update
   React.useEffect(() => {
@@ -336,10 +342,15 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!loginIdentifier.trim()) {
-                  setLoginError('Please enter your email address or WhatsApp number');
+                  setLoginError('Please enter your email address or username');
                   return;
                 }
-                login(loginIdentifier, loginPassword);
+                const success = login(loginIdentifier, loginPassword);
+                if (!success) {
+                  setLoginError('Invalid credentials. Please verify your registered email or username.');
+                } else {
+                  setLoginError(null);
+                }
               }}
               className="space-y-5"
             >
