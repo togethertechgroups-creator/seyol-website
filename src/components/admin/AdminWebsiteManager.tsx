@@ -19,6 +19,7 @@ import {
 } from '../../context/AdminDataContext';
 import { Service, Testimonial, JourneyStage } from '../../types';
 import { downloadGuideFile } from '../../utils/guidePdfGenerator';
+import { AdminDynamicCms } from './AdminDynamicCms';
 import babyBathImg from '../../assets4/baby bath.jpg';
 import babyMassageImg from '../../assets4/baby massage.JPG';
 import babySleepImg from '../../assets4/baby sleep.JPG';
@@ -64,7 +65,7 @@ export const AdminWebsiteManager: React.FC<AdminWebsiteManagerProps> = ({ onNoti
     resetWhyTrustVideos,
   } = useAdminData();
 
-  const [websiteSubTab, setWebsiteSubTab] = useState<'home' | 'services' | 'banners' | 'testimonials' | 'resources'>('home');
+  const [websiteSubTab, setWebsiteSubTab] = useState<'dynamic' | 'home' | 'services' | 'banners' | 'testimonials' | 'resources'>('dynamic');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const [selectedResourceStage, setSelectedResourceStage] = useState<JourneyStageKey>('pregnancy');
@@ -422,6 +423,22 @@ export const AdminWebsiteManager: React.FC<AdminWebsiteManagerProps> = ({ onNoti
       <div className="flex items-center gap-1.5 p-1 bg-stone-100 rounded-xl border border-stone-200 w-fit max-w-full overflow-x-auto">
         <button
           type="button"
+          onClick={() => setWebsiteSubTab('dynamic')}
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 shrink-0 ${
+            websiteSubTab === 'dynamic'
+              ? 'bg-[#7B1131] text-white shadow-xs'
+              : 'text-stone-600 hover:text-stone-900'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#C89D4B]" />
+          <span>Dynamic Pages CMS</span>
+          <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-bold">
+            6 Pages
+          </span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => setWebsiteSubTab('home')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 shrink-0 ${
             websiteSubTab === 'home'
@@ -497,6 +514,11 @@ export const AdminWebsiteManager: React.FC<AdminWebsiteManagerProps> = ({ onNoti
           </span>
         </button>
       </div>
+
+      {/* ─── TAB 0: DYNAMIC PAGES CMS (6 PAGES) ─────────────────────────── */}
+      {websiteSubTab === 'dynamic' && (
+        <AdminDynamicCms onNotify={notify} />
+      )}
 
       {/* ─── TAB 1: HOME NARRATIVE ────────────────────────────────────────── */}
       {websiteSubTab === 'home' && (

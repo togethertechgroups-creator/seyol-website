@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { caregiverPathwaysList, inTrainingCoursesData } from '../../data/careers';
 import { SeyolCareerPathwayId } from '../../types';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 import { CaregiverApplicationWizard } from '../../components/interactive/CaregiverApplicationWizard';
 import CareerGrowthExpectations from '../../components/interactive/CareerGrowthExpectations';
 import WhatSEYOLLooksFor from '../../components/interactive/WhatSEYOLLooksFor';
@@ -108,6 +109,15 @@ const COURSE_TOPICS = [
 ];
 
 export default function CareersPage() {
+  const { careersLearnGrowData } = useCmsContent();
+  const heroTitle = careersLearnGrowData?.heroTitle || 'Learn with SEYOL. Grow with SEYOL.';
+  const heroSubtitle = careersLearnGrowData?.heroSubtitle || 'Build your career with confinement nanny opportunities with SEYOL through practical in-house training and assessment.';
+  const primaryCtaText = careersLearnGrowData?.primaryCtaText || 'Apply to Join SEYOL';
+  const secondaryCtaText = careersLearnGrowData?.secondaryCtaText || 'Train with SEYOL';
+  const pillars = (careersLearnGrowData?.pillars && careersLearnGrowData.pillars.length > 0)
+    ? careersLearnGrowData.pillars
+    : CAREER_PILLARS;
+
   const [selectedPathwayId, setSelectedPathwayId] = useState<SeyolCareerPathwayId>('pathway-1-foundation');
   const [hasExperience, setHasExperience] = useState<boolean>(false);
   const [hasTraining, setHasTraining] = useState<boolean>(false);
@@ -167,17 +177,23 @@ export default function CareersPage() {
         <div className="max-w-[98%] xl:max-w-[96%] 2xl:max-w-[1720px] mx-auto relative z-10 space-y-12 sm:space-y-14">
           <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-7">
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.12]">
-              Learn with SEYOL.{' '}
-              <span
-                className="italic font-serif"
-                style={{ fontFamily: "'Times New Roman', Times, serif" }}
-              >
-                Grow with SEYOL.
-              </span>
+              {heroTitle.includes('Grow with SEYOL') ? (
+                <>
+                  {heroTitle.replace('Grow with SEYOL.', '').replace('Grow with SEYOL', '')}{' '}
+                  <span
+                    className="italic font-serif"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Grow with SEYOL.
+                  </span>
+                </>
+              ) : (
+                heroTitle
+              )}
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-[#F2E2DD] leading-relaxed max-w-2xl mx-auto font-light">
-              Build your career with confinement nanny opportunities with SEYOL through practical in-house training and assessment.
+              {heroSubtitle}
             </p>
 
             {/* Action Buttons */}
@@ -186,7 +202,7 @@ export default function CareersPage() {
                 href="#apply-wizard"
                 className="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FAF0EB] hover:bg-white text-[#5A1224] font-bold text-xs sm:text-sm shadow-md hover:scale-[1.02] transition-all flex items-center space-x-2 cursor-pointer"
               >
-                <span>Apply to Join SEYOL</span>
+                <span>{primaryCtaText}</span>
                 <ArrowRight className="w-4 h-4 text-[#5A1224]" />
               </a>
 
@@ -194,14 +210,14 @@ export default function CareersPage() {
                 href="/careers/foundation-confinement-care"
                 className="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-transparent hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-white/60 hover:border-white transition-all flex items-center space-x-2 cursor-pointer"
               >
-                <span>Train with SEYOL</span>
+                <span>{secondaryCtaText}</span>
               </Link>
             </div>
           </div>
 
           {/* 5 Care Career Stage Cards (Like Homepage WhereAreYouRightNow - No Strings) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-4.5 pt-2">
-            {CAREER_PILLARS.map((pillar) => (
+            {pillars.map((pillar) => (
               <a
                 key={pillar.id}
                 href={pillar.href}

@@ -2,6 +2,7 @@
 
 import React from "react";
 import "./CareerGrowthExpectations.css";
+import { useCmsContent } from "../../context/CmsDynamicContext";
 
 const careerStages = [
   {
@@ -42,6 +43,11 @@ const expectations = [
 ];
 
 export default function CareerGrowthExpectations() {
+  const { careersLearnGrowData } = useCmsContent();
+  const stages = (careersLearnGrowData?.stages && careersLearnGrowData.stages.length > 0)
+    ? careersLearnGrowData.stages
+    : careerStages;
+
   const exploreTraining = () => {
     const el = document.getElementById('training-courses');
     if (el) {
@@ -55,21 +61,26 @@ export default function CareerGrowthExpectations() {
     <section className="career-growth">
       <div className="cg-container">
         <header className="cg-heading">
-          <h2>Learn with SEYOL. Grow with SEYOL.</h2>
+          <h2>{careersLearnGrowData?.growthTitle || "Learn with SEYOL. Grow with SEYOL."}</h2>
 
           <p>
-            Build your skills, grow your confidence, and explore
-            opportunities in maternal and newborn care.
+            {careersLearnGrowData?.growthSubtitle || "Build your skills, grow your confidence, and explore opportunities in maternal and newborn care."}
           </p>
         </header>
 
         <div className="cg-banner">
           <div className="cg-banner-content">
-            <span>Your journey with SEYOL</span>
+            <span>{careersLearnGrowData?.bannerSubtitle || "Your journey with SEYOL"}</span>
             <h3>
-              Learn with purpose.
-              <br />
-              Grow with confidence.
+              {careersLearnGrowData?.bannerTitle ? (
+                careersLearnGrowData.bannerTitle
+              ) : (
+                <>
+                  Learn with purpose.
+                  <br />
+                  Grow with confidence.
+                </>
+              )}
             </h3>
           </div>
         </div>
@@ -84,7 +95,7 @@ export default function CareerGrowthExpectations() {
         </div>
 
         <div className="cg-stages">
-          {careerStages.map((stage) => (
+          {stages.map((stage) => (
             <article className="cg-stage" key={stage.number}>
               <div className="cg-stage-top">
                 <span className="cg-stage-number">

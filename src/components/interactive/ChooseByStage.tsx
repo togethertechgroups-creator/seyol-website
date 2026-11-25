@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 import { 
   FileText, 
   CheckCircle2, 
@@ -105,9 +106,14 @@ interface ChooseByStageProps {
 }
 
 export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps) {
+  const { resourcesChooseStageData } = useCmsContent();
+  const stagesList = (resourcesChooseStageData?.stages && resourcesChooseStageData.stages.length > 0)
+    ? resourcesChooseStageData.stages
+    : STAGES;
+
   const [activeStageId, setActiveStageId] = useState<string>('during-pregnancy');
 
-  const activeStage = STAGES.find((s) => s.id === activeStageId) || STAGES[0];
+  const activeStage = stagesList.find((s) => s.id === activeStageId) || stagesList[0] || STAGES[0];
 
   const handleStageClick = (stageId: string) => {
     setActiveStageId(stageId);
@@ -116,6 +122,9 @@ export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps)
     }
   };
 
+  const title = resourcesChooseStageData?.sectionTitle || 'Choose by Stage';
+  const subtitle = resourcesChooseStageData?.sectionSubtitle || 'Select where you are in your parenthood journey to explore curated educational guides, checklists and safe traditional care tools.';
+
   return (
     <section id="choose-stage" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5]">
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-14 font-sans">
@@ -123,22 +132,28 @@ export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps)
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Choose by{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Stage
-            </span>
+            {title.includes('Stage') ? (
+              <>
+                {title.replace('Stage', '')}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Stage
+                </span>
+              </>
+            ) : (
+              title
+            )}
           </h2>
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Select where you are in your parenthood journey to explore curated educational guides, checklists and safe traditional care tools.
+            {subtitle}
           </p>
         </div>
 
         {/* 5 Stage Cards Grid Following Previous Pages Format */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-4.5">
-          {STAGES.map((stage) => {
+          {stagesList.map((stage) => {
             const isActive = stage.id === activeStageId;
 
             return (

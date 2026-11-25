@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { JourneyStage, ClassWorkshop } from '../../types';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export interface SeyolClassItem {
   id: string;
@@ -277,12 +278,16 @@ interface ClassFinderProps {
 
 export const ClassFinder: React.FC<ClassFinderProps> = () => {
   const { openEnquiry } = useQuickEnquiry();
+  const { classesExploreData } = useCmsContent();
+  const classList = (classesExploreData?.classes && classesExploreData.classes.length > 0)
+    ? classesExploreData.classes
+    : ALL_SEYOL_CLASSES_AND_PACKAGES;
 
   return (
     <div className="w-full space-y-8 font-sans">
       {/* ── Cards Grid (Matching the attached image reference layout) ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        {ALL_SEYOL_CLASSES_AND_PACKAGES.map((item) => {
+        {classList.map((item) => {
           const isPackage = item.type === 'package';
           const detailHref = `/classes/${item.slug}`;
 

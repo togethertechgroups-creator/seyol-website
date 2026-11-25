@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 import { 
   ArrowRight, 
   Download, 
@@ -162,12 +163,19 @@ const FILTERS = [
 ];
 
 export default function MostPopularResources() {
+  const { resourcesMostPopularData } = useCmsContent();
+  const title = resourcesMostPopularData?.sectionTitle || 'Most Popular Resources';
+  const subtitle = resourcesMostPopularData?.sectionSubtitle || 'Explore our most-requested guides, evidence-informed birth blueprints, and comprehensive postpartum toolkits.';
+  const resourceList = (resourcesMostPopularData?.resources && resourcesMostPopularData.resources.length > 0)
+    ? resourcesMostPopularData.resources
+    : POPULAR_RESOURCES;
+
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [downloadModalItem, setDownloadModalItem] = useState<PopularResource | null>(null);
   const [downloadEmail, setDownloadEmail] = useState('');
   const [isDownloaded, setIsDownloaded] = useState(false);
 
-  const filteredResources = POPULAR_RESOURCES.filter((res) => {
+  const filteredResources = resourceList.filter((res) => {
     if (activeFilter === 'all') return true;
     if (activeFilter === 'most-downloaded') return res.badge === 'Most Downloaded' || res.filterCategory === 'most-downloaded';
     if (activeFilter === 'parent-favourite') return res.badge === 'Parent Favourite' || res.filterCategory === 'parent-favourite';
@@ -176,8 +184,8 @@ export default function MostPopularResources() {
     return true;
   });
 
-  const handleAction = (res: PopularResource) => {
-    if (res.price === 'FREE' || res.actionText.includes('Download')) {
+  const handleAction = (res: any) => {
+    if (res.price === 'FREE' || res.actionText?.includes('Download')) {
       setDownloadModalItem(res);
       setIsDownloaded(false);
       setDownloadEmail('');
@@ -202,17 +210,22 @@ export default function MostPopularResources() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Most Popular{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Resources
-            </span>
+            {title.includes('Resources') ? (
+              <>
+                {title.replace('Resources', '')}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Resources
+                </span>
+              </>
+            ) : (
+              title
+            )}
           </h2>
-
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Bestsellers, most downloaded guides and parent-recommended toolkits created to support you through pregnancy, birth, postpartum recovery and newborn care.
+            {subtitle}
           </p>
         </div>
 

@@ -13,6 +13,7 @@ import { QuickEnquiryProvider } from '../context/QuickEnquiryContext';
 import { VisitorJourneyProvider } from '../context/VisitorJourneyContext';
 import { AuthProvider } from '../context/AuthContext';
 import { AdminDataProvider } from '../context/AdminDataContext';
+import { CmsDynamicProvider } from '../context/CmsDynamicContext';
 import { PortalDataProvider } from '../context/PortalDataContext';
 import { AnnouncementTicker, StickyJourneyCTA, FloatingHelpWidget } from '../components/seyol';
 import { BookingWizardModal } from '../components/booking/BookingWizardModal';
@@ -87,6 +88,7 @@ export default function RootLayout({
             <CartProvider>
               <VideoAuthProvider>
                 <AdminDataProvider>
+                  <CmsDynamicProvider>
                   <PortalDataProvider>
                   <BookingModalProvider>
                     <FifteenMinuteCallProvider>
@@ -106,6 +108,7 @@ export default function RootLayout({
                   </FifteenMinuteCallProvider>
                   </BookingModalProvider>
                   </PortalDataProvider>
+                  </CmsDynamicProvider>
                 </AdminDataProvider>
               </VideoAuthProvider>
             </CartProvider>

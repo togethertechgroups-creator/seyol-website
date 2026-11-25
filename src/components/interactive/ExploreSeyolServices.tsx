@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image, { StaticImageData } from "next/image";
 import "./ExploreSeyolServices.css";
+import { useCmsContent } from "../../context/CmsDynamicContext";
 
 import preconceptionImg from '../../assets4/Preconception Support.jpeg';
 import prenatalImg from '../../assets4/Prenatal Massage.jpg';
@@ -100,6 +101,13 @@ const services: SeyolServiceItem[] = [
 ];
 
 export const ExploreSeyolServices: React.FC = () => {
+  const { servicesExploreData } = useCmsContent();
+  const title = servicesExploreData?.sectionTitle || 'Explore SEYOL Services';
+  const subtitle = servicesExploreData?.sectionSubtitle || 'Discover thoughtful care, practical guidance and personalised support for you and your growing family.';
+  const serviceList = (servicesExploreData?.services && servicesExploreData.services.length > 0)
+    ? servicesExploreData.services
+    : services;
+
   return (
     <section className="seyol-services-section" id="explore-seyol-services">
       <div className="seyol-services-container">
@@ -107,30 +115,44 @@ export const ExploreSeyolServices: React.FC = () => {
         {/* Heading */}
         <div className="seyol-services-heading">
           <h2>
-            Explore SEYOL <em>Services</em>
+            {title.includes('Services') ? (
+              <>
+                {title.replace('Services', '')}
+                <em>Services</em>
+              </>
+            ) : (
+              title
+            )}
           </h2>
 
           <p>
-            Discover thoughtful care, practical guidance and
-            personalised support for you and your growing family.
+            {subtitle}
           </p>
         </div>
 
         {/* 9 Service Cards Grid */}
         <div className="seyol-services-grid">
-          {services.map((service) => (
+          {serviceList.map((service: any) => (
             <article
               className="seyol-service-card"
               key={service.id}
             >
               <div className="seyol-service-image-wrap">
-                <Image
-                  src={service.imgSrc}
-                  alt={service.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw"
-                  className="seyol-service-image"
-                />
+                {typeof service.imgSrc === 'string' ? (
+                  <img
+                    src={service.imgSrc}
+                    alt={service.title}
+                    className="seyol-service-image absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={service.imgSrc}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw"
+                    className="seyol-service-image"
+                  />
+                )}
               </div>
 
               <div className="seyol-service-body">

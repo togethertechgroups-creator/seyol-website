@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { gatedVideosData } from '../../data/resources';
 import { useVideoAuth } from '../../context/VideoAuthContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export const GatedVideoPlayer: React.FC = () => {
   const { 
@@ -36,8 +37,13 @@ export const GatedVideoPlayer: React.FC = () => {
     logout,
     getVideoAccess 
   } = useVideoAuth();
+  const { resourcesVideoLibraryData } = useCmsContent();
 
-  const [activeVideoId, setActiveVideoId] = useState<string>(gatedVideosData[0].id);
+  const videos = (resourcesVideoLibraryData?.videos && resourcesVideoLibraryData.videos.length > 0)
+    ? resourcesVideoLibraryData.videos
+    : (gatedVideosData as any[]);
+
+  const [activeVideoId, setActiveVideoId] = useState<string>(() => videos[0]?.id || 'vid-01');
   const [pendingVideoId, setPendingVideoId] = useState<string | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<'signup' | 'login'>('signup');
@@ -63,27 +69,35 @@ export const GatedVideoPlayer: React.FC = () => {
     }
   };
 
-  const activeVideoIndex = gatedVideosData.findIndex((v) => v.id === activeVideoId);
-  const activeVideo = gatedVideosData[activeVideoIndex >= 0 ? activeVideoIndex : 0];
+  const activeVideoIndex = videos.findIndex((v: any) => v.id === activeVideoId);
+  const activeVideo = videos[activeVideoIndex >= 0 ? activeVideoIndex : 0] || videos[0];
+  const videoSource = activeVideo?.youtubeIdOrUrl || (activeVideo as any)?.youtubeId || 'b81N3XU_c6M';
+  const isDirectVideo = videoSource.startsWith('data:video') || videoSource.endsWith('.mp4') || videoSource.endsWith('.webm') || videoSource.endsWith('.ogg');
 
   // Request backend authentication verification whenever activeVideoId changes or unlock status updates
   useEffect(() => {
     if (isUnlocked) {
-      getVideoAccess(activeVideoId)
-        .then((res) => {
-          if (res.success && res.youtubeId) {
-            setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${res.youtubeId}?autoplay=1&rel=0`);
-          } else {
-            setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`);
-          }
-        })
-        .catch(() => {
-          setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`);
-        });
+      if (isDirectVideo) {
+        setVerifiedEmbedUrl(videoSource);
+      } else {
+        const ytMatch = videoSource.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+        const cleanYt = ytMatch ? ytMatch[1] : videoSource;
+        getVideoAccess(activeVideoId)
+          .then((res) => {
+            if (res.success && res.youtubeId) {
+              setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${res.youtubeId}?autoplay=1&rel=0`);
+            } else {
+              setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${cleanYt}?autoplay=1&rel=0`);
+            }
+          })
+          .catch(() => {
+            setVerifiedEmbedUrl(`https://www.youtube-nocookie.com/embed/${cleanYt}?autoplay=1&rel=0`);
+          });
+      }
     } else {
       setVerifiedEmbedUrl(null);
     }
-  }, [isUnlocked, activeVideoId, activeVideo.youtubeId, getVideoAccess]);
+  }, [isUnlocked, activeVideoId, videoSource, isDirectVideo, getVideoAccess]);
 
   const handleSelectVideo = (videoId: string) => {
     if (!isUnlocked) {
@@ -178,17 +192,23 @@ export const GatedVideoPlayer: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Access the SEYOL{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Video Library
-            </span>
+            {resourcesVideoLibraryData?.sectionTitle ? (
+              resourcesVideoLibraryData.sectionTitle
+            ) : (
+              <>
+                Access the SEYOL{' '}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Video Library
+                </span>
+              </>
+            )}
           </h2>
 
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Filmed in HD with SEYOL educators and real families demonstrating real-time techniques, setup hacks, and care routines.
+            {resourcesVideoLibraryData?.sectionSubtitle || 'Filmed in HD with SEYOL educators and real families demonstrating real-time techniques, setup hacks, and care routines.'}
           </p>
 
           {/* Unlock / Auth Status Pill */}
@@ -228,13 +248,22 @@ export const GatedVideoPlayer: React.FC = () => {
             {/* 16:9 Screen Container */}
             <div className="relative aspect-video rounded-3xl overflow-hidden bg-[#240810] shadow-[0_8px_30px_rgba(58,29,29,0.12)] border border-[#EAE1D5] group">
               {isUnlocked && verifiedEmbedUrl ? (
-                <iframe
-                  src={verifiedEmbedUrl}
-                  title={activeVideo.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full border-0"
-                />
+                isDirectVideo ? (
+                  <video
+                    src={verifiedEmbedUrl}
+                    controls
+                    autoPlay
+                    className="w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <iframe
+                    src={verifiedEmbedUrl}
+                    title={activeVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                )
               ) : (
                 /* GATED ACCESS SCREEN (styled cleanly like Image 2 + 1) */
                 <div 
@@ -371,7 +400,7 @@ export const GatedVideoPlayer: React.FC = () => {
                   Member Video Guides
                 </h4>
                 <span className="text-xs font-bold text-[#8C7672]">
-                  {activeVideoIndex + 1} / {gatedVideosData.length}
+                  {activeVideoIndex + 1} / {videos.length}
                 </span>
               </div>
               <ChevronDown className="w-4 h-4 text-[#8C7672]" />
@@ -379,7 +408,7 @@ export const GatedVideoPlayer: React.FC = () => {
 
             {/* Video List (Numbered list with thumbnails like Image 1) */}
             <div className="space-y-2.5 max-h-[580px] overflow-y-auto pr-1">
-              {gatedVideosData.map((vid, idx) => {
+              {videos.map((vid: any, idx: number) => {
                 const isActive = vid.id === activeVideoId;
                 const itemNumber = idx + 1;
 

@@ -11,6 +11,7 @@ import {
   Youtube,
   Sparkles
 } from 'lucide-react';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export interface SocialLearningVideo {
   id: number;
@@ -86,12 +87,19 @@ const LEARNING_VIDEOS: SocialLearningVideo[] = [
   },
 ];
 
-// Duplicate for continuous seamless infinite loop
-const EXTENDED_VIDEOS = [...LEARNING_VIDEOS, ...LEARNING_VIDEOS, ...LEARNING_VIDEOS];
-
 export default function FreeBiteSizedLearning() {
+  const { resourcesFreeLearningData } = useCmsContent();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+
+  const rawVideos = (resourcesFreeLearningData?.videos && resourcesFreeLearningData.videos.length > 0)
+    ? resourcesFreeLearningData.videos
+    : LEARNING_VIDEOS;
+
+  // Duplicate for continuous seamless infinite loop
+  const displayVideos = rawVideos.length >= 3 
+    ? [...rawVideos, ...rawVideos, ...rawVideos]
+    : [...rawVideos, ...rawVideos, ...rawVideos, ...rawVideos, ...rawVideos];
 
   // Smooth continuous auto-scroll
   useEffect(() => {
@@ -138,17 +146,23 @@ export default function FreeBiteSizedLearning() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-              Free Bite-Sized{' '}
-              <span
-                className="italic font-serif text-[#7B1131]"
-                style={{ fontFamily: "'Times New Roman', Times, serif" }}
-              >
-                Learning
-              </span>
+              {resourcesFreeLearningData?.sectionTitle ? (
+                resourcesFreeLearningData.sectionTitle
+              ) : (
+                <>
+                  Free Bite-Sized{' '}
+                  <span
+                    className="italic font-serif text-[#7B1131]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Learning
+                  </span>
+                </>
+              )}
             </h2>
 
             <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] leading-relaxed">
-              Got two minutes? Watch quick tips, real-time demonstrations and everyday care practices from SEYOL across your favourite social platforms.
+              {resourcesFreeLearningData?.sectionSubtitle || 'Got two minutes? Watch quick tips, real-time demonstrations and everyday care practices from SEYOL across your favourite social platforms.'}
             </p>
           </div>
 
@@ -187,7 +201,7 @@ export default function FreeBiteSizedLearning() {
             className="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar py-3 px-1 scroll-smooth cursor-grab active:cursor-grabbing"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {EXTENDED_VIDEOS.map((video, index) => (
+            {displayVideos.map((video, index) => (
               <a
                 key={`${video.id}-${index}`}
                 href={video.url}

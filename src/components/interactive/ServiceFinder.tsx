@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 import { servicesData } from '../../data/services';
 import { ServiceCard } from '../shared/ServiceCard';
 import { Service } from '../../types';
@@ -11,6 +12,7 @@ import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 
 export const ServiceFinder: React.FC = () => {
   const { services, servicesSettings } = useAdminData();
+  const { servicesPopularWaysData } = useCmsContent();
   const { openEnquiry } = useQuickEnquiry();
   const allServices: Service[] = (services && services.length > 0) ? services : servicesData;
 
@@ -21,8 +23,22 @@ export const ServiceFinder: React.FC = () => {
     'stay-in-confinement-nanny-support',
   ];
 
+  // Resolve popular services, overriding with CMS Popular Ways data if edited
   const popularServices = POPULAR_SLUGS.map((slug) => {
-    return allServices.find((s) => s.slug === slug) || servicesData.find((s) => s.slug === slug);
+    const base = allServices.find((s) => s.slug === slug) || servicesData.find((s) => s.slug === slug);
+    if (!base) return null;
+    const cmsItem = servicesPopularWaysData?.services?.find((s) => s.slug === slug || s.id === base.id);
+    if (cmsItem) {
+      return {
+        ...base,
+        title: cmsItem.title || base.title,
+        summary: cmsItem.summary || base.summary,
+        benefit: cmsItem.benefit || base.benefit,
+        heroImage: cmsItem.image || base.heroImage,
+        pricingGuide: cmsItem.priceDisplay || base.pricingGuide,
+      } as Service;
+    }
+    return base;
   }).filter((s): s is Service => Boolean(s));
 
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -38,7 +54,7 @@ export const ServiceFinder: React.FC = () => {
   });
 
   const renderTitle = () => {
-    const title = servicesSettings?.sectionTitle || 'Popular Ways Families Begin';
+    const title = servicesPopularWaysData?.sectionTitle || servicesSettings?.sectionTitle || 'Popular Ways Families Begin';
     if (title.includes('Begin')) {
       const parts = title.split('Begin');
       return (
@@ -57,6 +73,9 @@ export const ServiceFinder: React.FC = () => {
     return title;
   };
 
+  const sectionSubtitle = servicesPopularWaysData?.sectionSubtitle || servicesSettings?.sectionSubtitle || "Choose what feels right for you. We'll help you find the right care.";
+  const searchPlaceholder = servicesPopularWaysData?.searchPlaceholder || servicesSettings?.searchPlaceholder || 'Search by need: massage, belly binding, nanny, doula...';
+
   return (
     <div className="w-full space-y-8 font-sans">
       {/* Section Header */}
@@ -65,7 +84,7 @@ export const ServiceFinder: React.FC = () => {
           {renderTitle()}
         </h2>
         <p className="text-xs sm:text-sm text-[#6E5652] leading-relaxed">
-          {servicesSettings?.sectionSubtitle || "Choose what feels right for you. We'll help you find the right care."}
+          {sectionSubtitle}
         </p>
       </div>
 
@@ -75,7 +94,7 @@ export const ServiceFinder: React.FC = () => {
           <Search className="w-4 h-4 text-brown-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder={servicesSettings?.searchPlaceholder || 'Search by need: massage, belly binding, nanny, doula...'}
+            placeholder={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-11 pr-14 py-3.5 rounded-2xl bg-white border border-cream-border text-sm text-brown focus:outline-none focus:ring-2 focus:ring-maroon/20 focus:border-maroon placeholder-brown-muted/70 shadow-warm-xs transition-all font-medium"

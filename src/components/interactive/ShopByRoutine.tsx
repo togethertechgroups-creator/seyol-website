@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Star, ShoppingBag, Check, ArrowRight, Baby, Heart } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 interface RoutineProduct {
   id: string;
@@ -186,12 +187,17 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
 ];
 
 export function ShopByRoutine() {
-  const [activeTab, setActiveTab] = useState<'baby-care' | 'mother-recovery'>('baby-care');
+  const { shopByRoutineData } = useCmsContent();
+  const categories = shopByRoutineData?.categories && shopByRoutineData.categories.length > 0 
+    ? shopByRoutineData.categories 
+    : ROUTINE_CATEGORIES;
+
+  const [activeTab, setActiveTab] = useState<string>('baby-care');
   const [addedId, setAddedId] = useState<string | null>(null);
   const { addToCart } = useCart();
 
   const currentCategory =
-    ROUTINE_CATEGORIES.find((cat) => cat.id === activeTab) || ROUTINE_CATEGORIES[0];
+    categories.find((cat) => cat.id === activeTab) || categories[0] || ROUTINE_CATEGORIES[0];
 
   const handleAddToCart = (product: RoutineProduct) => {
     addToCart({
@@ -207,6 +213,9 @@ export function ShopByRoutine() {
     }, 1800);
   };
 
+  const sectionTitle = shopByRoutineData?.sectionTitle || 'Shop by Routine';
+  const sectionSubtitle = shopByRoutineData?.sectionSubtitle || 'Simple, time-tested products created for everyday moments of care.';
+
   return (
     <section id="shop-by-routine" className="w-full bg-[#FAF6EE] text-[#3A1D1D] py-16 sm:py-20 lg:py-24 border-y border-[#EAE1D5] font-heading relative overflow-hidden scroll-mt-20">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
@@ -214,16 +223,22 @@ export function ShopByRoutine() {
         {/* Section Header */}
         <header className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Shop by{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Routine
-            </span>
+            {sectionTitle.includes('Routine') ? (
+              <>
+                {sectionTitle.replace('Routine', '')}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Routine
+                </span>
+              </>
+            ) : (
+              sectionTitle
+            )}
           </h2>
           <p className="font-sans text-sm sm:text-base md:text-lg text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Thoughtful care for everyday family moments. Choose a routine to explore authentic South Indian botanicals crafted specifically for your baby’s delicate care and mother’s postpartum recovery.
+            {sectionSubtitle}
           </p>
         </header>
 

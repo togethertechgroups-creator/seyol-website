@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Check, X, Sparkles, ShoppingBag } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export interface BundleItem {
   id: number;
@@ -112,16 +113,23 @@ interface SeyolResourceBundlesProps {
 
 export default function SeyolResourceBundles({ onCheckout }: SeyolResourceBundlesProps = {}) {
   const { addToCart, openCart } = useCart();
+  const { resourcesBundlesData } = useCmsContent();
+  const title = resourcesBundlesData?.sectionTitle || 'Resource Bundles';
+  const subtitle = resourcesBundlesData?.sectionSubtitle || 'Discover thoughtfully grouped digital guides, practical checklists and learning resources to support your parenting journey.';
+  const bundleList = (resourcesBundlesData?.bundles && resourcesBundlesData.bundles.length > 0)
+    ? resourcesBundlesData.bundles
+    : bundles;
+
   const [activeFilter, setActiveFilter] = useState('All Resources');
   const [selectedBundle, setSelectedBundle] = useState<BundleItem | null>(null);
   const [addedIds, setAddedIds] = useState<Record<number, boolean>>({});
 
   const filteredBundles =
     activeFilter === 'All Resources'
-      ? bundles
-      : bundles.filter((bundle) => bundle.category === activeFilter);
+      ? bundleList
+      : bundleList.filter((bundle) => bundle.category === activeFilter);
 
-  const handlePurchase = (bundle: BundleItem) => {
+  const handlePurchase = (bundle: any) => {
     if (onCheckout) {
       onCheckout(bundle);
       return;
@@ -130,7 +138,7 @@ export default function SeyolResourceBundles({ onCheckout }: SeyolResourceBundle
     addToCart({
       id: `bundle-${bundle.id}`,
       title: bundle.title,
-      price: bundle.numericPrice * 60, // S$ to approx INR for cart
+      price: (bundle.numericPrice || 25) * 60, // S$ to approx INR for cart
       volumeOrType: 'Digital Bundle / PDF',
       image: bundle.image,
       isDigital: true,
@@ -154,17 +162,23 @@ export default function SeyolResourceBundles({ onCheckout }: SeyolResourceBundle
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Resource{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Bundles
-            </span>
+            {title.includes('Bundles') ? (
+              <>
+                {title.replace('Bundles', '')}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Bundles
+                </span>
+              </>
+            ) : (
+              title
+            )}
           </h2>
 
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Discover thoughtfully grouped digital guides, practical checklists and learning resources to support your parenting journey.
+            {subtitle}
           </p>
         </div>
 

@@ -268,6 +268,8 @@ export interface WhyTrustVideoStory {
   title: string;
   tag: string;
   family: string;
+  thumbnailUrl?: string;
+  quote?: string;
 }
 
 export const defaultWhyTrustVideoStories: WhyTrustVideoStory[] = [

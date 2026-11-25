@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 import planningStageImg from '../../assets4/guid servicepg.jpg';
 import pregnancyStageImg from '../../assets4/preganancy servicepg.JPG';
@@ -69,6 +70,13 @@ const STAGE_CARDS: StageCardItem[] = [
 ];
 
 export const FindYourCare: React.FC = () => {
+  const { servicesChooseStageData } = useCmsContent();
+  const title = servicesChooseStageData?.sectionTitle || 'Choose by Stage';
+  const subtitle = servicesChooseStageData?.sectionSubtitle || 'Wherever you are in your motherhood journey, find thoughtful care and guidance for your next step.';
+  const cards = (servicesChooseStageData?.cards && servicesChooseStageData.cards.length > 0)
+    ? servicesChooseStageData.cards
+    : STAGE_CARDS;
+
   return (
     <div className="w-full font-sans">
       {/* SECTION: CHOOSE BY STAGE */}
@@ -77,37 +85,51 @@ export const FindYourCare: React.FC = () => {
           
           <header className="text-center max-w-[680px] mx-auto mb-10 sm:mb-14">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#70152B] leading-[1.2] mb-3 tracking-tight">
-              Choose by{' '}
-              <span
-                className="italic font-serif text-[#70152B]"
-                style={{ fontFamily: "'Times New Roman', Times, serif" }}
-              >
-                Stage
-              </span>
+              {title.includes('Stage') ? (
+                <>
+                  {title.replace('Stage', '')}
+                  <span
+                    className="italic font-serif text-[#70152B]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Stage
+                  </span>
+                </>
+              ) : (
+                title
+              )}
             </h2>
             <p className="text-[#6E5652] text-sm sm:text-base leading-[1.8]">
-              Wherever you are in your motherhood journey, find
-              thoughtful care and guidance for your next step.
+              {subtitle}
             </p>
           </header>
 
           {/* 5 Stage Cards in Maven Clinic Format */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
-            {STAGE_CARDS.map((card) => (
+            {cards.map((card: any) => (
               <Link
                 key={card.id}
                 href={card.href}
                 className="group relative rounded-2xl sm:rounded-3xl overflow-hidden h-[450px] sm:h-[480px] lg:h-[470px] xl:h-[500px] shadow-warm-md hover:shadow-warm-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-end p-6 sm:p-7 border border-white/20 select-none cursor-pointer"
               >
                 {/* Full-bleed Photo Background */}
-                <Image
-                  src={card.imgSrc}
-                  alt={card.imgAlt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
-                  style={{ objectPosition: card.objectPosition || 'center top' }}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                {typeof card.imgSrc === 'string' ? (
+                  <img
+                    src={card.imgSrc}
+                    alt={card.imgAlt || card.title}
+                    style={{ objectPosition: card.objectPosition || 'center top' }}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <Image
+                    src={card.imgSrc}
+                    alt={card.imgAlt || card.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
+                    style={{ objectPosition: card.objectPosition || 'center top' }}
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
 
                 {/* Multi-Stop Scrim for Maximum Text Contrast (matching Maven Clinic reference) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none group-hover:from-black/95 transition-colors duration-500" />

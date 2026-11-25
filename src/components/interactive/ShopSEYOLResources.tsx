@@ -12,6 +12,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export interface DigitalResourceCard {
   id: string;
@@ -193,11 +194,18 @@ const CATEGORIES = [
 
 export default function ShopSEYOLResources() {
   const { addToCart, openCart } = useCart();
+  const { resourcesDigitalData } = useCmsContent();
+  const title = resourcesDigitalData?.sectionTitle || 'Shop SEYOL Digital Resources';
+  const subtitle = resourcesDigitalData?.sectionSubtitle || 'Practical guides, printable checklists and comprehensive learning toolkits created to support every stage of your pregnancy and parenting journey.';
+  const resourceList = (resourcesDigitalData?.resources && resourcesDigitalData.resources.length > 0)
+    ? resourcesDigitalData.resources
+    : DIGITAL_RESOURCES;
+
   const [activeCategory, setActiveCategory] = useState('All Resources');
   const [searchQuery, setSearchQuery] = useState('');
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
 
-  const filteredResources = DIGITAL_RESOURCES.filter((res) => {
+  const filteredResources = resourceList.filter((res) => {
     const matchesCategory =
       activeCategory === 'All Resources' || res.category === activeCategory;
     const matchesSearch =
@@ -209,7 +217,7 @@ export default function ShopSEYOLResources() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleAddToCart = (item: DigitalResourceCard) => {
+  const handleAddToCart = (item: any) => {
     addToCart({
       id: item.id,
       title: item.title,
@@ -237,17 +245,23 @@ export default function ShopSEYOLResources() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            Shop SEYOL{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Digital Resources
-            </span>
+            {title.includes('Digital Resources') ? (
+              <>
+                {title.replace('Digital Resources', '')}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Digital Resources
+                </span>
+              </>
+            ) : (
+              title
+            )}
           </h2>
 
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            Practical guides, printable checklists and comprehensive learning toolkits created to support every stage of your pregnancy and parenting journey.
+            {subtitle}
           </p>
         </div>
 

@@ -14,6 +14,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 interface PopularClassItem {
   id: string;
@@ -121,6 +122,12 @@ const POPULAR_CLASSES: PopularClassItem[] = [
 
 export const PopularClassesShowcase: React.FC = () => {
   const { openEnquiry } = useQuickEnquiry();
+  const { classesPopularData } = useCmsContent();
+  const title = classesPopularData?.sectionTitle || 'Popular Classes Parents Start With';
+  const subtitle = classesPopularData?.sectionSubtitle || 'These four core masterclasses provide the physical techniques, physiological clarity, and daily routines that empower new parents from day one.';
+  const classList = (classesPopularData?.classes && classesPopularData.classes.length > 0)
+    ? classesPopularData.classes
+    : POPULAR_CLASSES;
 
   return (
     <div className="w-full space-y-10 sm:space-y-12 font-sans">
@@ -128,16 +135,25 @@ export const PopularClassesShowcase: React.FC = () => {
       {/* ── Section Heading with 'Start With' in Times New Roman italics ── */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#2D2422] tracking-tight leading-[1.18]">
-          Popular Classes Parents <span className="font-serif italic font-normal text-[#7B1131]" style={{ fontFamily: '"Times New Roman", Times, serif' }}>Start With</span>
+          {title.includes('Start With') ? (
+            <>
+              {title.replace('Start With', '')}
+              <span className="font-serif italic font-normal text-[#7B1131]" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
+                Start With
+              </span>
+            </>
+          ) : (
+            title
+          )}
         </h2>
         <p className="font-sans text-xs sm:text-sm md:text-base text-[#5C504D] max-w-2xl mx-auto leading-relaxed">
-          These four core masterclasses provide the physical techniques, physiological clarity, and daily routines that empower new parents from day one.
+          {subtitle}
         </p>
       </div>
 
       {/* ── 2-Column Grid of Extra-Large High-Impact Cards ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
-        {POPULAR_CLASSES.map((cls) => {
+        {classList.map((cls) => {
           const detailHref = `/classes/${cls.slug}`;
 
           return (

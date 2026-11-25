@@ -32,6 +32,7 @@ import { FirstSeyolResource } from '../../components/products/FirstSeyolResource
 import { AccordionFAQ } from '../../components/shared/AccordionFAQ';
 import { useCart } from '../../context/CartContext';
 import { useAdminData } from '../../context/AdminDataContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 import { JourneyStage } from '../../types';
 
 export default function ProductsPage() {
@@ -41,6 +42,8 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const { addToCart, openCart } = useCart();
   const [addedFavId, setAddedFavId] = useState<string | null>(null);
+
+  const { productsCatalogData, productsFavouritesData } = useCmsContent();
 
   const favouriteProducts = [
     {
@@ -143,8 +146,8 @@ export default function ProductsPage() {
           {/* Background image with continuous seamless blend */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
             <img
-              src="/images/products-hero-banner.png"
-              alt="Traditional Care Essentials for Everyday Routines"
+              src={productsCatalogData?.heroImage || "/images/products-hero-banner.png"}
+              alt={productsCatalogData?.heroTitle || "Traditional Care Essentials for Everyday Routines"}
               className="w-full h-full object-cover object-[center_right] sm:object-right"
             />
             {/* Seamless gradient overlay from left to right */}
@@ -154,17 +157,35 @@ export default function ProductsPage() {
           {/* Left Text Content */}
           <div className="relative z-10 max-w-xl lg:max-w-2xl space-y-4 sm:space-y-6 text-left">
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold leading-[1.14] tracking-tight text-[#3A1D1D]">
-              Traditional Care Essentials for{' '}
-              <span
-                className="italic font-serif text-[#7B1131]"
-                style={{ fontFamily: "'Times New Roman', Times, serif" }}
-              >
-                Everyday Routines
-              </span>
+              {productsCatalogData?.heroTitle ? (
+                productsCatalogData.heroTitle.includes('Everyday Routines') ? (
+                  <>
+                    {productsCatalogData.heroTitle.replace('Everyday Routines', '')}
+                    <span
+                      className="italic font-serif text-[#7B1131]"
+                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                    >
+                      Everyday Routines
+                    </span>
+                  </>
+                ) : (
+                  productsCatalogData.heroTitle
+                )
+              ) : (
+                <>
+                  Traditional Care Essentials for{' '}
+                  <span
+                    className="italic font-serif text-[#7B1131]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Everyday Routines
+                  </span>
+                </>
+              )}
             </h1>
 
             <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed max-w-lg">
-              A considered collection of mother and baby care products created for everyday routines, from massage and bathing to tummy comfort, postpartum care and traditional home practices
+              {productsCatalogData?.heroSubtitle || "A considered collection of mother and baby care products created for everyday routines, from massage and bathing to tummy comfort, postpartum care and traditional home practices"}
             </p>
 
             {/* CTA Buttons: Shop Our Products | Build Your Routine */}
@@ -173,14 +194,14 @@ export default function ProductsPage() {
                 href="#products-catalog"
                 className="px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#600D26] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Shop Our Products</span>
+                <span>{productsCatalogData?.primaryCtaText || "Shop Our Products"}</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </a>
               <a
                 href="#build-your-routine"
                 className="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-white text-[#7B1131] border border-[#EAE1D5] hover:border-[#7B1131]/40 font-heading font-bold text-xs sm:text-sm tracking-wide shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Build Your Routine</span>
+                <span>{productsCatalogData?.secondaryCtaText || "Build Your Routine"}</span>
               </a>
             </div>
           </div>
@@ -198,7 +219,7 @@ export default function ProductsPage() {
           {/* Header Row */}
           <div className="text-center max-w-2xl mx-auto space-y-1 pb-4 border-b border-neutral-200">
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold text-[#3a1d1d] leading-[1.18]">
-              {selectedCategory === 'all' ? 'Shop SEY by SEYOL' : categoryPills.find(c => c.id === selectedCategory)?.label}
+              {selectedCategory === 'all' ? (productsCatalogData?.catalogTitle || 'Shop SEY by SEYOL') : categoryPills.find(c => c.id === selectedCategory)?.label}
             </h2>
           </div>
 
@@ -226,22 +247,42 @@ export default function ProductsPage() {
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-              SEYOL{' '}
-              <span
-                className="italic font-serif text-[#7B1131]"
-                style={{ fontFamily: "'Times New Roman', Times, serif" }}
-              >
-                Favourites
-              </span>
+              {productsFavouritesData?.sectionTitle ? (
+                productsFavouritesData.sectionTitle.includes('Favourites') ? (
+                  <>
+                    {productsFavouritesData.sectionTitle.replace('Favourites', '')}
+                    <span
+                      className="italic font-serif text-[#7B1131]"
+                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                    >
+                      Favourites
+                    </span>
+                  </>
+                ) : (
+                  productsFavouritesData.sectionTitle
+                )
+              ) : (
+                <>
+                  SEYOL{' '}
+                  <span
+                    className="italic font-serif text-[#7B1131]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Favourites
+                  </span>
+                </>
+              )}
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-              Product cards featuring bestsellers, new launches or hero products.
+              {productsFavouritesData?.sectionSubtitle || "Product cards featuring bestsellers, new launches or hero products."}
             </p>
           </div>
 
           {/* Bigger Cards Grid (Homepage Format) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-8 items-stretch">
-            {favouriteProducts.map((product) => (
+            {((productsFavouritesData?.products && productsFavouritesData.products.length > 0)
+              ? productsFavouritesData.products
+              : favouriteProducts).map((product: any) => (
               <div
                 key={product.id}
                 className="bg-white rounded-3xl border border-[#EADBCC]/90 overflow-hidden shadow-warm-sm hover:shadow-warm-xl hover:border-[#7B1131]/30 transition-all duration-500 flex flex-col justify-between group h-full font-sans relative border-t-4 hover:border-t-[#7B1131] hover:-translate-y-2"
