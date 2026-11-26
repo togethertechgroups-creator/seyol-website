@@ -743,28 +743,8 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Title</label>
-                <input
-                  type="text"
-                  value={servicesChooseStageData.sectionTitle}
-                  onChange={(e) => updateServicesChooseStage({ sectionTitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Subtitle</label>
-                <input
-                  type="text"
-                  value={servicesChooseStageData.sectionSubtitle}
-                  onChange={(e) => updateServicesChooseStage({ sectionSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            {/* Stage Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {servicesChooseStageData.cards.map((card, idx) => (
                 <div key={card.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
                   <div className="flex items-center justify-between">
@@ -827,28 +807,8 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Title</label>
-                <input
-                  type="text"
-                  value={servicesExploreData.sectionTitle}
-                  onChange={(e) => updateServicesExplore({ sectionTitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Subtitle</label>
-                <input
-                  type="text"
-                  value={servicesExploreData.sectionSubtitle}
-                  onChange={(e) => updateServicesExplore({ sectionSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            {/* Services Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {servicesExploreData.services.map((svc, sIdx) => (
                 <div key={svc.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
                   <div className="flex items-center justify-between">
@@ -911,28 +871,8 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Title</label>
-                <input
-                  type="text"
-                  value={servicesPopularWaysData.sectionTitle}
-                  onChange={(e) => updateServicesPopularWays({ sectionTitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Subtitle</label>
-                <input
-                  type="text"
-                  value={servicesPopularWaysData.sectionSubtitle}
-                  onChange={(e) => updateServicesPopularWays({ sectionSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            {/* Packages Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {servicesPopularWaysData.services.map((svc, pIdx) => (
                 <div key={svc.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
                   <div className="flex items-center justify-between">
