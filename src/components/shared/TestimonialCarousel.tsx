@@ -192,42 +192,66 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
           {list.map((testimonial, idx) => {
             const vidId = extractYouTubeId(testimonial.youtubeUrl);
             const hasVideo = Boolean(vidId || isDirectVideo(testimonial.youtubeUrl));
-            const cardStyleIndex = idx % 3;
+            const cardThemeIndex = idx % 4;
 
             // Thumbnail selection
             const imageSrc =
               testimonial.thumbnailImage ||
               (vidId ? `https://img.youtube.com/vi/${vidId}/hqdefault.jpg` : fallbackThumbnails[idx % fallbackThumbnails.length]);
 
-            // Alternating Brand Card Themes (Cream, Maroon, White)
-            let cardClasses = '';
-            let textClasses = '';
-            let quoteClasses = '';
-            let roleClasses = '';
-            let iconContainerClasses = '';
+            // Branded Vibrant Reel/Story Themes matching Maasi reference aesthetic
+            const themes = [
+              {
+                // Theme 0: Deep Imperial Maroon
+                bgClass: 'bg-[#7B1131]',
+                heartColor: 'text-[#E8C574]',
+                pillBg: 'bg-[#FAF4EB]/95',
+                pillAuthor: 'text-[#2B1810]',
+                pillSubtitle: 'text-[#7B1131]',
+                playBg: 'bg-[#1C1C1E]',
+                playHover: 'group-hover:bg-[#5A0C24]',
+                doodleCurve: 'text-[#E8C574]/20',
+                reverseLayout: false, // stars left, play right
+              },
+              {
+                // Theme 1: Deep Royal Midnight Berry
+                bgClass: 'bg-[#520B20]',
+                heartColor: 'text-[#F3B3C4]',
+                pillBg: 'bg-[#FFF5F7]/95',
+                pillAuthor: 'text-[#2B1810]',
+                pillSubtitle: 'text-[#8B1D3D]',
+                playBg: 'bg-[#1C1C1E]',
+                playHover: 'group-hover:bg-[#7B1131]',
+                doodleCurve: 'text-[#F3B3C4]/20',
+                reverseLayout: true, // play left, stars right (like card 3 & 4 in reference)
+              },
+              {
+                // Theme 2: Vibrant Crimson Plum
+                bgClass: 'bg-[#851E3E]',
+                heartColor: 'text-[#FDE68A]',
+                pillBg: 'bg-[#FFFBF5]/95',
+                pillAuthor: 'text-[#2B1810]',
+                pillSubtitle: 'text-[#69142E]',
+                playBg: 'bg-[#1C1C1E]',
+                playHover: 'group-hover:bg-[#520B20]',
+                doodleCurve: 'text-[#FDE68A]/20',
+                reverseLayout: false,
+              },
+              {
+                // Theme 3: Warm Cabernet Wine
+                bgClass: 'bg-[#69182E]',
+                heartColor: 'text-[#FCE7F3]',
+                pillBg: 'bg-[#FFF9F2]/95',
+                pillAuthor: 'text-[#2B1810]',
+                pillSubtitle: 'text-[#7B1131]',
+                playBg: 'bg-[#1C1C1E]',
+                playHover: 'group-hover:bg-[#851E3E]',
+                doodleCurve: 'text-[#FCE7F3]/20',
+                reverseLayout: true,
+              },
+            ];
 
-            if (cardStyleIndex === 0) {
-              // Style 0: Soft Warm Cream
-              cardClasses = 'bg-[#FAF6EE] border-[#EAE1D5] shadow-warm-md hover:shadow-warm-xl';
-              textClasses = 'text-[#3A1D1D]';
-              quoteClasses = 'text-[#7B1131]';
-              roleClasses = 'text-[#6E5652]';
-              iconContainerClasses = 'bg-white/80 text-[#7B1131] border-[#EAE1D5]';
-            } else if (cardStyleIndex === 1) {
-              // Style 1: Rich Imperial Maroon
-              cardClasses = 'bg-[#7B1131] border-[#5A0C24] text-white shadow-warm-xl';
-              textClasses = 'text-white';
-              quoteClasses = 'text-white';
-              roleClasses = 'text-[#E8C574]';
-              iconContainerClasses = 'bg-[#5A0C24] text-[#E8C574] border-white/20';
-            } else {
-              // Style 2: Crisp Editorial White
-              cardClasses = 'bg-white border-[#EAE1D5] shadow-warm-md hover:shadow-warm-xl';
-              textClasses = 'text-[#3A1D1D]';
-              quoteClasses = 'text-[#3A1D1D]';
-              roleClasses = 'text-[#6E5652]';
-              iconContainerClasses = 'bg-[#FAF0EB] text-[#7B1131] border-[#EAC8D2]';
-            }
+            const theme = themes[cardThemeIndex];
 
             const handleCardClick = () => {
               if (hasVideo && testimonial.youtubeUrl) {
@@ -251,71 +275,130 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                     handleCardClick();
                   }
                 }}
-                className={`snap-start w-[295px] sm:w-[335px] md:w-[355px] min-h-[490px] sm:min-h-[510px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-1.5 relative overflow-hidden ${
-                  hasVideo ? 'cursor-pointer hover:shadow-warm-2xl' : ''
-                } ${cardClasses}`}
+                className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[520px] sm:h-[550px] rounded-[32px] p-4 sm:p-5 flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
               >
-                {/* Subtle Decorative Arch / Watermark in Background */}
-                <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full opacity-5 pointer-events-none select-none bg-current" />
-
-                {/* 1. Parent Photo / Video Thumbnail with Arch Top Inspired by Maasi */}
-                <div className="space-y-4">
-                  <div className="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden bg-neutral-900 shadow-sm border border-black/5 group/photo">
-                    <img
-                      src={imageSrc}
-                      alt={testimonial.author}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                {/* ── Background Decorative Organic Doodles (Inspired by reference) ── */}
+                <div className="absolute -right-6 bottom-20 w-40 h-40 pointer-events-none select-none opacity-25">
+                  <svg viewBox="0 0 100 100" fill="none" className={`w-full h-full ${theme.doodleCurve}`}>
+                    <path
+                      d="M20,80 Q50,20 80,80 T140,80"
+                      stroke="currentColor"
+                      strokeWidth="12"
+                      strokeLinecap="round"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Video Play Button (Only displayed when video content is available) */}
-                    {hasVideo && (
-                      <div
-                        aria-label={`Watch video story of ${testimonial.author}`}
-                        className="absolute inset-0 m-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#7B1131] group-hover:bg-[#5A0C24] text-white flex items-center justify-center shadow-xl transition-all duration-200 group-hover:scale-110 ring-4 ring-white/50 z-10"
-                      >
-                        <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-white ml-0.5 group-hover:scale-110 transition-transform" />
-                      </div>
-                    )}
-
-
-
-                    {/* Verified Parent Pill Badge */}
-                    {testimonial.verifiedParent && (
-                      <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-[#7B1131] text-[10px] font-heading font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
-                        <Heart className="w-2.5 h-2.5 fill-[#7B1131]" />
-                        <span>Verified Family</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* 2. Rating & Quote Accent */}
-                  <div className="flex items-center justify-between pt-1">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#C8A45D] text-[#C8A45D]" />
-                      ))}
-                    </div>
-                    <Quote className={`w-5 h-5 opacity-40 shrink-0 ${cardStyleIndex === 1 ? 'text-[#E8C574]' : 'text-[#7B1131]'}`} />
-                  </div>
-
-                  {/* 3. Short Testimonial Quote */}
-                  <blockquote className="space-y-1.5">
-                    <p className={`font-serif italic text-sm sm:text-[15px] leading-relaxed line-clamp-4 ${quoteClasses}`}>
-                      &ldquo;{testimonial.quote}&rdquo;
-                    </p>
-                  </blockquote>
+                  </svg>
+                </div>
+                <div className="absolute -left-10 top-24 w-32 h-32 pointer-events-none select-none opacity-15">
+                  <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-white">
+                    <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="8" strokeDasharray="10 10" />
+                  </svg>
                 </div>
 
-                {/* 4. Author Name & Relevant Role / Family Description */}
-                <div className="pt-4 border-t border-current/15 mt-4 space-y-1">
-                  <h4 className={`font-heading font-extrabold text-sm sm:text-base leading-snug tracking-tight ${textClasses}`}>
-                    {testimonial.author}
-                  </h4>
-                  <p className={`text-xs font-sans leading-normal line-clamp-1 ${roleClasses}`}>
-                    {testimonial.location}
-                    {testimonial.serviceOrProduct ? ` • ${testimonial.serviceOrProduct}` : ''}
+                {/* ── 1. Top Bar: "seyol" Brand Wordmark & Outline Heart Doodle ── */}
+                <div className="flex items-center justify-between z-10 relative px-1 pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-heading font-black text-xl sm:text-[22px] tracking-tight text-white">
+                      seyol
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
+                  </div>
+
+                  {/* Outline Heart Doodle */}
+                  <svg
+                    className={`w-6 h-6 sm:w-7 sm:h-7 ${theme.heartColor} transition-transform duration-300 group-hover:scale-110`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </div>
+
+                {/* ── 2. Floating White Speech-Bubble Card (Upper Section) ── */}
+                <div className="bg-white text-[#2B1810] rounded-[22px] p-4 sm:p-4.5 shadow-lg border border-black/5 relative z-10 space-y-3 mt-2 flex flex-col justify-between min-h-[145px] sm:min-h-[155px]">
+                  {/* Testimonial Quote Text */}
+                  <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-snug tracking-tight text-[#2B1810] line-clamp-4">
+                    {testimonial.quote}
                   </p>
+
+                  {/* Bottom Row of Speech Bubble: 5 Stars & Dark Circular Play Button */}
+                  <div
+                    className={`flex items-center justify-between pt-1 border-t border-stone-100/90 ${
+                      theme.reverseLayout ? 'flex-row-reverse' : ''
+                    }`}
+                  >
+                    {/* 5 Stars */}
+                    <div className="flex items-center gap-0.5">
+                      {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#1F1F1F] text-[#1F1F1F]" />
+                      ))}
+                    </div>
+
+                    {/* Circular Play Button */}
+                    {hasVideo ? (
+                      <div
+                        aria-label={`Watch video story of ${testimonial.author}`}
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${theme.playBg} ${theme.playHover} text-white flex items-center justify-center shadow-md transition-all duration-200 group-hover:scale-110 ring-2 ring-black/5`}
+                      >
+                        <Play className="w-4 h-4 fill-white ml-0.5 group-hover:scale-110 transition-transform" />
+                      </div>
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
+                        <Quote className="w-3.5 h-3.5 text-[#7B1131] opacity-70" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* ── 3. Lower Section: Parent/Family Photo + Floating Pill Badges ── */}
+                <div className="relative w-full h-[235px] sm:h-[260px] -mx-4 -mb-4 sm:-mx-5 sm:-mb-5 mt-3 overflow-hidden rounded-b-[30px] group/photo">
+                  {/* Photo / Video Thumbnail */}
+                  <img
+                    src={imageSrc}
+                    alt={testimonial.author}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+
+                  {/* Gradient Overlay for Crisp Pill Text Contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none" />
+
+                  {/* Floating Pill Badges at Bottom (Identical to reference) */}
+                  <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end gap-1.5 z-10 pointer-events-none">
+                    {/* Primary Name & Role Pill */}
+                    <div
+                      className={`${theme.pillBg} backdrop-blur-md rounded-2xl px-3.5 py-1.5 shadow-md border border-white/40 max-w-[85%]`}
+                    >
+                      <p
+                        className={`font-heading font-extrabold text-[12.5px] sm:text-[13px] ${theme.pillAuthor} leading-tight truncate`}
+                      >
+                        {testimonial.author}
+                      </p>
+                      {testimonial.serviceOrProduct ? (
+                        <p
+                          className={`font-sans font-medium text-[10.5px] sm:text-[11px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
+                        >
+                          {testimonial.serviceOrProduct}
+                        </p>
+                      ) : testimonial.location ? (
+                        <p
+                          className={`font-sans font-medium text-[10.5px] sm:text-[11px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
+                        >
+                          {testimonial.location}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {/* Verified Parent Tag Badge */}
+                    {testimonial.verifiedParent && (
+                      <div className="bg-white/95 backdrop-blur-md rounded-full px-2.5 py-1 shadow-sm border border-white/40 flex items-center gap-1">
+                        <Heart className="w-2.5 h-2.5 fill-[#7B1131] text-[#7B1131]" />
+                        <span className="text-[10px] font-heading font-bold text-[#7B1131]">Verified</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             );
