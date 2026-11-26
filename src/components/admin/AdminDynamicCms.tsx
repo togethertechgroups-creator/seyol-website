@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Globe, Home, Layers, Video, Image as ImageIcon, 
-  Sparkles, Plus, Trash2, Upload, 
+  Sparkles, Plus, Trash2, Upload, Check,
   ExternalLink, RotateCcw,
   GraduationCap, ShoppingBag, Briefcase, BookOpen,
   RefreshCw, AlertTriangle
@@ -230,6 +230,8 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
   } = useCmsContent();
 
   const {
+    homeSettings,
+    updateHomeSettings,
     testimonials,
     addTestimonial,
     updateTestimonial,
@@ -243,6 +245,35 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
   type PageTab = 'home' | 'services' | 'classes' | 'products' | 'careers' | 'resources';
   const [activePage, setActivePage] = useState<PageTab>('home');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+
+  // Founder Narrative & Brand Story State
+  const [founderForm, setFounderForm] = useState({
+    founderStoryImage: homeSettings?.founderStoryImage || '',
+    founderName: homeSettings?.founderName || 'Mrs. Jemma Francis',
+    founderTitle: homeSettings?.founderTitle || 'Founder & Childbirth Educator',
+    founderSubtitle: homeSettings?.founderSubtitle || 'Certified Birth & Postpartum Doula • Singapore & India',
+    mothersSupported: homeSettings?.mothersSupported || '2,400+',
+    familiesSupported: homeSettings?.familiesSupported || '1,800+',
+  });
+
+  useEffect(() => {
+    if (homeSettings) {
+      setFounderForm({
+        founderStoryImage: homeSettings.founderStoryImage || '',
+        founderName: homeSettings.founderName || 'Mrs. Jemma Francis',
+        founderTitle: homeSettings.founderTitle || 'Founder & Childbirth Educator',
+        founderSubtitle: homeSettings.founderSubtitle || 'Certified Birth & Postpartum Doula • Singapore & India',
+        mothersSupported: homeSettings.mothersSupported || '2,400+',
+        familiesSupported: homeSettings.familiesSupported || '1,800+',
+      });
+    }
+  }, [homeSettings]);
+
+  const handleSaveFounder = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateHomeSettings(founderForm);
+    notify('Founder Narrative & Brand Story saved successfully');
+  };
 
   const notify = (msg: string) => {
     if (onNotify) onNotify(msg);
@@ -295,7 +326,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       {/* Page Tab Selector */}
       <div className="flex items-center gap-1.5 p-1 bg-stone-100 rounded-2xl border border-stone-200 overflow-x-auto">
         {[
-          { id: 'home', label: '1. Home Page', icon: Home },
+          { id: 'home', label: '1. Start Here', icon: Home },
           { id: 'services', label: '2. Services Page', icon: Layers },
           { id: 'classes', label: '3. Classes Page', icon: GraduationCap },
           { id: 'products', label: '4. Products Page', icon: ShoppingBag },
@@ -323,10 +354,121 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       </div>
 
       {/* ========================================================================= */}
-      {/* 1. HOME PAGE CMS */}
+      {/* 1. START HERE (HOME PAGE) CMS */}
       {/* ========================================================================= */}
       {activePage === 'home' && (
         <div className="space-y-8 animate-fadeIn">
+          {/* Founder Narrative & Brand Story Card (Moved from Home Narrative) */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Start Here • Founder Story</span>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Founder Narrative &amp; Brand Story
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Appears on the homepage and about section with authenticated credentials.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSaveFounder}
+                className="px-4 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0C24] text-white text-xs font-bold transition-all shadow-xs flex items-center space-x-1.5 self-start sm:self-auto cursor-pointer"
+              >
+                <Check className="w-3.5 h-3.5 text-[#C89D4B]" />
+                <span>Save Founder Story</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+              {/* Photo Upload & Preview */}
+              <div className="space-y-3">
+                <MediaInput
+                  label="Founder Portrait Photo"
+                  value={founderForm.founderStoryImage || '/images/founder-jemma-francis.jpg'}
+                  onChange={(val) => setFounderForm({ ...founderForm, founderStoryImage: val })}
+                  onNotify={notify}
+                />
+              </div>
+
+              {/* Founder Copy Details */}
+              <div className="lg:col-span-2 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                      Founder Full Name
+                    </label>
+                    <input
+                      type="text"
+                      value={founderForm.founderName}
+                      onChange={(e) => setFounderForm({ ...founderForm, founderName: e.target.value })}
+                      className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                      Professional Role Title
+                    </label>
+                    <input
+                      type="text"
+                      value={founderForm.founderTitle}
+                      onChange={(e) => setFounderForm({ ...founderForm, founderTitle: e.target.value })}
+                      className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                    Credentials &amp; Regional Accreditation
+                  </label>
+                  <input
+                    type="text"
+                    value={founderForm.founderSubtitle}
+                    onChange={(e) => setFounderForm({ ...founderForm, founderSubtitle: e.target.value })}
+                    className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                    required
+                  />
+                  <p className="text-[11px] text-stone-500 mt-1">
+                    E.g., Certified Birth &amp; Postpartum Doula • Singapore &amp; India
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">
+                      Mothers Supported Counter
+                    </label>
+                    <input
+                      type="text"
+                      value={founderForm.mothersSupported}
+                      onChange={(e) => setFounderForm({ ...founderForm, mothersSupported: e.target.value })}
+                      className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-stone-300 focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                    />
+                    <span className="text-[10px] text-stone-400 mt-1 block">Displayed in statistics trust bar</span>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">
+                      Families Supported Counter
+                    </label>
+                    <input
+                      type="text"
+                      value={founderForm.familiesSupported}
+                      onChange={(e) => setFounderForm({ ...founderForm, familiesSupported: e.target.value })}
+                      className="w-full px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-stone-300 focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                    />
+                    <span className="text-[10px] text-stone-400 mt-1 block">Displayed in homepage hero stats</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Section A: Start Here - Shop by Routine */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
