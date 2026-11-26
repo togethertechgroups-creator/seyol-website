@@ -358,7 +358,151 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       {/* ========================================================================= */}
       {activePage === 'home' && (
         <div className="space-y-8 animate-fadeIn">
-          {/* Founder Narrative & Brand Story Card (Moved from Home Narrative) */}
+          {/* Section A: Start Here - Shop by Routine */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="pb-4 border-b border-stone-100">
+              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Start Here • Section A</span>
+              <h3 className="font-heading text-lg font-bold text-stone-900">
+                Start Here – Shop by Routine
+              </h3>
+              <p className="text-xs text-stone-500">
+                Manage section headings, Baby Care &amp; Mother Postpartum Recovery Routine sections, product images, titles, descriptions, and pricing.
+              </p>
+            </div>
+
+            {/* Routine Categories (Baby Care & Mother Recovery) */}
+            <div className="space-y-4">
+              {shopByRoutineData.categories.map((category, cIdx) => (
+                <div key={category.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+                    <h4 className="text-sm font-bold text-[#7B1131]">
+                      {category.title}
+                    </h4>
+                    <span className="text-[11px] text-stone-500 font-semibold">
+                      {category.products.length} Products
+                    </span>
+                  </div>
+
+                  {/* Products in this category */}
+                  <div className="space-y-3 pt-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-stone-700">Products in {category.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newProduct = {
+                            id: `custom-prod-${Date.now()}`,
+                            name: 'New Care Essential',
+                            shortBenefit: 'Traditional herbal and therapeutic care product.',
+                            keyBenefit: 'Gentle Pure Care',
+                            categoryTag: 'Daily Routine',
+                            price: '₹550',
+                            numericPrice: 550,
+                            volume: '150 ml',
+                            image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800',
+                            link: '/products',
+                            rating: 5,
+                            reviewCount: 42,
+                          };
+                          const newCats = [...shopByRoutineData.categories];
+                          newCats[cIdx] = {
+                            ...newCats[cIdx],
+                            products: [...newCats[cIdx].products, newProduct],
+                          };
+                          updateShopByRoutine({ categories: newCats });
+                          notify('Product added to routine');
+                        }}
+                        className="text-[11px] text-[#7B1131] hover:underline font-bold flex items-center space-x-1 cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                        <span>Add Product</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {category.products.map((prod, pIdx) => (
+                        <div key={prod.id || pIdx} className="p-3 bg-white border border-stone-200 rounded-xl space-y-3">
+                          <div className="flex items-start justify-between">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-stone-100 text-stone-600">
+                              Product #{pIdx + 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const newCats = [...shopByRoutineData.categories];
+                                newCats[cIdx].products = newCats[cIdx].products.filter((_, idx) => idx !== pIdx);
+                                updateShopByRoutine({ categories: newCats });
+                                notify('Product removed');
+                              }}
+                              className="text-red-500 hover:text-red-700 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          <MediaInput
+                            label="Product Image"
+                            value={prod.image}
+                            onChange={(val) => {
+                              const newCats = [...shopByRoutineData.categories];
+                              newCats[cIdx].products[pIdx].image = val;
+                              updateShopByRoutine({ categories: newCats });
+                            }}
+                            onNotify={notify}
+                          />
+
+                          <div className="grid grid-cols-2 gap-2">
+                            <div>
+                              <label className="block text-[10px] font-bold text-stone-600">Product Name</label>
+                              <input
+                                type="text"
+                                value={prod.name}
+                                onChange={(e) => {
+                                  const newCats = [...shopByRoutineData.categories];
+                                  newCats[cIdx].products[pIdx].name = e.target.value;
+                                  updateShopByRoutine({ categories: newCats });
+                                }}
+                                className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[10px] font-bold text-stone-600">Price</label>
+                              <input
+                                type="text"
+                                value={prod.price}
+                                onChange={(e) => {
+                                  const newCats = [...shopByRoutineData.categories];
+                                  newCats[cIdx].products[pIdx].price = e.target.value;
+                                  updateShopByRoutine({ categories: newCats });
+                                }}
+                                className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[10px] font-bold text-stone-600">Short Benefit / Description</label>
+                            <input
+                              type="text"
+                              value={prod.shortBenefit}
+                              onChange={(e) => {
+                                const newCats = [...shopByRoutineData.categories];
+                                newCats[cIdx].products[pIdx].shortBenefit = e.target.value;
+                                updateShopByRoutine({ categories: newCats });
+                              }}
+                              className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Founder Narrative & Brand Story Card */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
@@ -467,150 +611,6 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Section A: Start Here - Shop by Routine */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-            <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Home • Section A</span>
-              <h3 className="font-heading text-lg font-bold text-stone-900">
-                Start Here – Shop by Routine
-              </h3>
-              <p className="text-xs text-stone-500">
-                Manage section headings, Baby Care &amp; Mother Postpartum Recovery Routine sections, product images, titles, descriptions, and pricing.
-              </p>
-            </div>
-
-            {/* Routine Categories (Baby Care & Mother Recovery) */}
-            <div className="space-y-4">
-              {shopByRoutineData.categories.map((category, cIdx) => (
-                <div key={category.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                    <h4 className="text-sm font-bold text-[#7B1131]">
-                      {category.title}
-                    </h4>
-                    <span className="text-[11px] text-stone-500 font-semibold">
-                      {category.products.length} Products
-                    </span>
-                  </div>
-
-                  {/* Products in this category */}
-                  <div className="space-y-3 pt-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-stone-700">Products in {category.title}</span>
-                      <button
-                          type="button"
-                          onClick={() => {
-                            const newProduct = {
-                              id: `custom-prod-${Date.now()}`,
-                              name: 'New Care Essential',
-                              shortBenefit: 'Traditional herbal and therapeutic care product.',
-                              keyBenefit: 'Gentle Pure Care',
-                              categoryTag: 'Daily Routine',
-                              price: '₹550',
-                              numericPrice: 550,
-                              volume: '150 ml',
-                              image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800',
-                              link: '/products',
-                              rating: 5,
-                              reviewCount: 42,
-                            };
-                            const newCats = [...shopByRoutineData.categories];
-                            newCats[cIdx] = {
-                              ...newCats[cIdx],
-                              products: [...newCats[cIdx].products, newProduct],
-                            };
-                            updateShopByRoutine({ categories: newCats });
-                            notify('Product added to routine');
-                          }}
-                          className="text-[11px] text-[#7B1131] hover:underline font-bold flex items-center space-x-1 cursor-pointer"
-                        >
-                          <Plus className="w-3 h-3" />
-                          <span>Add Product</span>
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {category.products.map((prod, pIdx) => (
-                          <div key={prod.id || pIdx} className="p-3 bg-white border border-stone-200 rounded-xl space-y-3">
-                            <div className="flex items-start justify-between">
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-stone-100 text-stone-600">
-                                Product #{pIdx + 1}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const newCats = [...shopByRoutineData.categories];
-                                  newCats[cIdx].products = newCats[cIdx].products.filter((_, idx) => idx !== pIdx);
-                                  updateShopByRoutine({ categories: newCats });
-                                  notify('Product removed');
-                                }}
-                                className="text-red-500 hover:text-red-700 cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-
-                            <MediaInput
-                              label="Product Image"
-                              value={prod.image}
-                              onChange={(val) => {
-                                const newCats = [...shopByRoutineData.categories];
-                                newCats[cIdx].products[pIdx].image = val;
-                                updateShopByRoutine({ categories: newCats });
-                              }}
-                              onNotify={notify}
-                            />
-
-                            <div className="grid grid-cols-2 gap-2">
-                              <div>
-                                <label className="block text-[10px] font-bold text-stone-600">Product Name</label>
-                                <input
-                                  type="text"
-                                  value={prod.name}
-                                  onChange={(e) => {
-                                    const newCats = [...shopByRoutineData.categories];
-                                    newCats[cIdx].products[pIdx].name = e.target.value;
-                                    updateShopByRoutine({ categories: newCats });
-                                  }}
-                                  className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
-                                />
-                              </div>
-                              <div>
-                                <label className="block text-[10px] font-bold text-stone-600">Price</label>
-                                <input
-                                  type="text"
-                                  value={prod.price}
-                                  onChange={(e) => {
-                                    const newCats = [...shopByRoutineData.categories];
-                                    newCats[cIdx].products[pIdx].price = e.target.value;
-                                    updateShopByRoutine({ categories: newCats });
-                                  }}
-                                  className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
-                                />
-                              </div>
-                            </div>
-
-                            <div>
-                              <label className="block text-[10px] font-bold text-stone-600">Short Benefit / Description</label>
-                              <input
-                                type="text"
-                                value={prod.shortBenefit}
-                                onChange={(e) => {
-                                  const newCats = [...shopByRoutineData.categories];
-                                  newCats[cIdx].products[pIdx].shortBenefit = e.target.value;
-                                  updateShopByRoutine({ categories: newCats });
-                                }}
-                                className="w-full px-2 py-1 text-xs border border-stone-200 rounded"
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
           </div>
 
           {/* Section B: Trusted by Families at Every Stage (Videos & Thumbnails) */}
