@@ -75,6 +75,15 @@
     color: #3A1D1D;
     letter-spacing: -0.015em;
   }
+
+  /* Remove default diagonal resize handle lines from all textareas across all pages */
+  textarea {
+    resize: none !important;
+  }
+
+  textarea::-webkit-resizer {
+    display: none !important;
+  }
 }
 
 @layer utilities {
@@ -254,4 +263,20 @@
   .shimmer-button::after {
     animation: none !important;
   }
+}
+
+/* ─── Global: Remove Diagonal Resize Grip Lines from All Textareas Across All Pages ─── */
+textarea,
+textarea.form-textarea,
+textarea:focus,
+textarea:hover,
+textarea:active {
+  resize: none !important;
+}
+
+textarea::-webkit-resizer {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }

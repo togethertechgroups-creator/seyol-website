@@ -678,7 +678,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         type="text"
                         value={t.author}
                         onChange={(e) => updateTestimonial(t.id, { author: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -687,7 +687,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         type="text"
                         value={t.location}
                         onChange={(e) => updateTestimonial(t.id, { location: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -716,7 +716,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                       rows={2}
                       value={t.quote}
                       onChange={(e) => updateTestimonial(t.id, { quote: e.target.value })}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -773,7 +773,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newCards[idx].title = e.target.value;
                           updateServicesChooseStage({ cards: newCards });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -786,7 +786,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newCards[idx].services = e.target.value;
                           updateServicesChooseStage({ cards: newCards });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -837,7 +837,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newSvcs[sIdx].title = e.target.value;
                           updateServicesExplore({ services: newSvcs });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -850,7 +850,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newSvcs[sIdx].description = e.target.value;
                           updateServicesExplore({ services: newSvcs });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -902,7 +902,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newWays[pIdx].title = e.target.value;
                           updateServicesPopularWays({ services: newWays });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -915,7 +915,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newWays[pIdx].priceDisplay = e.target.value;
                           updateServicesPopularWays({ services: newWays });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -930,7 +930,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newWays[pIdx].summary = e.target.value;
                         updateServicesPopularWays({ services: newWays });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -996,7 +996,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         type="text"
                         value={w.title}
                         onChange={(e) => updateWhyTrustVideo(w.id, { title: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1005,7 +1005,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         type="text"
                         value={w.family}
                         onChange={(e) => updateWhyTrustVideo(w.id, { family: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1033,7 +1033,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                       rows={2}
                       value={w.quote || ''}
                       onChange={(e) => updateWhyTrustVideo(w.id, { quote: e.target.value })}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1111,7 +1111,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newClasses[cIdx].title = e.target.value;
                           updateClassesExplore({ classes: newClasses });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1124,7 +1124,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newClasses[cIdx].pricing = Number(e.target.value);
                           updateClassesExplore({ classes: newClasses });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1139,7 +1139,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newClasses[cIdx].whoItIsFor = e.target.value;
                         updateClassesExplore({ classes: newClasses });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1210,7 +1210,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newClasses[cIdx].title = e.target.value;
                           updateClassesPopular({ classes: newClasses });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1223,7 +1223,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newClasses[cIdx].pricing = Number(e.target.value);
                           updateClassesPopular({ classes: newClasses });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1236,7 +1236,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newClasses[cIdx].tagline = e.target.value;
                           updateClassesPopular({ classes: newClasses });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1406,7 +1406,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newFavs[fIdx].title = e.target.value;
                           updateProductsFavourites({ products: newFavs });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1419,7 +1419,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newFavs[fIdx].displayPrice = e.target.value;
                           updateProductsFavourites({ products: newFavs });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1432,7 +1432,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newFavs[fIdx].badge = e.target.value;
                           updateProductsFavourites({ products: newFavs });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1447,7 +1447,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newFavs[fIdx].shortBenefit = e.target.value;
                         updateProductsFavourites({ products: newFavs });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1548,7 +1548,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newPillars[pIdx].title = e.target.value;
                           updateCareersLearnGrow({ pillars: newPillars });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
 
@@ -1562,7 +1562,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newPillars[pIdx].description = e.target.value;
                           updateCareersLearnGrow({ pillars: newPillars });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1616,7 +1616,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newStages[idx].title = e.target.value;
                         updateResourcesChooseStage({ stages: newStages });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
 
@@ -1630,7 +1630,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newStages[idx].subtitle = e.target.value;
                         updateResourcesChooseStage({ stages: newStages });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1680,7 +1680,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newResources[rIdx].title = e.target.value;
                           updateResourcesMostPopular({ resources: newResources });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1693,7 +1693,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newResources[rIdx].price = e.target.value;
                           updateResourcesMostPopular({ resources: newResources });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1708,7 +1708,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newResources[rIdx].description = e.target.value;
                         updateResourcesMostPopular({ resources: newResources });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1758,7 +1758,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newResources[rIdx].title = e.target.value;
                           updateResourcesDigital({ resources: newResources });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1771,7 +1771,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newResources[rIdx].priceFormatted = e.target.value;
                           updateResourcesDigital({ resources: newResources });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1822,7 +1822,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newBundles[bIdx].title = e.target.value;
                           updateResourcesBundles({ bundles: newBundles });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1835,7 +1835,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newBundles[bIdx].price = e.target.value;
                           updateResourcesBundles({ bundles: newBundles });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1850,7 +1850,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newBundles[bIdx].description = e.target.value;
                         updateResourcesBundles({ bundles: newBundles });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -1926,7 +1926,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newVids[vIdx].title = e.target.value;
                           updateResourcesVideoLibrary({ videos: newVids });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -1939,7 +1939,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newVids[vIdx].duration = e.target.value;
                           updateResourcesVideoLibrary({ videos: newVids });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                   </div>
@@ -1980,7 +1980,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newVids[vIdx].description = e.target.value;
                         updateResourcesVideoLibrary({ videos: newVids });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
@@ -2055,7 +2055,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newSocials[idx].platformTag = e.target.value.toUpperCase();
                           updateResourcesFreeLearning({ videos: newSocials });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       >
                         <option value="Instagram">Instagram</option>
                         <option value="TikTok">TikTok</option>
@@ -2073,7 +2073,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newSocials[idx].duration = e.target.value;
                           updateResourcesFreeLearning({ videos: newSocials });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       />
                     </div>
                     <div>
@@ -2086,7 +2086,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           newSocials[idx].url = e.target.value;
                           updateResourcesFreeLearning({ videos: newSocials });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                       >
                       </input>
                     </div>
@@ -2113,7 +2113,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newSocials[idx].title = e.target.value;
                         updateResourcesFreeLearning({ videos: newSocials });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
 
@@ -2127,7 +2127,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         newSocials[idx].description = e.target.value;
                         updateResourcesFreeLearning({ videos: newSocials });
                       }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
