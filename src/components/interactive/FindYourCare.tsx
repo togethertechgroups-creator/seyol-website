@@ -106,45 +106,61 @@ export const FindYourCare: React.FC = () => {
 
           {/* 5 Stage Cards in Maven Clinic Format */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
-            {cards.map((card: any) => (
-              <Link
-                key={card.id}
-                href={card.href}
-                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden h-[450px] sm:h-[480px] lg:h-[470px] xl:h-[500px] shadow-warm-md hover:shadow-warm-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-end p-6 sm:p-7 border border-white/20 select-none cursor-pointer"
-              >
-                {/* Full-bleed Photo Background */}
-                {typeof card.imgSrc === 'string' ? (
-                  <img
-                    src={card.imgSrc}
-                    alt={card.imgAlt || card.title}
-                    style={{ objectPosition: card.objectPosition || 'center top' }}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                ) : (
-                  <Image
-                    src={card.imgSrc}
-                    alt={card.imgAlt || card.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
-                    style={{ objectPosition: card.objectPosition || 'center top' }}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                )}
+            {cards.map((card: any) => {
+              const defaultCard = STAGE_CARDS.find((s) => s.id === card.id);
+              const fallbackSrc = defaultCard?.imgSrc;
+              const currentSrc = card.imgSrc || fallbackSrc;
 
-                {/* Multi-Stop Scrim for Maximum Text Contrast (matching Maven Clinic reference) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none group-hover:from-black/95 transition-colors duration-500" />
+              return (
+                <Link
+                  key={card.id}
+                  href={card.href}
+                  className="group relative rounded-2xl sm:rounded-3xl overflow-hidden h-[450px] sm:h-[480px] lg:h-[470px] xl:h-[500px] shadow-warm-md hover:shadow-warm-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-end p-6 sm:p-7 border border-white/20 select-none cursor-pointer"
+                >
+                  {/* Full-bleed Photo Background */}
+                  {typeof currentSrc === 'string' ? (
+                    <img
+                      src={currentSrc}
+                      alt={card.imgAlt || card.title}
+                      style={{ objectPosition: card.objectPosition || defaultCard?.objectPosition || 'center top' }}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      onError={(e) => {
+                        if (fallbackSrc) {
+                          const target = e.target as HTMLImageElement;
+                          if (typeof fallbackSrc === 'string') {
+                            target.src = fallbackSrc;
+                          } else if (fallbackSrc.src) {
+                            target.src = fallbackSrc.src;
+                          }
+                        }
+                      }}
+                    />
+                  ) : (
+                    <Image
+                      src={currentSrc}
+                      alt={card.imgAlt || card.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 20vw"
+                      style={{ objectPosition: card.objectPosition || defaultCard?.objectPosition || 'center top' }}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  )}
 
-                {/* Bottom Content: Stage Title + Services */}
-                <div className="relative z-10 space-y-2 text-left">
-                  <h3 className="font-heading font-extrabold text-xl sm:text-[22px] text-white tracking-tight leading-snug drop-shadow-sm group-hover:text-[#E8C574] transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-[12.5px] text-white/90 leading-relaxed drop-shadow-sm">
-                    {card.services}
-                  </p>
-                </div>
-              </Link>
-            ))}
+                  {/* Multi-Stop Scrim for Maximum Text Contrast (matching Maven Clinic reference) */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none group-hover:from-black/90 transition-colors duration-500" />
+
+                  {/* Bottom Content: Stage Title + Services */}
+                  <div className="relative z-10 space-y-2 text-left">
+                    <h3 className="font-heading font-extrabold text-xl sm:text-[22px] text-white tracking-tight leading-snug drop-shadow-sm group-hover:text-[#E8C574] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="font-sans text-xs sm:text-[12.5px] text-white/90 leading-relaxed drop-shadow-sm">
+                      {card.services}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
         </div>
