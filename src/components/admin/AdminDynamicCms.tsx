@@ -132,7 +132,7 @@ const MediaInput: React.FC<MediaInputProps> = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#7B1131] bg-white"
+          className="flex-1 min-w-0 px-3 py-2 text-xs border border-stone-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#7B1131] bg-white"
         />
         <input
           ref={fileInputRef}
@@ -158,12 +158,12 @@ const MediaInput: React.FC<MediaInputProps> = ({
 
       {/* Live Media Preview Box */}
       {value && (
-        <div className="mt-2 relative rounded-xl overflow-hidden border border-stone-200 bg-stone-50 max-w-xs group">
+        <div className="mt-2 relative rounded-xl overflow-hidden border border-stone-200 bg-stone-50 w-full group">
           {isVideo ? (
             isDirectVideo ? (
-              <video src={value} controls className="w-full max-h-36 object-contain bg-black" />
+              <video src={value} controls className="w-full max-h-48 object-contain bg-black" />
             ) : isYoutube ? (
-              <div className="aspect-video w-full">
+              <div className="aspect-video w-full max-h-56">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${extractYouTubeId(value) || value}`}
                   className="w-full h-full"
@@ -177,7 +177,7 @@ const MediaInput: React.FC<MediaInputProps> = ({
               </div>
             )
           ) : (
-            <div className="relative w-full h-28 bg-stone-100 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-36 bg-stone-100 flex items-center justify-center overflow-hidden">
               <img
                 src={value}
                 alt="Preview"
@@ -693,7 +693,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   </div>
 
                   {/* Video Upload & Thumbnail Upload Options */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="space-y-3 pt-1">
                     <MediaInput
                       label="Video File or YouTube URL"
                       type="video"
@@ -1010,7 +1010,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="space-y-3 pt-1">
                     <MediaInput
                       label="Video Upload or URL"
                       type="video"
@@ -1945,7 +1945,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   </div>
 
                   {/* Video & Thumbnail Controls */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="space-y-3 pt-1">
                     <MediaInput
                       label="Video Upload or YouTube URL"
                       type="video"
