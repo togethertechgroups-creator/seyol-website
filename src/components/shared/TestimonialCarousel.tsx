@@ -317,23 +317,23 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   </svg>
                 </div>
 
-                {/* ── 2. Floating White Speech-Bubble Card (Upper Section) ── */}
-                <div className="bg-white text-[#2B1810] rounded-[22px] p-4 sm:p-4.5 shadow-lg border border-black/5 relative z-10 space-y-3 mt-2 flex flex-col justify-between min-h-[145px] sm:min-h-[155px]">
+                {/* ── 2. Review Quote & Video Play Controls (Directly on Card, No White Background) ── */}
+                <div className="relative z-10 space-y-3 mt-2 px-1 flex flex-col justify-between min-h-[145px] sm:min-h-[155px]">
                   {/* Testimonial Quote Text */}
-                  <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-snug tracking-tight text-[#2B1810] line-clamp-4">
-                    {testimonial.quote}
+                  <p className="font-sans font-medium text-[13.5px] sm:text-[14px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
+                    &ldquo;{testimonial.quote}&rdquo;
                   </p>
 
-                  {/* Bottom Row of Speech Bubble: 5 Stars & Dark Circular Play Button */}
+                  {/* Bottom Row: 5 Gold Stars & Circular Play Button */}
                   <div
-                    className={`flex items-center justify-between pt-1 border-t border-stone-100/90 ${
+                    className={`flex items-center justify-between pt-2 border-t border-white/15 ${
                       theme.reverseLayout ? 'flex-row-reverse' : ''
                     }`}
                   >
                     {/* 5 Stars */}
                     <div className="flex items-center gap-0.5">
                       {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#1F1F1F] text-[#1F1F1F]" />
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#E8C574] text-[#E8C574]" />
                       ))}
                     </div>
 
@@ -341,13 +341,13 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                     {hasVideo ? (
                       <div
                         aria-label={`Watch video story of ${testimonial.author}`}
-                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${theme.playBg} ${theme.playHover} text-white flex items-center justify-center shadow-md transition-all duration-200 group-hover:scale-110 ring-2 ring-black/5`}
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#FAF4EB] text-[#7B1131] flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110 ring-2 ring-white/40 cursor-pointer"
                       >
-                        <Play className="w-4 h-4 fill-white ml-0.5 group-hover:scale-110 transition-transform" />
+                        <Play className="w-4 h-4 fill-[#7B1131] ml-0.5 group-hover:scale-110 transition-transform" />
                       </div>
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
-                        <Quote className="w-3.5 h-3.5 text-[#7B1131] opacity-70" />
+                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                        <Quote className="w-3.5 h-3.5 opacity-80" />
                       </div>
                     )}
                   </div>
