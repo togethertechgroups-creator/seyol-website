@@ -339,85 +339,24 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </p>
             </div>
 
-            {/* Section Header Controls */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Title</label>
-                <input
-                  type="text"
-                  value={shopByRoutineData.sectionTitle}
-                  onChange={(e) => updateShopByRoutine({ sectionTitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:ring-1 focus:ring-[#7B1131]"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Subtitle</label>
-                <input
-                  type="text"
-                  value={shopByRoutineData.sectionSubtitle}
-                  onChange={(e) => updateShopByRoutine({ sectionSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl focus:ring-1 focus:ring-[#7B1131]"
-                />
-              </div>
-            </div>
-
             {/* Routine Categories (Baby Care & Mother Recovery) */}
-            <div className="space-y-4 pt-2">
-              <h4 className="text-xs font-bold text-stone-800 uppercase tracking-wider">
-                Routine Categories &amp; Products
-              </h4>
+            <div className="space-y-4">
+              {shopByRoutineData.categories.map((category, cIdx) => (
+                <div key={category.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+                    <h4 className="text-sm font-bold text-[#7B1131]">
+                      {category.title}
+                    </h4>
+                    <span className="text-[11px] text-stone-500 font-semibold">
+                      {category.products.length} Products
+                    </span>
+                  </div>
 
-              <div className="space-y-4">
-                {shopByRoutineData.categories.map((category, cIdx) => (
-                  <div key={category.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-[11px] font-bold text-stone-600 mb-1">Category Title</label>
-                        <input
-                          type="text"
-                          value={category.title}
-                          onChange={(e) => {
-                            const newCats = [...shopByRoutineData.categories];
-                            newCats[cIdx] = { ...newCats[cIdx], title: e.target.value };
-                            updateShopByRoutine({ categories: newCats });
-                          }}
-                          className="w-full px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold text-stone-600 mb-1">Badge</label>
-                        <input
-                          type="text"
-                          value={category.badge}
-                          onChange={(e) => {
-                            const newCats = [...shopByRoutineData.categories];
-                            newCats[cIdx] = { ...newCats[cIdx], badge: e.target.value };
-                            updateShopByRoutine({ categories: newCats });
-                          }}
-                          className="w-full px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-stone-600 mb-1">Category Description</label>
-                      <textarea
-                        rows={2}
-                        value={category.description}
-                        onChange={(e) => {
-                          const newCats = [...shopByRoutineData.categories];
-                          newCats[cIdx] = { ...newCats[cIdx], description: e.target.value };
-                          updateShopByRoutine({ categories: newCats });
-                        }}
-                        className="w-full px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg"
-                      />
-                    </div>
-
-                    {/* Products in this category */}
-                    <div className="space-y-3 pt-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-stone-700">Products in {category.title}</span>
-                        <button
+                  {/* Products in this category */}
+                  <div className="space-y-3 pt-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-stone-700">Products in {category.title}</span>
+                      <button
                           type="button"
                           onClick={() => {
                             const newProduct = {
@@ -530,7 +469,6 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   </div>
                 ))}
               </div>
-            </div>
           </div>
 
           {/* Section B: Trusted by Families at Every Stage (Videos & Thumbnails) */}
