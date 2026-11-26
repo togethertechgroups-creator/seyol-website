@@ -920,7 +920,7 @@ export default function OurStoryPage() {
                     </div>
                   </div>
 
-                  {/* ── 2. Lower Section: Photo + Floating Pill Badge ── */}
+                  {/* ── 2. Lower Section: Photo ── */}
                   <div className="relative w-full h-[185px] sm:h-[200px] overflow-hidden shrink-0 group/photo">
                     <Image
                       src={story.image}
@@ -929,25 +929,6 @@ export default function OurStoryPage() {
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       sizes="(max-width: 640px) 285px, 335px"
                     />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
-
-                    <div className="absolute bottom-3 left-3 right-3 flex items-end z-10 pointer-events-none">
-                      <div
-                        className={`${theme.pillBg} backdrop-blur-md rounded-2xl px-3.5 py-1.5 shadow-md border border-white/40 max-w-full`}
-                      >
-                        <p
-                          className={`font-heading font-extrabold text-[12px] sm:text-[12.5px] ${theme.pillAuthor} leading-tight truncate`}
-                        >
-                          {story.tag}
-                        </p>
-                        <p
-                          className={`font-sans font-medium text-[10px] sm:text-[10.5px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
-                        >
-                          Verified Family Story
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
               );

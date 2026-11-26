@@ -424,7 +424,7 @@ export function LovedByFamilies() {
                   </div>
                 </div>
 
-                {/* ── 2. Lower Section: Parent/Product Photo + Floating Pill Badges ── */}
+                {/* ── 2. Lower Section: Parent/Product Photo ── */}
                 <div className="relative w-full h-[185px] sm:h-[200px] overflow-hidden shrink-0 group/photo">
                   {/* Photo / Video Thumbnail */}
                   <img
@@ -432,35 +432,6 @@ export function LovedByFamilies() {
                     alt={item.author}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-
-                  {/* Gradient Overlay for Crisp Pill Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
-
-                  {/* Floating Pill Badge at Bottom */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-end z-10 pointer-events-none">
-                    <div
-                      className={`${theme.pillBg} backdrop-blur-md rounded-2xl px-3.5 py-1.5 shadow-md border border-white/40 max-w-full`}
-                    >
-                      <p
-                        className={`font-heading font-extrabold text-[12px] sm:text-[12.5px] ${theme.pillAuthor} leading-tight truncate`}
-                      >
-                        {item.author}
-                      </p>
-                      {item.product ? (
-                        <p
-                          className={`font-sans font-medium text-[10px] sm:text-[10.5px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
-                        >
-                          {item.product}
-                        </p>
-                      ) : item.location ? (
-                        <p
-                          className={`font-sans font-medium text-[10px] sm:text-[10.5px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
-                        >
-                          {item.location}
-                        </p>
-                      ) : null}
-                    </div>
-                  </div>
                 </div>
               </div>
             );
