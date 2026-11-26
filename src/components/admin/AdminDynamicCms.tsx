@@ -281,20 +281,20 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
+      {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-200 gap-3">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#7B1131]/10 text-[#7B1131] uppercase tracking-wider">
-              Live Website CMS
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7B1131]/10 text-[#7B1131] uppercase tracking-wider">
+              Content Management System
             </span>
             <span className="text-xs text-emerald-600 font-semibold flex items-center space-x-1">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Synced with Live Frontend</span>
             </span>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-stone-900 mt-1">
-            Dynamic Website Content Manager
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+            CMS Portal
           </h1>
           <p className="text-xs text-stone-600 mt-0.5">
             Manage images, videos, thumbnails, pricing, titles, and descriptions across all 6 core website sections.
@@ -305,7 +305,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <button
             type="button"
             onClick={() => setShowResetConfirm(true)}
-            className="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold flex items-center space-x-1.5 transition-colors border border-stone-200 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold flex items-center space-x-1.5 transition-colors border border-stone-200 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5 text-stone-500" />
             <span>Reset Defaults</span>
@@ -317,40 +317,42 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#600D26] text-white text-xs font-bold transition-all shadow-xs"
           >
             <Globe className="w-3.5 h-3.5 text-[#C89D4B]" />
-            <span>Preview Website</span>
-            <ExternalLink className="w-3 h-3 ml-0.5" />
+            <span>View Live Site</span>
+            <ExternalLink className="w-3 h-3 ml-0.5 text-white/80" />
           </a>
         </div>
       </div>
 
-      {/* Page Tab Selector */}
-      <div className="flex items-center gap-1.5 p-1 bg-stone-100 rounded-2xl border border-stone-200 overflow-x-auto">
-        {[
-          { id: 'home', label: '1. Start Here', icon: Home },
-          { id: 'services', label: '2. Services Page', icon: Layers },
-          { id: 'classes', label: '3. Classes Page', icon: GraduationCap },
-          { id: 'products', label: '4. Products Page', icon: ShoppingBag },
-          { id: 'careers', label: '5. Career & Training', icon: Briefcase },
-          { id: 'resources', label: '6. Resources Page', icon: BookOpen },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activePage === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActivePage(tab.id as PageTab)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
-                isActive
-                  ? 'bg-white text-[#7B1131] shadow-xs border border-stone-200/80 ring-1 ring-black/5'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+      {/* Primary Page Navigation */}
+      <div className="bg-[#FAF8F5] border border-stone-200/90 p-1.5 rounded-2xl shadow-2xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+          {[
+            { id: 'home', label: 'Start Here', icon: Home },
+            { id: 'services', label: 'Services', icon: Layers },
+            { id: 'classes', label: 'Classes', icon: GraduationCap },
+            { id: 'products', label: 'Products', icon: ShoppingBag },
+            { id: 'careers', label: 'Career & Training', icon: Briefcase },
+            { id: 'resources', label: 'Resources', icon: BookOpen },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activePage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActivePage(tab.id as PageTab)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-[#7B1131] text-white shadow-xs font-bold'
+                    : 'text-stone-700 hover:text-stone-950 hover:bg-stone-200/60 font-semibold'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#C89D4B]' : 'text-stone-500'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ========================================================================= */}
