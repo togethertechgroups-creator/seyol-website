@@ -27,6 +27,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Star,
+  Quote,
   Award,
   MessageSquareHeart,
   ChevronLeft,
@@ -866,29 +867,91 @@ export default function OurStoryPage() {
             className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-2 px-4 sm:px-8 select-none cursor-grab active:cursor-grabbing"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {[...familyStories, ...familyStories].map((story, idx) => (
-              <div
-                key={`${story.id}-${idx}`}
-                onClick={() => setSelectedStory(story)}
-                className="w-[290px] sm:w-[340px] md:w-[370px] shrink-0 bg-[#FAF5ED] rounded-3xl p-5 sm:p-6 border border-[#E8DFD3] shadow-xs hover:shadow-md hover:border-[#A87C4F]/50 transition-all duration-300 flex flex-col group cursor-pointer"
-              >
-                {/* Clean Image */}
-                <div className="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-[#F2EAE0] border border-white/60 shadow-xs mb-4">
-                  <Image
-                    src={story.image}
-                    alt="SEYOL Family Story"
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 640px) 290px, 370px"
-                  />
-                </div>
+            {[...familyStories, ...familyStories].map((story, idx) => {
+              const themes = [
+                {
+                  bgClass: 'bg-[#7B1131]',
+                  pillBg: 'bg-[#FAF4EB]/95',
+                  pillAuthor: 'text-[#2B1810]',
+                  pillSubtitle: 'text-[#7B1131]',
+                },
+                {
+                  bgClass: 'bg-[#520B20]',
+                  pillBg: 'bg-[#FFF5F7]/95',
+                  pillAuthor: 'text-[#2B1810]',
+                  pillSubtitle: 'text-[#8B1D3D]',
+                },
+                {
+                  bgClass: 'bg-[#851E3E]',
+                  pillBg: 'bg-[#FFFBF5]/95',
+                  pillAuthor: 'text-[#2B1810]',
+                  pillSubtitle: 'text-[#69142E]',
+                },
+                {
+                  bgClass: 'bg-[#69182E]',
+                  pillBg: 'bg-[#FFF9F2]/95',
+                  pillAuthor: 'text-[#2B1810]',
+                  pillSubtitle: 'text-[#7B1131]',
+                },
+              ];
+              const theme = themes[idx % 4];
 
-                {/* Review Text */}
-                <p className="font-serif italic text-xs sm:text-[14px] text-[#4A3531] leading-relaxed">
-                  &ldquo;{story.quote}&rdquo;
-                </p>
-              </div>
-            ))}
+              return (
+                <div
+                  key={`${story.id}-${idx}`}
+                  onClick={() => setSelectedStory(story)}
+                  className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[410px] sm:h-[430px] rounded-[28px] flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
+                >
+                  {/* ── 1. Story Quote & Rating ── */}
+                  <div className="p-4 sm:p-5 pb-3 flex flex-col justify-between flex-1 relative z-10 space-y-2.5">
+                    <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
+                      &ldquo;{story.quote}&rdquo;
+                    </p>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-white/15">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="w-3.5 h-3.5 fill-[#E8C574] text-[#E8C574]" />
+                        ))}
+                      </div>
+                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                        <Quote className="w-3.5 h-3.5 opacity-80" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ── 2. Lower Section: Photo + Floating Pill Badge ── */}
+                  <div className="relative w-full h-[185px] sm:h-[200px] overflow-hidden shrink-0 group/photo">
+                    <Image
+                      src={story.image}
+                      alt="SEYOL Family Story"
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                      sizes="(max-width: 640px) 285px, 335px"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
+
+                    <div className="absolute bottom-3 left-3 right-3 flex items-end z-10 pointer-events-none">
+                      <div
+                        className={`${theme.pillBg} backdrop-blur-md rounded-2xl px-3.5 py-1.5 shadow-md border border-white/40 max-w-full`}
+                      >
+                        <p
+                          className={`font-heading font-extrabold text-[12px] sm:text-[12.5px] ${theme.pillAuthor} leading-tight truncate`}
+                        >
+                          {story.tag}
+                        </p>
+                        <p
+                          className={`font-sans font-medium text-[10px] sm:text-[10.5px] ${theme.pillSubtitle} leading-tight truncate mt-0.5`}
+                        >
+                          Verified Family Story
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
