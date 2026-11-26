@@ -194,10 +194,14 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
             const hasVideo = Boolean(vidId || isDirectVideo(testimonial.youtubeUrl));
             const cardThemeIndex = idx % 4;
 
-            // Thumbnail selection
-            const imageSrc =
+            // Thumbnail selection - use 16:9 mqdefault to avoid YouTube 4:3 letterbox black bars
+            let imageSrc =
               testimonial.thumbnailImage ||
-              (vidId ? `https://img.youtube.com/vi/${vidId}/hqdefault.jpg` : fallbackThumbnails[idx % fallbackThumbnails.length]);
+              (vidId ? `https://img.youtube.com/vi/${vidId}/mqdefault.jpg` : fallbackThumbnails[idx % fallbackThumbnails.length]);
+
+            if (imageSrc && imageSrc.includes('hqdefault.jpg')) {
+              imageSrc = imageSrc.replace('hqdefault.jpg', 'mqdefault.jpg');
+            }
 
             // Branded Vibrant Reel/Story Themes matching modern aesthetic
             const themes = [
@@ -207,7 +211,6 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 pillBg: 'bg-[#FAF4EB]/95',
                 pillAuthor: 'text-[#2B1810]',
                 pillSubtitle: 'text-[#7B1131]',
-                reverseLayout: false, // stars left, play right
               },
               {
                 // Theme 1: Deep Royal Midnight Berry
@@ -215,7 +218,6 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 pillBg: 'bg-[#FFF5F7]/95',
                 pillAuthor: 'text-[#2B1810]',
                 pillSubtitle: 'text-[#8B1D3D]',
-                reverseLayout: true, // play left, stars right
               },
               {
                 // Theme 2: Vibrant Crimson Plum
@@ -223,7 +225,6 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 pillBg: 'bg-[#FFFBF5]/95',
                 pillAuthor: 'text-[#2B1810]',
                 pillSubtitle: 'text-[#69142E]',
-                reverseLayout: false,
               },
               {
                 // Theme 3: Warm Cabernet Wine
@@ -231,7 +232,6 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 pillBg: 'bg-[#FFF9F2]/95',
                 pillAuthor: 'text-[#2B1810]',
                 pillSubtitle: 'text-[#7B1131]',
-                reverseLayout: true,
               },
             ];
 
@@ -259,21 +259,17 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                     handleCardClick();
                   }
                 }}
-                className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[410px] sm:h-[430px] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
+                className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[410px] sm:h-[430px] rounded-[28px] flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
               >
                 {/* ── 1. Review Quote & Video Play Controls ── */}
-                <div className="relative z-10 space-y-2.5 px-0.5 flex flex-col justify-between flex-1 pb-3">
+                <div className="p-4 sm:p-5 pb-3 flex flex-col justify-between flex-1 relative z-10 space-y-2.5">
                   {/* Testimonial Quote Text */}
                   <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
 
                   {/* Bottom Row: 5 Gold Stars & Circular Play Button */}
-                  <div
-                    className={`flex items-center justify-between pt-2 border-t border-white/15 ${
-                      theme.reverseLayout ? 'flex-row-reverse' : ''
-                    }`}
-                  >
+                  <div className="flex items-center justify-between pt-2 border-t border-white/15">
                     {/* 5 Stars */}
                     <div className="flex items-center gap-0.5">
                       {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
@@ -298,12 +294,12 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 </div>
 
                 {/* ── 2. Lower Section: Parent/Family Photo + Floating Pill Badges ── */}
-                <div className="relative w-full h-[180px] sm:h-[195px] -mx-4 -mb-4 sm:-mx-5 sm:-mb-5 overflow-hidden rounded-b-[26px] group/photo shrink-0">
+                <div className="relative w-full h-[185px] sm:h-[200px] overflow-hidden shrink-0 group/photo">
                   {/* Photo / Video Thumbnail */}
                   <img
                     src={imageSrc}
                     alt={testimonial.author}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
 
                   {/* Gradient Overlay for Crisp Pill Text Contrast */}
