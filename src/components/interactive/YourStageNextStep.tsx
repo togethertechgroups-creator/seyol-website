@@ -414,7 +414,13 @@ export function YourStageNextStep() {
         {/* Header - No full stop */}
         <div className="stage-heading">
           <h2>
-            Your Stage, <span>Your Next Stage</span>
+            Your Stage,{' '}
+            <span
+              className="font-serif italic font-normal text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Your Next Stage
+            </span>
           </h2>
 
           <p>
