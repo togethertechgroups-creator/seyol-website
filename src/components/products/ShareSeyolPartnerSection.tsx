@@ -140,6 +140,37 @@ export const ShareSeyolPartnerSection: React.FC = () => {
         console.warn('Could not register guide lead:', err);
       }
 
+      // 3. Also send to Care Enquiries API so it appears in Admin Care Enquiries
+      try {
+        fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: fullName.trim(),
+            email: email.trim(),
+            whatsappCountryCode: '',
+            whatsappNumber: whatsappNumber.trim() || '000000',
+            country: country.trim() || 'Singapore',
+            journeyStage: 'Partner / Affiliate Collaboration',
+            selectedHelpOptions: [
+              {
+                category: 'SEY By SEYOL Products',
+                option: `Share SEYOL Partner (${selectedPlatforms.join(', ') || 'Creator'})`,
+              },
+            ],
+            message: [
+              socialProfile ? `Social: ${socialProfile}` : '',
+              `Audience: ${audienceSize}`,
+              `Used Products: ${usedProducts}`,
+              whyPartner ? `Why Partner: ${whyPartner}` : '',
+              anythingElse ? `Notes: ${anythingElse}` : '',
+            ]
+              .filter(Boolean)
+              .join(' | '),
+          }),
+        }).catch(() => {});
+      } catch {}
+
       setIsSubmitting(false);
       setIsSuccess(true);
     }, 600);

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { appendEnquiry } from '@/lib/enquiriesStore';
 
 export async function POST(request: Request) {
   try {
@@ -56,6 +57,33 @@ export async function POST(request: Request) {
     };
 
     console.log('[SEYOL RECRUITMENT APPLICATION RECEIVED]:', applicationDetails);
+
+    // Store in Care Enquiries so all submissions appear in Admin Care Enquiries
+    appendEnquiry({
+      fullName: String(fullName).trim(),
+      email: String(email).trim().toLowerCase(),
+      whatsappCountryCode: '',
+      whatsappNumber: String(phone || '').trim(),
+      whatsappFull: String(phone || 'Not provided').trim(),
+      country: String(currentCityCountry || preferredWorkLocation || 'Careers & Training').trim(),
+      selectedHelpOptions: [
+        {
+          category: 'Careers & Training',
+          option: String(applicationDetails.preferredCategory),
+        },
+      ],
+      journeyStage: `Careers & Training (${applicationDetails.caregivingExperience})`,
+      message: [
+        `Preferred Category: ${applicationDetails.preferredCategory}`,
+        `Experience: ${applicationDetails.caregivingExperience}`,
+        `Work Location: ${applicationDetails.preferredWorkLocation}`,
+        `Available From: ${applicationDetails.availableFrom}`,
+        `Languages: ${applicationDetails.languagesSpoken}`,
+        message ? `Message: ${message}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | '),
+    });
 
     if (process.env.RESEND_API_KEY) {
       try {

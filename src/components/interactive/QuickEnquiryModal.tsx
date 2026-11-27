@@ -28,6 +28,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     if (serviceTitle) {
@@ -41,13 +42,55 @@ export const QuickEnquiryModal: React.FC = () => {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError(null);
+
+    try {
+      const stageLabels: Record<string, string> = {
+        preconception: 'Planning for pregnancy',
+        pregnancy: 'Currently pregnant',
+        postpartum: 'Recently delivered / Postpartum',
+        newborn: 'Caring for a newborn or baby',
+      };
+
+      const notesParts = [
+        dueDateOrAge ? `EDD / Baby Age: ${dueDateOrAge}` : '',
+        message.trim(),
+      ].filter(Boolean);
+
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: name.trim(),
+          email: email.trim(),
+          whatsappCountryCode: '',
+          whatsappNumber: phone.trim(),
+          country: location.trim() || 'India',
+          journeyStage: stageLabels[stage] || stage,
+          selectedHelpOptions: [
+            {
+              category: classTitle ? 'Classes' : 'Services',
+              option: preferredCare || 'Care Consultation',
+            },
+          ],
+          message: notesParts.join(' | '),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to submit enquiry. Please try again.');
+      }
+
       setIsSuccess(true);
-    }, 1200);
+    } catch (err: any) {
+      setSubmitError(err.message || 'Unable to submit your enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetAndClose = () => {
@@ -242,6 +285,13 @@ export const QuickEnquiryModal: React.FC = () => {
                     className="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
                   />
                 </div>
+
+                {/* Submit error */}
+                {submitError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                    {submitError}
+                  </div>
+                )}
 
                 {/* Submit button */}
                 <div className="pt-2">

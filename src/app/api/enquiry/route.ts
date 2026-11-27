@@ -1,29 +1,6 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import { SeyolCareEnquiry, EnquiryStatus } from '@/types/enquiry';
-
-const dataFilePath = path.resolve(process.cwd(), 'src/data/enquiries.json');
-
-function getEnquiries(): SeyolCareEnquiry[] {
-  try {
-    if (fs.existsSync(dataFilePath)) {
-      const fileData = fs.readFileSync(dataFilePath, 'utf8');
-      return JSON.parse(fileData);
-    }
-  } catch (error) {
-    console.error('Error reading enquiries.json:', error);
-  }
-  return [];
-}
-
-function saveEnquiries(enquiries: SeyolCareEnquiry[]) {
-  try {
-    fs.writeFileSync(dataFilePath, JSON.stringify(enquiries, null, 2), 'utf8');
-  } catch (error) {
-    console.error('Error writing enquiries.json:', error);
-  }
-}
+import { getEnquiries, saveEnquiries } from '@/lib/enquiriesStore';
 
 // GET: Retrieve all enquiries for admin
 export async function GET() {

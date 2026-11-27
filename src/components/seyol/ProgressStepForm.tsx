@@ -23,11 +23,38 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
     notes: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    onSuccess?.();
+    setIsSubmitting(true);
+    try {
+      await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData.name.trim(),
+          email: formData.email.trim() || 'not-provided@seyolcare.com',
+          whatsappCountryCode: '',
+          whatsappNumber: formData.phone.trim(),
+          country: formData.location.trim() || 'Not specified',
+          journeyStage: formData.stage,
+          selectedHelpOptions: [{ category: 'Services', option: title }],
+          message: [
+            formData.preferredDate ? `Preferred Date: ${formData.preferredDate}` : '',
+            formData.notes.trim(),
+          ]
+            .filter(Boolean)
+            .join(' | '),
+        }),
+      });
+    } catch (err) {
+      console.error('ProgressStepForm enquiry sync failed:', err);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      onSuccess?.();
+    }
   };
 
   if (submitted) {
