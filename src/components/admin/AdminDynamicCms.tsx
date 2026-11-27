@@ -284,16 +284,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-200 gap-3">
         <div>
-          <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7B1131]/10 text-[#7B1131] uppercase tracking-wider">
-              Content Management System
-            </span>
-            <span className="text-xs text-emerald-600 font-semibold flex items-center space-x-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Synced with Live Frontend</span>
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-stone-900">
             CMS Portal
           </h1>
           <p className="text-xs text-stone-600 mt-0.5">
@@ -669,27 +660,6 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Mother / Family Name</label>
-                      <input
-                        type="text"
-                        value={t.author}
-                        onChange={(e) => updateTestimonial(t.id, { author: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Location / Stage</label>
-                      <input
-                        type="text"
-                        value={t.location}
-                        onChange={(e) => updateTestimonial(t.id, { location: e.target.value })}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
-                    </div>
                   </div>
 
                   {/* Video Upload & Thumbnail Upload Options */}
