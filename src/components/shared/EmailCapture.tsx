@@ -264,24 +264,6 @@ export const EmailCapture: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            {/* Bottom Trust Indicators */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#55403D] font-medium border-t border-[#EAE1D5]/80">
-              <span className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#7B1131]" />
-                <span>100% Free Forever</span>
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#7B1131]" />
-                <span>No Credit Card Required</span>
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-[#7B1131]" />
-                <span>Direct PDF Access</span>
-              </span>
-            </div>
           </div>
 
           {/* ========================================================================= */}
@@ -430,10 +412,6 @@ export const EmailCapture: React.FC = () => {
                       </>
                     )}
                   </button>
-
-                  <p className="text-[11px] text-center text-[#6E5652] leading-tight">
-                    🔒 Zero spam guarantee. We respect your privacy and will never share your email.
-                  </p>
                 </form>
               ) : (
                 /* Success Confirmation State */

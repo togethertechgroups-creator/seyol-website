@@ -715,15 +715,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                     </>
                   )}
                 </button>
-
-                <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[#55403D]/80 text-center">
-                  <span className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#7B1131]" />
-                    <span>Sent directly to SEYOL Customer Care Team</span>
-                  </span>
-                  <span>•</span>
-                  <span>We’ll respond within 2–4 business hours</span>
-                </div>
               </div>
 
             </form>

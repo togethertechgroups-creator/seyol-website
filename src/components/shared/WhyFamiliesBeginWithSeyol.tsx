@@ -138,23 +138,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
                 <span>Read Full Founder Story</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#55403D] font-medium">
-                <span className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7B1131]" />
-                  <span>Singapore HQ</span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7B1131]" />
-                  <span>Certified Doula Led</span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7B1131]" />
-                  <span>MOM Licensed</span>
-                </span>
-              </div>
             </div>
           </div>
 
@@ -199,9 +182,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
           
           {/* Community Shelf Header */}
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-[11px] font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-3.5 py-1 rounded-full inline-block">
-              Our Growing Family Community
-            </span>
             <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D] tracking-tight">
               Trusted by Thousands of Mothers &amp; Families
             </h3>

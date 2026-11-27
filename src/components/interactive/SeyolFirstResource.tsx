@@ -286,11 +286,6 @@ export function SeyolFirstResource() {
                     {isSubmitting ? "Sending..." : "Get My Free Starter Pack"}
                     <span>→</span>
                   </button>
-
-                  <p className="resource-privacy">
-                    Your details will be handled with care.
-                  </p>
-
                 </form>
               </>
             ) : (
