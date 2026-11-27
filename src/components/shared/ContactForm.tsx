@@ -227,10 +227,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
 
   return (
     <div className={`w-full font-sans ${className}`}>
-      <div className="relative rounded-3xl sm:rounded-[36px] bg-[#FAF6EE] border border-[#EAE1D5] shadow-warm-xl overflow-hidden p-6 sm:p-10 lg:p-12">
+      <div className="relative rounded-3xl sm:rounded-[36px] bg-[#FAF6EE] border border-[#EAE1D5] shadow-warm-xl p-6 sm:p-10 lg:p-12">
         {/* Subtle Decorative Ambient Lighting */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#7B1131]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#C8A45D]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 overflow-hidden rounded-3xl sm:rounded-[36px] pointer-events-none">
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#7B1131]/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#C8A45D]/10 rounded-full blur-3xl" />
+        </div>
 
         <div className="relative z-10">
           {!isSuccess ? (
@@ -400,10 +402,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
 
                 {/* Dropdown Trigger Box */}
                 <div className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className={`w-full min-h-[50px] p-3 rounded-2xl bg-white border text-left transition-all flex items-center justify-between gap-3 shadow-2xs cursor-pointer ${
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setIsDropdownOpen((prev) => !prev)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setIsDropdownOpen((prev) => !prev);
+                      }
+                    }}
+                    className={`w-full min-h-[50px] p-3 rounded-2xl bg-white border text-left transition-all flex items-center justify-between gap-3 shadow-2xs cursor-pointer select-none ${
                       isDropdownOpen
                         ? 'border-[#7B1131] ring-2 ring-[#7B1131]/20'
                         : 'border-[#EAE1D5] hover:border-[#7B1131]/50'
@@ -436,7 +445,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                             e.stopPropagation();
                             clearAllOptions();
                           }}
-                          className="text-xs text-[#7B1131] hover:underline font-semibold px-2 py-1 rounded-lg hover:bg-[#FAF0EB] transition-colors"
+                          className="text-xs text-[#7B1131] hover:underline font-semibold px-2 py-1 rounded-lg hover:bg-[#FAF0EB] transition-colors cursor-pointer"
                         >
                           Clear all
                         </button>
@@ -447,11 +456,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                         }`}
                       />
                     </div>
-                  </button>
+                  </div>
 
                   {/* Dropdown Panel */}
                   {isDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-2 z-30 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl overflow-hidden animate-fadeIn">
+                    <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl overflow-hidden animate-fadeIn">
                       {/* Search Bar & Controls */}
                       <div className="p-3 sm:p-4 bg-[#FAF6EE] border-b border-[#EAE1D5] flex items-center gap-2">
                         <div className="relative flex-1">
@@ -521,26 +530,30 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                                     );
 
                                     return (
-                                      <label
+                                      <button
                                         key={opt}
+                                        type="button"
                                         onClick={(e) => {
                                           e.stopPropagation();
                                           toggleOption(group.category, opt);
                                         }}
-                                        className={`px-3 py-2 rounded-xl text-xs flex items-center gap-2.5 cursor-pointer transition-all ${
+                                        className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2.5 cursor-pointer transition-all ${
                                           isSelected
                                             ? `${colors.bg} ${colors.text} font-bold border ${colors.border}`
                                             : 'hover:bg-[#FAF6EE] text-[#3A1D1D] border border-transparent'
                                         }`}
                                       >
-                                        <input
-                                          type="checkbox"
-                                          checked={isSelected}
-                                          onChange={() => {}} // handled by label click
-                                          className="h-3.5 w-3.5 rounded border-[#EAE1D5] text-[#7B1131] focus:ring-[#7B1131]"
-                                        />
+                                        <span
+                                          className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                                            isSelected
+                                              ? 'bg-[#7B1131] border-[#7B1131] text-white'
+                                              : 'bg-white border-[#D6C7BC]'
+                                          }`}
+                                        >
+                                          {isSelected && <CheckCircle2 className="w-3 h-3" />}
+                                        </span>
                                         <span className="leading-snug select-none">{opt}</span>
-                                      </label>
+                                      </button>
                                     );
                                   })}
                                 </div>
@@ -629,33 +642,28 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                   {JOURNEY_STAGES.map((stage) => {
                     const isSelected = journeyStage === stage;
                     return (
-                      <label
+                      <button
                         key={stage}
+                        type="button"
+                        aria-pressed={isSelected}
                         onClick={() => setJourneyStage(stage)}
-                        className={`p-3.5 rounded-2xl border text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-1 shadow-2xs ${
+                        className={`p-3.5 rounded-2xl border text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-1.5 shadow-2xs ${
                           isSelected
                             ? 'bg-white border-[#7B1131] ring-2 ring-[#7B1131]/20 text-[#7B1131] font-bold'
                             : 'bg-white/70 border-[#EAE1D5] hover:bg-white text-[#3A1D1D]'
                         }`}
                       >
-                        <input
-                          type="radio"
-                          name="journey_stage"
-                          checked={isSelected}
-                          onChange={() => setJourneyStage(stage)}
-                          className="sr-only"
-                        />
                         <div
-                          className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center mb-0.5 ${
+                          className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                             isSelected
                               ? 'border-[#7B1131] bg-[#7B1131]'
-                              : 'border-[#C4B2A8]'
+                              : 'border-[#C4B2A8] bg-white'
                           }`}
                         >
                           {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                         <span className="text-xs leading-snug select-none">{stage}</span>
-                      </label>
+                      </button>
                     );
                   })}
                 </div>
