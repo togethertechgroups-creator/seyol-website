@@ -293,13 +293,13 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   </div>
                 </div>
 
-                {/* ── 2. Lower Section: Parent/Family Photo ── */}
-                <div className="relative w-full h-[185px] sm:h-[200px] overflow-hidden shrink-0 group/photo">
+                {/* ── 2. Lower Section: Parent/Family Photo (Fixed Container, Zero Distortion) ── */}
+                <div className="relative w-full h-[190px] sm:h-[205px] overflow-hidden shrink-0 group/photo bg-black/15">
                   {/* Photo / Video Thumbnail */}
                   <img
                     src={imageSrc}
                     alt={testimonial.author}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-[50%_20%] block group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
               </div>
