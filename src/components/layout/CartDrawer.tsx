@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { 
   X, 
@@ -47,10 +47,15 @@ export const CartDrawer: React.FC = () => {
   const { addOrder } = useAdminData();
 
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<ProductOrder | null>(null);
+
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
 
   // Customer Details Form State
   const [formData, setFormData] = useState({
@@ -277,15 +282,15 @@ export const CartDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden font-sans">
+    <div className="fixed inset-0 z-[999] overflow-hidden font-sans">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-maroon-dark/50 backdrop-blur-sm transition-opacity duration-300 animate-fadeIn"
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-        <div className="w-screen max-w-full sm:max-w-md bg-cream-light shadow-2xl flex flex-col border-l border-cream-border animate-slideLeft">
+      <div className="fixed inset-y-0 right-0 z-10 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-full sm:max-w-md h-full bg-cream-light shadow-2xl flex flex-col border-l border-cream-border animate-slideLeft">
           {/* Header */}
           <div className="p-5 bg-cream border-b border-cream-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -341,7 +346,7 @@ export const CartDrawer: React.FC = () => {
           )}
 
           {/* Main Body */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4">
+          <div ref={bodyRef} className="flex-1 overflow-y-auto p-5 space-y-4">
             {/* STEP 3: SUCCESS */}
             {step === 'success' && confirmedOrder ? (
               <div className="py-6 text-center space-y-4 animate-fadeIn">
@@ -524,32 +529,26 @@ export const CartDrawer: React.FC = () => {
                       { id: 'cod', label: 'Cash on Delivery', icon: '💵' },
                       { id: 'whatsapp', label: 'WhatsApp Order', icon: '💬' },
                     ].map((m) => (
-                      <label
+                      <button
                         key={m.id}
-                        className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
+                        type="button"
+                        onClick={() => setFormData({ ...formData, paymentMethod: m.id as any })}
+                        className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all text-left ${
                           formData.paymentMethod === m.id
                             ? 'bg-gold-soft border-gold-dark text-maroon font-bold ring-1 ring-gold'
                             : 'bg-cream-light border-cream-border hover:bg-white text-brown'
                         }`}
                       >
                         <div className="flex items-center space-x-2">
-                          <input
-                            type="radio"
-                            name="paymentMethod"
-                            value={m.id}
-                            checked={formData.paymentMethod === m.id}
-                            onChange={() => setFormData({ ...formData, paymentMethod: m.id as any })}
-                            className="sr-only"
-                          />
                           <span>{m.icon}</span>
                           <span className="text-[11px]">{m.label}</span>
                         </div>
                         {m.badge && (
-                          <span className="text-[9px] bg-[#7B1131] text-cream-light px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                          <span className="text-[9px] bg-[#7B1131] text-cream-light px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shrink-0">
                             {m.badge}
                           </span>
                         )}
-                      </label>
+                      </button>
                     ))}
                   </div>
 
@@ -718,7 +717,12 @@ export const CartDrawer: React.FC = () => {
               <div className="pt-2 space-y-2">
                 {step === 'cart' ? (
                   <button
-                    onClick={() => setStep('checkout')}
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setStep('checkout');
+                    }}
                     className="w-full py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     <span>Proceed to Delivery &amp; Address</span>
