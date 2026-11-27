@@ -662,17 +662,17 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                     </button>
                   </div>
 
-                  {/* Video Upload & Thumbnail Upload Options */}
+                  {/* 1. Video Link, 2. Add Thumbnail, 3. Review */}
                   <div className="space-y-3 pt-1">
                     <MediaInput
-                      label="Video File or YouTube URL"
+                      label="Video Link"
                       type="video"
                       value={t.youtubeUrl || ''}
                       onChange={(val) => updateTestimonial(t.id, { youtubeUrl: val })}
                       onNotify={notify}
                     />
                     <MediaInput
-                      label="Separate Video Thumbnail"
+                      label="Add Thumbnail"
                       type="image"
                       value={t.thumbnailImage || ''}
                       onChange={(val) => updateTestimonial(t.id, { thumbnailImage: val })}
@@ -681,12 +681,12 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-stone-600">Mother Review Quote</label>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">Review</label>
                     <textarea
                       rows={2}
                       value={t.quote}
                       onChange={(e) => updateTestimonial(t.id, { quote: e.target.value })}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                      className="w-full px-2 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>
