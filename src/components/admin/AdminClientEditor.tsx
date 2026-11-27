@@ -342,49 +342,49 @@ export const AdminClientEditor: React.FC = () => {
       {/* 1. TOP WEB APPLICATION METRICS & STATS CARDS                             */}
       {/* ========================================================================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between">
-          <div>
+        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Total Enrolled Clients</div>
-            <div className="text-2xl font-serif font-black text-[#7B1131] mt-1">{totalClients}</div>
-            <div className="text-[11px] text-emerald-600 font-bold flex items-center space-x-1 mt-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>All Client Portals Active</span>
+            <div className="text-2xl font-serif font-black text-[#7B1131] mt-1 leading-tight">{totalClients}</div>
+            <div className="text-[11px] text-emerald-600 font-bold flex items-center gap-1.5 mt-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="truncate">All Client Portals Active</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-[#7B1131]/10 text-[#7B1131] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#7B1131]/10 text-[#7B1131] flex items-center justify-center shrink-0">
             <Users className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between">
-          <div>
+        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">In-Home Packages</div>
-            <div className="text-2xl font-serif font-black text-neutral-800 mt-1">{activePackagesCount}</div>
-            <div className="text-[11px] text-neutral-500 font-semibold mt-1">Sacred Confinement Active</div>
+            <div className="text-2xl font-serif font-black text-neutral-800 mt-1 leading-tight">{activePackagesCount}</div>
+            <div className="text-[11px] text-neutral-500 font-semibold mt-1.5 truncate">Sacred Confinement Active</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
             <Activity className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between">
-          <div>
+        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Next Scheduled Visit</div>
-            <div className="text-sm font-bold text-neutral-800 mt-1">09:30 AM (In-Home)</div>
-            <div className="text-[11px] text-neutral-500 font-semibold mt-1">Mrs. Lakshmi Sundaram</div>
+            <div className="text-2xl font-serif font-black text-neutral-800 mt-1 leading-tight">09:30 AM</div>
+            <div className="text-[11px] text-neutral-500 font-semibold mt-1.5 truncate">In-Home • Mrs. Lakshmi Sundaram</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
             <Calendar className="w-6 h-6" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between">
-          <div>
+        <div className="bg-white p-5 rounded-2xl border border-neutral-200/90 shadow-xs flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Invoices Pending</div>
-            <div className="text-2xl font-serif font-black text-rose-700 mt-1">{totalPendingInvoices}</div>
-            <div className="text-[11px] text-neutral-500 font-semibold mt-1">Milestone installments</div>
+            <div className="text-2xl font-serif font-black text-rose-700 mt-1 leading-tight">{totalPendingInvoices}</div>
+            <div className="text-[11px] text-neutral-500 font-semibold mt-1.5 truncate">Milestone installments</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-700 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-700 flex items-center justify-center shrink-0">
             <CreditCard className="w-6 h-6" />
           </div>
         </div>
@@ -396,36 +396,37 @@ export const AdminClientEditor: React.FC = () => {
 
       {/* VIEW A: ALL CUSTOMERS DIRECTORY (When activeCustomerId is null) */}
       {!activeCustomerId ? (
-        <div className="bg-white border border-neutral-200 rounded-3xl shadow-xs overflow-hidden">
+        <div className="bg-white border border-neutral-200/90 rounded-3xl shadow-xs overflow-hidden">
           {/* Directory Header Bar */}
-          <div className="p-6 border-b border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
+          <div className="p-5 sm:p-6 border-b border-neutral-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="min-w-0">
               <h2 className="font-heading text-xl font-bold text-neutral-900">All Registered Customers</h2>
               <p className="text-xs text-neutral-500 mt-0.5">
                 Click any customer to edit their services, packages, appointments, invoices &amp; matron assignments.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex flex-wrap xl:flex-nowrap items-center gap-2.5 shrink-0">
               {/* Search Bar */}
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-neutral-400" />
+              <div className="relative w-full sm:w-56">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Search name, phone, email, login ID..."
+                  placeholder="Search name, phone, email, ID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 pr-4 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:bg-white transition-all"
+                  className="pl-9 pr-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs w-full focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:bg-white transition-all"
                 />
               </div>
 
               {/* Stage Filter */}
-              <div className="flex bg-neutral-100 p-1 rounded-xl border border-neutral-200 text-xs">
+              <div className="flex items-center bg-neutral-100 p-1 rounded-xl border border-neutral-200 text-xs shrink-0">
                 {(['all', 'postpartum', 'pregnancy'] as const).map((st) => (
                   <button
                     key={st}
+                    type="button"
                     onClick={() => setStageFilter(st)}
-                    className={`px-3 py-1.5 rounded-lg font-bold capitalize transition-all ${
+                    className={`px-3 py-1.5 rounded-lg font-bold capitalize whitespace-nowrap transition-all cursor-pointer ${
                       stageFilter === st
                         ? 'bg-white text-[#7B1131] shadow-2xs font-extrabold'
                         : 'text-neutral-500 hover:text-neutral-900'
@@ -440,10 +441,10 @@ export const AdminClientEditor: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs flex items-center space-x-2 shadow-md cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
-                <UserPlus className="w-4 h-4" />
-                <span>+ Add Customer</span>
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Add Customer</span>
               </button>
             </div>
           </div>
@@ -454,7 +455,7 @@ export const AdminClientEditor: React.FC = () => {
               <div className="p-12 text-center text-neutral-400 space-y-2">
                 <Users className="w-8 h-8 mx-auto text-neutral-300" />
                 <div className="text-sm font-bold text-neutral-600">No customers found</div>
-                <div className="text-xs">Try adjusting your search criteria or click "+ Add Customer".</div>
+                <div className="text-xs">Try adjusting your search criteria or click &quot;Add Customer&quot;.</div>
               </div>
             ) : (
               customerList.map((cust) => {
@@ -467,52 +468,56 @@ export const AdminClientEditor: React.FC = () => {
                 return (
                   <div
                     key={cust.clientId}
-                    className="p-5 sm:p-6 hover:bg-neutral-50/70 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-5 group cursor-pointer"
+                    className="p-5 sm:p-6 hover:bg-[#FAF8F5]/70 transition-all grid grid-cols-1 xl:grid-cols-[minmax(0,1.35fr)_400px_auto] items-center gap-5 group cursor-pointer"
                     onClick={() => setActiveCustomerId(cust.clientId)}
                   >
                     {/* Left: Customer Info */}
-                    <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7B1131] to-[#4A0A1D] text-white font-serif font-black text-base flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                    <div className="flex items-start gap-4 min-w-0">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7B1131] to-[#4A0A1D] text-white font-serif font-black text-base flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
                         {cust.clientName[0]}
                       </div>
 
-                      <div className="space-y-1">
-                        <div className="flex items-center space-x-2 flex-wrap">
-                          <h3 className="font-heading font-bold text-base text-neutral-900 group-hover:text-[#7B1131] transition-colors">
+                      <div className="space-y-1.5 min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-heading font-bold text-base text-neutral-900 group-hover:text-[#7B1131] transition-colors truncate">
                             {cust.clientName}
                           </h3>
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 shrink-0">
                             {cust.stage}
                           </span>
-                          <span className="text-[10px] font-mono text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] font-mono text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-md shrink-0">
                             {cust.clientId}
                           </span>
                         </div>
 
-                        <div className="flex items-center space-x-4 text-xs text-neutral-500 flex-wrap gap-y-1">
-                          <span className="flex items-center space-x-1">
-                            <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-500">
+                          <span className="flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                             <span>{cust.location}</span>
                           </span>
-                          <span className="flex items-center space-x-1">
-                            <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                          <span className="flex items-center gap-1.5">
+                            <Phone className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                             <span>{cust.clientPhone}</span>
                           </span>
-                          <span className="flex items-center space-x-1">
-                            <Mail className="w-3.5 h-3.5 text-neutral-400" />
-                            <span>{cust.clientEmail}</span>
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            <Mail className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                            <span className="truncate">{cust.clientEmail}</span>
                           </span>
                         </div>
 
                         {/* Login Credentials Pill */}
-                        <div className="pt-1 flex items-center space-x-2">
-                          <div className="flex items-center space-x-1.5 bg-neutral-100 px-2.5 py-1 rounded-lg text-[11px] font-mono text-neutral-700 border border-neutral-200">
-                            <Key className="w-3 h-3 text-[#7B1131]" />
-                            <span className="font-bold">ID:</span>
-                            <span className="text-[#7B1131] font-bold">{creds?.username || cust.clientEmail}</span>
+                        <div className="pt-0.5 flex items-center gap-2">
+                          <div className="inline-flex items-center gap-2 bg-[#FAF6EE] px-3 py-1 rounded-lg text-[11px] font-mono text-neutral-700 border border-[#EAE1D5]">
+                            <Key className="w-3 h-3 text-[#7B1131] shrink-0" />
+                            <span>
+                              <strong className="text-neutral-500">ID:</strong>{' '}
+                              <span className="text-[#7B1131] font-bold">{creds?.username || cust.clientEmail}</span>
+                            </span>
                             <span className="text-neutral-300">|</span>
-                            <span className="font-bold">Pass:</span>
-                            <span className="text-neutral-600">{creds?.password || '••••••'}</span>
+                            <span>
+                              <strong className="text-neutral-500">Pass:</strong>{' '}
+                              <span className="text-neutral-700 font-semibold">{creds?.password || '••••••'}</span>
+                            </span>
                           </div>
 
                           <button
@@ -521,7 +526,7 @@ export const AdminClientEditor: React.FC = () => {
                               e.stopPropagation();
                               handleCopyCredentials(cust.clientId);
                             }}
-                            className="p-1 rounded-lg hover:bg-neutral-200 text-neutral-500 hover:text-neutral-800 transition-colors"
+                            className="p-1.5 rounded-lg bg-neutral-100 hover:bg-[#7B1131]/10 text-neutral-500 hover:text-[#7B1131] transition-colors cursor-pointer"
                             title="Copy Credentials to WhatsApp"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -530,25 +535,25 @@ export const AdminClientEditor: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Middle: Active Service & Matron */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-neutral-50/80 p-3.5 rounded-2xl border border-neutral-200/80 lg:w-96">
-                      <div>
-                        <div className="text-[10px] font-bold uppercase text-neutral-400">Assigned Package</div>
-                        <div className="font-bold text-neutral-800 line-clamp-1 mt-0.5">{cust.activePackage.title}</div>
-                        <div className="flex items-center space-x-2 mt-1.5">
-                          <div className="w-24 h-2 rounded-full bg-neutral-200 overflow-hidden">
-                            <div className="h-full bg-[#7B1131] rounded-full" style={{ width: `${progressPct}%` }} />
+                    {/* Middle: Active Service & Matron (Fixed width grid column on desktop so all rows align vertically) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-neutral-50/90 p-4 rounded-2xl border border-neutral-200/80 w-full">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Assigned Package</div>
+                        <div className="font-bold text-neutral-800 truncate mt-0.5">{cust.activePackage.title}</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <div className="flex-1 h-2 rounded-full bg-neutral-200 overflow-hidden">
+                            <div className="h-full bg-[#7B1131] rounded-full transition-all" style={{ width: `${progressPct}%` }} />
                           </div>
-                          <span className="text-[10px] font-bold text-neutral-500">
+                          <span className="text-[10px] font-bold text-neutral-500 shrink-0">
                             {cust.activePackage.completedSessions}/{cust.activePackage.totalSessions} sess
                           </span>
                         </div>
                       </div>
 
-                      <div>
-                        <div className="text-[10px] font-bold uppercase text-neutral-400">Assigned Matron</div>
-                        <div className="font-bold text-neutral-800 mt-0.5">{cust.activePackage.assignedMatron.name}</div>
-                        <div className="text-[10px] text-neutral-500 mt-1">
+                      <div className="min-w-0 sm:border-l sm:border-neutral-200/80 sm:pl-4">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Assigned Matron</div>
+                        <div className="font-bold text-neutral-800 truncate mt-0.5">{cust.activePackage.assignedMatron.name}</div>
+                        <div className="text-[11px] mt-1.5">
                           {unpaidInvoices.length > 0 ? (
                             <span className="text-rose-600 font-bold">
                               ₹{unpaidInvoices[0].balanceDue.toLocaleString()} Balance Due
@@ -561,14 +566,14 @@ export const AdminClientEditor: React.FC = () => {
                     </div>
 
                     {/* Right: Actions */}
-                    <div className="flex items-center space-x-2 shrink-0 justify-end">
+                    <div className="flex items-center justify-end shrink-0">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setActiveCustomerId(cust.clientId);
                         }}
-                        className="px-4 py-2 rounded-xl bg-neutral-100 hover:bg-[#7B1131] hover:text-white text-neutral-800 text-xs font-bold transition-all flex items-center space-x-1.5 group-hover:bg-[#7B1131] group-hover:text-white"
+                        className="px-4 py-2.5 rounded-xl bg-white border border-neutral-200 hover:bg-[#7B1131] hover:border-[#7B1131] hover:text-white text-neutral-800 text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs group-hover:bg-[#7B1131] group-hover:border-[#7B1131] group-hover:text-white whitespace-nowrap cursor-pointer"
                       >
                         <span>Manage Customer</span>
                         <ChevronRight className="w-3.5 h-3.5" />
