@@ -30,12 +30,29 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
 
+  const parseSafePrice = (val: unknown): number => {
+    if (typeof val === 'number' && !Number.isNaN(val) && Number.isFinite(val)) {
+      return Math.max(0, val);
+    }
+    const parsed = Number(String(val ?? '0').replace(/[^\d.]/g, ''));
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+  };
+
   // Load cart from localStorage on client mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem('seyol_cart');
       if (saved) {
-        setCart(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setCart(
+            parsed.map((item) => ({
+              ...item,
+              price: parseSafePrice(item.price),
+              quantity: Math.max(1, Number(item.quantity) || 1),
+            }))
+          );
+        }
       }
     } catch (e) {
       console.error('Failed to load cart from storage', e);
@@ -55,14 +72,25 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const closeCart = () => setIsOpen(false);
 
   const addToCart = (item: Omit<CartItem, 'quantity'>, quantity = 1) => {
+    const safeQty = Math.max(1, Number(quantity) || 1);
+    const safeItem: Omit<CartItem, 'quantity'> = {
+      id: String(item.id || `item-${Date.now()}`),
+      title: String(item.title || 'SEYOL Product'),
+      price: parseSafePrice(item.price),
+      volumeOrType: String(item.volumeOrType || ''),
+      image: String(item.image || '/images/soothing-baby-massage-oil.png'),
+    };
+
     setCart((prev) => {
-      const existing = prev.find((i) => i.id === item.id);
+      const existing = prev.find((i) => i.id === safeItem.id);
       if (existing) {
         return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + quantity } : i
+          i.id === safeItem.id
+            ? { ...i, price: safeItem.price || i.price, quantity: i.quantity + safeQty }
+            : i
         );
       }
-      return [...prev, { ...item, quantity }];
+      return [...prev, { ...safeItem, quantity: safeQty }];
     });
     setIsOpen(true);
   };

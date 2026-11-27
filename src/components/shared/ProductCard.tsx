@@ -106,6 +106,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
           </div>
 
           <button
+            type="button"
             onClick={handleAddToCart}
             className={`px-4 sm:px-5 py-2.5 rounded-full font-bold text-xs flex items-center space-x-1.5 transition-all duration-300 shadow-sm cursor-pointer active:scale-95 ${
               added

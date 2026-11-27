@@ -200,12 +200,17 @@ export function ShopByRoutine() {
     categories.find((cat) => cat.id === activeTab) || categories[0] || ROUTINE_CATEGORIES[0];
 
   const handleAddToCart = (product: RoutineProduct) => {
+    const parsedPrice =
+      Number(product.numericPrice) ||
+      Number(String(product.price || '').replace(/[^\d.]/g, '')) ||
+      0;
+
     addToCart({
       id: product.id,
-      title: product.name,
-      price: product.numericPrice,
-      volumeOrType: product.volume,
-      image: product.image,
+      title: product.name || (product as any).title || 'SEYOL Product',
+      price: parsedPrice,
+      volumeOrType: product.volume || (product as any).volumeOrType || '',
+      image: product.image || '/images/soothing-baby-massage-oil.png',
     });
     setAddedId(product.id);
     setTimeout(() => {
