@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
 import { ProductOrder, OrderStatus, PaymentStatus } from '../../types';
+import { CustomSelect } from '../ui/CustomSelect';
 
 // Audio Chime Generator using standard Web Audio API (cross-browser compatible)
 const playOrderChime = () => {
@@ -513,17 +514,18 @@ export const AdminOrderManager: React.FC = () => {
           </div>
 
           {/* Stage Dropdown Filter */}
-          <select
+          <CustomSelect
             value={filterStage}
-            onChange={(e) => setFilterStage(e.target.value as any)}
-            className="px-3.5 py-2 rounded-xl bg-white border border-neutral-200 text-xs font-bold text-neutral-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] shadow-2xs"
-          >
-            <option value="all">All ({orders.length})</option>
-            <option value="pending">Received Orders ({pendingCount})</option>
-            <option value="shipped">Out for Delivery ({shippedCount})</option>
-            <option value="delivered">Delivered ({deliveredCount})</option>
-            <option value="completed">Completed ({completedCount})</option>
-          </select>
+            onChange={(val) => setFilterStage(val as any)}
+            options={[
+              { value: 'all', label: `All (${orders.length})` },
+              { value: 'pending', label: `Received Orders (${pendingCount})`, dotClass: 'bg-amber-500' },
+              { value: 'shipped', label: `Out for Delivery (${shippedCount})`, dotClass: 'bg-sky-500' },
+              { value: 'delivered', label: `Delivered (${deliveredCount})`, dotClass: 'bg-emerald-500' },
+              { value: 'completed', label: `Completed (${completedCount})`, dotClass: 'bg-emerald-600' },
+            ]}
+            triggerClassName="px-3.5 py-2 rounded-xl bg-white border-neutral-200 text-neutral-700 hover:border-[#7B1131]/50 shadow-2xs"
+          />
 
           {/* Sound Alert Toggle */}
           <button
@@ -835,36 +837,25 @@ export const AdminOrderManager: React.FC = () => {
                 </h3>
 
                 {/* Status Dropdown with Colored Status Indicator */}
-                <div className="relative flex items-center">
-                  <span className={`w-2 h-2 rounded-full absolute left-3 z-10 ${
-                    selectedOrder.orderStatus === 'completed' || selectedOrder.orderStatus === 'delivered'
-                      ? 'bg-emerald-500'
-                      : selectedOrder.orderStatus === 'pending'
-                      ? 'bg-amber-500'
-                      : selectedOrder.orderStatus === 'rejected' || selectedOrder.orderStatus === 'cancelled'
-                      ? 'bg-rose-500'
-                      : 'bg-sky-500'
-                  }`} />
-                  <select
-                    value={selectedOrder.orderStatus}
-                    onChange={(e) => {
-                      const st = e.target.value as OrderStatus;
-                      updateOrderStatus(selectedOrder.id, st);
-                      showToast(`Status updated to ${st.toUpperCase()}`);
-                    }}
-                    className="appearance-none pl-7 pr-7 py-1.5 rounded-full text-xs font-bold bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-neutral-800 cursor-pointer focus:outline-none transition-colors"
-                  >
-                    <option value="pending">Received</option>
-                    <option value="accepted">Accepted</option>
-                    <option value="processing">Processing</option>
-                    <option value="packed">Packed</option>
-                    <option value="shipped">Out for Delivery</option>
-                    <option value="delivered">Delivered</option>
-                    <option value="completed">Completed</option>
-                    <option value="rejected">Rejected</option>
-                  </select>
-                  <ChevronDown className="w-3.5 h-3.5 text-neutral-400 absolute right-2.5 pointer-events-none" />
-                </div>
+                <CustomSelect
+                  value={selectedOrder.orderStatus}
+                  onChange={(val) => {
+                    const st = val as OrderStatus;
+                    updateOrderStatus(selectedOrder.id, st);
+                    showToast(`Status updated to ${st.toUpperCase()}`);
+                  }}
+                  options={[
+                    { value: 'pending', label: 'Received', dotClass: 'bg-amber-500' },
+                    { value: 'accepted', label: 'Accepted', dotClass: 'bg-sky-500' },
+                    { value: 'processing', label: 'Processing', dotClass: 'bg-sky-500' },
+                    { value: 'packed', label: 'Packed', dotClass: 'bg-sky-500' },
+                    { value: 'shipped', label: 'Out for Delivery', dotClass: 'bg-sky-500' },
+                    { value: 'delivered', label: 'Delivered', dotClass: 'bg-emerald-500' },
+                    { value: 'completed', label: 'Completed', dotClass: 'bg-emerald-600' },
+                    { value: 'rejected', label: 'Rejected', dotClass: 'bg-rose-500' },
+                  ]}
+                  triggerClassName="rounded-full bg-neutral-50 hover:bg-neutral-100 border-neutral-200 text-neutral-800 px-3.5 py-1.5"
+                />
               </div>
 
               {/* Recipient & Order Meta (Exact screenshot layout) */}

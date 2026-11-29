@@ -280,3 +280,30 @@ textarea::-webkit-resizer {
   height: 0 !important;
   background: transparent !important;
 }
+
+/* ─── Global: Branded SEYOL Dropdown (<select>) Styling Across All Pages ─── */
+select {
+  accent-color: #7B1131;
+  color-scheme: light;
+}
+
+select:focus {
+  outline: none;
+  border-color: #7B1131;
+  box-shadow: 0 0 0 2px rgba(123, 17, 49, 0.14);
+}
+
+select option {
+  background-color: #ffffff;
+  color: #3a1d1d;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+
+select option:checked,
+select option:hover,
+select option:focus {
+  background: #7B1131 linear-gradient(0deg, #7B1131 0%, #7B1131 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}

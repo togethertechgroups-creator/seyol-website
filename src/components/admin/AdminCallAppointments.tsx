@@ -19,6 +19,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { FifteenMinuteCallAppointment, CallAppointmentStatus } from '../../types/appointment';
+import { CustomSelect } from '../ui/CustomSelect';
 
 interface AdminCallAppointmentsProps {
   onNotify?: (msg: string) => void;
@@ -300,27 +301,28 @@ export const AdminCallAppointments: React.FC<AdminCallAppointmentsProps> = ({ on
                 <div className="flex items-center gap-2.5 self-end lg:self-center shrink-0">
                   <div className="flex items-center gap-1.5">
                     <span className="text-[11px] font-medium text-stone-500">Status:</span>
-                    <select
+                    <CustomSelect
                       value={app.status}
                       disabled={updatingId === app.id}
-                      onChange={(e) =>
-                        handleStatusChange(app.id, e.target.value as CallAppointmentStatus)
+                      onChange={(val) =>
+                        handleStatusChange(app.id, val as CallAppointmentStatus)
                       }
-                      className={`text-xs font-bold px-3 py-1.5 rounded-xl border outline-none cursor-pointer ${
+                      options={[
+                        { value: 'pending', label: 'Pending', dotClass: 'bg-amber-500' },
+                        { value: 'confirmed', label: 'Confirmed', dotClass: 'bg-emerald-500' },
+                        { value: 'completed', label: 'Completed', dotClass: 'bg-sky-500' },
+                        { value: 'cancelled', label: 'Cancelled', dotClass: 'bg-stone-400' },
+                      ]}
+                      triggerClassName={
                         app.status === 'pending'
-                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                          ? 'bg-amber-50 text-amber-800 border-amber-200 hover:border-amber-300'
                           : app.status === 'confirmed'
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:border-emerald-300'
                           : app.status === 'completed'
-                          ? 'bg-blue-50 text-blue-800 border-blue-200'
-                          : 'bg-stone-100 text-stone-600 border-stone-200'
-                      }`}
-                    >
-                      <option value="pending">Pending</option>
-                      <option value="confirmed">Confirmed</option>
-                      <option value="completed">Completed</option>
-                      <option value="cancelled">Cancelled</option>
-                    </select>
+                          ? 'bg-sky-50 text-sky-800 border-sky-200 hover:border-sky-300'
+                          : 'bg-stone-100 text-stone-600 border-stone-200 hover:border-stone-300'
+                      }
+                    />
                   </div>
 
                   <button

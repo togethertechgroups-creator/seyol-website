@@ -28,6 +28,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { SeyolCareEnquiry, EnquiryStatus, HelpCategoryName } from '../../types/enquiry';
+import { CustomSelect } from '../ui/CustomSelect';
 
 interface AdminEnquiryManagerProps {
   onNotify?: (msg: string) => void;
@@ -387,19 +388,20 @@ export const AdminEnquiryManager: React.FC<AdminEnquiryManagerProps> = ({ onNoti
             <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
               Category:
             </span>
-            <select
+            <CustomSelect
               value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-1 rounded-xl bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#7B1131] cursor-pointer"
-            >
-              <option value="all">All Categories</option>
-              <option value="Services">Services</option>
-              <option value="Classes">Classes</option>
-              <option value="SEY By SEYOL Products">Products</option>
-              <option value="Careers & Training">Careers & Training</option>
-              <option value="Resources">Resources</option>
-              <option value="Other Enquiries">Other Enquiries</option>
-            </select>
+              onChange={(val) => setCategoryFilter(val)}
+              options={[
+                { value: 'all', label: 'All Categories' },
+                { value: 'Services', label: 'Services' },
+                { value: 'Classes', label: 'Classes' },
+                { value: 'SEY By SEYOL Products', label: 'Products' },
+                { value: 'Careers & Training', label: 'Careers & Training' },
+                { value: 'Resources', label: 'Resources' },
+                { value: 'Other Enquiries', label: 'Other Enquiries' },
+              ]}
+              triggerClassName="px-3 py-1.5 rounded-xl bg-stone-50 border-stone-200 text-stone-700 hover:border-[#7B1131]/50"
+            />
           </div>
         </div>
       </div>
@@ -480,17 +482,18 @@ export const AdminEnquiryManager: React.FC<AdminEnquiryManagerProps> = ({ onNoti
                   {/* Status Dropdown */}
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold text-stone-400 uppercase">Change Status:</span>
-                    <select
+                    <CustomSelect
                       value={enq.status}
                       disabled={updatingId === enq.id}
-                      onChange={(e) => handleStatusChange(enq.id, e.target.value as EnquiryStatus)}
-                      className="px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 text-xs font-bold text-stone-800 focus:outline-none focus:ring-1 focus:ring-[#7B1131] cursor-pointer"
-                    >
-                      <option value="New">New</option>
-                      <option value="Contacted">Contacted</option>
-                      <option value="In Progress">In Progress</option>
-                      <option value="Resolved">Resolved</option>
-                    </select>
+                      onChange={(val) => handleStatusChange(enq.id, val as EnquiryStatus)}
+                      options={[
+                        { value: 'New', label: 'New', dotClass: 'bg-[#7B1131]' },
+                        { value: 'Contacted', label: 'Contacted', dotClass: 'bg-amber-500' },
+                        { value: 'In Progress', label: 'In Progress', dotClass: 'bg-indigo-500' },
+                        { value: 'Resolved', label: 'Resolved', dotClass: 'bg-emerald-500' },
+                      ]}
+                      triggerClassName="px-2.5 py-1 rounded-xl bg-stone-50 border-stone-200 text-stone-800 hover:border-[#7B1131]/50"
+                    />
                   </div>
                 </div>
 
