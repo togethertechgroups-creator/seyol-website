@@ -666,18 +666,6 @@ export const AdminClientEditor: React.FC = () => {
                     <span>{tab.label}</span>
                   </button>
                 ))}
-
-                <div className="pt-4 border-t border-neutral-200 mt-4 space-y-2">
-                  <div className="p-3 bg-amber-50/80 rounded-2xl border border-amber-200 text-[11px] text-amber-900 space-y-1">
-                    <div className="font-bold flex items-center space-x-1">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Live Client Sync</span>
-                    </div>
-                    <p className="text-[10px] text-amber-800 leading-relaxed">
-                      Any edits saved here will instantly display when {activeCustomer.clientName} logs into their portal.
-                    </p>
-                  </div>
-                </div>
               </div>
 
               {/* Tab Content Form Panel */}
