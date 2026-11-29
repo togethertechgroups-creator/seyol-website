@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useCmsContent } from '../../context/CmsDynamicContext';
 import { useAdminData, extractYouTubeId } from '../../context/AdminDataContext';
+import { CustomSelect } from '../ui/CustomSelect';
 
 interface AdminDynamicCmsProps {
   onNotify?: (msg: string) => void;
@@ -2016,22 +2017,25 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
 
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Platform</label>
-                      <select
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">Platform</label>
+                      <CustomSelect
+                        fullWidth
+                        menuAlign="left"
                         value={vid.platform}
-                        onChange={(e) => {
+                        onChange={(val) => {
                           const newSocials = [...resourcesFreeLearningData.videos];
-                          newSocials[idx].platform = e.target.value;
-                          newSocials[idx].platformTag = e.target.value.toUpperCase();
+                          newSocials[idx].platform = val;
+                          newSocials[idx].platformTag = val.toUpperCase();
                           updateResourcesFreeLearning({ videos: newSocials });
                         }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      >
-                        <option value="Instagram">Instagram</option>
-                        <option value="TikTok">TikTok</option>
-                        <option value="YouTube Shorts">YouTube Shorts</option>
-                        <option value="Facebook">Facebook</option>
-                      </select>
+                        options={[
+                          { value: 'Instagram', label: 'Instagram' },
+                          { value: 'TikTok', label: 'TikTok' },
+                          { value: 'YouTube Shorts', label: 'YouTube Shorts' },
+                          { value: 'Facebook', label: 'Facebook' },
+                        ]}
+                        triggerClassName="px-2.5 py-1.5 rounded-lg bg-white border-stone-200 text-stone-800 hover:border-[#7B1131]/50"
+                      />
                     </div>
                     <div>
                       <label className="block text-[10px] font-bold text-stone-600">Duration</label>

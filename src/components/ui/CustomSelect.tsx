@@ -17,6 +17,8 @@ interface CustomSelectProps {
   triggerClassName?: string;
   menuAlign?: 'left' | 'right';
   placeholder?: string;
+  fullWidth?: boolean;
+  name?: string;
 }
 
 export const CustomSelect: React.FC<CustomSelectProps> = ({
@@ -27,6 +29,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   triggerClassName = '',
   menuAlign = 'right',
   placeholder = 'Select...',
+  fullWidth = false,
+  name,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,7 +55,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   }, []);
 
   return (
-    <div ref={containerRef} className="relative inline-block">
+    <div ref={containerRef} className={`relative ${fullWidth ? 'w-full block' : 'inline-block'}`}>
+      {name && <input type="hidden" name={name} value={value} />}
       <button
         type="button"
         disabled={disabled}
@@ -59,7 +64,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
           e.stopPropagation();
           if (!disabled) setIsOpen((prev) => !prev);
         }}
-        className={`inline-flex items-center justify-between gap-2 text-xs font-bold px-3 py-1.5 rounded-xl border transition-all cursor-pointer select-none disabled:opacity-60 disabled:cursor-not-allowed ${
+        className={`${fullWidth ? 'w-full' : ''} inline-flex items-center justify-between gap-2 text-xs font-bold px-3 py-2 rounded-xl border transition-all cursor-pointer select-none disabled:opacity-60 disabled:cursor-not-allowed ${
           triggerClassName ||
           'bg-white border-stone-200 text-stone-800 hover:border-[#7B1131]/50 shadow-2xs'
         }`}
@@ -81,7 +86,9 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
 
       {isOpen && (
         <div
-          className={`absolute top-full mt-1.5 z-[120] min-w-[165px] rounded-2xl bg-white border border-[#EAE1D5] shadow-xl p-1.5 space-y-0.5 animate-fadeIn ${
+          className={`absolute top-full mt-1.5 z-[120] ${
+            fullWidth ? 'w-full min-w-[180px]' : 'min-w-[165px]'
+          } max-h-60 overflow-y-auto rounded-2xl bg-white border border-[#EAE1D5] shadow-xl p-1.5 space-y-0.5 animate-fadeIn ${
             menuAlign === 'right' ? 'right-0' : 'left-0'
           }`}
           role="listbox"

@@ -9,6 +9,7 @@ import {
 import { usePortalData } from '../../context/PortalDataContext';
 import { useAdminData } from '../../context/AdminDataContext';
 import { CareInvoice } from '../../types';
+import { CustomSelect } from '../ui/CustomSelect';
 
 export const AdminPaymentManager: React.FC = () => {
   const { allClientData, updateInvoice, addInvoice } = usePortalData();
@@ -463,15 +464,17 @@ export const AdminPaymentManager: React.FC = () => {
             <form onSubmit={handleCreateInvoice} className="space-y-4 text-xs">
               <div>
                 <label className="block text-[11px] font-bold uppercase text-neutral-600 mb-1">Select Client</label>
-                <select
-                  className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200"
+                <CustomSelect
+                  fullWidth
+                  menuAlign="left"
                   value={selectedClientId}
-                  onChange={(e) => setSelectedClientId(e.target.value)}
-                >
-                  {Object.values(allClientData).map((c) => (
-                    <option key={c.clientId} value={c.clientId}>{c.clientName} ({c.location})</option>
-                  ))}
-                </select>
+                  onChange={(val) => setSelectedClientId(val)}
+                  options={Object.values(allClientData).map((c) => ({
+                    value: c.clientId,
+                    label: `${c.clientName} (${c.location})`,
+                  }))}
+                  triggerClassName="px-3 py-2 rounded-xl bg-neutral-50 border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                />
               </div>
 
               <div>

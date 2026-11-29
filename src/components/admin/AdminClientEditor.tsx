@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { usePortalData, CustomerCredentials } from '../../context/PortalDataContext';
 import { ClientPortalProfile, CareInvoice, JourneyStage } from '../../types';
+import { CustomSelect } from '../ui/CustomSelect';
 
 type ManageTab = 'package' | 'appointment' | 'payments' | 'session_note' | 'next_step' | 'credentials' | 'message';
 
@@ -707,15 +708,18 @@ export const AdminClientEditor: React.FC = () => {
 
                     <div>
                       <label className={labelCls}>Package Status</label>
-                      <select
-                        className={inputCls}
+                      <CustomSelect
+                        fullWidth
+                        menuAlign="left"
                         value={pkgStatus}
-                        onChange={(e) => setPkgStatus(e.target.value as 'in-progress' | 'confirmed' | 'completed')}
-                      >
-                        <option value="in-progress">In Progress (Active Care)</option>
-                        <option value="confirmed">Confirmed (Scheduled)</option>
-                        <option value="completed">Completed (Discharged)</option>
-                      </select>
+                        onChange={(val) => setPkgStatus(val as 'in-progress' | 'confirmed' | 'completed')}
+                        options={[
+                          { value: 'in-progress', label: 'In Progress (Active Care)', dotClass: 'bg-amber-500' },
+                          { value: 'confirmed', label: 'Confirmed (Scheduled)', dotClass: 'bg-sky-500' },
+                          { value: 'completed', label: 'Completed (Discharged)', dotClass: 'bg-emerald-500' },
+                        ]}
+                        triggerClassName="px-3 py-2 rounded-xl bg-white border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                      />
                     </div>
 
                     <div className="p-4 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-4">
@@ -802,28 +806,34 @@ export const AdminClientEditor: React.FC = () => {
                       </div>
                       <div>
                         <label className={labelCls}>Care Format</label>
-                        <select
-                          className={inputCls}
+                        <CustomSelect
+                          fullWidth
+                          menuAlign="left"
                           value={apptFormat}
-                          onChange={(e) => setApptFormat(e.target.value as 'In-Home' | 'Virtual' | 'In-Clinic')}
-                        >
-                          <option value="In-Home">In-Home Care</option>
-                          <option value="Virtual">Virtual Consultation</option>
-                          <option value="In-Clinic">In-Clinic Visit</option>
-                        </select>
+                          onChange={(val) => setApptFormat(val as 'In-Home' | 'Virtual' | 'In-Clinic')}
+                          options={[
+                            { value: 'In-Home', label: 'In-Home Care' },
+                            { value: 'Virtual', label: 'Virtual Consultation' },
+                            { value: 'In-Clinic', label: 'In-Clinic Visit' },
+                          ]}
+                          triggerClassName="px-3 py-2 rounded-xl bg-white border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                        />
                       </div>
                       <div>
                         <label className={labelCls}>Visit Status</label>
-                        <select
-                          className={inputCls}
+                        <CustomSelect
+                          fullWidth
+                          menuAlign="left"
                           value={apptStatus}
-                          onChange={(e) => setApptStatus(e.target.value as 'confirmed' | 'completed' | 'rescheduled' | 'in-progress')}
-                        >
-                          <option value="confirmed">Confirmed</option>
-                          <option value="in-progress">In-Progress</option>
-                          <option value="rescheduled">Rescheduled</option>
-                          <option value="completed">Completed</option>
-                        </select>
+                          onChange={(val) => setApptStatus(val as 'confirmed' | 'completed' | 'rescheduled' | 'in-progress')}
+                          options={[
+                            { value: 'confirmed', label: 'Confirmed', dotClass: 'bg-emerald-500' },
+                            { value: 'in-progress', label: 'In-Progress', dotClass: 'bg-amber-500' },
+                            { value: 'rescheduled', label: 'Rescheduled', dotClass: 'bg-sky-500' },
+                            { value: 'completed', label: 'Completed', dotClass: 'bg-emerald-600' },
+                          ]}
+                          triggerClassName="px-3 py-2 rounded-xl bg-white border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                        />
                       </div>
                     </div>
 
@@ -1132,11 +1142,14 @@ export const AdminClientEditor: React.FC = () => {
 
                     <div>
                       <label className={labelCls}>Category Tag / Message Type</label>
-                      <select className={inputCls} value={msgType} onChange={(e) => setMsgType(e.target.value)}>
-                        {MESSAGE_TYPES.map((m) => (
-                          <option key={m.type} value={m.type}>{m.tag}</option>
-                        ))}
-                      </select>
+                      <CustomSelect
+                        fullWidth
+                        menuAlign="left"
+                        value={msgType}
+                        onChange={(val) => setMsgType(val)}
+                        options={MESSAGE_TYPES.map((m) => ({ value: m.type, label: m.tag }))}
+                        triggerClassName="px-3 py-2 rounded-xl bg-white border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                      />
                     </div>
 
                     <div>
@@ -1270,15 +1283,18 @@ export const AdminClientEditor: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className={labelCls}>Care Stage</label>
-                    <select
-                      className={inputCls}
+                    <CustomSelect
+                      fullWidth
+                      menuAlign="left"
                       value={newCustStage}
-                      onChange={(e) => setNewCustStage(e.target.value as any)}
-                    >
-                      <option value="postpartum">Postpartum Confinement</option>
-                      <option value="pregnancy">Pregnancy / Prenatal Doula</option>
-                      <option value="newborn">Newborn &amp; Infant Care</option>
-                    </select>
+                      onChange={(val) => setNewCustStage(val as any)}
+                      options={[
+                        { value: 'postpartum', label: 'Postpartum Confinement' },
+                        { value: 'pregnancy', label: 'Pregnancy / Prenatal Doula' },
+                        { value: 'newborn', label: 'Newborn & Infant Care' },
+                      ]}
+                      triggerClassName="px-3 py-2 rounded-xl bg-white border-neutral-200 text-neutral-800 hover:border-[#7B1131]/50"
+                    />
                   </div>
 
                   <div>

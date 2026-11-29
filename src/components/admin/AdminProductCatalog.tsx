@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useAdminData, CombinedPackageItem } from '../../context/AdminDataContext';
 import { Product } from '../../types';
+import { CustomSelect } from '../ui/CustomSelect';
 
 interface AdminProductCatalogProps {
   onNotify?: (msg: string) => void;
@@ -53,6 +54,13 @@ export const AdminProductCatalog: React.FC<AdminProductCatalogProps> = ({ onNoti
   const [isProductModalOpen, setIsProductModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [productImageFile, setProductImageFile] = useState('');
+  const [formCategory, setFormCategory] = useState('baby-massage');
+  const [formIsBestseller, setFormIsBestseller] = useState('false');
+
+  React.useEffect(() => {
+    setFormCategory(editingProduct?.category || 'baby-massage');
+    setFormIsBestseller(editingProduct?.isBestseller ? 'true' : 'false');
+  }, [editingProduct, isProductModalOpen]);
 
   const [isBundleModalOpen, setIsBundleModalOpen] = useState(false);
   const [editingBundle, setEditingBundle] = useState<CombinedPackageItem | null>(null);
@@ -197,17 +205,18 @@ export const AdminProductCatalog: React.FC<AdminProductCatalogProps> = ({ onNoti
                 />
               </div>
 
-              <select
+              <CustomSelect
                 value={productCategoryFilter}
-                onChange={(e) => setProductCategoryFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131] text-stone-700 font-medium"
-              >
-                <option value="all">All Formulas</option>
-                <option value="baby-massage">Baby Massage Oils</option>
-                <option value="mother-postpartum">Mother Postpartum Care</option>
-                <option value="digestive-relief">Digestive &amp; Colic</option>
-                <option value="bath-wellness">Bath &amp; Herbal Sachets</option>
-              </select>
+                onChange={(val) => setProductCategoryFilter(val)}
+                options={[
+                  { value: 'all', label: 'All Formulas' },
+                  { value: 'baby-massage', label: 'Baby Massage Oils' },
+                  { value: 'mother-postpartum', label: 'Mother Postpartum Care' },
+                  { value: 'digestive-relief', label: 'Digestive & Colic' },
+                  { value: 'bath-wellness', label: 'Bath & Herbal Sachets' },
+                ]}
+                triggerClassName="px-3 py-1.5 rounded-xl bg-stone-50 border-stone-200 text-stone-700 hover:border-[#7B1131]/50"
+              />
             </div>
 
             <button
@@ -545,16 +554,20 @@ export const AdminProductCatalog: React.FC<AdminProductCatalogProps> = ({ onNoti
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
                     Category Formulation
                   </label>
-                  <select
+                  <CustomSelect
+                    fullWidth
+                    menuAlign="left"
                     name="category"
-                    defaultValue={editingProduct?.category || 'baby-massage'}
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
-                  >
-                    <option value="baby-massage">Baby Massage Oil</option>
-                    <option value="mother-postpartum">Mother Postpartum Care</option>
-                    <option value="digestive-relief">Digestive &amp; Colic Relief</option>
-                    <option value="bath-wellness">Bath &amp; Herbal Sachets</option>
-                  </select>
+                    value={formCategory}
+                    onChange={(val) => setFormCategory(val)}
+                    options={[
+                      { value: 'baby-massage', label: 'Baby Massage Oil' },
+                      { value: 'mother-postpartum', label: 'Mother Postpartum Care' },
+                      { value: 'digestive-relief', label: 'Digestive & Colic Relief' },
+                      { value: 'bath-wellness', label: 'Bath & Herbal Sachets' },
+                    ]}
+                    triggerClassName="px-3 py-2 rounded-lg bg-stone-50 border-stone-200 text-stone-800 hover:border-[#7B1131]/50"
+                  />
                 </div>
               </div>
 
@@ -589,14 +602,18 @@ export const AdminProductCatalog: React.FC<AdminProductCatalogProps> = ({ onNoti
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
                     Bestseller Tag
                   </label>
-                  <select
+                  <CustomSelect
+                    fullWidth
+                    menuAlign="left"
                     name="isBestseller"
-                    defaultValue={editingProduct?.isBestseller ? 'true' : 'false'}
-                    className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
-                  >
-                    <option value="true">Yes, Highlight as Bestseller</option>
-                    <option value="false">Standard Catalog Item</option>
-                  </select>
+                    value={formIsBestseller}
+                    onChange={(val) => setFormIsBestseller(val)}
+                    options={[
+                      { value: 'true', label: 'Yes, Highlight as Bestseller', dotClass: 'bg-amber-500' },
+                      { value: 'false', label: 'Standard Catalog Item', dotClass: 'bg-stone-400' },
+                    ]}
+                    triggerClassName="px-3 py-2 rounded-lg bg-stone-50 border-stone-200 text-stone-800 hover:border-[#7B1131]/50"
+                  />
                 </div>
               </div>
 

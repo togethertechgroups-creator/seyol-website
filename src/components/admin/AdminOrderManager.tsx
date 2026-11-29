@@ -1300,26 +1300,23 @@ export const AdminOrderManager: React.FC = () => {
                   </div>
                 ) : (
                   <div>
-                    <select
+                    <CustomSelect
+                      fullWidth
+                      menuAlign="left"
                       value={courierName}
-                      onChange={(e) => {
-                        if (e.target.value === '__add_new__') {
+                      onChange={(val) => {
+                        if (val === '__add_new__') {
                           setIsAddingCourier(true);
                         } else {
-                          setCourierName(e.target.value);
+                          setCourierName(val);
                         }
                       }}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-300 font-bold text-xs text-neutral-800 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all cursor-pointer"
-                    >
-                      {courierList.map((c) => (
-                        <option key={c} value={c}>
-                          🚚 {c}
-                        </option>
-                      ))}
-                      <option value="__add_new__" className="text-purple-700 font-extrabold">
-                        ➕ + Add New Courier Company...
-                      </option>
-                    </select>
+                      options={[
+                        ...courierList.map((c) => ({ value: c, label: `🚚 ${c}` })),
+                        { value: '__add_new__', label: '➕ + Add New Courier Company...' },
+                      ]}
+                      triggerClassName="px-3.5 py-2.5 rounded-xl bg-neutral-50 border-neutral-300 text-neutral-800 hover:border-[#7B1131]/50"
+                    />
                   </div>
                 )}
               </div>
