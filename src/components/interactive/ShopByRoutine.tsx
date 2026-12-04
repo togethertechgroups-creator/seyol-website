@@ -48,7 +48,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Nourishes delicate newborn skin barrier and promotes longer, deeper sleep cycles.',
         keyBenefit: '100% Edible-Grade Botanicals',
         categoryTag: 'Baby Massage',
-        price: '₹680',
+        price: '$680',
         numericPrice: 680,
         volume: '200 ml',
         image: '/images/soothing-baby-massage-oil.png',
@@ -62,7 +62,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Fortified herbal sesame base with Ashwagandha & Bala to support muscle tone & growth.',
         keyBenefit: 'Supports Muscle & Bone Tone',
         categoryTag: 'Strengthening Massage',
-        price: '₹740',
+        price: '$740',
         numericPrice: 740,
         volume: '200 ml',
         image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800',
@@ -76,7 +76,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Traditional soap-free Nalangu Maavu with green gram & turmeric; prevents rashes.',
         keyBenefit: 'Soap-Free Nalangu Maavu',
         categoryTag: 'Daily Bathing',
-        price: '₹520',
+        price: '$520',
         numericPrice: 520,
         volume: '250 g',
         image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800',
@@ -90,7 +90,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Pure benzoin dhoop fumer safely dries baby hair after bath and prevents chills.',
         keyBenefit: 'Prevents Post-Bath Chills',
         categoryTag: 'Bath Drying Ritual',
-        price: '₹580',
+        price: '$580',
         numericPrice: 580,
         volume: 'Complete Kit',
         image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=800',
@@ -104,7 +104,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Rapid relief from trapped infant colic, gas & indigestion with Hing & Ajwain.',
         keyBenefit: 'Fast Colic & Gas Relief',
         categoryTag: 'Digestive Comfort',
-        price: '₹390',
+        price: '$390',
         numericPrice: 390,
         volume: '40 ml',
         image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800',
@@ -118,7 +118,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Cooling castor oil, cow ghee & almond soot for 100% lead-free eye cleansing.',
         keyBenefit: '100% Herbal & Lead-Free',
         categoryTag: 'Traditional Eye Care',
-        price: '₹350',
+        price: '$350',
         numericPrice: 350,
         volume: '5 g',
         image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800',
@@ -146,7 +146,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Ancient postpartum medicinal jam formulated to aid digestion & stimulate lactation.',
         keyBenefit: 'Aids Digestion & Lactation',
         categoryTag: 'Postpartum Nutrition',
-        price: '₹750',
+        price: '$750',
         numericPrice: 750,
         volume: '400 g',
         image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&q=80&w=800',
@@ -160,7 +160,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Fortified herbal sesame oil with 28 classical herbs for maternal abhyanga & uterine toning.',
         keyBenefit: '28 Classical Healing Herbs',
         categoryTag: 'Maternal Abhyanga',
-        price: '₹890',
+        price: '$890',
         numericPrice: 890,
         volume: '300 ml',
         image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
@@ -174,7 +174,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
         shortBenefit: 'Mess-free Vethu Kuli steeping sachets with Nirgundi & Neem to soothe perineal soreness.',
         keyBenefit: 'Soothes Perineal Soreness',
         categoryTag: 'Herbal Sitz Bath',
-        price: '₹650',
+        price: '$650',
         numericPrice: 650,
         volume: 'Pack of 10',
         image: 'https://images.unsplash.com/photo-1512290900672-1f5be1c6e1dc?auto=format&fit=crop&q=80&w=800',
@@ -309,11 +309,8 @@ export function ShopByRoutine() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                    <span className="px-3 py-1 rounded-full bg-[#7B1131] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
-                      {product.categoryTag}
-                    </span>
+                  {/* Top Volume Pill Badge */}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-end z-10">
                     <span className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#3a1d1d] shadow-xs border border-white/80">
                       {product.volume}
                     </span>
@@ -345,8 +342,9 @@ export function ShopByRoutine() {
                   {/* Price & Add to Cart Button (Homepage ProductCard Format) */}
                   <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
                     <div>
-                      <span className="text-base sm:text-lg font-bold text-[#3a1d1d]">{product.price}</span>
-                      <span className="text-[11px] text-neutral-400 block -mt-0.5">incl. taxes</span>
+                      <span className="text-base sm:text-lg font-bold text-[#3a1d1d]">
+                        {String(product.price || '').replace(/₹/g, '$')}
+                      </span>
                     </div>
 
                     <button

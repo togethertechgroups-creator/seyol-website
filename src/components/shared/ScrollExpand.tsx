@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './ScrollExpand.css';
@@ -14,7 +14,7 @@ export interface ScrollExpandProps {
   mediaType?: 'image' | 'video';
   poster?: string;
   alt?: string;
-  title?: string;
+  title?: React.ReactNode;
   scrollHint?: string;
   children?: React.ReactNode;
   className?: string;
@@ -26,8 +26,8 @@ const ScrollExpand = ({
   mediaType = 'video',
   poster = '',
   alt = 'SEYOL Maternal Sanctuary',
-  title = 'Ancient Traditions. Sacred Maternal Care.',
-  scrollHint = 'SCROLL DOWN TO EXPAND SANCTUARY',
+  title = 'Traditional Care. For Every New Beginning.',
+  scrollHint = 'Scroll to explore the journey',
   children,
   className = '',
   style,

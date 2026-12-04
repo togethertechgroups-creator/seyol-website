@@ -100,11 +100,10 @@
   right: 0;
   bottom: 2.2rem;
   text-align: center;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
   pointer-events: none;
   will-change: opacity, transform;
   z-index: 5;

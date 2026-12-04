@@ -341,7 +341,6 @@ export default function ProductsPage() {
                   <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
                     <div>
                       <span className="text-base sm:text-lg font-bold text-[#3A1D1D]">{product.displayPrice}</span>
-                      <span className="text-[11px] text-neutral-400 block -mt-0.5">incl. taxes</span>
                     </div>
 
                     <button

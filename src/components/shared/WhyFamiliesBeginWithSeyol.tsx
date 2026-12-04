@@ -92,9 +92,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
           {/* Left Narrative Column */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
-              <span className="text-[11px] font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-3.5 py-1 rounded-full inline-block">
-                Our Sacred Origin &amp; Leadership
-              </span>
               <h3 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#3A1D1D] tracking-tight leading-snug">
                 Guiding New Beginnings with Ancestral Devotion
               </h3>
@@ -106,18 +103,11 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
             {/* Founder Quote Spotlight Card */}
             <div className="p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#EAE1D5] shadow-warm-xs space-y-3.5 backdrop-blur-sm relative">
               <Quote className="w-8 h-8 text-[#C8A45D]/40 absolute top-4 right-4 pointer-events-none" />
-              <p className="text-xs sm:text-sm text-[#55403D] leading-relaxed font-sans">
-                Headquartered in Singapore, <strong className="text-[#3A1D1D]">SEYOL</strong> is a family business led by <strong className="text-[#7B1131] font-bold">Mrs. Jemma Francis</strong>, a Certified Birth &amp; Postpartum Doula and Childbirth Educator.
-              </p>
-
               <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#7B1131] font-normal leading-relaxed pt-1">
                 &ldquo;Embrace the warmth of Indian tradition coupled with our passion and dedication at SEYOL, your trusted partner in the beautiful journey to parenthood!&rdquo;
               </p>
 
-              <div className="flex items-center gap-3 pt-2 border-t border-[#F1E7DC]">
-                <div className="w-9 h-9 rounded-full bg-[#FAF0EB] text-[#7B1131] border border-[#EAC8D2] flex items-center justify-center font-serif text-sm font-bold shrink-0">
-                  JF
-                </div>
+              <div className="flex items-center gap-3 pt-2">
                 <div>
                   <div className="font-heading font-bold text-xs sm:text-sm text-[#3A1D1D]">
                     {homeSettings?.founderName || 'Mrs. Jemma Francis'}
@@ -129,7 +119,7 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
               </div>
             </div>
 
-            {/* Credentials Row & CTA */}
+            {/* CTA */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href="/our-story"
@@ -154,12 +144,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2a0c16]/95 via-[#2a0c16]/30 to-transparent pointer-events-none" />
-              
-              {/* Overlaid Badges on Image */}
-              <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md border border-white/50 text-[#7B1131] px-3 py-1 rounded-full text-[10px] font-heading font-bold shadow-sm flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-[#C8A45D]" />
-                <span>Certified Doula Matron</span>
-              </div>
 
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
                 <div className="text-[11px] font-heading font-bold text-[#E8C574] tracking-wider uppercase">
@@ -168,9 +152,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
                 <h4 className="font-heading text-xl sm:text-2xl font-bold text-white">
                   {homeSettings?.founderName || 'Mrs. Jemma Francis'}
                 </h4>
-                <p className="text-xs text-white/85 font-sans">
-                  {homeSettings?.founderSubtitle || 'Certified Birth & Postpartum Doula • Singapore & India'}
-                </p>
               </div>
             </div>
           </div>
@@ -178,17 +159,7 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
         </div>
 
         {/* Part B: Unified Community Impact Shelf */}
-        <div className="relative z-10 pt-6 sm:pt-8 border-t border-[#EAE1D5]/80 space-y-8">
-          
-          {/* Community Shelf Header */}
-          <div className="text-center max-w-xl mx-auto space-y-2">
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D] tracking-tight">
-              Trusted by Thousands of Mothers &amp; Families
-            </h3>
-            <p className="font-sans text-xs sm:text-sm text-[#55403D] leading-relaxed">
-              Every milestone represents real families guided with devotion, cultural comfort, and clinical safety.
-            </p>
-          </div>
+        <div className="relative z-10 pt-2 space-y-8">
 
           {/* 3 Modern Floating Stat Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">

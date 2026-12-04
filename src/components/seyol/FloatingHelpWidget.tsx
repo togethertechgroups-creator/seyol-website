@@ -66,9 +66,6 @@ export const FloatingHelpWidget: React.FC = () => {
             <h3 className="font-heading font-bold text-sm text-[#7B1131] leading-tight">
               Need Help?
             </h3>
-            <p className="text-[11px] text-[#7A6363] font-sans mt-0.5">
-              Connect directly with our care advisors
-            </p>
           </div>
           <button
             type="button"
@@ -104,9 +101,6 @@ export const FloatingHelpWidget: React.FC = () => {
               <div className="font-heading font-bold text-sm text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-tight">
                 WhatsApp Us
               </div>
-              <div className="text-[11px] text-[#7A6363] font-sans leading-tight mt-0.5">
-                Chat with our official care team
-              </div>
             </div>
           </a>
 
@@ -125,9 +119,6 @@ export const FloatingHelpWidget: React.FC = () => {
             <div className="flex-1 min-w-0">
               <div className="font-heading font-bold text-sm text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-tight">
                 Book a 15-Minute Call
-              </div>
-              <div className="text-[11px] text-[#7A6363] font-sans leading-tight mt-0.5">
-                Schedule your 15-minute consultation
               </div>
             </div>
           </button>

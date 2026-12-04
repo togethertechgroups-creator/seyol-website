@@ -271,8 +271,18 @@ export default function HomePage() {
       <ScrollExpand
         src="/assets4/video_project_8.mp4"
         mediaType="video"
-        title="Traditional Care. For Every New Beginning"
-        scrollHint="SCROLL DOWN TO EXPAND SANCTUARY"
+        title={
+          <span>
+            Traditional Care.{' '}
+            <span
+              className="italic font-serif font-normal"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              For Every New Beginning.
+            </span>
+          </span>
+        }
+        scrollHint="Scroll to explore the journey"
       >
         <div className="space-y-5 sm:space-y-6 max-w-3xl text-center text-cream-light px-4">
           <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.12] drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">

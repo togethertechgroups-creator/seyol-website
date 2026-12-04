@@ -76,62 +76,62 @@ export const ComparisonCards: React.FC = () => {
         <ArrowRight className="w-3 h-3 text-maroon animate-pulse" />
       </div>
 
-      {/* Main Comparison Table Card in Rich SEYOL Maroon */}
-      <div className="w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#4A0A1C] via-[#3E0716] to-[#2B0510] text-[#F7F4EF] border border-[#7B1131]/60 shadow-warm-xl relative">
+      {/* Main Comparison Table Card in Warm Light Editorial SEYOL Cream & Maroon */}
+      <div className="w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-[#FAF6EE] text-[#3A1D1D] border border-[#EAE1D5] shadow-warm-lg relative">
         {/* Ambient Glow */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#7B1131]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#7B1131]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Responsive Horizontal Scroll Wrapper */}
-        <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+        <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-[#7B1131]/20 scrollbar-track-transparent">
           <table className="w-full min-w-[1080px] text-left border-collapse">
             {/* Table Header: 6 Service Columns + 1 Criteria Column */}
             <thead>
-              <tr className="border-b border-white/15 bg-[#300511]/90 backdrop-blur-sm">
+              <tr className="border-b border-[#E5D7C6] bg-[#F3E9DC]">
                 {/* Column 1: Sticky Top-Left Corner Header (Clean Blank Cell) */}
                 <th
                   scope="col"
-                  className="sticky left-0 z-30 bg-[#300511] px-5 sm:px-6 py-5 sm:py-6 w-[190px] min-w-[175px] border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
+                  className="sticky left-0 z-30 bg-[#EFE2D2] px-5 sm:px-6 py-5 sm:py-6 w-[190px] min-w-[175px] border-r border-[#E5D7C6] shadow-[3px_0_10px_rgba(58,29,29,0.06)]"
                 />
 
                 {/* Column 2: Postpartum Massage & Wrap */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[165px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     Postpartum Massage &amp; Wrap
                   </h3>
                 </th>
 
                 {/* Column 3: SEYOL Signature Infant Massage & Bath */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[17%] min-w-[175px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     SEYOL Signature Infant Massage &amp; Bath
                   </h3>
                 </th>
 
                 {/* Column 4: Mother & Baby Combo Packages */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[165px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     Mother &amp; Baby Combo Packages
                   </h3>
                 </th>
 
                 {/* Column 5: Stay-In Confinement Nanny Support */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[17%] min-w-[170px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     Stay-In Confinement Nanny Support
                   </h3>
                 </th>
 
                 {/* Column 6: Hourly Newborn Support */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[160px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     Hourly Newborn Support
                   </h3>
                 </th>
 
                 {/* Column 7: General Consultation */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[16%] min-w-[160px] align-top">
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
                     General Consultation
                   </h3>
                 </th>
@@ -139,20 +139,20 @@ export const ComparisonCards: React.FC = () => {
             </thead>
 
             {/* Table Body: 5 Comparison Criteria Rows */}
-            <tbody className="divide-y divide-white/10 font-sans">
+            <tbody className="divide-y divide-[#EAE1D5] font-sans">
               {comparisonData.map((row, idx) => (
                 <tr
                   key={idx}
                   className={`group transition-colors duration-150 ${
-                    idx % 2 === 0 ? 'bg-transparent' : 'bg-white/[0.02]'
-                  } hover:bg-white/[0.05]`}
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#FCF9F4]'
+                  } hover:bg-[#FAF0EB]/60`}
                 >
                   {/* Sticky First Column: Comparison Criterion */}
                   <th
                     scope="row"
-                    className={`sticky left-0 z-20 px-5 sm:px-6 py-4 sm:py-5 border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)] font-heading font-bold text-xs sm:text-[13px] tracking-wide text-white ${
-                      idx % 2 === 0 ? 'bg-[#360513]' : 'bg-[#320411]'
-                    } group-hover:bg-[#400717] transition-colors`}
+                    className={`sticky left-0 z-20 px-5 sm:px-6 py-4 sm:py-5 border-r border-[#EAE1D5] shadow-[3px_0_10px_rgba(58,29,29,0.05)] font-heading font-bold text-xs sm:text-[13px] tracking-wide text-[#7B1131] ${
+                      idx % 2 === 0 ? 'bg-[#FAF6EE]' : 'bg-[#F5EFE5]'
+                    } group-hover:bg-[#FAF0EB] transition-colors`}
                   >
                     {row.criterion}
                   </th>
@@ -161,8 +161,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.postpartumMassage}
@@ -172,8 +172,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.infantMassage}
@@ -183,8 +183,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.motherBabyCombo}
@@ -194,8 +194,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.confinementNanny}
@@ -205,8 +205,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.hourlyNewborn}
@@ -216,8 +216,8 @@ export const ComparisonCards: React.FC = () => {
                   <td
                     className={`px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-[13px] leading-relaxed ${
                       row.isQuote
-                        ? 'italic font-heading text-[#FAF0EB] text-[13px] sm:text-sm'
-                        : 'text-[#F7F4EF]/90'
+                        ? 'italic font-heading text-[#7B1131] font-semibold text-[13px] sm:text-sm'
+                        : 'text-[#4A3531]'
                     }`}
                   >
                     {row.generalConsultation}
@@ -228,12 +228,12 @@ export const ComparisonCards: React.FC = () => {
 
             {/* Table Footer: Actionable CTA Buttons for Each Column */}
             <tfoot>
-              <tr className="border-t border-white/20 bg-[#2B040E]">
+              <tr className="border-t border-[#E5D7C6] bg-[#FAF0EB]">
                 <th
                   scope="row"
-                  className="sticky left-0 z-20 bg-[#2B040E] px-5 sm:px-6 py-5 border-r border-white/15 shadow-[3px_0_10px_rgba(0,0,0,0.35)]"
+                  className="sticky left-0 z-20 bg-[#F3E5DE] px-5 sm:px-6 py-5 border-r border-[#E5D7C6] shadow-[3px_0_10px_rgba(58,29,29,0.05)]"
                 >
-                  <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-white/80">
+                  <span className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#7B1131]">
                     Next Step
                   </span>
                 </th>
@@ -242,7 +242,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <Link
                     href="/services/postpartum-massage-and-wrap"
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Explore Recovery</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -253,7 +253,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <Link
                     href="/services/infant-massage-and-bath"
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Explore Baby Care</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -264,7 +264,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <Link
                     href="/services/mother-and-baby-combo-packages"
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Explore Combo</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -275,7 +275,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <button
                     onClick={() => openEnquiry({ serviceTitle: 'Stay-In Confinement Nanny Support' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group cursor-pointer text-left"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group cursor-pointer text-left"
                   >
                     <span>Enquire Nanny</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -286,7 +286,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <button
                     onClick={() => openEnquiry({ serviceTitle: 'Hourly Newborn Support' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group cursor-pointer text-left"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group cursor-pointer text-left"
                   >
                     <span>Book Hourly Care</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -297,7 +297,7 @@ export const ComparisonCards: React.FC = () => {
                 <td className="px-4 sm:px-6 py-5">
                   <Link
                     href="/book"
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#E8C574] hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Book a Call</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
