@@ -1560,22 +1560,6 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </div>
             )}
           </div>
-
-          {/* Section C: Trusted by Families at Every Stage (Classes) */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
-            <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section C</span>
-              <h3 className="font-heading text-lg font-bold text-stone-900">
-                Trusted by Families at Every Stage
-              </h3>
-              <p className="text-xs text-stone-500">
-                Videos and separate thumbnails are synchronized with your global Testimonials repository.
-              </p>
-            </div>
-            <p className="text-xs text-stone-600">
-              (Use the video upload and separate thumbnail controls in the <strong>Home Page</strong> tab to update the family testimonial videos rendered on this page.)
-            </p>
-          </div>
         </div>
       )}
 
