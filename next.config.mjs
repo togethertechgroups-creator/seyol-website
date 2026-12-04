@@ -1,5 +1,10 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import nextConstants from 'next/constants.js';
+
+const { PHASE_DEVELOPMENT_SERVER } = nextConstants;
+
+/** @type {(phase: string) => import('next').NextConfig} */
+const createNextConfig = (phase) => ({
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   reactStrictMode: true,
   images: {
     domains: ['images.unsplash.com', 'seyolpregnancycare.com'],
@@ -98,6 +103,6 @@ const nextConfig = {
       },
     ];
   },
-};
+});
 
-export default nextConfig;
+export default createNextConfig;

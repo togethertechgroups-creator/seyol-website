@@ -101,7 +101,10 @@ export const MostParentsStartHere: React.FC = () => {
               className="bg-white rounded-3xl overflow-hidden border border-[#EAE1D5] hover:border-[#7B1131]/40 shadow-[0_8px_30px_rgba(58,29,29,0.06)] hover:shadow-[0_20px_45px_rgba(58,29,29,0.14)] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1.5"
             >
               {/* Card Image Container */}
-              <div className="relative w-full aspect-[4/3] sm:h-[210px] overflow-hidden bg-[#FAF6EE]">
+              <div
+                className="relative w-full aspect-[4/3] sm:h-[210px] overflow-hidden bg-[#FAF6EE]"
+                style={{ position: 'relative', overflow: 'hidden' }}
+              >
                 <Image
                   src={item.imgSrc}
                   alt={item.title}

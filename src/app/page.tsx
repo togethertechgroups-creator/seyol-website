@@ -365,13 +365,17 @@ export default function HomePage() {
             <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
 
               {/* Card 1: Traditional Care at the Core (Col 1 Top - SHORT Photo Card) */}
-              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
+              <div
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card"
+                style={{ position: 'relative', overflow: 'hidden' }}
+              >
                 <Image
                   src={heroBg3}
                   alt="Traditional Care at the Core"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  style={{ objectFit: 'cover' }}
                 />
                 {/* Dark gradient overlay for text contrast */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/50 to-[#1A0308]/20 pointer-events-none" />
@@ -543,13 +547,17 @@ export default function HomePage() {
               </div>
 
               {/* Card 6: Mother & Baby Considered Together (Col 3 Bottom - TALL Photo Card) */}
-              <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card">
+              <div
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAE1D5]/70 bg-cream-card"
+                style={{ position: 'relative', overflow: 'hidden' }}
+              >
                 <Image
                   src={motherBabyMethodImg}
                   alt="Mother & Baby Considered Together"
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  style={{ objectFit: 'cover' }}
                 />
                 {/* Dark gradient overlay for text contrast */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/40 to-[#1A0308]/75 pointer-events-none" />

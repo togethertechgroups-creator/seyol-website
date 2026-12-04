@@ -331,6 +331,7 @@ export const WhereAreYouRightNow: React.FC = () => {
             <button
               key={stage.id}
               onClick={() => handleSelectStage(stage.id)}
+              style={{ position: 'relative', overflow: 'hidden' }}
               className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[3/4] min-h-[300px] sm:min-h-[330px] lg:min-h-[350px] w-full text-left transition-all duration-200 flex flex-col justify-end p-4 sm:p-5 cursor-pointer shadow-warm-lg ${
                 isSelected
                   ? 'border-2 border-white ring-2 ring-white/60 shadow-[0_20px_45px_rgba(0,0,0,0.45)] z-10'
