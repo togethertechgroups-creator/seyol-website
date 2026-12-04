@@ -1626,19 +1626,30 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       {/* ========================================================================= */}
       {activePage === 'products' && (
         <div className="space-y-8 animate-fadeIn">
-          {/* Section A: Shop Save by SEYOL (Sale) */}
+          {/* Section A: Shop SEY by SEYOL (Banner & Catalog Products) */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-            <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section A</span>
-              <h3 className="font-heading text-lg font-bold text-stone-900">
-                Shop Save by SEYOL
-              </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing hero banner images, editing promotional product pricing and content.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
+              <div>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section A</span>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Shop SEY by SEYOL
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Manage catalog banner, add new products, upload images, and edit pricing, volume, category, and badges displayed live on the store.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAddCatalogProduct}
+                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Product</span>
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block text-xs font-bold text-stone-700 mb-1">Catalog Banner Title</label>
                 <input
@@ -1657,6 +1668,15 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
                 />
               </div>
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Catalog Section Heading</label>
+                <input
+                  type="text"
+                  value={productsCatalogData.catalogTitle}
+                  onChange={(e) => updateProductsCatalog({ catalogTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
+                />
+              </div>
             </div>
 
             <MediaInput
@@ -1665,42 +1685,15 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               onChange={(val) => updateProductsCatalog({ heroImage: val })}
               onNotify={notify}
             />
-          </div>
 
-          {/* Section B: Shop SEY by SEYOL (Live Catalog Products) */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
-              <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section B</span>
-                <h3 className="font-heading text-lg font-bold text-stone-900">
-                  Shop SEY by SEYOL
-                </h3>
-                <p className="text-xs text-stone-500">
-                  Add new products, upload images, and edit pricing, volume, category, and badges displayed on the live store.
-                </p>
+            <div className="pt-4 border-t border-stone-100 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-stone-800">
+                  Catalog Products ({products.length})
+                </span>
               </div>
 
-              <button
-                type="button"
-                onClick={handleAddCatalogProduct}
-                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Product</span>
-              </button>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-stone-700 mb-1">Catalog Section Title</label>
-              <input
-                type="text"
-                value={productsCatalogData.catalogTitle}
-                onChange={(e) => updateProductsCatalog({ catalogTitle: e.target.value })}
-                className="w-full sm:max-w-md px-3 py-2 text-xs border border-stone-200 rounded-xl"
-              />
-            </div>
-
-            {products.length === 0 ? (
+              {products.length === 0 ? (
               <div className="p-6 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 text-center space-y-2">
                 <p className="text-xs text-stone-500">No products currently listed under Shop SEY by SEYOL.</p>
                 <button
@@ -1864,12 +1857,13 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 })}
               </div>
             )}
+            </div>
           </div>
 
-          {/* Section C: Shop by Routine */}
+          {/* Section B: Shop by Routine */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section C</span>
+              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section B</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Shop by Routine
               </h3>
@@ -1882,11 +1876,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             </p>
           </div>
 
-          {/* Section D: SEYOL Favourites */}
+          {/* Section C: SEYOL Favourites */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section D</span>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section C</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   SEYOL Favourites
                 </h3>

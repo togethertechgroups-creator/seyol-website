@@ -162,7 +162,7 @@ export interface CmsClassesPopularData {
   classes: PopularClassItem[];
 }
 
-// 4. Products: Shop Save by SEYOL (Catalog & Hero)
+// 4. Products: Shop SEY by SEYOL (Catalog & Hero)
 export interface CmsProductsCatalogData {
   heroTitle: string;
   heroSubtitle: string;
