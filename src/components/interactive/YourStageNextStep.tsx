@@ -416,7 +416,7 @@ export function YourStageNextStep() {
           <h2>
             Your Stage,{' '}
             <span
-              className="font-serif italic font-normal text-[#7B1131]"
+              className="font-serif italic font-bold text-[#7B1131]"
               style={{ fontFamily: "'Times New Roman', Times, serif" }}
             >
               Your Next Stage
