@@ -1535,39 +1535,50 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [resourcesVideoLibraryData, setResourcesVideoLibraryData] = useState<CmsResourcesVideoLibraryData>(defaultResourcesVideoLibraryData);
   const [resourcesFreeLearningData, setResourcesFreeLearningData] = useState<CmsResourcesFreeLearningData>(defaultResourcesFreeLearningData);
 
-  // Load from localStorage on mount
+  // Load from localStorage on mount & sync updates live across tabs
   useEffect(() => {
-    try {
-      const load = <T,>(key: string, def: T): T => {
-        const raw = localStorage.getItem(key);
-        if (!raw) return def;
-        try {
-          return { ...def, ...JSON.parse(raw) };
-        } catch {
-          return def;
-        }
-      };
+    const loadAllFromStorage = () => {
+      try {
+        const load = <T,>(key: string, def: T): T => {
+          const raw = localStorage.getItem(key);
+          if (!raw) return def;
+          try {
+            return { ...def, ...JSON.parse(raw) };
+          } catch {
+            return def;
+          }
+        };
 
-      setShopByRoutineData(load(CMS_KEYS.SHOP_BY_ROUTINE, defaultShopByRoutineData));
-      setServicesChooseStageData(load(CMS_KEYS.SERVICES_CHOOSE_STAGE, defaultServicesChooseStageData));
-      setServicesExploreData(load(CMS_KEYS.SERVICES_EXPLORE, defaultServicesExploreData));
-      setServicesPopularWaysData(load(CMS_KEYS.SERVICES_POPULAR_WAYS, defaultServicesPopularWaysData));
-      setClassesExploreData(load(CMS_KEYS.CLASSES_EXPLORE, defaultClassesExploreData));
-      setClassesPopularData(load(CMS_KEYS.CLASSES_POPULAR, defaultClassesPopularData));
-      setProductsCatalogData(load(CMS_KEYS.PRODUCTS_CATALOG, defaultProductsCatalogData));
-      setProductsFavouritesData(load(CMS_KEYS.PRODUCTS_FAVOURITES, defaultProductsFavouritesData));
-      setCareersLearnGrowData(load(CMS_KEYS.CAREERS_LEARN_GROW, defaultCareersLearnGrowData));
-      setResourcesChooseStageData(load(CMS_KEYS.RESOURCES_CHOOSE_STAGE, defaultResourcesChooseStageData));
-      setResourcesMostPopularData(load(CMS_KEYS.RESOURCES_MOST_POPULAR, defaultResourcesMostPopularData));
-      setResourcesDigitalData(load(CMS_KEYS.RESOURCES_DIGITAL, defaultResourcesDigitalData));
-      setResourcesBundlesData(load(CMS_KEYS.RESOURCES_BUNDLES, defaultResourcesBundlesData));
-      setResourcesVideoLibraryData(load(CMS_KEYS.RESOURCES_VIDEO_LIBRARY, defaultResourcesVideoLibraryData));
-      setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
-    } catch (e) {
-      console.warn('CmsDynamicProvider: Error restoring CMS cache', e);
-    } finally {
-      setIsHydrated(true);
-    }
+        setShopByRoutineData(load(CMS_KEYS.SHOP_BY_ROUTINE, defaultShopByRoutineData));
+        setServicesChooseStageData(load(CMS_KEYS.SERVICES_CHOOSE_STAGE, defaultServicesChooseStageData));
+        setServicesExploreData(load(CMS_KEYS.SERVICES_EXPLORE, defaultServicesExploreData));
+        setServicesPopularWaysData(load(CMS_KEYS.SERVICES_POPULAR_WAYS, defaultServicesPopularWaysData));
+        setClassesExploreData(load(CMS_KEYS.CLASSES_EXPLORE, defaultClassesExploreData));
+        setClassesPopularData(load(CMS_KEYS.CLASSES_POPULAR, defaultClassesPopularData));
+        setProductsCatalogData(load(CMS_KEYS.PRODUCTS_CATALOG, defaultProductsCatalogData));
+        setProductsFavouritesData(load(CMS_KEYS.PRODUCTS_FAVOURITES, defaultProductsFavouritesData));
+        setCareersLearnGrowData(load(CMS_KEYS.CAREERS_LEARN_GROW, defaultCareersLearnGrowData));
+        setResourcesChooseStageData(load(CMS_KEYS.RESOURCES_CHOOSE_STAGE, defaultResourcesChooseStageData));
+        setResourcesMostPopularData(load(CMS_KEYS.RESOURCES_MOST_POPULAR, defaultResourcesMostPopularData));
+        setResourcesDigitalData(load(CMS_KEYS.RESOURCES_DIGITAL, defaultResourcesDigitalData));
+        setResourcesBundlesData(load(CMS_KEYS.RESOURCES_BUNDLES, defaultResourcesBundlesData));
+        setResourcesVideoLibraryData(load(CMS_KEYS.RESOURCES_VIDEO_LIBRARY, defaultResourcesVideoLibraryData));
+        setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
+      } catch (e) {
+        console.warn('CmsDynamicProvider: Error restoring CMS cache', e);
+      }
+    };
+
+    loadAllFromStorage();
+    setIsHydrated(true);
+
+    const handleStorageChange = (e: StorageEvent) => {
+      if (!e.key || Object.values(CMS_KEYS).includes(e.key)) {
+        loadAllFromStorage();
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   // Save helper

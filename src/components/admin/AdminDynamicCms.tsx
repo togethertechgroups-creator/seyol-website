@@ -8,7 +8,11 @@ import {
   GraduationCap, ShoppingBag, Briefcase, BookOpen,
   RefreshCw, AlertTriangle
 } from 'lucide-react';
-import { useCmsContent } from '../../context/CmsDynamicContext';
+import {
+  useCmsContent,
+  type ExploreClassItem,
+  type PopularClassItem,
+} from '../../context/CmsDynamicContext';
 import { useAdminData, extractYouTubeId } from '../../context/AdminDataContext';
 import { CustomSelect } from '../ui/CustomSelect';
 
@@ -278,6 +282,135 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
 
   const notify = (msg: string) => {
     if (onNotify) onNotify(msg);
+  };
+
+  // Highlight & scroll newly added class cards into view
+  const [recentlyAddedClassId, setRecentlyAddedClassId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!recentlyAddedClassId) return;
+    const scrollTimer = setTimeout(() => {
+      const cardEl = document.querySelector(`[data-cms-class-id="${recentlyAddedClassId}"]`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const titleInput = cardEl.querySelector<HTMLInputElement>('input[data-class-title-input="true"]');
+        titleInput?.focus();
+      }
+    }, 80);
+    const clearTimer = setTimeout(() => setRecentlyAddedClassId(null), 2600);
+    return () => {
+      clearTimeout(scrollTimer);
+      clearTimeout(clearTimer);
+    };
+  }, [recentlyAddedClassId]);
+
+  const buildCustomClassSlug = (title: string, fallbackId: string) => {
+    const clean = title
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const suffix = fallbackId.split('-').pop() || 'new';
+    return clean ? `${clean}-${suffix}` : fallbackId;
+  };
+
+  const addExploreClass = () => {
+    const timestamp = Date.now();
+    const id = `class-custom-${timestamp}`;
+    const newClass: ExploreClassItem = {
+      id,
+      slug: `new-seyol-class-${timestamp}`,
+      title: 'New SEYOL Class',
+      type: 'class',
+      badge: 'New Workshop',
+      whoItIsFor: 'Expectant parents and families looking for practical hands-on care guidance.',
+      duration: '2.0 Hours',
+      mode: 'Live Interactive Online & In-Person Studio',
+      modeShort: 'Studio & Online',
+      highlights: [
+        'Guided practical demonstration with certified SEYOL educators',
+        'Partner participation and live Q&A included',
+        'Take-home digital reference checklist & care guide',
+      ],
+      image: '/images/training-maternity-support.jpg',
+      pricing: 1500,
+      currency: 'INR',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'newborn'],
+    };
+    updateClassesExplore({
+      classes: [...classesExploreData.classes, newClass],
+    });
+    setRecentlyAddedClassId(id);
+    notify('Added new class to Explore Our Classes');
+  };
+
+  const updateExploreClassItem = (index: number, patch: Partial<ExploreClassItem>) => {
+    const nextClasses = classesExploreData.classes.map((item, idx) => {
+      if (idx !== index) return item;
+      const updated = { ...item, ...patch };
+      if (patch.title !== undefined && item.id.startsWith('class-custom-')) {
+        updated.slug = buildCustomClassSlug(patch.title, item.id);
+      }
+      return updated;
+    });
+    updateClassesExplore({ classes: nextClasses });
+  };
+
+  const removeExploreClassItem = (index: number) => {
+    updateClassesExplore({
+      classes: classesExploreData.classes.filter((_, idx) => idx !== index),
+    });
+    notify('Class removed from Explore Our Classes');
+  };
+
+  const addPopularClass = () => {
+    const timestamp = Date.now();
+    const id = `popular-custom-${timestamp}`;
+    const newClass: PopularClassItem = {
+      id,
+      slug: `new-popular-class-${timestamp}`,
+      title: 'New Popular Class',
+      tagline: 'Hands-on interactive parent session combining traditional Indian care with modern confidence.',
+      whoItIsFor: 'Expectant parents and new families preparing for birth, postpartum, or newborn care.',
+      image: '/images/training-newborn-care.jpg',
+      duration: '2.5 Hours',
+      mode: 'Live Interactive Online & Studio',
+      modeShort: 'Studio & Online',
+      pricing: 1800,
+      priceNote: 'Couple Pass • Partner Admitted Free',
+      rating: '5.0/5 Rating',
+      graduatesCount: 'New Cohort Open',
+      highlights: [
+        'Step-by-step guided hands-on techniques for mothers and partners',
+        'Practical Q&A with SEYOL certified educators and doulas',
+        'Printable reference cards & take-home routine guide',
+      ],
+    };
+    updateClassesPopular({
+      classes: [...classesPopularData.classes, newClass],
+    });
+    setRecentlyAddedClassId(id);
+    notify('Added new class to Popular Classes Parents Start With');
+  };
+
+  const updatePopularClassItem = (index: number, patch: Partial<PopularClassItem>) => {
+    const nextClasses = classesPopularData.classes.map((item, idx) => {
+      if (idx !== index) return item;
+      const updated = { ...item, ...patch };
+      if (patch.title !== undefined && item.id.startsWith('popular-custom-')) {
+        updated.slug = buildCustomClassSlug(patch.title, item.id);
+      }
+      return updated;
+    });
+    updateClassesPopular({ classes: nextClasses });
+  };
+
+  const removePopularClassItem = (index: number) => {
+    updateClassesPopular({
+      classes: classesPopularData.classes.filter((_, idx) => idx !== index),
+    });
+    notify('Class removed from Popular Classes Parents Start With');
   };
 
   return (
@@ -1021,14 +1154,25 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
         <div className="space-y-8 animate-fadeIn">
           {/* Section A: Explore Our Classes */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-            <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section A</span>
-              <h3 className="font-heading text-lg font-bold text-stone-900">
-                Explore Our Classes
-              </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing images, edit class pricing and related content.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
+              <div>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section A</span>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Explore Our Classes
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Add new classes, upload or replace images, edit pricing, duration, highlights, and related content.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={addExploreClass}
+                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Class</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1052,82 +1196,179 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              {classesExploreData.classes.map((cls, cIdx) => (
-                <div key={cls.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-800">{cls.title}</span>
-                    <span className="text-xs font-bold text-[#7B1131]">{cls.currency} {cls.pricing}</span>
-                  </div>
+            {classesExploreData.classes.length === 0 ? (
+              <div className="p-6 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 text-center space-y-2">
+                <p className="text-xs text-stone-500">No classes currently configured in Explore Our Classes.</p>
+                <button
+                  type="button"
+                  onClick={addExploreClass}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Class</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                {classesExploreData.classes.map((cls, cIdx) => {
+                  const isNewlyAdded = recentlyAddedClassId === cls.id;
+                  return (
+                    <div
+                      key={cls.id}
+                      data-cms-class-id={cls.id}
+                      className={`p-4 rounded-xl border space-y-3 transition-colors ${
+                        isNewlyAdded
+                          ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
+                          : 'border-stone-200 bg-stone-50/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-xs font-bold text-stone-800 truncate">
+                            {cls.title || 'Untitled Class'}
+                          </span>
+                          {isNewlyAdded && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#7B1131] text-white text-[9px] font-bold uppercase tracking-wider shrink-0">
+                              New
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs font-bold text-[#7B1131]">
+                            {cls.currency || 'INR'} {cls.pricing}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeExploreClassItem(cIdx)}
+                            aria-label={`Remove ${cls.title || 'class'}`}
+                            title="Delete class"
+                            className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1 rounded transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
 
-                  <MediaInput
-                    label="Class Image"
-                    value={cls.image}
-                    onChange={(val) => {
-                      const newClasses = [...classesExploreData.classes];
-                      newClasses[cIdx].image = val;
-                      updateClassesExplore({ classes: newClasses });
-                    }}
-                    onNotify={notify}
-                  />
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Class Title</label>
-                      <input
-                        type="text"
-                        value={cls.title}
-                        onChange={(e) => {
-                          const newClasses = [...classesExploreData.classes];
-                          newClasses[cIdx].title = e.target.value;
-                          updateClassesExplore({ classes: newClasses });
-                        }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                      <MediaInput
+                        label="Class Image"
+                        value={cls.image}
+                        onChange={(val) => updateExploreClassItem(cIdx, { image: val })}
+                        onNotify={notify}
                       />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Price</label>
-                      <input
-                        type="number"
-                        value={cls.pricing}
-                        onChange={(e) => {
-                          const newClasses = [...classesExploreData.classes];
-                          newClasses[cIdx].pricing = Number(e.target.value);
-                          updateClassesExplore({ classes: newClasses });
-                        }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
-                    </div>
-                  </div>
 
-                  <div>
-                    <label className="block text-[10px] font-bold text-stone-600">Who It Is For</label>
-                    <textarea
-                      rows={2}
-                      value={cls.whoItIsFor}
-                      onChange={(e) => {
-                        const newClasses = [...classesExploreData.classes];
-                        newClasses[cIdx].whoItIsFor = e.target.value;
-                        updateClassesExplore({ classes: newClasses });
-                      }}
-                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Class Title</label>
+                          <input
+                            type="text"
+                            data-class-title-input="true"
+                            value={cls.title}
+                            onChange={(e) => updateExploreClassItem(cIdx, { title: e.target.value })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Price</label>
+                          <input
+                            type="number"
+                            value={cls.pricing}
+                            onChange={(e) => updateExploreClassItem(cIdx, { pricing: Number(e.target.value) || 0 })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Type</label>
+                          <CustomSelect
+                            value={cls.type || 'class'}
+                            fullWidth
+                            menuAlign="left"
+                            triggerClassName="bg-white border-stone-200 text-stone-800 hover:border-[#7B1131]/50 py-1 px-2 rounded text-xs font-medium"
+                            options={[
+                              { value: 'class', label: 'Class' },
+                              { value: 'package', label: 'Package' },
+                            ]}
+                            onChange={(val) => updateExploreClassItem(cIdx, { type: val as 'class' | 'package' })}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Duration</label>
+                          <input
+                            type="text"
+                            value={cls.duration}
+                            onChange={(e) => updateExploreClassItem(cIdx, { duration: e.target.value })}
+                            placeholder="e.g. 2.5 Hours"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Mode Label</label>
+                          <input
+                            type="text"
+                            value={cls.modeShort}
+                            onChange={(e) =>
+                              updateExploreClassItem(cIdx, { modeShort: e.target.value, mode: e.target.value })
+                            }
+                            placeholder="e.g. Studio & Online"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">Who It Is For</label>
+                        <textarea
+                          rows={2}
+                          value={cls.whoItIsFor}
+                          onChange={(e) => updateExploreClassItem(cIdx, { whoItIsFor: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">
+                          Key Highlights (one per line)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={(cls.highlights || []).join('\n')}
+                          onChange={(e) =>
+                            updateExploreClassItem(cIdx, { highlights: e.target.value.split('\n') })
+                          }
+                          placeholder="Enter one highlight per line..."
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Section B: Popular Classes Parents Start With */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
-            <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section B</span>
-              <h3 className="font-heading text-lg font-bold text-stone-900">
-                Popular Classes Parents Start With
-              </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing images, edit class prices, titles, and descriptions.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
+              <div>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section B</span>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Popular Classes Parents Start With
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Add new classes, upload or replace images, edit class prices, titles, and descriptions.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={addPopularClass}
+                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Class</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1151,69 +1392,173 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-              {classesPopularData.classes.map((cls, cIdx) => (
-                <div key={cls.id} className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-stone-800">{cls.title}</span>
-                    <span className="text-xs font-extrabold text-[#7B1131]">₹{cls.pricing}</span>
-                  </div>
+            {classesPopularData.classes.length === 0 ? (
+              <div className="p-6 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 text-center space-y-2">
+                <p className="text-xs text-stone-500">No classes currently featured in Popular Classes Parents Start With.</p>
+                <button
+                  type="button"
+                  onClick={addPopularClass}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Class</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                {classesPopularData.classes.map((cls, cIdx) => {
+                  const isNewlyAdded = recentlyAddedClassId === cls.id;
+                  return (
+                    <div
+                      key={cls.id}
+                      data-cms-class-id={cls.id}
+                      className={`p-4 rounded-xl border space-y-3 transition-colors ${
+                        isNewlyAdded
+                          ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
+                          : 'border-stone-200 bg-stone-50/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-xs font-bold text-stone-800 truncate">
+                            {cls.title || 'Untitled Class'}
+                          </span>
+                          {isNewlyAdded && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#7B1131] text-white text-[9px] font-bold uppercase tracking-wider shrink-0">
+                              New
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs font-extrabold text-[#7B1131]">₹{cls.pricing}</span>
+                          <button
+                            type="button"
+                            onClick={() => removePopularClassItem(cIdx)}
+                            aria-label={`Remove ${cls.title || 'class'}`}
+                            title="Delete class"
+                            className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1 rounded transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
 
-                  <MediaInput
-                    label="Class Image"
-                    value={cls.image}
-                    onChange={(val) => {
-                      const newClasses = [...classesPopularData.classes];
-                      newClasses[cIdx].image = val;
-                      updateClassesPopular({ classes: newClasses });
-                    }}
-                    onNotify={notify}
-                  />
+                      <MediaInput
+                        label="Class Image"
+                        value={cls.image}
+                        onChange={(val) => updatePopularClassItem(cIdx, { image: val })}
+                        onNotify={notify}
+                      />
 
-                  <div className="space-y-2">
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Title</label>
-                      <input
-                        type="text"
-                        value={cls.title}
-                        onChange={(e) => {
-                          const newClasses = [...classesPopularData.classes];
-                          newClasses[cIdx].title = e.target.value;
-                          updateClassesPopular({ classes: newClasses });
-                        }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Title</label>
+                          <input
+                            type="text"
+                            data-class-title-input="true"
+                            value={cls.title}
+                            onChange={(e) => updatePopularClassItem(cIdx, { title: e.target.value })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Price (Numeric)</label>
+                          <input
+                            type="number"
+                            value={cls.pricing}
+                            onChange={(e) => updatePopularClassItem(cIdx, { pricing: Number(e.target.value) || 0 })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Duration</label>
+                          <input
+                            type="text"
+                            value={cls.duration}
+                            onChange={(e) => updatePopularClassItem(cIdx, { duration: e.target.value })}
+                            placeholder="e.g. 3.0 Hours"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Mode Label</label>
+                          <input
+                            type="text"
+                            value={cls.modeShort}
+                            onChange={(e) =>
+                              updatePopularClassItem(cIdx, { modeShort: e.target.value, mode: e.target.value })
+                            }
+                            placeholder="e.g. Studio & Online"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Rating Badge</label>
+                          <input
+                            type="text"
+                            value={cls.rating}
+                            onChange={(e) => updatePopularClassItem(cIdx, { rating: e.target.value })}
+                            placeholder="e.g. 4.98/5 Rating"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Graduates Badge</label>
+                          <input
+                            type="text"
+                            value={cls.graduatesCount}
+                            onChange={(e) => updatePopularClassItem(cIdx, { graduatesCount: e.target.value })}
+                            placeholder="e.g. 2,800+ Couples Graduated"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">Tagline</label>
+                        <textarea
+                          rows={2}
+                          value={cls.tagline}
+                          onChange={(e) => updatePopularClassItem(cIdx, { tagline: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">Who It Is For</label>
+                        <textarea
+                          rows={2}
+                          value={cls.whoItIsFor}
+                          onChange={(e) => updatePopularClassItem(cIdx, { whoItIsFor: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">
+                          Key Practical Takeaways (one per line)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={(cls.highlights || []).join('\n')}
+                          onChange={(e) =>
+                            updatePopularClassItem(cIdx, { highlights: e.target.value.split('\n') })
+                          }
+                          placeholder="Enter one takeaway per line..."
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Price (Numeric)</label>
-                      <input
-                        type="number"
-                        value={cls.pricing}
-                        onChange={(e) => {
-                          const newClasses = [...classesPopularData.classes];
-                          newClasses[cIdx].pricing = Number(e.target.value);
-                          updateClassesPopular({ classes: newClasses });
-                        }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold text-stone-600">Tagline</label>
-                      <textarea
-                        rows={2}
-                        value={cls.tagline}
-                        onChange={(e) => {
-                          const newClasses = [...classesPopularData.classes];
-                          newClasses[cIdx].tagline = e.target.value;
-                          updateClassesPopular({ classes: newClasses });
-                        }}
-                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Section C: Trusted by Families at Every Stage (Classes) */}

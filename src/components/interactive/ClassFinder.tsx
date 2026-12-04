@@ -279,17 +279,23 @@ interface ClassFinderProps {
 export const ClassFinder: React.FC<ClassFinderProps> = () => {
   const { openEnquiry } = useQuickEnquiry();
   const { classesExploreData } = useCmsContent();
-  const classList = (classesExploreData?.classes && classesExploreData.classes.length > 0)
-    ? classesExploreData.classes
-    : ALL_SEYOL_CLASSES_AND_PACKAGES;
+  const classList = classesExploreData?.classes ?? ALL_SEYOL_CLASSES_AND_PACKAGES;
 
   return (
     <div className="w-full space-y-8 font-sans">
-      {/* ── Cards Grid (Matching the attached image reference layout) ── */}
+      {classList.length === 0 ? (
+        <div className="text-center py-12 px-6 bg-white rounded-2xl border border-[#EAE1D5] text-sm text-[#5C504D]">
+          No classes are currently listed. Please check back soon or reach out for personalised guidance.
+        </div>
+      ) : (
+      /* ── Cards Grid (Matching the attached image reference layout) ── */
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
         {classList.map((item) => {
           const isPackage = item.type === 'package';
-          const detailHref = `/classes/${item.slug}`;
+          const detailHref = `/classes/${item.slug || item.id}`;
+          const imageSrc = item.image || '/images/training-maternity-support.jpg';
+          const highlights = (item.highlights || []).filter((h) => h.trim().length > 0);
+          const numericPrice = Number(item.pricing) || 0;
 
           return (
             <div
@@ -299,8 +305,8 @@ export const ClassFinder: React.FC<ClassFinderProps> = () => {
                 {/* ── Top Photo with Tag Badge ── */}
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#FAF6EE] shrink-0">
                   <Image
-                    src={item.image}
-                    alt={item.title}
+                    src={imageSrc}
+                    alt={item.title || 'SEYOL Class'}
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -313,7 +319,7 @@ export const ClassFinder: React.FC<ClassFinderProps> = () => {
                   {/* Pricing Badge (Top Right) */}
                   <div className="absolute top-3.5 right-3.5 z-10">
                     <span className="inline-flex items-center text-[11px] font-extrabold text-[#2D2422] bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md border border-[#EAE1D5] shadow-2xs">
-                      ₹{item.pricing.toLocaleString()}
+                      ₹{numericPrice.toLocaleString()}
                     </span>
                   </div>
                 </div>
@@ -338,7 +344,7 @@ export const ClassFinder: React.FC<ClassFinderProps> = () => {
 
                   {/* Bullet Highlights with Warm Gold Checkmarks (Matching reference image) */}
                   <ul className="space-y-1.5 mb-5 flex-1">
-                    {item.highlights.map((highlight, idx) => (
+                    {highlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start text-xs sm:text-[12.5px] text-[#4A3E3D] leading-snug">
                         <span className="text-[#B7791F] font-bold mr-2 text-sm leading-none shrink-0 mt-0.5">✓</span>
                         <span>{highlight}</span>
@@ -374,6 +380,7 @@ export const ClassFinder: React.FC<ClassFinderProps> = () => {
             );
           })}
         </div>
+      )}
 
     </div>
   );

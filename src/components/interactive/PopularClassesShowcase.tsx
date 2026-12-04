@@ -125,9 +125,7 @@ export const PopularClassesShowcase: React.FC = () => {
   const { classesPopularData } = useCmsContent();
   const title = classesPopularData?.sectionTitle || 'Popular Classes Parents Start With';
   const subtitle = classesPopularData?.sectionSubtitle || 'These four core masterclasses provide the physical techniques, physiological clarity, and daily routines that empower new parents from day one.';
-  const classList = (classesPopularData?.classes && classesPopularData.classes.length > 0)
-    ? classesPopularData.classes
-    : POPULAR_CLASSES;
+  const classList = classesPopularData?.classes ?? POPULAR_CLASSES;
 
   return (
     <div className="w-full space-y-10 sm:space-y-12 font-sans">
@@ -152,9 +150,17 @@ export const PopularClassesShowcase: React.FC = () => {
       </div>
 
       {/* ── 2-Column Grid of Extra-Large High-Impact Cards ── */}
+      {classList.length === 0 ? (
+        <div className="text-center py-12 px-6 bg-white rounded-3xl border border-[#EAE1D5] max-w-2xl mx-auto text-sm text-[#5C504D]">
+          No popular classes are currently featured. Please check back soon or reach out for cohort recommendations.
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
         {classList.map((cls) => {
-          const detailHref = `/classes/${cls.slug}`;
+          const detailHref = `/classes/${cls.slug || cls.id}`;
+          const imageSrc = cls.image || '/images/training-maternity-support.jpg';
+          const highlights = (cls.highlights || []).filter((h) => h.trim().length > 0);
+          const numericPrice = Number(cls.pricing) || 0;
 
           return (
             <div
@@ -164,8 +170,8 @@ export const PopularClassesShowcase: React.FC = () => {
               {/* ── Large Feature Photo Header ── */}
               <div className="relative w-full aspect-[16/9] sm:h-[280px] overflow-hidden bg-[#FAF6EE] shrink-0">
                 <Image
-                  src={cls.image}
-                  alt={cls.title}
+                  src={imageSrc}
+                  alt={cls.title || 'SEYOL Popular Class'}
                   fill
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -178,20 +184,26 @@ export const PopularClassesShowcase: React.FC = () => {
                 {/* Top-Right Price & Couple Pass Pill */}
                 <div className="absolute top-4 right-4 z-10 flex items-center space-x-1.5">
                   <span className="inline-flex items-center text-xs sm:text-sm font-extrabold text-[#2D2422] bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-[#EAE1D5] shadow-xs">
-                    ₹{cls.pricing.toLocaleString()}
+                    ₹{numericPrice.toLocaleString()}
                   </span>
                 </div>
 
                 {/* Bottom Left Student Social Proof */}
-                <div className="absolute bottom-3 left-4 z-10 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md">
-                    <Star className="w-3 h-3 fill-[#F9DF88] text-[#F9DF88]" />
-                    <span>{cls.rating}</span>
-                  </span>
-                  <span className="hidden sm:inline-flex text-[11px] font-semibold text-white/90 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-md">
-                    {cls.graduatesCount}
-                  </span>
-                </div>
+                {(cls.rating || cls.graduatesCount) && (
+                  <div className="absolute bottom-3 left-4 z-10 flex items-center gap-2">
+                    {cls.rating && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md">
+                        <Star className="w-3 h-3 fill-[#F9DF88] text-[#F9DF88]" />
+                        <span>{cls.rating}</span>
+                      </span>
+                    )}
+                    {cls.graduatesCount && (
+                      <span className="hidden sm:inline-flex text-[11px] font-semibold text-white/90 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-md">
+                        {cls.graduatesCount}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* ── Extra-Spacious Card Body ── */}
@@ -221,7 +233,7 @@ export const PopularClassesShowcase: React.FC = () => {
                     Key Practical Takeaways:
                   </div>
                   <ul className="space-y-2">
-                    {cls.highlights.map((highlight, idx) => (
+                    {highlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start text-xs sm:text-[13px] text-[#4A3E3D] leading-snug">
                         <span className="text-[#B7791F] font-bold mr-2 text-sm leading-none shrink-0 mt-0.5">✓</span>
                         <span>{highlight}</span>
@@ -237,7 +249,7 @@ export const PopularClassesShowcase: React.FC = () => {
                       Couple Tuition
                     </span>
                     <span className="font-serif font-bold text-xl sm:text-2xl text-[#7B1131]">
-                      ₹{cls.pricing.toLocaleString()}
+                      ₹{numericPrice.toLocaleString()}
                     </span>
                   </div>
                   
@@ -274,6 +286,7 @@ export const PopularClassesShowcase: React.FC = () => {
           );
         })}
       </div>
+      )}
 
     </div>
   );

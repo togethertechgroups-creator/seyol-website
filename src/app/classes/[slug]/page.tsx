@@ -18,13 +18,73 @@ import {
 } from 'lucide-react';
 import { classesData } from '../../../data/classes';
 import { useQuickEnquiry } from '../../../context/QuickEnquiryContext';
+import { useCmsContent } from '../../../context/CmsDynamicContext';
+import { ClassWorkshop, JourneyStage } from '../../../types';
 
 export default function ClassDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const { openEnquiry } = useQuickEnquiry();
+  const { classesExploreData, classesPopularData } = useCmsContent();
 
-  const classItem = classesData.find((c) => c.slug === slug);
+  const staticMatch = classesData.find((c) => c.slug === slug || c.id === slug);
+  const exploreMatch = classesExploreData?.classes?.find((c) => c.slug === slug || c.id === slug);
+  const popularMatch = classesPopularData?.classes?.find((c) => c.slug === slug || c.id === slug);
+  const cmsMatch = popularMatch || exploreMatch;
+
+  const cmsHighlights = (cmsMatch?.highlights || []).filter((h) => h.trim().length > 0);
+
+  const classItem: ClassWorkshop | undefined = staticMatch
+    ? {
+        ...staticMatch,
+        title: cmsMatch?.title || staticMatch.title,
+        tagline: popularMatch?.tagline || staticMatch.tagline,
+        whoShouldAttend: cmsMatch?.whoItIsFor || staticMatch.whoShouldAttend,
+        pricing: cmsMatch?.pricing ?? staticMatch.pricing,
+        duration: cmsMatch?.duration || staticMatch.duration,
+        format: cmsMatch?.mode || staticMatch.format,
+        whatYouLearn: cmsHighlights.length > 0 ? cmsHighlights : staticMatch.whatYouLearn,
+      }
+    : cmsMatch
+    ? {
+        id: cmsMatch.id,
+        slug: cmsMatch.slug || cmsMatch.id,
+        title: cmsMatch.title,
+        stages: (exploreMatch?.stages && exploreMatch.stages.length > 0
+          ? exploreMatch.stages
+          : ['pregnancy', 'newborn']) as JourneyStage[],
+        category: 'practical-skills',
+        tagline: popularMatch?.tagline || exploreMatch?.badge || 'Practical Guided SEYOL Parent Workshop',
+        summary:
+          cmsMatch.whoItIsFor ||
+          'Practical, evidence-based SEYOL workshop combining traditional Indian care wisdom with modern parenting confidence.',
+        whatYouLearn:
+          cmsHighlights.length > 0
+            ? cmsHighlights
+            : [
+                'Guided hands-on practical demonstration with certified SEYOL educators',
+                'Interactive Q&A tailored to your stage and family routines',
+                'Take-home reference guide and partner participation tips',
+              ],
+        format: cmsMatch.mode || cmsMatch.modeShort || 'Live Interactive Online & In-Person Studio',
+        duration: cmsMatch.duration || '2.0 Hours',
+        pricing: Number(cmsMatch.pricing) || 0,
+        currency: exploreMatch?.currency || 'INR',
+        instructor: {
+          name: 'Ms. Jemma Francis',
+          role: 'Co-Founder & Master Parent Educator',
+          avatar: '/images/founder-jemma-francis.jpg',
+          credentials: 'Certified Infant Massage Instructor (IAIM) & Traditional Postnatal Matron',
+        },
+        scheduleUpcoming: [],
+        materialsIncluded: [
+          'Printed & Digital Session Reference Guide',
+          'Free Admission for 1 Partner or Family Support Person',
+          'Direct Q&A with SEYOL Care Specialists',
+        ],
+        whoShouldAttend: cmsMatch.whoItIsFor || 'Expectant parents and new families.',
+      }
+    : undefined;
 
   if (!classItem) {
     return (
@@ -151,32 +211,50 @@ export default function ClassDetailPage() {
                 <div className="text-xs font-bold text-brown uppercase tracking-wider">
                   Upcoming Cohort Dates:
                 </div>
-                {classItem.scheduleUpcoming.map((sch, i) => (
-                  <div
-                    key={i}
-                    className="p-3 rounded-xl bg-cream border border-cream-border space-y-1.5"
-                  >
-                    <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-brown">{sch.date}</span>
-                      <span className="text-[10px] font-bold text-maroon bg-maroon-soft px-2 py-0.5 rounded-full">
-                        {sch.seatsLeft} seats left
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-brown-muted">{sch.time}</div>
-                    <div className="text-[11px] text-gold-dark font-medium">{sch.format}</div>
-                    <button
-                      onClick={() =>
-                        openEnquiry({
-                          classTitle: `${classItem.title} (${sch.date} - ${sch.time})`,
-                        })
-                      }
-                      className="w-full mt-2 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs transition-colors flex items-center justify-center space-x-1"
+                {classItem.scheduleUpcoming.length > 0 ? (
+                  classItem.scheduleUpcoming.map((sch, i) => (
+                    <div
+                      key={i}
+                      className="p-3 rounded-xl bg-cream border border-cream-border space-y-1.5"
                     >
-                      <span>Reserve for this Date</span>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="font-bold text-brown">{sch.date}</span>
+                        <span className="text-[10px] font-bold text-maroon bg-maroon-soft px-2 py-0.5 rounded-full">
+                          {sch.seatsLeft} seats left
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-brown-muted">{sch.time}</div>
+                      <div className="text-[11px] text-gold-dark font-medium">{sch.format}</div>
+                      <button
+                        onClick={() =>
+                          openEnquiry({
+                            classTitle: `${classItem.title} (${sch.date} - ${sch.time})`,
+                          })
+                        }
+                        className="w-full mt-2 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs transition-colors flex items-center justify-center space-x-1"
+                      >
+                        <span>Reserve for this Date</span>
+                        <ArrowRight className="w-3 h-3 text-gold-light" />
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-3.5 rounded-xl bg-cream border border-cream-border space-y-2.5">
+                    <div className="text-xs font-bold text-brown">
+                      Weekly Studio &amp; Live Online Cohorts
+                    </div>
+                    <p className="text-[11px] text-brown-muted leading-relaxed">
+                      Reserve your spot and our care team will confirm your preferred weekend or weekday batch.
+                    </p>
+                    <button
+                      onClick={() => openEnquiry({ classTitle: classItem.title })}
+                      className="w-full py-2.5 rounded-lg bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs transition-colors flex items-center justify-center space-x-1 cursor-pointer"
+                    >
+                      <span>Reserve Cohort Spot</span>
                       <ArrowRight className="w-3 h-3 text-gold-light" />
                     </button>
                   </div>
-                ))}
+                )}
               </div>
 
               <div className="pt-2 text-[10px] text-brown-muted text-center leading-relaxed">

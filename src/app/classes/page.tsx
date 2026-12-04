@@ -36,10 +36,14 @@ import { SeyolEnquiryForm } from '../../components/seyol/SeyolEnquiryForm';
 import { YourFirstSeyolResource } from '../../components/interactive/YourFirstSeyolResource';
 import { JourneyStage } from '../../types';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+import { useCmsContent } from '../../context/CmsDynamicContext';
 
 export default function ClassesPage() {
   const { openEnquiry } = useQuickEnquiry();
+  const { classesExploreData } = useCmsContent();
   const [activeStageFilter, setActiveStageFilter] = useState<JourneyStage>('all');
+  const exploreSectionTitle = classesExploreData?.sectionTitle || 'Explore SEYOL Classes';
+  const exploreSectionSubtitle = classesExploreData?.sectionSubtitle;
 
   return (
     <div className="flex flex-col w-full font-sans bg-cream text-brown">
@@ -103,8 +107,22 @@ export default function ClassesPage() {
           <div className="text-center max-w-2xl mx-auto space-y-2">
 
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-brown tracking-tight leading-[1.18]">
-              Explore SEYOL <span className="font-serif italic font-normal text-maroon" style={{ fontFamily: '"Times New Roman", Times, serif' }}>Classes</span>
+              {exploreSectionTitle.includes('Classes') ? (
+                <>
+                  {exploreSectionTitle.replace(/Classes$/, '')}
+                  <span className="font-serif italic font-normal text-maroon" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
+                    Classes
+                  </span>
+                </>
+              ) : (
+                exploreSectionTitle
+              )}
             </h2>
+            {exploreSectionSubtitle && (
+              <p className="font-sans text-xs sm:text-sm md:text-base text-brown-muted leading-relaxed">
+                {exploreSectionSubtitle}
+              </p>
+            )}
           </div>
 
           <ClassFinder externalStageFilter={activeStageFilter} />
