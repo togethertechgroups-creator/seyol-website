@@ -25,18 +25,25 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
     setTimeout(() => setAdded(false), 1800);
   };
 
-  const fallbackImage = 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=800';
+  const fallbackImage = '/images/soothing-baby-massage-oil.png';
+  const imageSrc = imgError || !product.image ? fallbackImage : product.image;
+  const detailHref = `/products/${product.slug || product.id}`;
+  const numericPrice = Number(product.price) || 0;
+  const visibleTags = (product.tags || [])
+    .map((t) => t.trim())
+    .filter((t) => t.length > 0)
+    .slice(0, 2);
 
   return (
     <div className="bg-white rounded-3xl border border-[#EADBCC]/90 overflow-hidden shadow-warm-sm hover:shadow-warm-xl hover:border-[#7B1131]/30 transition-all duration-500 flex flex-col group h-full font-sans relative border-t-4 hover:border-t-[#7B1131] hover:-translate-y-1.5">
       
       {/* Product Image Container */}
       <Link 
-        href={`/products/${product.slug}`} 
+        href={detailHref} 
         className="relative block overflow-hidden h-52 sm:h-56 w-full bg-[#FAF7F2] shrink-0"
       >
         <img
-          src={imgError ? fallbackImage : product.image}
+          src={imageSrc}
           alt={product.title}
           onError={() => setImgError(true)}
           className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700"
@@ -73,7 +80,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2.5">
           
-          <Link href={`/products/${product.slug}`} className="block group-hover:text-[#7B1131] transition-colors">
+          <Link href={detailHref} className="block group-hover:text-[#7B1131] transition-colors">
             <h3 className="font-heading text-lg sm:text-xl font-bold text-[#3a1d1d] leading-snug line-clamp-1">
               {product.title}
             </h3>
@@ -85,7 +92,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
 
           {/* Botanical Feature Tags */}
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {product.tags.slice(0, 2).map((tag, idx) => (
+            {visibleTags.map((tag, idx) => (
               <span
                 key={idx}
                 className="text-[10px] font-semibold px-2.5 py-0.5 rounded-md bg-[#FAF7F2] text-[#7B1131] border border-[#EADBCC]"
@@ -101,7 +108,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
           <div>
             <div className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Apothecary Rate</div>
             <div className="font-heading font-extrabold text-xl sm:text-2xl text-[#7B1131] leading-tight">
-              ₹{product.price.toLocaleString()}
+              ₹{numericPrice.toLocaleString()}
             </div>
           </div>
 

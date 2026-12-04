@@ -36,8 +36,8 @@ import { useCmsContent } from '../../context/CmsDynamicContext';
 import { JourneyStage } from '../../types';
 
 export default function ProductsPage() {
-  const { products: adminProducts } = useAdminData();
-  const products = adminProducts && adminProducts.length > 0 ? adminProducts : fallbackProducts;
+  const { products: adminProducts, isHydrated } = useAdminData();
+  const products = isHydrated ? adminProducts : (adminProducts && adminProducts.length > 0 ? adminProducts : fallbackProducts);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const { addToCart, openCart } = useCart();
@@ -229,11 +229,17 @@ export default function ProductsPage() {
           </div>
 
           {/* Product Cards Grid (4 Columns for standard compact card width) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {filteredProducts.length === 0 ? (
+            <div className="text-center py-12 px-6 bg-[#FAF6EE] rounded-2xl border border-[#EAE1D5] text-sm text-[#5C504D]">
+              No products currently listed in this section.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
 
         </div>
       </section>

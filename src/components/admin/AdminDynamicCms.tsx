@@ -15,6 +15,7 @@ import {
 } from '../../context/CmsDynamicContext';
 import { useAdminData, extractYouTubeId } from '../../context/AdminDataContext';
 import { CustomSelect } from '../ui/CustomSelect';
+import { type Product } from '../../types';
 
 interface AdminDynamicCmsProps {
   onNotify?: (msg: string) => void;
@@ -237,6 +238,10 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
   const {
     homeSettings,
     updateHomeSettings,
+    products,
+    addProduct,
+    updateProduct,
+    deleteProduct,
     testimonials,
     addTestimonial,
     updateTestimonial,
@@ -284,27 +289,27 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     if (onNotify) onNotify(msg);
   };
 
-  // Highlight & scroll newly added class cards into view
-  const [recentlyAddedClassId, setRecentlyAddedClassId] = useState<string | null>(null);
+  // Highlight & scroll newly added cards into view across tabs
+  const [recentlyAddedItemId, setRecentlyAddedItemId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!recentlyAddedClassId) return;
+    if (!recentlyAddedItemId) return;
     const scrollTimer = setTimeout(() => {
-      const cardEl = document.querySelector(`[data-cms-class-id="${recentlyAddedClassId}"]`);
+      const cardEl = document.querySelector(`[data-cms-item-id="${recentlyAddedItemId}"]`);
       if (cardEl) {
         cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const titleInput = cardEl.querySelector<HTMLInputElement>('input[data-class-title-input="true"]');
+        const titleInput = cardEl.querySelector<HTMLInputElement>('input[data-cms-title-input="true"]');
         titleInput?.focus();
       }
     }, 80);
-    const clearTimer = setTimeout(() => setRecentlyAddedClassId(null), 2600);
+    const clearTimer = setTimeout(() => setRecentlyAddedItemId(null), 2600);
     return () => {
       clearTimeout(scrollTimer);
       clearTimeout(clearTimer);
     };
-  }, [recentlyAddedClassId]);
+  }, [recentlyAddedItemId]);
 
-  const buildCustomClassSlug = (title: string, fallbackId: string) => {
+  const buildCustomSlug = (title: string, fallbackId: string) => {
     const clean = title
       .toLowerCase()
       .trim()
@@ -341,7 +346,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     updateClassesExplore({
       classes: [...classesExploreData.classes, newClass],
     });
-    setRecentlyAddedClassId(id);
+    setRecentlyAddedItemId(id);
     notify('Added new class to Explore Our Classes');
   };
 
@@ -350,7 +355,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       if (idx !== index) return item;
       const updated = { ...item, ...patch };
       if (patch.title !== undefined && item.id.startsWith('class-custom-')) {
-        updated.slug = buildCustomClassSlug(patch.title, item.id);
+        updated.slug = buildCustomSlug(patch.title, item.id);
       }
       return updated;
     });
@@ -390,7 +395,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     updateClassesPopular({
       classes: [...classesPopularData.classes, newClass],
     });
-    setRecentlyAddedClassId(id);
+    setRecentlyAddedItemId(id);
     notify('Added new class to Popular Classes Parents Start With');
   };
 
@@ -399,7 +404,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       if (idx !== index) return item;
       const updated = { ...item, ...patch };
       if (patch.title !== undefined && item.id.startsWith('popular-custom-')) {
-        updated.slug = buildCustomClassSlug(patch.title, item.id);
+        updated.slug = buildCustomSlug(patch.title, item.id);
       }
       return updated;
     });
@@ -411,6 +416,59 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       classes: classesPopularData.classes.filter((_, idx) => idx !== index),
     });
     notify('Class removed from Popular Classes Parents Start With');
+  };
+
+  const handleAddCatalogProduct = () => {
+    const timestamp = Date.now();
+    const id = `product-custom-${timestamp}`;
+    const newProduct: Product = {
+      id,
+      slug: `new-seyol-product-${timestamp}`,
+      title: 'New SEY Care Formulation',
+      subtitle: 'Traditional Cold-Pressed Botanical Care',
+      category: 'baby-massage',
+      stages: ['newborn', 'postpartum'],
+      volume: '200 ml',
+      price: 680,
+      currency: 'INR',
+      rating: 5.0,
+      reviewCount: 28,
+      isBestseller: false,
+      isHerbalHeritage: true,
+      badge: 'New Launch',
+      shortDescription: 'Small-batch herbal formulation crafted for gentle daily mother and baby care.',
+      fullDescription: 'Small-batch herbal formulation crafted with traditional botanical ingredients for gentle daily mother and baby care.',
+      image: '/images/soothing-baby-massage-oil.png',
+      keyBenefits: [
+        '100% pure traditional botanical ingredients',
+        'Dermatologically gentle for sensitive mother & newborn skin',
+      ],
+      heroIngredients: [
+        { name: 'Cold-Pressed Botanicals', traditionalRole: 'Nourishes and protects delicate skin barrier' },
+      ],
+      usageRitual: [
+        'Warm a small amount between clean palms before gentle application.',
+        'Use daily as part of your calming care routine.',
+      ],
+      safetyCertifications: ['100% Chemical-Free & Paraben-Free', 'AYUSH Certified Traditional Formula'],
+      tags: ['100% Pure', 'Traditional Care'],
+    };
+    addProduct(newProduct);
+    setRecentlyAddedItemId(id);
+    notify('Added new product to Shop SEY by SEYOL');
+  };
+
+  const handleUpdateCatalogProduct = (prod: Product, patch: Partial<Product>) => {
+    const nextPatch = { ...patch };
+    if (patch.title !== undefined && prod.id.startsWith('product-custom-')) {
+      nextPatch.slug = buildCustomSlug(patch.title, prod.id);
+    }
+    updateProduct(prod.id, nextPatch);
+  };
+
+  const handleRemoveCatalogProduct = (prod: Product) => {
+    deleteProduct(prod.id);
+    notify(`Removed "${prod.title}" from Shop SEY by SEYOL`);
   };
 
   return (
@@ -1211,11 +1269,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {classesExploreData.classes.map((cls, cIdx) => {
-                  const isNewlyAdded = recentlyAddedClassId === cls.id;
+                  const isNewlyAdded = recentlyAddedItemId === cls.id;
                   return (
                     <div
                       key={cls.id}
-                      data-cms-class-id={cls.id}
+                      data-cms-item-id={cls.id}
                       className={`p-4 rounded-xl border space-y-3 transition-colors ${
                         isNewlyAdded
                           ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
@@ -1261,7 +1319,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           <label className="block text-[10px] font-bold text-stone-600">Class Title</label>
                           <input
                             type="text"
-                            data-class-title-input="true"
+                            data-cms-title-input="true"
                             value={cls.title}
                             onChange={(e) => updateExploreClassItem(cIdx, { title: e.target.value })}
                             className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
@@ -1407,11 +1465,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 {classesPopularData.classes.map((cls, cIdx) => {
-                  const isNewlyAdded = recentlyAddedClassId === cls.id;
+                  const isNewlyAdded = recentlyAddedItemId === cls.id;
                   return (
                     <div
                       key={cls.id}
-                      data-cms-class-id={cls.id}
+                      data-cms-item-id={cls.id}
                       className={`p-4 rounded-xl border space-y-3 transition-colors ${
                         isNewlyAdded
                           ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
@@ -1455,7 +1513,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           <label className="block text-[10px] font-bold text-stone-600">Title</label>
                           <input
                             type="text"
-                            data-class-title-input="true"
+                            data-cms-title-input="true"
                             value={cls.title}
                             onChange={(e) => updatePopularClassItem(cIdx, { title: e.target.value })}
                             className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
@@ -1609,10 +1667,209 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             />
           </div>
 
-          {/* Section B: Shop by Routine */}
+          {/* Section B: Shop SEY by SEYOL (Live Catalog Products) */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
+              <div>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section B</span>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Shop SEY by SEYOL
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Add new products, upload images, and edit pricing, volume, category, and badges displayed on the live store.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleAddCatalogProduct}
+                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Product</span>
+              </button>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-stone-700 mb-1">Catalog Section Title</label>
+              <input
+                type="text"
+                value={productsCatalogData.catalogTitle}
+                onChange={(e) => updateProductsCatalog({ catalogTitle: e.target.value })}
+                className="w-full sm:max-w-md px-3 py-2 text-xs border border-stone-200 rounded-xl"
+              />
+            </div>
+
+            {products.length === 0 ? (
+              <div className="p-6 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 text-center space-y-2">
+                <p className="text-xs text-stone-500">No products currently listed under Shop SEY by SEYOL.</p>
+                <button
+                  type="button"
+                  onClick={handleAddCatalogProduct}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Product</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                {products.map((prod) => {
+                  const isNewlyAdded = recentlyAddedItemId === prod.id;
+                  return (
+                    <div
+                      key={prod.id}
+                      data-cms-item-id={prod.id}
+                      className={`p-4 rounded-xl border space-y-3 transition-colors ${
+                        isNewlyAdded
+                          ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
+                          : 'border-stone-200 bg-stone-50/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-xs font-bold text-stone-800 truncate">
+                            {prod.title || 'Untitled Product'}
+                          </span>
+                          {isNewlyAdded && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#7B1131] text-white text-[9px] font-bold uppercase tracking-wider shrink-0">
+                              New
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs font-extrabold text-[#7B1131]">
+                            ₹{(Number(prod.price) || 0).toLocaleString()}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveCatalogProduct(prod)}
+                            aria-label={`Remove ${prod.title || 'product'}`}
+                            title="Delete product"
+                            className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1 rounded transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <MediaInput
+                        label="Product Image"
+                        value={prod.image}
+                        onChange={(val) => handleUpdateCatalogProduct(prod, { image: val })}
+                        onNotify={notify}
+                      />
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Product Title</label>
+                          <input
+                            type="text"
+                            data-cms-title-input="true"
+                            value={prod.title}
+                            onChange={(e) => handleUpdateCatalogProduct(prod, { title: e.target.value })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Price (INR ₹)</label>
+                          <input
+                            type="number"
+                            value={prod.price}
+                            onChange={(e) =>
+                              handleUpdateCatalogProduct(prod, { price: Number(e.target.value) || 0 })
+                            }
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Category</label>
+                          <CustomSelect
+                            value={prod.category}
+                            fullWidth
+                            menuAlign="left"
+                            triggerClassName="bg-white border-stone-200 text-stone-800 hover:border-[#7B1131]/50 py-1 px-2 rounded text-xs font-medium"
+                            options={[
+                              { value: 'baby-massage', label: 'Baby Massage Oil' },
+                              { value: 'mother-postpartum', label: 'Mother Postpartum' },
+                              { value: 'digestive-relief', label: 'Digestive & Colic' },
+                              { value: 'bath-wellness', label: 'Bath & Herbs' },
+                              { value: 'curated-bundle', label: 'Curated Bundle' },
+                            ]}
+                            onChange={(val) =>
+                              handleUpdateCatalogProduct(prod, { category: val as Product['category'] })
+                            }
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Volume / Size</label>
+                          <input
+                            type="text"
+                            value={prod.volume}
+                            onChange={(e) => handleUpdateCatalogProduct(prod, { volume: e.target.value })}
+                            placeholder="e.g. 200 ml"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Badge</label>
+                          <input
+                            type="text"
+                            value={prod.badge || ''}
+                            onChange={(e) => handleUpdateCatalogProduct(prod, { badge: e.target.value })}
+                            placeholder="e.g. Bestseller"
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">Short Description</label>
+                        <textarea
+                          rows={2}
+                          value={prod.shortDescription}
+                          onChange={(e) =>
+                            handleUpdateCatalogProduct(prod, {
+                              shortDescription: e.target.value,
+                              fullDescription: prod.id.startsWith('product-custom-')
+                                ? e.target.value
+                                : prod.fullDescription,
+                            })
+                          }
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-bold text-stone-600">
+                          Feature Tags (comma-separated)
+                        </label>
+                        <input
+                          type="text"
+                          value={(prod.tags || []).join(',')}
+                          onChange={(e) =>
+                            handleUpdateCatalogProduct(prod, {
+                              tags: e.target.value.split(','),
+                            })
+                          }
+                          placeholder="e.g. 100% Pure, Edible-Grade"
+                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Section C: Shop by Routine */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section B</span>
+              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section C</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Shop by Routine
               </h3>
@@ -1625,11 +1882,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             </p>
           </div>
 
-          {/* Section C: SEYOL Favourites */}
+          {/* Section D: SEYOL Favourites */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section C</span>
+                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section D</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   SEYOL Favourites
                 </h3>

@@ -19,15 +19,19 @@ import {
 } from 'lucide-react';
 import { productsData } from '../../../data/products';
 import { useCart } from '../../../context/CartContext';
+import { useAdminData } from '../../../context/AdminDataContext';
 
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const { addToCart, openCart } = useCart();
+  const { products: adminProducts } = useAdminData();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const product = productsData.find((p) => p.slug === slug);
+  const product =
+    adminProducts.find((p) => p.slug === slug || p.id === slug) ||
+    productsData.find((p) => p.slug === slug || p.id === slug);
 
   if (!product) {
     return (
@@ -80,7 +84,7 @@ export default function ProductDetailPage() {
           <div className="lg:col-span-5">
             <div className="aspect-square rounded-3xl overflow-hidden shadow-warm-lg border border-cream-border relative bg-cream-light">
               <img
-                src={product.image}
+                src={product.image || '/images/soothing-baby-massage-oil.png'}
                 alt={product.title}
                 className="w-full h-full object-cover"
               />

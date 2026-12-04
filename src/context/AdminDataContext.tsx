@@ -611,112 +611,139 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [whyTrustVideos, setWhyTrustVideos] = useState<WhyTrustVideoStory[]>(defaultWhyTrustVideoStories);
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
 
-  // Hydrate from localStorage on client mount
+  // Hydrate from localStorage on client mount & sync across browser tabs
   useEffect(() => {
-    try {
-      const savedServicesSettings = localStorage.getItem(SERVICES_SETTINGS_STORAGE_KEY);
-      if (savedServicesSettings) {
-        try {
-          const parsed = JSON.parse(savedServicesSettings);
-          // If title was still the previous default "Tell Us What You Need Help With", update to "Popular Ways Families Begin"
-          if (parsed && (parsed.sectionTitle === 'Tell Us What You Need Help With' || !parsed.sectionTitle)) {
-            parsed.sectionTitle = 'Popular Ways Families Begin';
+    const loadFromStorage = () => {
+      try {
+        const savedServicesSettings = localStorage.getItem(SERVICES_SETTINGS_STORAGE_KEY);
+        if (savedServicesSettings) {
+          try {
+            const parsed = JSON.parse(savedServicesSettings);
+            // If title was still the previous default "Tell Us What You Need Help With", update to "Popular Ways Families Begin"
+            if (parsed && (parsed.sectionTitle === 'Tell Us What You Need Help With' || !parsed.sectionTitle)) {
+              parsed.sectionTitle = 'Popular Ways Families Begin';
+            }
+            setServicesSettings({ ...defaultServicesSettings, ...parsed });
+          } catch {
+            setServicesSettings(defaultServicesSettings);
           }
-          setServicesSettings({ ...defaultServicesSettings, ...parsed });
-        } catch {
-          setServicesSettings(defaultServicesSettings);
         }
-      }
 
-      const savedServices = localStorage.getItem(SERVICES_STORAGE_KEY);
-      if (savedServices) {
-        try {
-          const parsed = JSON.parse(savedServices) as Service[];
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const merged = defaultServicesData.map((def) => {
-              const found = parsed.find((s) => s.id === def.id);
-              if (!found) return def;
-              return { ...def, ...found };
-            });
-            const customServices = parsed.filter((p) => !defaultServicesData.some((def) => def.id === p.id));
-            setServices([...merged, ...customServices]);
+        const savedServices = localStorage.getItem(SERVICES_STORAGE_KEY);
+        if (savedServices) {
+          try {
+            const parsed = JSON.parse(savedServices) as Service[];
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const merged = defaultServicesData.map((def) => {
+                const found = parsed.find((s) => s.id === def.id);
+                if (!found) return def;
+                return { ...def, ...found };
+              });
+              const customServices = parsed.filter((p) => !defaultServicesData.some((def) => def.id === p.id));
+              setServices([...merged, ...customServices]);
+            }
+          } catch (e) {
+            console.error('Error hydrating services', e);
           }
-        } catch (e) {
-          console.error('Error hydrating services', e);
         }
-      }
 
-      const savedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-      if (savedProducts) {
-        setProducts(JSON.parse(savedProducts));
-      }
-
-      const savedHomeSettings = localStorage.getItem(HOME_SETTINGS_STORAGE_KEY);
-      if (savedHomeSettings) {
-        try {
-          const parsed = JSON.parse(savedHomeSettings);
-          setHomeSettings({ ...defaultHomeSettings, ...parsed });
-        } catch {
-          setHomeSettings(defaultHomeSettings);
-        }
-      }
-
-      const savedProductsSettings = localStorage.getItem(PRODUCTS_SETTINGS_STORAGE_KEY);
-      if (savedProductsSettings) {
-        setProductsSettings(JSON.parse(savedProductsSettings));
-      }
-
-      const savedConfigs = localStorage.getItem(BOOKING_CONFIGS_STORAGE_KEY);
-      if (savedConfigs) {
-        setBookingConfigs(JSON.parse(savedConfigs));
-      }
-
-      const savedTestimonials = localStorage.getItem(TESTIMONIALS_STORAGE_KEY);
-      if (savedTestimonials) {
-        setTestimonials(JSON.parse(savedTestimonials));
-      }
-
-      const savedCombinedPackages = localStorage.getItem(COMBINED_PACKAGES_STORAGE_KEY);
-      if (savedCombinedPackages) {
-        setCombinedPackages(JSON.parse(savedCombinedPackages));
-      }
-
-      const savedBanners = localStorage.getItem(PRODUCT_BANNERS_STORAGE_KEY);
-      if (savedBanners) {
-        setProductBannerSlides(JSON.parse(savedBanners));
-      }
-
-      const savedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
-      if (savedOrders) {
-        setOrders(JSON.parse(savedOrders));
-      }
-
-      const savedStageResources = localStorage.getItem(STAGE_RESOURCES_STORAGE_KEY);
-      if (savedStageResources) {
-        setStageResourceGuides(JSON.parse(savedStageResources));
-      }
-
-      const savedGuideLeads = localStorage.getItem(GUIDE_LEADS_STORAGE_KEY);
-      if (savedGuideLeads) {
-        setGuideLeads(JSON.parse(savedGuideLeads));
-      }
-
-      const savedWhyTrustVideos = localStorage.getItem(WHY_TRUST_VIDEOS_STORAGE_KEY);
-      if (savedWhyTrustVideos) {
-        try {
-          const parsed = JSON.parse(savedWhyTrustVideos);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setWhyTrustVideos(parsed);
+        const savedProducts = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+        if (savedProducts) {
+          try {
+            const parsed = JSON.parse(savedProducts);
+            if (Array.isArray(parsed)) {
+              setProducts(parsed);
+            }
+          } catch {
+            setProducts(defaultProductsData);
           }
-        } catch {
-          setWhyTrustVideos(defaultWhyTrustVideoStories);
         }
+
+        const savedHomeSettings = localStorage.getItem(HOME_SETTINGS_STORAGE_KEY);
+        if (savedHomeSettings) {
+          try {
+            const parsed = JSON.parse(savedHomeSettings);
+            setHomeSettings({ ...defaultHomeSettings, ...parsed });
+          } catch {
+            setHomeSettings(defaultHomeSettings);
+          }
+        }
+
+        const savedProductsSettings = localStorage.getItem(PRODUCTS_SETTINGS_STORAGE_KEY);
+        if (savedProductsSettings) {
+          setProductsSettings(JSON.parse(savedProductsSettings));
+        }
+
+        const savedConfigs = localStorage.getItem(BOOKING_CONFIGS_STORAGE_KEY);
+        if (savedConfigs) {
+          setBookingConfigs(JSON.parse(savedConfigs));
+        }
+
+        const savedTestimonials = localStorage.getItem(TESTIMONIALS_STORAGE_KEY);
+        if (savedTestimonials) {
+          setTestimonials(JSON.parse(savedTestimonials));
+        }
+
+        const savedCombinedPackages = localStorage.getItem(COMBINED_PACKAGES_STORAGE_KEY);
+        if (savedCombinedPackages) {
+          setCombinedPackages(JSON.parse(savedCombinedPackages));
+        }
+
+        const savedBanners = localStorage.getItem(PRODUCT_BANNERS_STORAGE_KEY);
+        if (savedBanners) {
+          setProductBannerSlides(JSON.parse(savedBanners));
+        }
+
+        const savedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
+        if (savedOrders) {
+          setOrders(JSON.parse(savedOrders));
+        }
+
+        const savedStageResources = localStorage.getItem(STAGE_RESOURCES_STORAGE_KEY);
+        if (savedStageResources) {
+          setStageResourceGuides(JSON.parse(savedStageResources));
+        }
+
+        const savedGuideLeads = localStorage.getItem(GUIDE_LEADS_STORAGE_KEY);
+        if (savedGuideLeads) {
+          setGuideLeads(JSON.parse(savedGuideLeads));
+        }
+
+        const savedWhyTrustVideos = localStorage.getItem(WHY_TRUST_VIDEOS_STORAGE_KEY);
+        if (savedWhyTrustVideos) {
+          try {
+            const parsed = JSON.parse(savedWhyTrustVideos);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setWhyTrustVideos(parsed);
+            }
+          } catch {
+            setWhyTrustVideos(defaultWhyTrustVideoStories);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load SEYOL admin storage data:', err);
       }
-    } catch (err) {
-      console.warn('Could not load SEYOL admin storage data:', err);
-    } finally {
-      setIsHydrated(true);
-    }
+    };
+
+    loadFromStorage();
+    setIsHydrated(true);
+
+    const handleStorageSync = (e: StorageEvent) => {
+      if (
+        !e.key ||
+        e.key === PRODUCTS_STORAGE_KEY ||
+        e.key === TESTIMONIALS_STORAGE_KEY ||
+        e.key === HOME_SETTINGS_STORAGE_KEY ||
+        e.key === SERVICES_STORAGE_KEY ||
+        e.key === SERVICES_SETTINGS_STORAGE_KEY ||
+        e.key === PRODUCTS_SETTINGS_STORAGE_KEY ||
+        e.key === WHY_TRUST_VIDEOS_STORAGE_KEY
+      ) {
+        loadFromStorage();
+      }
+    };
+    window.addEventListener('storage', handleStorageSync);
+    return () => window.removeEventListener('storage', handleStorageSync);
   }, []);
 
   // Sync to localStorage
