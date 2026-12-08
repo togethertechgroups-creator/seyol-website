@@ -546,13 +546,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section A: Start Here - Shop by Routine */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Start Here • Section A</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Start Here – Shop by Routine
               </h3>
-              <p className="text-xs text-stone-500">
-                Manage section headings, Baby Care &amp; Mother Postpartum Recovery Routine sections, product images, titles, descriptions, and pricing.
-              </p>
             </div>
 
             {/* Routine Categories (Baby Care & Mother Recovery) */}
@@ -570,8 +566,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
 
                   {/* Products in this category */}
                   <div className="space-y-3 pt-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-stone-700">Products in {category.title}</span>
+                    <div className="flex items-center justify-end">
                       <button
                         type="button"
                         onClick={() => {
@@ -691,13 +686,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Start Here • Founder Story</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Founder Narrative &amp; Brand Story
                 </h3>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  Appears on the homepage and about section with authenticated credentials.
-                </p>
               </div>
 
               <button
@@ -802,13 +793,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Home • Section B</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Trusted by Families at Every Stage
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Manage family video testimonials with separate video uploads/URLs and custom thumbnail uploads.
-                </p>
               </div>
 
               <button
