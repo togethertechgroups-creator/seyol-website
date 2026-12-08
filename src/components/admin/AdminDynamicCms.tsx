@@ -506,8 +506,8 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
         </div>
       </div>
 
-      {/* Primary Page Navigation */}
-      <div className="bg-[#FAF8F5] border border-stone-200/90 p-1.5 rounded-2xl shadow-2xs">
+      {/* Primary Page Navigation (Locked / Sticky on Scroll) */}
+      <div className="sticky top-2 sm:top-3 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border border-stone-200/90 p-1.5 rounded-2xl shadow-[0_8px_24px_-8px_rgba(45,36,34,0.16)]">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
           {[
             { id: 'home', label: 'Start Here', icon: Home },
@@ -523,7 +523,12 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActivePage(tab.id as PageTab)}
+                onClick={() => {
+                  setActivePage(tab.id as PageTab);
+                  if (typeof window !== 'undefined' && window.scrollY > 120) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#7B1131] text-white shadow-xs font-bold'
