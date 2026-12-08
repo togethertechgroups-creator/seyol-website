@@ -7,28 +7,32 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Package,
-  Calendar,
   ArrowRight,
   ShieldCheck,
   MessageCircle,
-  ExternalLink,
+  Download,
+  FileText,
 } from 'lucide-react';
 import { useAdminData } from '@/context/AdminDataContext';
 import { useCart } from '@/context/CartContext';
-import { ProductOrder } from '@/types';
+import { ProductOrder, SeyolInvoice } from '@/types';
+import { buildSeyolInvoiceFromOrder } from '@/lib/invoiceUtils';
+import { downloadSeyolInvoicePdf } from '@/lib/invoicePdf';
+import { SeyolInvoiceModal } from '@/components/invoice/SeyolInvoiceModal';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const sessionId = searchParams.get('session_id');
 
-  const { orders, addOrder } = useAdminData();
+  const { orders, generatedInvoices, addOrder, addGeneratedInvoice, isHydrated } = useAdminData();
   const { clearCart } = useCart();
 
   const [isLoading, setIsLoading] = useState(true);
   const [isVerified, setIsVerified] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [invoiceRecord, setInvoiceRecord] = useState<SeyolInvoice | null>(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [orderDetails, setOrderDetails] = useState<{
     orderNumber: string;
     amount: number;
@@ -45,6 +49,7 @@ function SuccessContent() {
       setIsLoading(false);
       return;
     }
+    if (!isHydrated) return;
 
     let isCancelled = false;
 
@@ -62,17 +67,25 @@ function SuccessContent() {
         const meta = data.metadata || {};
         const orderType = (meta.orderType || 'product') as 'product' | 'service';
         const customerName = meta.customerName || data.customerName || 'Valued Customer';
-        const customerPhone = meta.customerPhone || '';
+        const customerPhone = meta.customerPhone || data.customerPhone || '';
         const customerEmail = meta.customerEmail || data.customerEmail || 'client@seyolcare.com';
-        const orderNumber = `SEY-${Date.now().toString().slice(-6)}`;
         const amount = data.amountTotal || 0;
         const currency = (data.currency || 'inr').toUpperCase();
         const title = meta.title || (orderType === 'service' ? 'Sacred Service Booking' : 'Product Order');
+        const paymentPlan = (meta.paymentPlan === 'deposit' ? 'deposit' : 'full') as 'full' | 'deposit';
+        const fullPackageAmount = meta.fullPackageAmount ? Number(meta.fullPackageAmount) : amount;
+        const parsedSubtotal = meta.subtotal ? Number(meta.subtotal) : amount;
+        const parsedDiscount = meta.discount ? Number(meta.discount) : 0;
 
         // Check if this payment intent was already recorded to avoid duplicates
         const existingOrder = orders.find(
-          (o) => o.stripePaymentIntentId === data.paymentIntentId || o.stripePaymentIntentId === sessionId
+          (o) =>
+            (data.paymentIntentId && o.stripePaymentIntentId === data.paymentIntentId) ||
+            o.stripePaymentIntentId === sessionId
         );
+
+        let orderForInvoice: ProductOrder;
+        let finalOrderNumber = existingOrder?.orderNumber || `SEY-${Date.now().toString().slice(-6)}`;
 
         if (!existingOrder) {
           let items: any[] = [];
@@ -80,6 +93,16 @@ function SuccessContent() {
             try {
               items = JSON.parse(meta.itemsJson);
             } catch (e) {}
+          }
+          if (items.length === 0 && Array.isArray(data.lineItems) && data.lineItems.length > 0) {
+            items = data.lineItems.map((li: any, idx: number) => ({
+              productId: `stripe-li-${idx + 1}`,
+              title: li.title || title,
+              volumeOrType: orderType === 'service' ? 'Care Service' : 'SEYOL Product',
+              price: li.quantity > 0 ? li.amountTotal / li.quantity : li.amountTotal,
+              quantity: li.quantity || 1,
+              image: '',
+            }));
           }
           if (items.length === 0) {
             items = [
@@ -103,24 +126,36 @@ function SuccessContent() {
 
           const newOrder: ProductOrder = {
             id: `ord-${Date.now()}`,
-            orderNumber,
+            orderNumber: finalOrderNumber,
             createdAt: new Date().toISOString(),
             customerName,
             customerPhone,
             customerEmail,
             shippingAddress: {
-              street: meta.shippingStreet || 'Official SEYOL Address',
-              city: meta.shippingCity || (currency === 'SGD' ? 'Singapore' : 'Chennai'),
-              state: meta.shippingState || (currency === 'SGD' ? 'Singapore' : 'Tamil Nadu'),
-              pincode: meta.shippingPincode || (currency === 'SGD' ? '238801' : '600020'),
+              street:
+                meta.shippingStreet ||
+                data.customerAddress?.line1 ||
+                'Official SEYOL Address',
+              city:
+                meta.shippingCity ||
+                data.customerAddress?.city ||
+                (currency === 'SGD' ? 'Singapore' : 'Chennai'),
+              state:
+                meta.shippingState ||
+                data.customerAddress?.state ||
+                (currency === 'SGD' ? 'Singapore' : 'Tamil Nadu'),
+              pincode:
+                meta.shippingPincode ||
+                data.customerAddress?.postal_code ||
+                (currency === 'SGD' ? '238801' : '600020'),
             },
             items,
-            subtotal: amount,
-            discount: 0,
+            subtotal: parsedSubtotal,
+            discount: parsedDiscount,
             shippingFee: 0,
             totalAmount: amount,
             paymentMethod: 'stripe',
-            paymentStatus: 'paid', // Real Stripe live payment confirmed!
+            paymentStatus: 'paid',
             orderStatus: 'confirmed',
             orderType,
             currency,
@@ -141,10 +176,34 @@ function SuccessContent() {
 
           addOrder(newOrder);
           clearCart();
+          orderForInvoice = newOrder;
+        } else {
+          orderForInvoice = existingOrder;
         }
 
+        // Automatically generate (or retrieve existing) SEYOL Invoice
+        const existingInvoice = generatedInvoices.find(
+          (inv) =>
+            (orderForInvoice.stripePaymentIntentId &&
+              inv.stripePaymentIntentId === orderForInvoice.stripePaymentIntentId) ||
+            inv.orderNumber === orderForInvoice.orderNumber
+        );
+
+        const resolvedInvoice =
+          existingInvoice ||
+          buildSeyolInvoiceFromOrder(orderForInvoice, {
+            paymentPlan,
+            fullPackageAmount,
+            serviceStartDate: orderForInvoice.serviceDetails?.bookingDate,
+          });
+
+        if (!existingInvoice) {
+          addGeneratedInvoice(resolvedInvoice);
+        }
+
+        setInvoiceRecord(resolvedInvoice);
         setOrderDetails({
-          orderNumber,
+          orderNumber: finalOrderNumber,
           amount,
           currency,
           customerName,
@@ -165,7 +224,7 @@ function SuccessContent() {
     return () => {
       isCancelled = true;
     };
-  }, [sessionId]);
+  }, [sessionId, isHydrated]);
 
   if (isLoading) {
     return (
@@ -249,14 +308,45 @@ function SuccessContent() {
             </span>
           </div>
 
-          <div className="flex items-center justify-between text-xs pt-1">
+          <div className="flex items-center justify-between text-xs border-b border-[#E8DCC4]/60 pb-2.5">
             <span className="text-[#8B6B4D] font-medium">Gateway Status:</span>
             <span className="font-bold text-emerald-800 flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Paid (Stripe Live)</span>
             </span>
           </div>
+
+          {invoiceRecord && (
+            <div className="flex items-center justify-between text-xs pt-0.5">
+              <span className="text-[#8B6B4D] font-medium">Official Invoice:</span>
+              <span className="font-mono font-bold text-[#7B1131]">
+                #{invoiceRecord.invoiceNumber}
+              </span>
+            </div>
+          )}
         </div>
+
+        {/* Auto-Generated Invoice Actions */}
+        {invoiceRecord && (
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setIsPreviewOpen(true)}
+              className="py-3 px-4 rounded-2xl border border-[#7B1131]/30 bg-[#FAF6F0] hover:bg-[#7B1131]/5 text-[#7B1131] font-bold text-xs transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Invoice</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => downloadSeyolInvoicePdf(invoiceRecord)}
+              className="py-3 px-4 rounded-2xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs shadow-warm-sm transition-all flex items-center justify-center space-x-2 cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download PDF Invoice</span>
+            </button>
+          </div>
+        )}
 
         {/* Action Buttons */}
         <div className="space-y-3 pt-2">
@@ -293,6 +383,14 @@ function SuccessContent() {
           <span>Payment secured by Stripe Live Gateway &amp; RBI Compliant Standards</span>
         </div>
       </div>
+
+      {isPreviewOpen && (
+        <SeyolInvoiceModal
+          invoice={invoiceRecord}
+          onClose={() => setIsPreviewOpen(false)}
+          title="Your Official SEYOL Invoice"
+        />
+      )}
     </div>
   );
 }

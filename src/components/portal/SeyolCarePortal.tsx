@@ -42,6 +42,7 @@ import {
   Star,
   RefreshCw,
   Mail,
+  Eye,
   LogOut,
   Lock
 } from 'lucide-react';
@@ -56,8 +57,12 @@ import {
   SCNWeeklyCheckIn, 
   PortalMessage, 
   PortalMessageType,
-  CalendarEventType
+  CalendarEventType,
+  SeyolInvoice
 } from '../../types';
+import { careInvoiceToSeyolInvoice } from '../../lib/invoiceUtils';
+import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
+import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
 
 interface SeyolCarePortalProps {
   initialClientId?: string;
@@ -228,9 +233,10 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
     }));
   };
 
-  // Online Pay Balance Modal Simulation
+  // Online Pay Balance Modal & Invoice Preview
   const [payingInvoice, setPayingInvoice] = useState<CareInvoice | null>(null);
   const [paySuccess, setPaySuccess] = useState(false);
+  const [previewInvoice, setPreviewInvoice] = useState<SeyolInvoice | null>(null);
 
   const handlePayInvoice = () => {
     if (!payingInvoice) return;
@@ -243,6 +249,7 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
               paidAmount: inv.totalAmount,
               balanceDue: 0,
               status: 'paid',
+              paymentMethodUsed: inv.paymentMethodUsed || 'Online Payment',
               receiptNumber: `RCPT-${Math.floor(100000 + Math.random() * 900000)}`
             }
           : inv
@@ -1012,18 +1019,27 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
                         </div>
 
                         <div className="flex items-center space-x-2">
-                          {isPaid ? (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewInvoice(careInvoiceToSeyolInvoice(inv, clientData))}
+                            className="px-3 py-2 rounded-xl bg-white border border-cream-border text-brown hover:bg-cream-dark font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5 text-maroon" />
+                            <span>View Invoice</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => downloadSeyolInvoicePdf(careInvoiceToSeyolInvoice(inv, clientData))}
+                            className="px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-brown hover:bg-cream-dark font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer"
+                          >
+                            <Download className="w-3.5 h-3.5 text-maroon" />
+                            <span>Download PDF</span>
+                          </button>
+                          {!isPaid && (
                             <button
-                              onClick={() => alert(`Downloading Official GST Receipt: ${inv.receiptNumber}.pdf`)}
-                              className="px-4 py-2 rounded-xl bg-cream border border-cream-border text-brown hover:bg-cream-dark font-bold text-xs flex items-center space-x-1.5 transition-colors"
-                            >
-                              <Download className="w-3.5 h-3.5 text-maroon" />
-                              <span>Download GST Receipt (PDF)</span>
-                            </button>
-                          ) : (
-                            <button
+                              type="button"
                               onClick={() => setPayingInvoice(inv)}
-                              className="px-5 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs shadow-warm-sm flex items-center space-x-1.5 transition-all"
+                              className="px-5 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs shadow-warm-sm flex items-center space-x-1.5 transition-all cursor-pointer"
                             >
                               <CreditCard className="w-3.5 h-3.5 text-gold-light" />
                               <span>Pay Milestone Balance (₹{inv.balanceDue.toLocaleString()})</span>
@@ -1713,6 +1729,11 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
           )}
         </div>
       </div>
+
+      <SeyolInvoiceModal
+        invoice={previewInvoice}
+        onClose={() => setPreviewInvoice(null)}
+      />
     </div>
   );
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Service, Testimonial, Product, ProductOrder, OrderStatus, PaymentStatus } from '../types';
+import { Service, Testimonial, Product, ProductOrder, OrderStatus, PaymentStatus, SeyolInvoice } from '../types';
 import { servicesData as defaultServicesData } from '../data/services';
 import { testimonialsData as defaultTestimonialsData } from '../data/testimonials';
 import { productsData as defaultProductsData } from '../data/products';
@@ -22,6 +22,7 @@ const ORDERS_STORAGE_KEY = 'seyol_admin_orders_v2';
 const STAGE_RESOURCES_STORAGE_KEY = 'seyol_admin_stage_resources_v2';
 const GUIDE_LEADS_STORAGE_KEY = 'seyol_admin_guide_leads_v2';
 const WHY_TRUST_VIDEOS_STORAGE_KEY = 'seyol_admin_why_trust_videos_v1';
+const INVOICES_STORAGE_KEY = 'seyol_admin_generated_invoices_v1';
 
 export type JourneyStageKey = 'pregnancy' | 'postpartum' | 'newborn' | 'preconception';
 
@@ -588,6 +589,11 @@ export interface AdminDataContextType {
   updateWhyTrustVideo: (id: string, updates: Partial<WhyTrustVideoStory>) => void;
   deleteWhyTrustVideo: (id: string) => void;
   resetWhyTrustVideos: () => void;
+  // Generated Customer & Website Invoices
+  generatedInvoices: SeyolInvoice[];
+  addGeneratedInvoice: (invoice: SeyolInvoice) => void;
+  updateGeneratedInvoice: (invoiceId: string, updates: Partial<SeyolInvoice>) => void;
+  deleteGeneratedInvoice: (invoiceId: string) => void;
   // Reset
   resetAllToDefaults: () => void;
   isHydrated: boolean;
@@ -609,6 +615,7 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [stageResourceGuides, setStageResourceGuides] = useState<Record<JourneyStageKey, StageResourceGuide>>(defaultStageResourceGuides);
   const [guideLeads, setGuideLeads] = useState<GuideLead[]>(defaultGuideLeads);
   const [whyTrustVideos, setWhyTrustVideos] = useState<WhyTrustVideoStory[]>(defaultWhyTrustVideoStories);
+  const [generatedInvoices, setGeneratedInvoices] = useState<SeyolInvoice[]>([]);
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
 
   // Hydrate from localStorage on client mount & sync across browser tabs
@@ -720,6 +727,18 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             setWhyTrustVideos(defaultWhyTrustVideoStories);
           }
         }
+
+        const savedGeneratedInvoices = localStorage.getItem(INVOICES_STORAGE_KEY);
+        if (savedGeneratedInvoices) {
+          try {
+            const parsed = JSON.parse(savedGeneratedInvoices);
+            if (Array.isArray(parsed)) {
+              setGeneratedInvoices(parsed);
+            }
+          } catch {
+            setGeneratedInvoices([]);
+          }
+        }
       } catch (err) {
         console.warn('Could not load SEYOL admin storage data:', err);
       }
@@ -737,7 +756,9 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         e.key === SERVICES_STORAGE_KEY ||
         e.key === SERVICES_SETTINGS_STORAGE_KEY ||
         e.key === PRODUCTS_SETTINGS_STORAGE_KEY ||
-        e.key === WHY_TRUST_VIDEOS_STORAGE_KEY
+        e.key === WHY_TRUST_VIDEOS_STORAGE_KEY ||
+        e.key === INVOICES_STORAGE_KEY ||
+        e.key === ORDERS_STORAGE_KEY
       ) {
         loadFromStorage();
       }
@@ -1154,6 +1175,42 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     saveOrders((prevOrders) => prevOrders.filter((o) => o.id !== orderId));
   };
 
+  // Generated Invoices CRUD with deduplication & localStorage sync
+  const saveGeneratedInvoices = (updater: SeyolInvoice[] | ((prev: SeyolInvoice[]) => SeyolInvoice[])) => {
+    setGeneratedInvoices((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      try {
+        localStorage.setItem(INVOICES_STORAGE_KEY, JSON.stringify(next));
+      } catch (e) {
+        console.error('Failed to save generated invoices to localStorage', e);
+      }
+      return next;
+    });
+  };
+
+  const addGeneratedInvoice = (invoice: SeyolInvoice) => {
+    saveGeneratedInvoices((prev) => {
+      const exists = prev.some(
+        (inv) =>
+          inv.id === invoice.id ||
+          (invoice.stripePaymentIntentId && inv.stripePaymentIntentId === invoice.stripePaymentIntentId) ||
+          (invoice.orderNumber && inv.orderNumber === invoice.orderNumber)
+      );
+      if (exists) return prev;
+      return [invoice, ...prev];
+    });
+  };
+
+  const updateGeneratedInvoice = (invoiceId: string, updates: Partial<SeyolInvoice>) => {
+    saveGeneratedInvoices((prev) =>
+      prev.map((inv) => (inv.id === invoiceId ? { ...inv, ...updates } : inv))
+    );
+  };
+
+  const deleteGeneratedInvoice = (invoiceId: string) => {
+    saveGeneratedInvoices((prev) => prev.filter((inv) => inv.id !== invoiceId));
+  };
+
   // Stage Resource Guides (E-Books) CRUD
   const saveStageResourceGuides = (newGuides: Record<JourneyStageKey, StageResourceGuide>) => {
     setStageResourceGuides(newGuides);
@@ -1251,6 +1308,7 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       localStorage.removeItem(STAGE_RESOURCES_STORAGE_KEY);
       localStorage.removeItem(GUIDE_LEADS_STORAGE_KEY);
       localStorage.removeItem(WHY_TRUST_VIDEOS_STORAGE_KEY);
+      localStorage.removeItem(INVOICES_STORAGE_KEY);
     } catch (e) {
       console.error('Error clearing admin localStorage', e);
     }
@@ -1266,6 +1324,7 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setStageResourceGuides(defaultStageResourceGuides);
     setGuideLeads(defaultGuideLeads);
     setWhyTrustVideos(defaultWhyTrustVideoStories);
+    setGeneratedInvoices([]);
   };
 
   return (
@@ -1323,6 +1382,10 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         updateWhyTrustVideo,
         deleteWhyTrustVideo,
         resetWhyTrustVideos,
+        generatedInvoices,
+        addGeneratedInvoice,
+        updateGeneratedInvoice,
+        deleteGeneratedInvoice,
         resetAllToDefaults,
         isHydrated,
       }}

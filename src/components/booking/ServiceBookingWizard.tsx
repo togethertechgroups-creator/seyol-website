@@ -32,8 +32,13 @@ import {
   HelpCircle,
   CreditCard,
   Loader2,
-  X
+  X,
+  Download
 } from 'lucide-react';
+import { buildSeyolInvoiceFromOrder } from '../../lib/invoiceUtils';
+import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
+import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
+import { SeyolInvoice } from '../../types';
 import {
   BookingServiceId,
   BookingFormData,
@@ -146,7 +151,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
   onClose,
   isModal = false
 }) => {
-  const { addOrder } = useAdminData();
+  const { addOrder, addGeneratedInvoice } = useAdminData();
   const [activeServiceId, setActiveServiceId] = useState<BookingServiceId>(initialServiceId);
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<BookingFormData>({
@@ -161,6 +166,8 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
   const [isSubmittingPayment, setIsSubmittingPayment] = useState(false);
   const [paymentPlan, setPaymentPlan] = useState<'full' | 'deposit'>('full');
   const [paidStripeIntent, setPaidStripeIntent] = useState<string | null>(null);
+  const [generatedInvoice, setGeneratedInvoice] = useState<SeyolInvoice | null>(null);
+  const [isInvoicePreviewOpen, setIsInvoicePreviewOpen] = useState(false);
 
   const serviceConfig = useMemo(() => bookingServicesConfig[activeServiceId] || bookingServicesConfig['postpartum-massage-wrap'], [activeServiceId]);
 
@@ -436,6 +443,13 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
 
     // Add to Admin system immediately upon verified payment
     addOrder(newServiceOrder);
+    const inv = buildSeyolInvoiceFromOrder(newServiceOrder, {
+      paymentPlan,
+      fullPackageAmount: pricing.fullPrice,
+      serviceStartDate: newServiceOrder.serviceDetails?.bookingDate,
+    });
+    addGeneratedInvoice(inv);
+    setGeneratedInvoice(inv);
     setIsSubmitted(true);
     onSuccess?.();
   };
@@ -545,7 +559,28 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
+          {generatedInvoice && (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsInvoicePreviewOpen(true)}
+                className="px-6 py-3.5 rounded-2xl bg-white border border-maroon/30 text-maroon font-bold text-xs sm:text-sm hover:bg-maroon/5 transition-all inline-flex items-center justify-center space-x-2 cursor-pointer"
+              >
+                <FileText className="w-4 h-4" />
+                <span>View Invoice #{generatedInvoice.invoiceNumber}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => downloadSeyolInvoicePdf(generatedInvoice)}
+                className="px-6 py-3.5 rounded-2xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs sm:text-sm transition-all inline-flex items-center justify-center space-x-2 shadow-warm-md cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Invoice (PDF)</span>
+              </button>
+            </>
+          )}
+
           <a
             href={getWhatsAppMessageUrl()}
             target="_blank"
@@ -574,6 +609,13 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
             </Link>
           )}
         </div>
+
+        {isInvoicePreviewOpen && (
+          <SeyolInvoiceModal
+            invoice={generatedInvoice}
+            onClose={() => setIsInvoicePreviewOpen(false)}
+          />
+        )}
       </div>
     );
   }
@@ -4316,6 +4358,8 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                             recipient: formData.bookingFor,
                           },
                           notes: `Service: ${serviceConfig.title} | Package: ${activePkg?.name || 'Standard'} | Booking For: ${formData.bookingFor} | Preferred mode: ${formData.preferredConsultationMode || 'Flexible'} | Time: ${formData.preferredTime || 'Flexible'}`,
+                          paymentPlan,
+                          fullPackageAmount: p.fullPrice,
                         }),
                       })
                         .then((res) => res.json())

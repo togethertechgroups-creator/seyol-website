@@ -23,6 +23,10 @@ export async function POST(req: NextRequest) {
       items,
       serviceDetails,
       notes,
+      paymentPlan,
+      fullPackageAmount,
+      subtotal,
+      discount,
     } = body;
 
     if (!amount || amount <= 0) {
@@ -66,6 +70,16 @@ export async function POST(req: NextRequest) {
       ];
     }
 
+    const compactItems = Array.isArray(items)
+      ? items.map((item: any) => ({
+          productId: item.productId || '',
+          title: item.title || 'SEYOL Item',
+          volumeOrType: item.volumeOrType || '',
+          price: Number(item.price) || 0,
+          quantity: Number(item.quantity) || 1,
+        }))
+      : [];
+
     const session = await stripe.checkout.sessions.create({
       line_items: lineItems,
       mode: 'payment',
@@ -79,10 +93,14 @@ export async function POST(req: NextRequest) {
         shippingCity: shippingAddress?.city || '',
         shippingState: shippingAddress?.state || '',
         shippingPincode: shippingAddress?.pincode || '',
-        itemsJson: items ? JSON.stringify(items).slice(0, 450) : '',
-        serviceDetailsJson: serviceDetails ? JSON.stringify(serviceDetails).slice(0, 450) : '',
-        notes: notes || '',
-        title: title || '',
+        itemsJson: compactItems.length > 0 ? JSON.stringify(compactItems).slice(0, 480) : '',
+        serviceDetailsJson: serviceDetails ? JSON.stringify(serviceDetails).slice(0, 480) : '',
+        notes: (notes || '').slice(0, 450),
+        title: (title || '').slice(0, 200),
+        paymentPlan: paymentPlan || 'full',
+        fullPackageAmount: fullPackageAmount ? String(fullPackageAmount) : '',
+        subtotal: subtotal ? String(subtotal) : '',
+        discount: discount ? String(discount) : '',
       },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: orderType === 'service' ? `${origin}/book` : `${origin}/products`,

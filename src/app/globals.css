@@ -307,3 +307,21 @@ select option:focus {
   color: #ffffff !important;
   font-weight: 700;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #seyol-invoice-printable,
+  #seyol-invoice-printable * {
+    visibility: visible;
+  }
+  #seyol-invoice-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

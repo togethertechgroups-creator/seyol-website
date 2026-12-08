@@ -483,6 +483,68 @@ export interface CareAppointment {
   prepSummary: string;
 }
 
+export interface SeyolInvoiceLineItem {
+  id: string;
+  code: string;
+  description: string;
+  sessions: string;
+  totalAmount: number;
+}
+
+export interface SeyolInvoice {
+  id: string;
+  invoiceNumber: string;
+  invoiceDate: string;
+  dueDate: string;
+  serviceStartDate: string;
+
+  // Company / Agency Header Block
+  agencyName: string;
+  licenseNumber: string;
+  agencyPhones: string[];
+  agencyWebsite: string;
+  agencyEmail: string;
+  agencySocials: string;
+
+  // Customer Block
+  customerName: string;
+  customerAddressLine1: string;
+  customerAddressLine2: string;
+  customerPhone: string;
+  customerEmail?: string;
+  clientId?: string;
+
+  // Line Items & Financials
+  currency: 'SGD' | 'INR';
+  items: SeyolInvoiceLineItem[];
+  totalAmount: number;
+  discount?: number;
+  paymentStructure: 'advance_balance' | 'full_payment';
+  advancePercentage: number;
+  advanceAmount: number;
+  balanceAmount: number;
+  balanceNote?: string;
+  callToActionText: string;
+
+  // Bank & Payment Details
+  accountName: string;
+  accountNumber: string;
+  accountType: string;
+  bankName: string;
+  uenPayNow: string;
+  paymentMethodUsed?: string;
+  stripePaymentIntentId?: string;
+
+  // Terms & Conditions
+  terms: string[];
+
+  // Status & Origin
+  status: 'paid' | 'partial' | 'pending';
+  source: 'admin_manual' | 'website_payment' | 'portal';
+  orderNumber?: string;
+  createdAt: string;
+}
+
 export interface CareInvoice {
   id: string;
   invoiceNumber: string;
@@ -496,6 +558,7 @@ export interface CareInvoice {
   receiptUrl?: string;
   receiptNumber?: string;
   paymentMethodUsed?: string;
+  invoiceRecord?: SeyolInvoice;
 }
 
 export interface PreparationItem {

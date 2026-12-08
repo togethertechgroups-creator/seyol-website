@@ -22,6 +22,12 @@ export async function GET(req: NextRequest) {
 
     const isPaid = session.payment_status === 'paid';
 
+    const lineItems = (session.line_items?.data || []).map((li) => ({
+      title: li.description || 'SEYOL Item',
+      quantity: li.quantity || 1,
+      amountTotal: li.amount_total ? li.amount_total / 100 : 0,
+    }));
+
     return NextResponse.json({
       id: session.id,
       paymentIntentId:
@@ -34,6 +40,9 @@ export async function GET(req: NextRequest) {
       currency: session.currency,
       customerEmail: session.customer_details?.email || session.customer_email,
       customerName: session.customer_details?.name,
+      customerPhone: session.customer_details?.phone,
+      customerAddress: session.customer_details?.address,
+      lineItems,
       metadata: session.metadata,
     });
   } catch (error: any) {

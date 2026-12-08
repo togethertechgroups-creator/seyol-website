@@ -21,11 +21,16 @@ import {
   CreditCard,
   Truck,
   Lock,
-  Loader2
+  Loader2,
+  Download,
+  FileText
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAdminData } from '../../context/AdminDataContext';
-import { ProductOrder } from '../../types';
+import { ProductOrder, SeyolInvoice } from '../../types';
+import { buildSeyolInvoiceFromOrder } from '../../lib/invoiceUtils';
+import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
+import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -44,7 +49,7 @@ export const CartDrawer: React.FC = () => {
     removeCoupon,
   } = useCart();
 
-  const { addOrder } = useAdminData();
+  const { addOrder, addGeneratedInvoice } = useAdminData();
 
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -52,6 +57,8 @@ export const CartDrawer: React.FC = () => {
   const [couponError, setCouponError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<ProductOrder | null>(null);
+  const [confirmedInvoice, setConfirmedInvoice] = useState<SeyolInvoice | null>(null);
+  const [isInvoicePreviewOpen, setIsInvoicePreviewOpen] = useState(false);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -117,6 +124,8 @@ export const CartDrawer: React.FC = () => {
             quantity: item.quantity,
             image: item.image,
           })),
+          subtotal,
+          discount,
           notes: formData.notes.trim(),
         }),
       })
@@ -258,7 +267,10 @@ export const CartDrawer: React.FC = () => {
 
     // Add directly to admin system ONLY after verified payment
     addOrder(newOrder);
+    const autoInv = buildSeyolInvoiceFromOrder(newOrder);
+    addGeneratedInvoice(autoInv);
     setConfirmedOrder(newOrder);
+    setConfirmedInvoice(autoInv);
     clearCart();
     setIsSubmitting(false);
     setStep('success');
@@ -395,6 +407,27 @@ export const CartDrawer: React.FC = () => {
                 </div>
 
                 <div className="pt-2 space-y-2">
+                  {confirmedInvoice && (
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsInvoicePreviewOpen(true)}
+                        className="py-2.5 px-3 rounded-xl border border-[#7B1131]/30 bg-white hover:bg-[#FAF6F0] text-[#7B1131] font-bold text-xs flex items-center justify-center space-x-1.5 cursor-pointer transition-colors"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>View Invoice</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadSeyolInvoicePdf(confirmedInvoice)}
+                        className="py-2.5 px-3 rounded-xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs flex items-center justify-center space-x-1.5 cursor-pointer transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download PDF</span>
+                      </button>
+                    </div>
+                  )}
+
                   <a
                     href={getWhatsAppLink()}
                     target="_blank"
@@ -772,6 +805,13 @@ export const CartDrawer: React.FC = () => {
           )}
         </div>
       </div>
+
+      {isInvoicePreviewOpen && (
+        <SeyolInvoiceModal
+          invoice={confirmedInvoice}
+          onClose={() => setIsInvoicePreviewOpen(false)}
+        />
+      )}
     </div>
   );
 };

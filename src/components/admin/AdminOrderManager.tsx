@@ -6,11 +6,14 @@ import {
   CheckCheck, AlertTriangle, Search, Filter, Phone, Mail, MapPin, 
   ExternalLink, MessageCircle, Eye, Trash2, Printer, Volume2, 
   VolumeX, Sparkles, ArrowRight, ArrowLeft, RefreshCw, Send, 
-  FileText, ShieldCheck, ChevronRight, ChevronDown, MoreVertical, AlertCircle, Plus, X
+  FileText, ShieldCheck, ChevronRight, ChevronDown, MoreVertical, AlertCircle, Plus, X, Download
 } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
-import { ProductOrder, OrderStatus, PaymentStatus } from '../../types';
+import { ProductOrder, OrderStatus, PaymentStatus, SeyolInvoice } from '../../types';
 import { CustomSelect } from '../ui/CustomSelect';
+import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
+import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
+import { buildSeyolInvoiceFromOrder } from '../../lib/invoiceUtils';
 
 // Audio Chime Generator using standard Web Audio API (cross-browser compatible)
 const playOrderChime = () => {
@@ -73,7 +76,8 @@ export const DEFAULT_COURIER_PARTNERS: string[] = [
 ];
 
 export const AdminOrderManager: React.FC = () => {
-  const { orders, addOrder, updateOrderStatus, updatePaymentStatus, deleteOrder } = useAdminData();
+  const { orders, generatedInvoices, addOrder, updateOrderStatus, updatePaymentStatus, deleteOrder } = useAdminData();
+  const [previewOrderInvoice, setPreviewOrderInvoice] = useState<SeyolInvoice | null>(null);
 
   // Search & Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -1013,14 +1017,50 @@ export const AdminOrderManager: React.FC = () => {
               {/* Action Buttons: Print Bill + WhatsApp & Workflow Actions */}
               <div className="pt-2 space-y-2.5">
                 <div className="flex items-center space-x-2">
-                  {/* Coral Print Bill button matching reference */}
+                  {/* View / Download Official Invoice PDF */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const found = generatedInvoices.find(
+                        (inv) =>
+                          (selectedOrder.stripePaymentIntentId &&
+                            inv.stripePaymentIntentId === selectedOrder.stripePaymentIntentId) ||
+                          inv.orderNumber === selectedOrder.orderNumber
+                      );
+                      setPreviewOrderInvoice(found || buildSeyolInvoiceFromOrder(selectedOrder));
+                    }}
+                    className="py-3 px-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs shadow-xs flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                    title="View official SEYOL invoice"
+                  >
+                    <Eye className="w-4 h-4 text-[#7B1131]" />
+                    <span>Invoice</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const found = generatedInvoices.find(
+                        (inv) =>
+                          (selectedOrder.stripePaymentIntentId &&
+                            inv.stripePaymentIntentId === selectedOrder.stripePaymentIntentId) ||
+                          inv.orderNumber === selectedOrder.orderNumber
+                      );
+                      downloadSeyolInvoicePdf(found || buildSeyolInvoiceFromOrder(selectedOrder));
+                    }}
+                    className="flex-1 py-3 rounded-xl bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs shadow-xs flex items-center justify-center space-x-1.5 transition-all cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Invoice PDF</span>
+                  </button>
+
+                  {/* Print Bill */}
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="flex-1 py-3 rounded-xl bg-[#e85d47] hover:bg-[#d64b36] text-white font-bold text-xs shadow-xs flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                    className="p-3 rounded-xl bg-[#e85d47] hover:bg-[#d64b36] text-white font-bold text-xs shadow-xs flex items-center justify-center transition-all cursor-pointer"
+                    title="Print order summary"
                   >
                     <Printer className="w-4 h-4" />
-                    <span>Print Bill</span>
                   </button>
 
                   {/* WhatsApp Customer Button */}
@@ -1382,6 +1422,11 @@ export const AdminOrderManager: React.FC = () => {
           </div>
         </div>
       )}
+
+      <SeyolInvoiceModal
+        invoice={previewOrderInvoice}
+        onClose={() => setPreviewOrderInvoice(null)}
+      />
     </div>
   );
 };
