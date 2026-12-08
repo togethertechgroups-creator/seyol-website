@@ -39,42 +39,13 @@ import {
   X
 } from 'lucide-react';
 
-// Family story images from assets4
-import storiesImage from '../../assets4/stories image.jpg';
-import storiesJpeg from '../../assets4/stories.jpeg';
-import storyJpeg from '../../assets4/story.jpeg';
-import s1Img from '../../assets4/s1.jpg';
-import s2Img from '../../assets4/s2.jpg';
-import s3Img from '../../assets4/s3.jpg';
-import s4Img from '../../assets4/s4.jpeg';
-import s5Img from '../../assets4/s5.jpg';
-import s6Img from '../../assets4/s6.jpg';
-
+import {
+  useCmsContent,
+  type FamilyStoryItem,
+} from '../../context/CmsDynamicContext';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 import { Scroll01, Scroll01Item } from '@/components/ui/scroll-01';
 import BeamBorder from '@/components/ui/border-beam';
-
-// Founder & Care Team sticky scroll data for Section 01 & 02
-const founderCareItems: Scroll01Item[] = [
-  {
-    title: 'Meet Ms Jemma Francis',
-    subtitle: 'Founder & Visionary',
-    description:
-      'Ms Jemma Francis began SEYOL with a deep desire to support mothers and families during one of the most important phases of their lives. Having seen the gaps in traditional care and the challenges modern families face, she envisioned a platform that brings together trusted care, cultural wisdom and practical support.',
-    quote: 'I started SEYOL because every mother deserves to feel supported, and every child deserves the best possible start.',
-    author: 'Ms Jemma Francis',
-    media: '/images/our-story/founder.png',
-    mediaClassName: 'object-cover object-top',
-  },
-  {
-    title: 'Ms Janet Francis',
-    subtitle: 'Mother & Daughter Care Team',
-    description:
-      'Ms Janet Francis, with her lived experience and deep understanding of traditional care, brings warmth, wisdom and hands-on guidance to SEYOL. Together with Ms Jemma, they form a dedicated mother-daughter team, united by a shared purpose — to care for families with heart and integrity.',
-    media: '/images/our-story/co-founder.png',
-    mediaClassName: 'object-cover object-top',
-  },
-];
 
 // Milestones timeline data
 const milestones = [
@@ -105,80 +76,36 @@ const milestones = [
   },
 ];
 
-// Testimonials data for auto-scrolling rail
-const familyStories = [
-  {
-    id: 1,
-    tag: 'Prenatal & Doula Blessing',
-    quote: 'From my third trimester until delivery, having SEYOL beside me completely eased my anxieties. The gentle emotional reassurance and traditional wisdom helped me feel calm, prepared, and safe throughout pregnancy.',
-    image: storiesImage,
-  },
-  {
-    id: 2,
-    tag: 'Sacred Postpartum Confinement',
-    quote: 'SEYOL felt like having an experienced elder from our own family at home. The daily herbal recovery baths, soothing body massage, and warm nutritious broths made our first month as new parents deeply peaceful.',
-    image: storiesJpeg,
-  },
-  {
-    id: 3,
-    tag: 'Newborn Care & Golden Month',
-    quote: 'As first-time parents holding our tiny baby, we were anxious about everything from sleep to latching. Our caregiver stepped in with gentle hands, teaching us swaddling, burping, and newborn handling with pure love.',
-    image: storyJpeg,
-  },
-  {
-    id: 4,
-    tag: 'Intergenerational Harmony',
-    quote: 'The harmony between traditional South Indian confinement customs and modern sterile practices won over our entire family. Even my mother and mother-in-law were moved by the utmost respect, hygiene, and tireless care.',
-    image: s1Img,
-  },
-  {
-    id: 5,
-    tag: 'Holistic Family Support',
-    quote: 'Our entire home blossomed with joy during our postpartum month. The daily restorative massages, herbal abdomen wraps, and soothing bath rituals brought deep healing to both mother and baby.',
-    image: s2Img,
-  },
-  {
-    id: 6,
-    tag: 'Maternal Mental Health & Recovery',
-    quote: 'Beyond the physical healing, it was the compassionate listening and emotional grounding during the fragile post-delivery weeks that made the biggest difference. SEYOL is truly a godsend for new mothers.',
-    image: s3Img,
-  },
-  {
-    id: 7,
-    tag: 'Infant Bath & Colic Soothing',
-    quote: 'Our baby struggled with colic and restless evenings. Within days of SEYOL’s gentle tummy massage and rhythmic soothing rituals, our little one was smiling, calm, and sleeping peacefully.',
-    image: s4Img,
-  },
-  {
-    id: 8,
-    tag: 'Postnatal Healing & Nutrition',
-    quote: 'Every single day of our 40-day care was managed with flawless dedication. The warm herbal decoctions, pelvic recovery care, and infant bonding rituals restored my strength and energy completely.',
-    image: s5Img,
-  },
-  {
-    id: 9,
-    tag: 'Lactation & Nurturing Touch',
-    quote: 'Watching how intuitively and tenderly our caregiver comforted and held our baby melted our hearts. Her guidance on lactation, gentle baths, and infant wellness gave us complete peace of mind.',
-    image: s6Img,
-  },
-];
-
 export default function OurStoryPage() {
   const { openEnquiry } = useQuickEnquiry();
+  const { herStoryFounderData, herStoryFamiliesData } = useCmsContent();
   const [activeEcosystemIdx, setActiveEcosystemIdx] = useState<number>(4);
-  const [selectedStory, setSelectedStory] = useState<(typeof familyStories)[number] | null>(null);
+  const [selectedStory, setSelectedStory] = useState<FamilyStoryItem | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
 
+  const founderCareItems: Scroll01Item[] = herStoryFounderData.items.map((item) => ({
+    title: item.title,
+    subtitle: item.subtitle,
+    description: item.description,
+    quote: item.quote?.trim() ? item.quote : undefined,
+    author: item.author?.trim() ? item.author : undefined,
+    media: item.media?.trim() ? item.media : undefined,
+    mediaClassName: item.mediaClassName || 'object-cover object-top',
+  }));
+
+  const familyStories = herStoryFamiliesData.stories;
+  const railStories = familyStories.length >= 2 ? [...familyStories, ...familyStories] : familyStories;
+
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el) return;
+    if (!el || familyStories.length < 2) return;
 
     let animId: number;
     const speed = 0.8;
 
     const step = () => {
-      if (!isPaused && el) {
+      if (!isPaused && el && el.scrollWidth > el.clientWidth) {
         el.scrollLeft += speed;
         if (el.scrollLeft >= el.scrollWidth / 2) {
           el.scrollLeft = 0;
@@ -189,7 +116,7 @@ export default function OurStoryPage() {
 
     animId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(animId);
-  }, [isPaused]);
+  }, [isPaused, familyStories.length]);
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-[#FAF6F0] text-[#3A1D1D] antialiased selection:bg-[#721832] selection:text-white">
@@ -841,18 +768,29 @@ export default function OurStoryPage() {
           {/* Section Header (Centered) */}
           <div className="space-y-2 text-center max-w-2xl mx-auto">
             <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#721832] tracking-tight leading-[1.18]">
-              Families We Have Walked With
+              {herStoryFamiliesData.sectionTitle}
             </h2>
-            <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
-              Real stories. Lasting bonds.
-            </div>
-            <p className="font-sans text-xs sm:text-sm text-[#5C4541] leading-relaxed pt-1">
-              Every family&apos;s journey is unique, and we&apos;re honoured to be a part of it. Here are genuine experiences from the families who trusted SEYOL.
-            </p>
+            {herStoryFamiliesData.sectionSubtitle && (
+              <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
+                {herStoryFamiliesData.sectionSubtitle}
+              </div>
+            )}
+            {herStoryFamiliesData.sectionDescription && (
+              <p className="font-sans text-xs sm:text-sm text-[#5C4541] leading-relaxed pt-1">
+                {herStoryFamiliesData.sectionDescription}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Auto-scrolling Rail */}
+        {familyStories.length === 0 ? (
+          <div className="max-w-xl mx-auto px-4 mt-8 text-center">
+            <p className="font-serif italic text-sm text-[#8C6D4F]">
+              Stories from the families we have walked with will be shared soon.
+            </p>
+          </div>
+        ) : (
         <div className="relative mt-8">
           {/* Subtle Gradient Edge Masks */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-[#FAF6F0] via-[#FAF6F0]/80 to-transparent z-10" />
@@ -864,10 +802,12 @@ export default function OurStoryPage() {
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={() => setIsPaused(true)}
             onTouchEnd={() => setIsPaused(false)}
-            className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-2 px-4 sm:px-8 select-none cursor-grab active:cursor-grabbing"
+            className={`flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-2 px-4 sm:px-8 select-none cursor-grab active:cursor-grabbing ${
+              familyStories.length === 1 ? 'justify-center' : ''
+            }`}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {[...familyStories, ...familyStories].map((story, idx) => {
+            {railStories.map((story, idx) => {
               const themes = [
                 {
                   bgClass: 'bg-[#7B1131]',
@@ -895,6 +835,7 @@ export default function OurStoryPage() {
                 },
               ];
               const theme = themes[idx % 4];
+              const ratingCount = Math.max(1, Math.min(5, story.rating || 5));
 
               return (
                 <div
@@ -904,13 +845,20 @@ export default function OurStoryPage() {
                 >
                   {/* ── 1. Story Quote & Rating ── */}
                   <div className="p-4 sm:p-5 pb-3 flex flex-col justify-between flex-1 relative z-10 space-y-2.5">
-                    <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
-                      &ldquo;{story.quote}&rdquo;
-                    </p>
+                    <div className="space-y-2">
+                      <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
+                        &ldquo;{story.quote}&rdquo;
+                      </p>
+                      {story.author?.trim() && (
+                        <p className="font-serif italic text-xs text-white/80">
+                          — {story.author}
+                        </p>
+                      )}
+                    </div>
 
                     <div className="flex items-center justify-between pt-2 border-t border-white/15">
                       <div className="flex items-center gap-0.5">
-                        {Array.from({ length: 5 }).map((_, i) => (
+                        {Array.from({ length: ratingCount }).map((_, i) => (
                           <Star key={i} className="w-3.5 h-3.5 fill-[#E8C574] text-[#E8C574]" />
                         ))}
                       </div>
@@ -922,19 +870,27 @@ export default function OurStoryPage() {
 
                   {/* ── 2. Lower Section: Photo (Fixed Container, Zero Distortion) ── */}
                   <div className="relative w-full h-[190px] sm:h-[205px] overflow-hidden shrink-0 group/photo bg-black/15">
-                    <Image
-                      src={story.image}
-                      alt="SEYOL Family Story"
-                      fill
-                      className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-700 ease-out"
-                      sizes="(max-width: 640px) 285px, 335px"
-                    />
+                    {story.image ? (
+                      <Image
+                        src={story.image}
+                        alt={story.tag || 'SEYOL Family Story'}
+                        fill
+                        unoptimized
+                        className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-700 ease-out"
+                        sizes="(max-width: 640px) 285px, 335px"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#5A0E24]/50 text-white/40">
+                        <Heart className="w-10 h-10" />
+                      </div>
+                    )}
                   </div>
                 </div>
               );
             })}
           </div>
         </div>
+        )}
 
         {/* View More Stories Button (Below the cards) */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 flex items-center justify-center text-center">
@@ -968,18 +924,35 @@ export default function OurStoryPage() {
               </button>
 
               <div className="relative w-full h-64 sm:h-72 bg-[#F2EAE0]">
-                <Image
-                  src={selectedStory.image}
-                  alt="SEYOL Family Story"
-                  fill
-                  className="object-cover object-center"
-                />
+                {selectedStory.image ? (
+                  <Image
+                    src={selectedStory.image}
+                    alt={selectedStory.tag || 'SEYOL Family Story'}
+                    fill
+                    unoptimized
+                    className="object-cover object-center"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[#721832]/30">
+                    <Heart className="w-12 h-12" />
+                  </div>
+                )}
               </div>
 
               <div className="p-6 space-y-4">
+                {selectedStory.tag && (
+                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#721832]/10 text-[#721832] text-[11px] font-bold uppercase tracking-wider">
+                    {selectedStory.tag}
+                  </div>
+                )}
                 <p className="font-serif italic text-sm sm:text-base text-[#4A3531] leading-relaxed">
                   &ldquo;{selectedStory.quote}&rdquo;
                 </p>
+                {selectedStory.author?.trim() && (
+                  <p className="text-xs font-semibold text-[#8C6D4F]">
+                    — {selectedStory.author}
+                  </p>
+                )}
 
                 <div className="pt-4 border-t border-[#EAE1D5] flex items-center justify-end">
                   <button

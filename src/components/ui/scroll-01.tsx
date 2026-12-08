@@ -106,6 +106,9 @@ function ScrollItem({
 export function Scroll01({ items, className = "" }: Readonly<Scroll01Props>) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
+  if (items.length === 0) return null;
+  const safeActiveIndex = activeIndex < items.length ? activeIndex : 0;
+
   return (
     <div className={`w-full ${className}`}>
       {/* Mobile view (< md) */}
@@ -177,7 +180,7 @@ export function Scroll01({ items, className = "" }: Readonly<Scroll01Props>) {
                 className="absolute inset-0 h-full w-full"
                 initial={{ opacity: index === 0 ? 1 : 0 }}
                 animate={{
-                  opacity: activeIndex === index ? 1 : 0,
+                  opacity: safeActiveIndex === index ? 1 : 0,
                   willChange: "opacity",
                 }}
                 transition={{

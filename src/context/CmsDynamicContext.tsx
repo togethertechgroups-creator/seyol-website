@@ -21,6 +21,8 @@ const CMS_KEYS = {
   RESOURCES_BUNDLES: 'seyol_cms_resources_bundles_v2',
   RESOURCES_VIDEO_LIBRARY: 'seyol_cms_resources_video_library_v2',
   RESOURCES_FREE_LEARNING: 'seyol_cms_resources_free_learning_v2',
+  HER_STORY_FOUNDER: 'seyol_cms_her_story_founder_v2',
+  HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v2',
 };
 
 // =============================================================================
@@ -340,6 +342,37 @@ export interface CmsResourcesFreeLearningData {
   sectionTitle: string;
   sectionSubtitle: string;
   videos: SocialLearningVideoItem[];
+}
+
+export interface HerStoryFounderItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  quote?: string;
+  author?: string;
+  media: string;
+  mediaClassName?: string;
+}
+
+export interface CmsHerStoryFounderData {
+  items: HerStoryFounderItem[];
+}
+
+export interface FamilyStoryItem {
+  id: string;
+  tag: string;
+  quote: string;
+  author?: string;
+  rating?: number;
+  image: string;
+}
+
+export interface CmsHerStoryFamiliesData {
+  sectionTitle: string;
+  sectionSubtitle: string;
+  sectionDescription: string;
+  stories: FamilyStoryItem[];
 }
 
 // =============================================================================
@@ -1425,6 +1458,124 @@ export const defaultResourcesFreeLearningData: CmsResourcesFreeLearningData = {
   ],
 };
 
+export const defaultHerStoryFounderData: CmsHerStoryFounderData = {
+  items: [
+    {
+      id: 'founder-jemma',
+      title: 'Meet Ms Jemma Francis',
+      subtitle: 'Founder & Visionary',
+      description:
+        'Ms Jemma Francis began SEYOL with a deep desire to support mothers and families during one of the most important phases of their lives. Having seen the gaps in traditional care and the challenges modern families face, she envisioned a platform that brings together trusted care, cultural wisdom and practical support.',
+      quote:
+        'I started SEYOL because every mother deserves to feel supported, and every child deserves the best possible start.',
+      author: 'Ms Jemma Francis',
+      media: '/images/our-story/founder.png',
+      mediaClassName: 'object-cover object-top',
+    },
+    {
+      id: 'founder-janet',
+      title: 'Ms Janet Francis',
+      subtitle: 'Mother & Daughter Care Team',
+      description:
+        'Ms Janet Francis, with her lived experience and deep understanding of traditional care, brings warmth, wisdom and hands-on guidance to SEYOL. Together with Ms Jemma, they form a dedicated mother-daughter team, united by a shared purpose — to care for families with heart and integrity.',
+      quote: '',
+      author: '',
+      media: '/images/our-story/co-founder.png',
+      mediaClassName: 'object-cover object-top',
+    },
+  ],
+};
+
+export const defaultHerStoryFamiliesData: CmsHerStoryFamiliesData = {
+  sectionTitle: 'Families We Have Walked With',
+  sectionSubtitle: 'Real stories. Lasting bonds.',
+  sectionDescription:
+    "Every family's journey is unique, and we're honoured to be a part of it. Here are genuine experiences from the families who trusted SEYOL.",
+  stories: [
+    {
+      id: 'family-1',
+      tag: 'Prenatal & Doula Blessing',
+      quote:
+        'From my third trimester until delivery, having SEYOL beside me completely eased my anxieties. The gentle emotional reassurance and traditional wisdom helped me feel calm, prepared, and safe throughout pregnancy.',
+      author: '',
+      rating: 5,
+      image: '/assets4/stories image.jpg',
+    },
+    {
+      id: 'family-2',
+      tag: 'Sacred Postpartum Confinement',
+      quote:
+        'SEYOL felt like having an experienced elder from our own family at home. The daily herbal recovery baths, soothing body massage, and warm nutritious broths made our first month as new parents deeply peaceful.',
+      author: '',
+      rating: 5,
+      image: '/assets4/stories.jpeg',
+    },
+    {
+      id: 'family-3',
+      tag: 'Newborn Care & Golden Month',
+      quote:
+        'As first-time parents holding our tiny baby, we were anxious about everything from sleep to latching. Our caregiver stepped in with gentle hands, teaching us swaddling, burping, and newborn handling with pure love.',
+      author: '',
+      rating: 5,
+      image: '/assets4/story.jpeg',
+    },
+    {
+      id: 'family-4',
+      tag: 'Intergenerational Harmony',
+      quote:
+        'The harmony between traditional South Indian confinement customs and modern sterile practices won over our entire family. Even my mother and mother-in-law were moved by the utmost respect, hygiene, and tireless care.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s1.jpg',
+    },
+    {
+      id: 'family-5',
+      tag: 'Holistic Family Support',
+      quote:
+        'Our entire home blossomed with joy during our postpartum month. The daily restorative massages, herbal abdomen wraps, and soothing bath rituals brought deep healing to both mother and baby.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s2.jpg',
+    },
+    {
+      id: 'family-6',
+      tag: 'Maternal Mental Health & Recovery',
+      quote:
+        'Beyond the physical healing, it was the compassionate listening and emotional grounding during the fragile post-delivery weeks that made the biggest difference. SEYOL is truly a godsend for new mothers.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s3.jpg',
+    },
+    {
+      id: 'family-7',
+      tag: 'Infant Bath & Colic Soothing',
+      quote:
+        'Our baby struggled with colic and restless evenings. Within days of SEYOL’s gentle tummy massage and rhythmic soothing rituals, our little one was smiling, calm, and sleeping peacefully.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s4.jpeg',
+    },
+    {
+      id: 'family-8',
+      tag: 'Postnatal Healing & Nutrition',
+      quote:
+        'Every single day of our 40-day care was managed with flawless dedication. The warm herbal decoctions, pelvic recovery care, and infant bonding rituals restored my strength and energy completely.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s5.jpg',
+    },
+    {
+      id: 'family-9',
+      tag: 'Lactation & Nurturing Touch',
+      quote:
+        'Watching how intuitively and tenderly our caregiver comforted and held our baby melted our hearts. Her guidance on lactation, gentle baths, and infant wellness gave us complete peace of mind.',
+      author: '',
+      rating: 5,
+      image: '/assets4/s6.jpg',
+    },
+  ],
+};
+
 // =============================================================================
 // CONTEXT INTERFACE
 // =============================================================================
@@ -1506,6 +1657,15 @@ interface CmsDynamicContextType {
   updateResourcesFreeLearning: (data: Partial<CmsResourcesFreeLearningData>) => void;
   resetResourcesFreeLearning: () => void;
 
+  // Her Story Page (/our-story)
+  herStoryFounderData: CmsHerStoryFounderData;
+  updateHerStoryFounder: (data: Partial<CmsHerStoryFounderData>) => void;
+  resetHerStoryFounder: () => void;
+
+  herStoryFamiliesData: CmsHerStoryFamiliesData;
+  updateHerStoryFamilies: (data: Partial<CmsHerStoryFamiliesData>) => void;
+  resetHerStoryFamilies: () => void;
+
   // Global reset
   resetAllCmsToDefault: () => void;
 }
@@ -1534,6 +1694,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [resourcesBundlesData, setResourcesBundlesData] = useState<CmsResourcesBundlesData>(defaultResourcesBundlesData);
   const [resourcesVideoLibraryData, setResourcesVideoLibraryData] = useState<CmsResourcesVideoLibraryData>(defaultResourcesVideoLibraryData);
   const [resourcesFreeLearningData, setResourcesFreeLearningData] = useState<CmsResourcesFreeLearningData>(defaultResourcesFreeLearningData);
+  const [herStoryFounderData, setHerStoryFounderData] = useState<CmsHerStoryFounderData>(defaultHerStoryFounderData);
+  const [herStoryFamiliesData, setHerStoryFamiliesData] = useState<CmsHerStoryFamiliesData>(defaultHerStoryFamiliesData);
 
   // Load from localStorage on mount & sync updates live across tabs
   useEffect(() => {
@@ -1564,6 +1726,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setResourcesBundlesData(load(CMS_KEYS.RESOURCES_BUNDLES, defaultResourcesBundlesData));
         setResourcesVideoLibraryData(load(CMS_KEYS.RESOURCES_VIDEO_LIBRARY, defaultResourcesVideoLibraryData));
         setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
+        setHerStoryFounderData(load(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData));
+        setHerStoryFamiliesData(load(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData));
       } catch (e) {
         console.warn('CmsDynamicProvider: Error restoring CMS cache', e);
       }
@@ -1712,6 +1876,22 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData, setResourcesFreeLearningData);
   };
 
+  const updateHerStoryFounder = (data: Partial<CmsHerStoryFounderData>) => {
+    const next = { ...herStoryFounderData, ...data };
+    persist(CMS_KEYS.HER_STORY_FOUNDER, next, setHerStoryFounderData);
+  };
+  const resetHerStoryFounder = () => {
+    persist(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData, setHerStoryFounderData);
+  };
+
+  const updateHerStoryFamilies = (data: Partial<CmsHerStoryFamiliesData>) => {
+    const next = { ...herStoryFamiliesData, ...data };
+    persist(CMS_KEYS.HER_STORY_FAMILIES, next, setHerStoryFamiliesData);
+  };
+  const resetHerStoryFamilies = () => {
+    persist(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData, setHerStoryFamiliesData);
+  };
+
   const resetAllCmsToDefault = () => {
     resetShopByRoutine();
     resetServicesChooseStage();
@@ -1728,6 +1908,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetResourcesBundles();
     resetResourcesVideoLibrary();
     resetResourcesFreeLearning();
+    resetHerStoryFounder();
+    resetHerStoryFamilies();
   };
 
   return (
@@ -1779,6 +1961,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         resourcesFreeLearningData,
         updateResourcesFreeLearning,
         resetResourcesFreeLearning,
+        herStoryFounderData,
+        updateHerStoryFounder,
+        resetHerStoryFounder,
+        herStoryFamiliesData,
+        updateHerStoryFamilies,
+        resetHerStoryFamilies,
         resetAllCmsToDefault,
       }}
     >
