@@ -888,13 +888,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section A: Choose by Stage */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Services • Section A</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Choose by Stage
               </h3>
-              <p className="text-xs text-stone-500">
-                Upload, replace, and delete stage images and edit care stage information.
-              </p>
             </div>
 
             {/* Stage Cards */}
@@ -952,13 +948,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section B: Explore Our Services */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Services • Section B</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Explore Our Services
               </h3>
-              <p className="text-xs text-stone-500">
-                Edit section headings, titles, descriptions, clinical service points, and service images.
-              </p>
             </div>
 
             {/* Services Cards */}
@@ -1016,13 +1008,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section C: Popular Ways Families Begin */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Services • Section C</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Popular Ways Families Begin
               </h3>
-              <p className="text-xs text-stone-500">
-                Upload and replace service package images, edit related content and live pricing.
-              </p>
             </div>
 
             {/* Packages Cards */}
@@ -1096,13 +1084,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Services • Section D</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Why Families Trust Us
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Add video upload option, separate thumbnail upload, and replace or delete videos and thumbnails.
-                </p>
               </div>
 
               <button
@@ -1206,13 +1190,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section A</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Explore Our Classes
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Add new classes, upload or replace images, edit pricing, duration, highlights, and related content.
-                </p>
               </div>
 
               <button
@@ -1402,13 +1382,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Classes • Section B</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Popular Classes Parents Start With
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Add new classes, upload or replace images, edit class prices, titles, and descriptions.
-                </p>
               </div>
 
               <button
@@ -1622,13 +1598,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-3">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section A</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Shop SEY by SEYOL
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Manage catalog banner, add new products, upload images, and edit pricing, volume, category, and badges displayed live on the store.
-                </p>
               </div>
 
               <button
@@ -1855,16 +1827,12 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section B: Shop by Routine */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section B</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Shop by Routine
               </h3>
-              <p className="text-xs text-stone-500">
-                Routines and products are synchronized with the primary Shop by Routine system.
-              </p>
             </div>
             <p className="text-xs text-stone-600">
-              (You can manage all Shop by Routine items, pricing, images, and routine categories directly from the <strong>Home Page • Section A</strong> tab above, which automatically mirrors here.)
+              (You can manage all Shop by Routine items, pricing, images, and routine categories directly from the <strong>Start Here</strong> tab above, which automatically mirrors here.)
             </p>
           </div>
 
@@ -1872,13 +1840,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Products • Section C</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   SEYOL Favourites
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Allow uploading, replacing, and deleting favourite product images, pricing, badges, and details.
-                </p>
               </div>
 
               <button
@@ -2008,13 +1972,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section A: Learn with SEYOL, Grow with SEYOL */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Careers • Section A</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Learn with SEYOL, Grow with SEYOL
               </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading, replacing, and deleting pillar images, and editing section content, titles, descriptions, and CTA links.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2124,13 +2084,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section A: Choose by Stage */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section A</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Choose by Stage
               </h3>
-              <p className="text-xs text-stone-500">
-                Upload, replace, and delete stage resource card images and details.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2184,13 +2140,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section B: Most Popular Resources */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section B</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Most Popular Resources
               </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing images, edit resource pricing, titles, and descriptions.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2262,13 +2214,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section C: SEYOL's Digital Resources */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section C</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 SEYOL Digital Resources
               </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing images, edit pricing and related content.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2326,13 +2274,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           {/* Section D: Resource Bundles */}
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="pb-4 border-b border-stone-100">
-              <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section D</span>
               <h3 className="font-heading text-lg font-bold text-stone-900">
                 Resource Bundles
               </h3>
-              <p className="text-xs text-stone-500">
-                Allow uploading and replacing images, edit bundle pricing, titles, and descriptions.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2405,13 +2349,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section E</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Access the SEYOL Video Library
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Add video upload option, separate thumbnail upload, and allow replacing and deleting videos and thumbnails.
-                </p>
               </div>
 
               <button
@@ -2535,13 +2475,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
               <div>
-                <span className="text-[10px] font-bold text-[#7B1131] uppercase tracking-wider">Resources • Section F</span>
                 <h3 className="font-heading text-lg font-bold text-stone-900">
                   Free by SEYOL (Bite-Sized Learning)
                 </h3>
-                <p className="text-xs text-stone-500">
-                  Add video upload option, allow replacing and deleting existing social videos, and edit related video details.
-                </p>
               </div>
 
               <button
