@@ -1659,11 +1659,19 @@ interface CmsDynamicContextType {
 
   // Her Story Page (/our-story)
   herStoryFounderData: CmsHerStoryFounderData;
-  updateHerStoryFounder: (data: Partial<CmsHerStoryFounderData>) => void;
+  updateHerStoryFounder: (
+    dataOrFn:
+      | Partial<CmsHerStoryFounderData>
+      | ((prev: CmsHerStoryFounderData) => CmsHerStoryFounderData)
+  ) => void;
   resetHerStoryFounder: () => void;
 
   herStoryFamiliesData: CmsHerStoryFamiliesData;
-  updateHerStoryFamilies: (data: Partial<CmsHerStoryFamiliesData>) => void;
+  updateHerStoryFamilies: (
+    dataOrFn:
+      | Partial<CmsHerStoryFamiliesData>
+      | ((prev: CmsHerStoryFamiliesData) => CmsHerStoryFamiliesData)
+  ) => void;
   resetHerStoryFamilies: () => void;
 
   // Global reset
@@ -1671,6 +1679,71 @@ interface CmsDynamicContextType {
 }
 
 const CmsDynamicContext = createContext<CmsDynamicContextType | undefined>(undefined);
+
+const CHANNEL_NAME = 'seyol_cms_sync_v1';
+const IDB_NAME = 'seyol_cms_db_v1';
+const IDB_STORE = 'cms_entries';
+
+function openCmsDb(): Promise<IDBDatabase | null> {
+  if (typeof window === 'undefined' || !('indexedDB' in window)) {
+    return Promise.resolve(null);
+  }
+  return new Promise((resolve) => {
+    try {
+      const req = window.indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function idbGetAll(): Promise<Record<string, unknown>> {
+  const db = await openCmsDb();
+  if (!db) return {};
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const store = tx.objectStore(IDB_STORE);
+      const result: Record<string, unknown> = {};
+      const cursorReq = store.openCursor();
+      cursorReq.onsuccess = () => {
+        const cursor = cursorReq.result;
+        if (cursor) {
+          result[String(cursor.key)] = cursor.value;
+          cursor.continue();
+        } else {
+          resolve(result);
+        }
+      };
+      cursorReq.onerror = () => resolve({});
+    } catch {
+      resolve({});
+    }
+  });
+}
+
+async function idbSet(key: string, val: unknown): Promise<void> {
+  const db = await openCmsDb();
+  if (!db) return;
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
 
 // =============================================================================
 // PROVIDER COMPONENT
@@ -1697,9 +1770,70 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [herStoryFounderData, setHerStoryFounderData] = useState<CmsHerStoryFounderData>(defaultHerStoryFounderData);
   const [herStoryFamiliesData, setHerStoryFamiliesData] = useState<CmsHerStoryFamiliesData>(defaultHerStoryFamiliesData);
 
-  // Load from localStorage on mount & sync updates live across tabs
+  // Load from localStorage & IndexedDB on mount & sync updates live across tabs
   useEffect(() => {
-    const loadAllFromStorage = () => {
+    let isMounted = true;
+
+    const applyKey = (key: string, val: unknown) => {
+      if (!val || typeof val !== 'object') return;
+      switch (key) {
+        case CMS_KEYS.SHOP_BY_ROUTINE:
+          setShopByRoutineData({ ...defaultShopByRoutineData, ...(val as any) });
+          break;
+        case CMS_KEYS.SERVICES_CHOOSE_STAGE:
+          setServicesChooseStageData({ ...defaultServicesChooseStageData, ...(val as any) });
+          break;
+        case CMS_KEYS.SERVICES_EXPLORE:
+          setServicesExploreData({ ...defaultServicesExploreData, ...(val as any) });
+          break;
+        case CMS_KEYS.SERVICES_POPULAR_WAYS:
+          setServicesPopularWaysData({ ...defaultServicesPopularWaysData, ...(val as any) });
+          break;
+        case CMS_KEYS.CLASSES_EXPLORE:
+          setClassesExploreData({ ...defaultClassesExploreData, ...(val as any) });
+          break;
+        case CMS_KEYS.CLASSES_POPULAR:
+          setClassesPopularData({ ...defaultClassesPopularData, ...(val as any) });
+          break;
+        case CMS_KEYS.PRODUCTS_CATALOG:
+          setProductsCatalogData({ ...defaultProductsCatalogData, ...(val as any) });
+          break;
+        case CMS_KEYS.PRODUCTS_FAVOURITES:
+          setProductsFavouritesData({ ...defaultProductsFavouritesData, ...(val as any) });
+          break;
+        case CMS_KEYS.CAREERS_LEARN_GROW:
+          setCareersLearnGrowData({ ...defaultCareersLearnGrowData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_CHOOSE_STAGE:
+          setResourcesChooseStageData({ ...defaultResourcesChooseStageData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_MOST_POPULAR:
+          setResourcesMostPopularData({ ...defaultResourcesMostPopularData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_DIGITAL:
+          setResourcesDigitalData({ ...defaultResourcesDigitalData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_BUNDLES:
+          setResourcesBundlesData({ ...defaultResourcesBundlesData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_VIDEO_LIBRARY:
+          setResourcesVideoLibraryData({ ...defaultResourcesVideoLibraryData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_FREE_LEARNING:
+          setResourcesFreeLearningData({ ...defaultResourcesFreeLearningData, ...(val as any) });
+          break;
+        case CMS_KEYS.HER_STORY_FOUNDER:
+          setHerStoryFounderData({ ...defaultHerStoryFounderData, ...(val as any) });
+          break;
+        case CMS_KEYS.HER_STORY_FAMILIES:
+          setHerStoryFamiliesData({ ...defaultHerStoryFamiliesData, ...(val as any) });
+          break;
+        default:
+          break;
+      }
+    };
+
+    const loadAllFromStorage = async () => {
       try {
         const load = <T,>(key: string, def: T): T => {
           const raw = localStorage.getItem(key);
@@ -1728,13 +1862,21 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
         setHerStoryFounderData(load(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData));
         setHerStoryFamiliesData(load(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData));
+
+        // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
+        const idbEntries = await idbGetAll();
+        if (!isMounted) return;
+        Object.entries(idbEntries).forEach(([k, v]) => {
+          applyKey(k, v);
+        });
       } catch (e) {
         console.warn('CmsDynamicProvider: Error restoring CMS cache', e);
+      } finally {
+        if (isMounted) setIsHydrated(true);
       }
     };
 
     loadAllFromStorage();
-    setIsHydrated(true);
 
     const handleStorageChange = (e: StorageEvent) => {
       if (!e.key || Object.values(CMS_KEYS).includes(e.key)) {
@@ -1742,16 +1884,46 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
       }
     };
     window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        channel = new BroadcastChannel(CHANNEL_NAME);
+        channel.onmessage = (event) => {
+          const msg = event.data as { key?: string; val?: unknown } | null;
+          if (msg?.key) {
+            applyKey(msg.key, msg.val);
+          }
+        };
+      } catch {
+        // Ignore if unsupported
+      }
+    }
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener('storage', handleStorageChange);
+      channel?.close();
+    };
   }, []);
 
-  // Save helper
+  // Save helper: updates React state immediately, persists to IndexedDB & localStorage, and broadcasts across tabs
   const persist = <T,>(key: string, val: T, setter: React.Dispatch<React.SetStateAction<T>>) => {
     setter(val);
+    idbSet(key, val);
     try {
       localStorage.setItem(key, JSON.stringify(val));
     } catch (e) {
-      console.error(`Failed to save ${key} to localStorage:`, e);
+      console.warn(`localStorage quota exceeded for ${key}; stored in IndexedDB instead.`, e);
+    }
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        const ch = new BroadcastChannel(CHANNEL_NAME);
+        ch.postMessage({ key, val });
+        ch.close();
+      } catch {
+        // ignore
+      }
     }
   };
 
@@ -1876,17 +2048,57 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData, setResourcesFreeLearningData);
   };
 
-  const updateHerStoryFounder = (data: Partial<CmsHerStoryFounderData>) => {
-    const next = { ...herStoryFounderData, ...data };
-    persist(CMS_KEYS.HER_STORY_FOUNDER, next, setHerStoryFounderData);
+  const updateHerStoryFounder = (
+    dataOrFn:
+      | Partial<CmsHerStoryFounderData>
+      | ((prev: CmsHerStoryFounderData) => CmsHerStoryFounderData)
+  ) => {
+    setHerStoryFounderData((prev) => {
+      const next =
+        typeof dataOrFn === 'function' ? dataOrFn(prev) : { ...prev, ...dataOrFn };
+      idbSet(CMS_KEYS.HER_STORY_FOUNDER, next);
+      try {
+        localStorage.setItem(CMS_KEYS.HER_STORY_FOUNDER, JSON.stringify(next));
+      } catch (e) {
+        console.warn('localStorage quota exceeded for HER_STORY_FOUNDER; stored in IndexedDB instead.', e);
+      }
+      if (typeof BroadcastChannel !== 'undefined') {
+        try {
+          const ch = new BroadcastChannel(CHANNEL_NAME);
+          ch.postMessage({ key: CMS_KEYS.HER_STORY_FOUNDER, val: next });
+          ch.close();
+        } catch {}
+      }
+      return next;
+    });
   };
   const resetHerStoryFounder = () => {
     persist(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData, setHerStoryFounderData);
   };
 
-  const updateHerStoryFamilies = (data: Partial<CmsHerStoryFamiliesData>) => {
-    const next = { ...herStoryFamiliesData, ...data };
-    persist(CMS_KEYS.HER_STORY_FAMILIES, next, setHerStoryFamiliesData);
+  const updateHerStoryFamilies = (
+    dataOrFn:
+      | Partial<CmsHerStoryFamiliesData>
+      | ((prev: CmsHerStoryFamiliesData) => CmsHerStoryFamiliesData)
+  ) => {
+    setHerStoryFamiliesData((prev) => {
+      const next =
+        typeof dataOrFn === 'function' ? dataOrFn(prev) : { ...prev, ...dataOrFn };
+      idbSet(CMS_KEYS.HER_STORY_FAMILIES, next);
+      try {
+        localStorage.setItem(CMS_KEYS.HER_STORY_FAMILIES, JSON.stringify(next));
+      } catch (e) {
+        console.warn('localStorage quota exceeded for HER_STORY_FAMILIES; stored in IndexedDB instead.', e);
+      }
+      if (typeof BroadcastChannel !== 'undefined') {
+        try {
+          const ch = new BroadcastChannel(CHANNEL_NAME);
+          ch.postMessage({ key: CMS_KEYS.HER_STORY_FAMILIES, val: next });
+          ch.close();
+        } catch {}
+      }
+      return next;
+    });
   };
   const resetHerStoryFamilies = () => {
     persist(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData, setHerStoryFamiliesData);

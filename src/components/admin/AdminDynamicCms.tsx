@@ -23,7 +23,7 @@ interface AdminDynamicCmsProps {
   onNotify?: (msg: string) => void;
 }
 
-// Client-side canvas image compressor (resizes to max 1200x1200px and 0.85 jpeg)
+// Client-side canvas image compressor (resizes to max 900x900px and compact JPEG)
 function compressImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -35,7 +35,7 @@ function compressImage(file: File): Promise<string> {
         const canvas = document.createElement('canvas');
         let width = img.width;
         let height = img.height;
-        const maxDimension = 1200;
+        const maxDimension = 900;
 
         if (width > maxDimension || height > maxDimension) {
           if (width > height) {
@@ -55,7 +55,10 @@ function compressImage(file: File): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        let dataUrl = canvas.toDataURL('image/jpeg', 0.74);
+        if (dataUrl.length > 220 * 1024) {
+          dataUrl = canvas.toDataURL('image/jpeg', 0.58);
+        }
         resolve(dataUrl);
       };
       img.onerror = (err) => reject(err);
@@ -185,11 +188,11 @@ const MediaInput: React.FC<MediaInputProps> = ({
               </div>
             )
           ) : (
-            <div className="relative w-full h-36 bg-stone-100 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-44 bg-stone-100 flex items-center justify-center overflow-hidden">
               <img
                 src={value}
                 alt="Preview"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.png';
                 }}
@@ -477,37 +480,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     notify(`Removed "${prod.title}" from Shop SEY by SEYOL`);
   };
 
-  const addFounderCard = () => {
-    const id = `founder-custom-${Date.now()}`;
-    const newItem: HerStoryFounderItem = {
-      id,
-      title: 'New Team / Founder Story',
-      subtitle: 'Role / Title',
-      description: 'Share the story, vision, and experience of the founder or care team.',
-      quote: '',
-      author: '',
-      media: '/images/our-story/founder.png',
-      mediaClassName: 'object-cover object-top',
-    };
-    updateHerStoryFounder({
-      items: [...herStoryFounderData.items, newItem],
-    });
-    setRecentlyAddedItemId(id);
-    notify('Added new profile to Meet Ms Jemma Francis');
-  };
-
   const updateFounderCard = (index: number, patch: Partial<HerStoryFounderItem>) => {
-    const nextItems = herStoryFounderData.items.map((item, idx) =>
-      idx === index ? { ...item, ...patch } : item
-    );
-    updateHerStoryFounder({ items: nextItems });
-  };
-
-  const removeFounderCard = (index: number) => {
-    updateHerStoryFounder({
-      items: herStoryFounderData.items.filter((_, idx) => idx !== index),
-    });
-    notify('Removed profile from Meet Ms Jemma Francis');
+    updateHerStoryFounder((prev) => ({
+      ...prev,
+      items: prev.items.map((item, idx) => (idx === index ? { ...item, ...patch } : item)),
+    }));
   };
 
   const addFamilyStory = () => {
@@ -520,24 +497,26 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       rating: 5,
       image: '/assets4/stories image.jpg',
     };
-    updateHerStoryFamilies({
-      stories: [...herStoryFamiliesData.stories, newStory],
-    });
+    updateHerStoryFamilies((prev) => ({
+      ...prev,
+      stories: [...prev.stories, newStory],
+    }));
     setRecentlyAddedItemId(id);
     notify('Added new family review to Families We Have Walked With');
   };
 
   const updateFamilyStory = (index: number, patch: Partial<FamilyStoryItem>) => {
-    const nextStories = herStoryFamiliesData.stories.map((story, idx) =>
-      idx === index ? { ...story, ...patch } : story
-    );
-    updateHerStoryFamilies({ stories: nextStories });
+    updateHerStoryFamilies((prev) => ({
+      ...prev,
+      stories: prev.stories.map((story, idx) => (idx === index ? { ...story, ...patch } : story)),
+    }));
   };
 
   const removeFamilyStory = (index: number) => {
-    updateHerStoryFamilies({
-      stories: herStoryFamiliesData.stories.filter((_, idx) => idx !== index),
-    });
+    updateHerStoryFamilies((prev) => ({
+      ...prev,
+      stories: prev.stories.filter((_, idx) => idx !== index),
+    }));
     notify('Family review removed from Families We Have Walked With');
   };
 
@@ -586,7 +565,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
             { id: 'products', label: 'Products', icon: ShoppingBag },
             { id: 'careers', label: 'Career & Training', icon: Briefcase },
             { id: 'resources', label: 'Resources', icon: BookOpen },
-            { id: 'her-story', label: 'Her Story', icon: Heart },
+            { id: 'her-story', label: 'Our Story', icon: Heart },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activePage === tab.id;
@@ -2691,7 +2670,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
       )}
 
       {/* ======================================================================== */}
-      {/* TAB 7: HER STORY (/our-story)                                            */}
+      {/* TAB 7: OUR STORY (/our-story)                                            */}
       {/* ======================================================================== */}
       {activePage === 'her-story' && (
         <div className="space-y-8 animate-fadeIn">
@@ -2704,130 +2683,107 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 </h3>
               </div>
 
-              <button
-                type="button"
-                onClick={addFounderCard}
-                className="px-3.5 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors shrink-0 self-start sm:self-auto"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Profile / Image</span>
-              </button>
-            </div>
-
-            {herStoryFounderData.items.length === 0 ? (
-              <div className="p-6 rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/50 text-center space-y-2">
-                <p className="text-xs text-stone-500">No founder or care team profiles currently added.</p>
+              <div className="flex items-center space-x-2 shrink-0">
+                <a
+                  href="/our-story#meet-jemma"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold inline-flex items-center space-x-1.5 border border-stone-200 transition-colors"
+                >
+                  <span>View Live Page</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-stone-500" />
+                </a>
                 <button
                   type="button"
-                  onClick={addFounderCard}
-                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                  onClick={() => {
+                    updateHerStoryFounder({ items: [...herStoryFounderData.items] });
+                    notify('Saved Meet Ms Jemma Francis changes to live website (/our-story)');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#7B1131] hover:bg-[#5E0D25] text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer shadow-xs transition-colors"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Profile / Image</span>
+                  <Check className="w-3.5 h-3.5 text-[#C89D4B]" />
+                  <span>Save Changes</span>
                 </button>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {herStoryFounderData.items.map((item, idx) => {
-                  const isNewlyAdded = recentlyAddedItemId === item.id;
-                  return (
-                    <div
-                      key={item.id}
-                      data-cms-item-id={item.id}
-                      className={`p-4 rounded-xl border space-y-3 transition-colors ${
-                        isNewlyAdded
-                          ? 'border-[#7B1131] bg-[#7B1131]/[0.03] ring-2 ring-[#7B1131]/20'
-                          : 'border-stone-200 bg-stone-50/60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-xs font-bold text-stone-800 truncate">
-                            {item.title || 'Untitled Profile'}
-                          </span>
-                          {isNewlyAdded && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#7B1131] text-white text-[9px] font-bold uppercase tracking-wider shrink-0">
-                              New
-                            </span>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeFounderCard(idx)}
-                          aria-label={`Remove ${item.title || 'profile'}`}
-                          title="Delete profile"
-                          className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1 rounded transition-colors cursor-pointer shrink-0"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+            </div>
 
-                      <MediaInput
-                        label="Portrait Image"
-                        value={item.media}
-                        onChange={(val) => updateFounderCard(idx, { media: val })}
-                        onNotify={notify}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {herStoryFounderData.items.map((item, idx) => (
+                <div
+                  key={item.id}
+                  data-cms-item-id={item.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800 truncate">
+                      {item.title || 'Untitled Profile'}
+                    </span>
+                  </div>
+
+                  <MediaInput
+                    label="Portrait Image"
+                    value={item.media}
+                    onChange={(val) => updateFounderCard(idx, { media: val })}
+                    onNotify={notify}
+                  />
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600">Title / Heading</label>
+                      <input
+                        type="text"
+                        data-cms-title-input="true"
+                        value={item.title}
+                        onChange={(e) => updateFounderCard(idx, { title: e.target.value })}
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
                       />
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label className="block text-[10px] font-bold text-stone-600">Title / Heading</label>
-                          <input
-                            type="text"
-                            data-cms-title-input="true"
-                            value={item.title}
-                            onChange={(e) => updateFounderCard(idx, { title: e.target.value })}
-                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[10px] font-bold text-stone-600">Subtitle / Role</label>
-                          <input
-                            type="text"
-                            value={item.subtitle}
-                            onChange={(e) => updateFounderCard(idx, { subtitle: e.target.value })}
-                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-[10px] font-bold text-stone-600">Story Content</label>
-                        <textarea
-                          rows={4}
-                          value={item.description}
-                          onChange={(e) => updateFounderCard(idx, { description: e.target.value })}
-                          className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div>
-                          <label className="block text-[10px] font-bold text-stone-600">Featured Quote (Optional)</label>
-                          <textarea
-                            rows={2}
-                            value={item.quote || ''}
-                            onChange={(e) => updateFounderCard(idx, { quote: e.target.value })}
-                            placeholder="Optional quote shown below story..."
-                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[10px] font-bold text-stone-600">Quote Author (Optional)</label>
-                          <input
-                            type="text"
-                            value={item.author || ''}
-                            onChange={(e) => updateFounderCard(idx, { author: e.target.value })}
-                            placeholder="e.g. Ms Jemma Francis"
-                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
-                          />
-                        </div>
-                      </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600">Subtitle / Role</label>
+                      <input
+                        type="text"
+                        value={item.subtitle}
+                        onChange={(e) => updateFounderCard(idx, { subtitle: e.target.value })}
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600">Story Content</label>
+                    <textarea
+                      rows={4}
+                      value={item.description}
+                      onChange={(e) => updateFounderCard(idx, { description: e.target.value })}
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600">Featured Quote (Optional)</label>
+                      <textarea
+                        rows={2}
+                        value={item.quote || ''}
+                        onChange={(e) => updateFounderCard(idx, { quote: e.target.value })}
+                        placeholder="Optional quote shown below story..."
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600">Quote Author (Optional)</label>
+                      <input
+                        type="text"
+                        value={item.author || ''}
+                        onChange={(e) => updateFounderCard(idx, { author: e.target.value })}
+                        placeholder="e.g. Ms Jemma Francis"
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Section B: Families We Have Walked With */}
@@ -2847,36 +2803,6 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Family Story</span>
               </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Title</label>
-                <input
-                  type="text"
-                  value={herStoryFamiliesData.sectionTitle}
-                  onChange={(e) => updateHerStoryFamilies({ sectionTitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Italic Subheading</label>
-                <input
-                  type="text"
-                  value={herStoryFamiliesData.sectionSubtitle}
-                  onChange={(e) => updateHerStoryFamilies({ sectionSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-stone-700 mb-1">Section Description</label>
-                <textarea
-                  rows={2}
-                  value={herStoryFamiliesData.sectionDescription}
-                  onChange={(e) => updateHerStoryFamilies({ sectionDescription: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-200 rounded-xl resize-none"
-                />
-              </div>
             </div>
 
             {herStoryFamiliesData.stories.length === 0 ? (
@@ -3007,7 +2933,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </h3>
             </div>
             <p className="text-xs text-stone-600 leading-relaxed">
-              This will restore all 7 website sections (Start Here, Services, Classes, Products, Careers, Resources, and Her Story) to the factory default titles, prices, descriptions, and media.
+              This will restore all 7 website sections (Start Here, Services, Classes, Products, Careers, Resources, and Our Story) to the factory default titles, prices, descriptions, and media.
             </p>
             <div className="flex items-center justify-end space-x-3 pt-2">
               <button

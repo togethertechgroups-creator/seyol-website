@@ -176,7 +176,7 @@ export function Scroll01({ items, className = "" }: Readonly<Scroll01Props>) {
           <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-[#F2EAE0]">
             {items.map((item, index) => (
               <motion.div
-                key={`${item.title}-${index}`}
+                key={index}
                 className="absolute inset-0 h-full w-full"
                 initial={{ opacity: index === 0 ? 1 : 0 }}
                 animate={{
