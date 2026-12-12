@@ -40,7 +40,7 @@ const categories: Record<string, string[]> = {
     "Rejuvenating Herbal Bath Sachet",
     "Restorative Mother Massage Oil",
     "Traditional Sambirani Care Set",
-    "Baby Massage & Tummy Care Essentials Bundle",
+    "Baby Care Essentials Bundle",
     "Mother’s Postpartum Comfort Bundle",
     "Mother & Baby Complete Care Bundle",
   ],
@@ -79,8 +79,8 @@ const journeyOptions = [
 ];
 
 const countries = [
-  "India",
   "Singapore",
+  "India",
   "Malaysia",
   "United Arab Emirates",
   "United Kingdom",
@@ -117,7 +117,7 @@ export function SeyolEnquiryForm({
     fullName: "",
     email: "",
     whatsapp: "",
-    country: "",
+    country: "Singapore",
     services: [],
     journey: "",
     message: "",
@@ -279,7 +279,6 @@ export function SeyolEnquiryForm({
                 <label>Full Name *</label>
                 <input
                   type="text"
-                  placeholder="Enter your full name"
                   value={form.fullName}
                   onChange={(e) =>
                     updateField("fullName", e.target.value)
@@ -294,7 +293,6 @@ export function SeyolEnquiryForm({
                 <label>Email Address *</label>
                 <input
                   type="email"
-                  placeholder="Enter your email address"
                   value={form.email}
                   onChange={(e) =>
                     updateField("email", e.target.value)
@@ -309,7 +307,6 @@ export function SeyolEnquiryForm({
                 <label>WhatsApp Number *</label>
                 <input
                   type="tel"
-                  placeholder="Include country code"
                   value={form.whatsapp}
                   onChange={(e) =>
                     updateField("whatsapp", e.target.value)
@@ -530,7 +527,6 @@ export function SeyolEnquiryForm({
 
             <textarea
               rows={5}
-              placeholder="Tell us more about what you're looking for..."
               value={form.message}
               onChange={(e) =>
                 updateField("message", e.target.value)

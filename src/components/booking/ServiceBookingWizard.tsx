@@ -747,10 +747,8 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       <User className="w-4 h-4 text-brown-muted absolute left-3.5 top-3.5" />
                       <input
                         type="text"
-                        required
                         value={formData.fullName}
                         onChange={(e) => updateFormData({ fullName: e.target.value })}
-                        placeholder="e.g. Priyadharshini Sundaram"
                         className="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                       />
                     </div>
@@ -768,7 +766,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                         required
                         value={formData.whatsapp}
                         onChange={(e) => updateFormData({ whatsapp: e.target.value })}
-                        placeholder="+65 8123 4567 / +91 98400..."
                         className="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                       />
                     </div>
@@ -786,7 +783,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                         required
                         value={formData.email}
                         onChange={(e) => updateFormData({ email: e.target.value })}
-                        placeholder="priya@example.com"
                         className="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                       />
                     </div>
@@ -1051,7 +1047,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                               type="text"
                               value={formData.address || ''}
                               onChange={(e) => updateFormData({ address: e.target.value })}
-                              placeholder="e.g. 128 Tanjong Pagar Road, #04-02, Singapore 088535"
                               className="w-full px-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                             />
                           </div>
@@ -1083,7 +1078,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                           type="text"
                           value={formData.postalCode || ''}
                           onChange={(e) => updateFormData({ postalCode: e.target.value })}
-                          placeholder="e.g. 238801 / 520123"
                           maxLength={6}
                           className="w-full px-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                         />
@@ -1103,7 +1097,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                           type="text"
                           value={formData.address || ''}
                           onChange={(e) => updateFormData({ address: e.target.value })}
-                          placeholder="e.g. 128 Tanjong Pagar Road, #04-02, Singapore 088535"
                           className="w-full px-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                         />
                       </div>
@@ -1269,7 +1262,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                     rows={3}
                     value={formData.preconceptionMainQuestion || ''}
                     onChange={(e) => updateFormData({ preconceptionMainQuestion: e.target.value })}
-                    placeholder="Share any specific fertility concerns, previous birth stories, or traditional care preferences..."
                     className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown focus:outline-none focus:border-maroon focus:bg-white"
                   />
                 </div>
@@ -1537,7 +1529,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.address || ''}
                       onChange={(e) => updateFormData({ address: e.target.value })}
-                      placeholder="e.g. 128 Tanjong Pagar Road, #04-02, Singapore 088535"
                       className="w-full px-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                     />
                   </div>
@@ -2170,7 +2161,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.postpartumCustomSessions || ''}
                       onChange={(e) => updateFormData({ postpartumCustomSessions: e.target.value })}
-                      placeholder="e.g. 7 sessions / alternate days"
                       className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown"
                     />
                   </div>
@@ -2437,7 +2427,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.infantCustomSessions || ''}
                       onChange={(e) => updateFormData({ infantCustomSessions: e.target.value })}
-                      placeholder="e.g. 5 sessions / trial"
                       className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown"
                     />
                   </div>
@@ -2753,7 +2742,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.comboCustomSessions || ''}
                       onChange={(e) => updateFormData({ comboCustomSessions: e.target.value })}
-                      placeholder="e.g. Need 25 sessions combo"
                       className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown"
                     />
                   </div>
@@ -2895,7 +2883,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                             type="text"
                             value={formData.nannyOtherChildrenAges || ''}
                             onChange={(e) => updateFormData({ nannyOtherChildrenAges: e.target.value })}
-                            placeholder="e.g. 2 years old and 4 years old"
                             className="w-full p-3.5 rounded-2xl bg-white border border-cream-border text-xs text-brown"
                           />
                         </div>
@@ -3016,7 +3003,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                             type="text"
                             value={formData.nannyOtherChildrenAges || ''}
                             onChange={(e) => updateFormData({ nannyOtherChildrenAges: e.target.value })}
-                            placeholder="e.g. 2 years old and 4 years old"
                             className="w-full p-3.5 rounded-2xl bg-white border border-cream-border text-xs text-brown"
                           />
                         </div>
@@ -3070,7 +3056,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                         type="text"
                         value={formData.nannyChildrenAtHome || ''}
                         onChange={(e) => updateFormData({ nannyChildrenAtHome: e.target.value })}
-                        placeholder="e.g. 1 older child (3 years old)"
                         className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown font-medium"
                       />
                     </div>
@@ -3788,7 +3773,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                     rows={3}
                     value={formData.lactationMainQuestion || ''}
                     onChange={(e) => updateFormData({ lactationMainQuestion: e.target.value })}
-                    placeholder="Describe any latch pain, nipple soreness, or pump output questions..."
                     className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown focus:outline-none focus:border-maroon"
                   />
                 </div>
@@ -3841,7 +3825,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.address || ''}
                       onChange={(e) => updateFormData({ address: e.target.value })}
-                      placeholder="Enter your full Singapore address, unit number, postal code"
                       className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown"
                     />
                   </div>
@@ -3968,7 +3951,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                     rows={3}
                     value={formData.generalMainQuestion || ''}
                     onChange={(e) => updateFormData({ generalMainQuestion: e.target.value })}
-                    placeholder="Tell us what you would like clarified during your roadmap session..."
                     className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown focus:outline-none focus:border-maroon"
                   />
                 </div>
@@ -4021,7 +4003,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                       type="text"
                       value={formData.address || ''}
                       onChange={(e) => updateFormData({ address: e.target.value })}
-                      placeholder="Enter your full Singapore address, unit number, postal code"
                       className="w-full p-3.5 rounded-2xl bg-cream border border-cream-border text-xs text-brown"
                     />
                   </div>
@@ -4105,7 +4086,6 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                         type="password"
                         value={formData.portalPassword || ''}
                         onChange={(e) => updateFormData({ portalPassword: e.target.value })}
-                        placeholder="Choose a password or leave blank for magic login link"
                         className="w-full px-4 py-3 rounded-2xl bg-white border border-cream-border text-xs text-brown"
                       />
                     </div>

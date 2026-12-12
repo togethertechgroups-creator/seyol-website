@@ -268,9 +268,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
   // Founder Narrative & Brand Story State
   const [founderForm, setFounderForm] = useState({
     founderStoryImage: homeSettings?.founderStoryImage || '',
-    founderName: homeSettings?.founderName || 'Mrs. Jemma Francis',
-    founderTitle: homeSettings?.founderTitle || 'Founder & Childbirth Educator',
-    founderSubtitle: homeSettings?.founderSubtitle || 'Certified Birth & Postpartum Doula • Singapore & India',
+    founderName: homeSettings?.founderName || 'Founder, SEYOL',
+    founderTitle: homeSettings?.founderTitle || 'Founder, SEYOL',
+    founderSubtitle: homeSettings?.founderSubtitle || 'Certified Birth & Postpartum Doula · Childbirth Educator',
     mothersSupported: homeSettings?.mothersSupported || '2,400+',
     familiesSupported: homeSettings?.familiesSupported || '1,800+',
   });
@@ -279,9 +279,9 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     if (homeSettings) {
       setFounderForm({
         founderStoryImage: homeSettings.founderStoryImage || '',
-        founderName: homeSettings.founderName || 'Mrs. Jemma Francis',
-        founderTitle: homeSettings.founderTitle || 'Founder & Childbirth Educator',
-        founderSubtitle: homeSettings.founderSubtitle || 'Certified Birth & Postpartum Doula • Singapore & India',
+        founderName: homeSettings.founderName || 'Founder, SEYOL',
+        founderTitle: homeSettings.founderTitle || 'Founder, SEYOL',
+        founderSubtitle: homeSettings.founderSubtitle || 'Certified Birth & Postpartum Doula · Childbirth Educator',
         mothersSupported: homeSettings.mothersSupported || '2,400+',
         familiesSupported: homeSettings.familiesSupported || '1,800+',
       });

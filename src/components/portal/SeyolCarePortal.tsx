@@ -376,7 +376,6 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
                   <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                   <input
                     type="text"
-                    placeholder="ananya.r@example.com / +91 98400..."
                     value={loginIdentifier}
                     onChange={(e) => {
                       setLoginIdentifier(e.target.value);
@@ -400,7 +399,6 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
                   <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                   <input
                     type="password"
-                    placeholder="Enter your passcode"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FAF7F2] border border-cream-border text-sm text-brown focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all"
@@ -1180,7 +1178,6 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
               <form onSubmit={handleAddPrepItem} className="pt-2 flex gap-2">
                 <input
                   type="text"
-                  placeholder="Add a custom family preparation item (e.g. Wash soft muslin cloths)..."
                   value={newPrepText}
                   onChange={(e) => setNewPrepText(e.target.value)}
                   className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-cream-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -1242,7 +1239,6 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
                     <label className="block text-xs font-bold uppercase text-brown mb-1">Baby Weight Milestone</label>
                     <input
                       type="text"
-                      placeholder="e.g. 3.9 kg (+400g gain)"
                       value={scnForm.babyWeightMilestone}
                       onChange={(e) => setScnForm((prev) => ({ ...prev, babyWeightMilestone: e.target.value }))}
                       className="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -1341,7 +1337,6 @@ export const SeyolCarePortal: React.FC<SeyolCarePortalProps> = ({
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. More garlic rasam, change herbal oil scent..."
                     value={scnForm.dietaryAdjustments}
                     onChange={(e) => setScnForm((prev) => ({ ...prev, dietaryAdjustments: e.target.value }))}
                     className="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"

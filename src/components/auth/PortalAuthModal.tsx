@@ -143,7 +143,6 @@ export const PortalAuthModal: React.FC = () => {
                   <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                   <input
                     type="text"
-                    placeholder="e.g. ananya.r@example.com or +91 98400..."
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -164,7 +163,6 @@ export const PortalAuthModal: React.FC = () => {
                   <Lock className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                   <input
                     type="password"
-                    placeholder="Enter your passcode (or leave blank for demo)"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold"

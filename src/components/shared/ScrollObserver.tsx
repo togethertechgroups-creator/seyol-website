@@ -83,8 +83,43 @@ export function ScrollObserver() {
       });
     };
 
+    const scrollToHashTarget = (forceIfOff = true) => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const id = decodeURIComponent(hash.slice(1));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      target.classList.add('is-revealed', 'aos-animate');
+      target
+        .querySelectorAll<HTMLElement>('.reveal-ready, [data-reveal], [data-aos]')
+        .forEach((el) => {
+          el.classList.add('is-revealed', 'aos-animate');
+        });
+
+      const rect = target.getBoundingClientRect();
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (forceIfOff && (rect.top < 20 || (rect.top > 180 && !atBottom))) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    const onHashChange = () => scrollToHashTarget(true);
+
     // Run setup after brief render tick
-    const timer = setTimeout(setupObserver, 80);
+    const timer = setTimeout(() => {
+      setupObserver();
+      scrollToHashTarget(true);
+    }, 100);
+
+    // Re-align hash target after dynamic client storage/CMS hydration finishes
+    const hydrateTimer = setTimeout(() => {
+      scrollToHashTarget(true);
+    }, 450);
+
+    window.addEventListener('hashchange', onHashChange);
 
     // Watch for dynamic DOM changes (e.g. tabs, filters, pagination)
     mutationObserver = new MutationObserver(() => {
@@ -98,6 +133,8 @@ export function ScrollObserver() {
 
     return () => {
       clearTimeout(timer);
+      clearTimeout(hydrateTimer);
+      window.removeEventListener('hashchange', onHashChange);
       observer?.disconnect();
       mutationObserver?.disconnect();
     };

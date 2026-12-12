@@ -292,8 +292,7 @@ export default function CartPage() {
                           setCouponInput(e.target.value);
                           setCouponError(false);
                         }}
-                        placeholder="e.g. SEYOL10"
-                        className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#DCD3C4] text-xs uppercase placeholder:normal-case focus:border-[#7B1131] outline-none"
+                        className="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] border border-[#DCD3C4] text-xs uppercase focus:border-[#7B1131] outline-none"
                       />
                       <button
                         type="submit"

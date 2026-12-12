@@ -44,9 +44,11 @@ export const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
 
           {/* Format & Title Text Overlay on Image */}
           <div className="absolute bottom-5 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 z-10 space-y-1">
-            <span className="text-[10px] sm:text-[11px] font-bold text-[#F3C49F] uppercase tracking-[0.16em] block">
-              {service.format || 'HOLISTIC CARE'}
-            </span>
+            {service.format && (
+              <span className="text-[10px] sm:text-[11px] font-bold text-[#F3C49F] uppercase tracking-[0.16em] block">
+                {service.format}
+              </span>
+            )}
             <h3 className="font-heading text-2xl sm:text-[26px] font-bold text-white tracking-tight leading-[1.18] drop-shadow-xs">
               {service.shortTitle || service.title}
             </h3>

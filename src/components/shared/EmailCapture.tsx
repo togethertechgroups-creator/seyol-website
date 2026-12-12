@@ -25,32 +25,32 @@ import { downloadGuideFile } from '../../utils/guidePdfGenerator';
 const STARTER_PACK_RESOURCES = [
   {
     number: '01',
-    title: 'Hospital Bag Checklist',
-    desc: 'Essential packing guide for labour, birth, and your hospital sanctuary stay.',
+    title: 'Hospital Packing Guide',
+    desc: 'Checklist for what to pack for labour, birth and your hospital stay.',
     icon: FileText,
   },
   {
     number: '02',
-    title: 'Newborn Feeding & Sleep Log',
-    desc: 'Daily printable tracker for nursing, wet nappies, and infant sleep rhythms.',
+    title: 'Baby Tracker',
+    desc: 'Daily tracker for recording your newborn’s feeds, sleep and routine.',
     icon: Moon,
   },
   {
     number: '03',
-    title: 'Bath Time Essentials Checklist',
-    desc: 'Traditional warm bath setup, safe water temps, and soothing herbal powders.',
+    title: 'Baby Bath Preparation',
+    desc: 'Checklist of items to prepare for your baby’s bath routine.',
     icon: Bath,
   },
   {
     number: '04',
-    title: 'Confinement Meal Planner Template',
-    desc: '40-day warming Indian postpartum recipes, recovery broths, and digestion teas.',
+    title: 'Postpartum Meal Planner',
+    desc: 'Planner to organise meals during the confinement period.',
     icon: Utensils,
   },
   {
     number: '05',
-    title: 'Baby Cry & Soothing Quick Chart',
-    desc: 'Decode newborn cues, tummy wind remedies, and calming swaddle holds.',
+    title: 'Newborn Cues Guide',
+    desc: 'Chart covering common baby cues and soothing techniques.',
     icon: Baby,
   },
 ];
@@ -197,36 +197,8 @@ export const EmailCapture: React.FC = () => {
                 Free New Parent Starter Pack
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#55403D] leading-relaxed">
-                Receive our complete bundle of essential checklists, recovery logs, and soothing charts crafted by certified doulas and postpartum matrons.
+                Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
               </p>
-
-              {/* Visual 3D-Styled Pack Mockup Card */}
-              <div className="pt-2">
-                <div className="rounded-2xl bg-gradient-to-br from-[#7B1131] via-[#630E27] to-[#48081A] p-5 sm:p-6 text-white shadow-warm-lg border border-[#9A1E43]/40 relative overflow-hidden group">
-                  {/* Subtle Background Glow & Pattern */}
-                  <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-[#C8A45D]/15 rounded-full blur-2xl pointer-events-none" />
-                  <div className="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
-
-                  <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <div className="text-[10px] font-heading font-extrabold uppercase tracking-widest text-[#E8C574]">
-                        Official SEYOL Care Kit
-                      </div>
-                      <h4 className="font-heading font-extrabold text-lg sm:text-xl text-white">
-                        Complete New Parent Digital Bundle
-                      </h4>
-                      <p className="text-xs text-white/80 font-sans">
-                        Instant printable PDF • Yours to keep forever
-                      </p>
-                    </div>
-
-                    <div className="px-4 py-2 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md text-xs font-heading font-bold text-[#E8C574] shrink-0 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#E8C574]" />
-                      <span>All 5 Included Free</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
               {/* List of the 5 Downloadable Resources */}
               <div className="space-y-3 pt-2">
@@ -254,7 +226,7 @@ export const EmailCapture: React.FC = () => {
                               FREE
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#6E5652] leading-tight line-clamp-1 mt-0.5">
+                          <p className="text-[11px] text-[#6E5652] leading-snug mt-0.5">
                             {item.desc}
                           </p>
                         </div>
@@ -322,7 +294,6 @@ export const EmailCapture: React.FC = () => {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Ananya Sundaram"
                       className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE]/50 border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:bg-white transition-all"
                     />
                   </div>
@@ -341,7 +312,6 @@ export const EmailCapture: React.FC = () => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. ananya@example.com"
                       className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE]/50 border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:bg-white transition-all"
                     />
                   </div>

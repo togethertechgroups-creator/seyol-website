@@ -13,7 +13,7 @@ import StatsCounter from '../ui/StatsCounter';
 import communityBgSrc from '../../assets4/community-bg.png';
 import { useAdminData } from '../../context/AdminDataContext';
 
-export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' }> = ({ variant = 'full' }) => {
+export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> = ({ variant = 'full' }) => {
   const { homeSettings } = useAdminData();
 
   // Helper to parse numeric string like "2,400+" or "300+"
@@ -53,6 +53,89 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' }> = ({ varian
       watermarkIcon: Users,
     },
   ];
+
+  if (variant === 'press') {
+    return (
+      <section
+        aria-label="Featured media publications"
+        className="w-full bg-[#FAF5EE] border-y border-[#E6DACB] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-8 sm:gap-14 md:gap-20">
+          {/* 1. MeWatch */}
+          <a
+            href="https://www.mewatch.sg/show/TheiThroli-30368"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch SEYOL feature on mewatch"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+          >
+            <svg
+              className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              viewBox="0 0 36 36"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="mewatchGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#E11D74" />
+                  <stop offset="55%" stopColor="#9333EA" />
+                  <stop offset="100%" stopColor="#4F46E5" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="10" fill="url(#mewatchGrad)" />
+              <path d="M14.5 11.5L25.5 18L14.5 24.5V11.5Z" fill="#FFFFFF" />
+            </svg>
+            <span className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-[#2B171D] group-hover:text-[#7B1131] transition-colors">
+              me<span className="font-semibold text-[#8E1C5A]">watch</span>
+            </span>
+          </a>
+
+          {/* 2. Mediacorp */}
+          <a
+            href="https://www.youtube.com/watch?v=pdgl9BZCZSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch SEYOL feature on Mediacorp"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+          >
+            <svg
+              className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              viewBox="0 0 36 36"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M18 3L31 11V25L18 33L5 25V11L18 3Z" fill="#C8102E" />
+              <path d="M18 3L31 11L18 18V3Z" fill="#E11D48" />
+              <path d="M5 11L18 18L5 25V11Z" fill="#9F1239" />
+              <path d="M18 18L31 25L18 33V18Z" fill="#F59E0B" />
+            </svg>
+            <span className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E1E24] group-hover:text-[#7B1131] transition-colors lowercase">
+              mediacorp
+            </span>
+          </a>
+
+          {/* 3. Tamil Murasu */}
+          <a
+            href="https://www.tamilmurasu.com.sg/special-feature/story20230319-126332"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Read SEYOL feature in Tamil Murasu"
+            className="group inline-flex items-center gap-3 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+          >
+            <span className="w-1.5 h-8 rounded-full bg-[#B91C1C] shrink-0 transition-transform duration-200 group-hover:scale-y-110" />
+            <div className="flex flex-col leading-none text-left">
+              <span className="text-xs sm:text-[13px] font-bold text-[#991B1B] tracking-wide">
+                தமிழ் முரசு
+              </span>
+              <span className="font-serif text-lg sm:text-xl font-extrabold tracking-tight text-[#2B171D] group-hover:text-[#7B1131] transition-colors mt-0.5">
+                Tamil Murasu
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+    );
+  }
 
   if (variant === 'compact') {
     return (

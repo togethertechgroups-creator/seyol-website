@@ -171,7 +171,6 @@ export function SeyolFirstResource() {
                     <label>Name *</label>
                     <input
                       type="text"
-                      placeholder="Enter your name"
                       value={form.name}
                       onChange={(e) =>
                         updateField("name", e.target.value)
@@ -186,7 +185,6 @@ export function SeyolFirstResource() {
                     <label>Email Address *</label>
                     <input
                       type="email"
-                      placeholder="Enter your email address"
                       value={form.email}
                       onChange={(e) =>
                         updateField("email", e.target.value)

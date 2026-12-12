@@ -149,9 +149,9 @@ export interface HomeSettings {
 
 export const defaultHomeSettings: HomeSettings = {
   founderStoryImage: '/images/founder-jemma-francis.jpg',
-  founderName: 'Mrs. Jemma Francis',
-  founderTitle: 'Founder & Childbirth Educator',
-  founderSubtitle: 'Certified Birth & Postpartum Doula • Singapore & India',
+  founderName: 'Founder, SEYOL',
+  founderTitle: 'Founder, SEYOL',
+  founderSubtitle: 'Certified Birth & Postpartum Doula · Childbirth Educator',
   mothersSupported: '2,400+',
   familiesSupported: '1,800+',
   homeVideoUrl: 'https://www.youtube.com/watch?v=ScMzIvxBSi4',
@@ -229,8 +229,8 @@ export interface ServicesSettings {
 export const defaultServicesSettings: ServicesSettings = {
   sectionBadge: 'YOUR JOURNEY, YOUR WAY',
   sectionTitle: 'Popular Ways Families Begin',
-  sectionSubtitle: "Choose what feels right for you. We'll help you find the right care.",
-  searchPlaceholder: 'Search by need: massage, belly binding, nanny, doula...',
+  sectionSubtitle: 'Explore the services most trusted by families for postpartum recovery, newborn care and dedicated confinement support.',
+  searchPlaceholder: '',
 };
 
 export interface ProductsSettings {
@@ -389,11 +389,10 @@ export const defaultCombinedPackages: CombinedPackageItem[] = [
 
 // Initial enriched testimonials with authentic client video stories
 export const initialEnrichedTestimonials: Testimonial[] = defaultTestimonialsData.map((t) => {
-  const vidId = extractYouTubeId(t.youtubeUrl || '');
   return {
     ...t,
     youtubeUrl: t.youtubeUrl,
-    thumbnailImage: t.thumbnailImage || (vidId ? `https://img.youtube.com/vi/${vidId}/hqdefault.jpg` : undefined),
+    thumbnailImage: t.thumbnailImage,
     videoDuration: t.videoDuration || '6:30',
   };
 });

@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const cleanCountryCode = (whatsappCountryCode || '+91').trim();
+    const cleanCountryCode = (whatsappCountryCode || '+65').trim();
     const cleanPhoneDigits = (whatsappNumber || '').replace(/[^\d]/g, '');
     if (!cleanPhoneDigits || cleanPhoneDigits.length < 6) {
       return NextResponse.json(

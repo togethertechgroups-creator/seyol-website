@@ -137,8 +137,8 @@ export const StageSelector: React.FC<StageSelectorProps> = ({
       stageName: 'Postpartum Restoration & 40-Day Confinement',
       service: {
         badge: 'SERVICE',
-        title: 'Postpartum Massage & Bengkung Wrap',
-        desc: 'Sacred 40-day Mandalam recovery, hot herbal Kizhi fomentation, and traditional cotton belly binding.',
+        title: 'Postpartum Massage & Wrap',
+        desc: 'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
         href: '/services/postpartum-massage-and-wrap',
       },
       classItem: {
@@ -277,12 +277,8 @@ export const StageSelector: React.FC<StageSelectorProps> = ({
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-100/40 via-gold/10 to-transparent rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
                 
                 <div className="space-y-2.5 relative z-10">
-                  {/* Top Meta Row: Badge + Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center space-x-1.5 text-[9.5px] font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#fcedeb] border border-[#f5d0cb] px-2.5 py-0.5 rounded-full shadow-2xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7B1131] animate-pulse" />
-                      <span>{activePath.service.badge}</span>
-                    </span>
+                  {/* Top Meta Row: Icon */}
+                  <div className="flex items-center justify-end">
                     <div className="w-8 h-8 rounded-xl bg-[#fcedeb] text-[#7B1131] border border-[#f5d0cb] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#7B1131] group-hover:text-white transition-all duration-300 shadow-2xs shrink-0">
                       <Flower2 className="w-4 h-4" />
                     </div>
@@ -328,12 +324,8 @@ export const StageSelector: React.FC<StageSelectorProps> = ({
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-100/40 via-gold/15 to-transparent rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
 
                 <div className="space-y-2.5 relative z-10">
-                  {/* Top Meta Row: Badge + Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center space-x-1.5 text-[9.5px] font-extrabold uppercase tracking-widest text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full shadow-2xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse" />
-                      <span>{activePath.classItem.badge}</span>
-                    </span>
+                  {/* Top Meta Row: Icon */}
+                  <div className="flex items-center justify-end">
                     <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center group-hover:scale-110 group-hover:bg-[#7B1131] group-hover:text-white transition-all duration-300 shadow-2xs shrink-0">
                       <Calendar className="w-4 h-4" />
                     </div>
@@ -379,12 +371,8 @@ export const StageSelector: React.FC<StageSelectorProps> = ({
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-emerald-100/40 via-gold/15 to-transparent rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-500" />
 
                 <div className="space-y-2.5 relative z-10">
-                  {/* Top Meta Row: Badge + Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center space-x-1.5 text-[9.5px] font-extrabold uppercase tracking-widest text-[#2D5A3E] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shadow-2xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2D5A3E] animate-pulse" />
-                      <span>{activePath.product.badge}</span>
-                    </span>
+                  {/* Top Meta Row: Icon */}
+                  <div className="flex items-center justify-end">
                     <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#2D5A3E] border border-emerald-200 flex items-center justify-center group-hover:scale-110 group-hover:bg-[#7B1131] group-hover:text-white transition-all duration-300 shadow-2xs shrink-0">
                       <ShoppingBag className="w-4 h-4" />
                     </div>

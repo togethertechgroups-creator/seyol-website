@@ -45,7 +45,7 @@ interface BundleRecommendation {
 const BUNDLE_RECOMMENDATIONS: Record<string, BundleRecommendation> = {
   'baby-essentials': {
     id: 'bundle-baby-essentials',
-    name: 'Baby Massage & Tummy Care Essentials Bundle',
+    name: 'Baby Care Essentials Bundle',
     badge: 'NEWBORN & INFANT CARE',
     subtitle: 'Daily infant massage and fast colic comfort ritual.',
     shortDescription:
@@ -571,9 +571,6 @@ export function ProductRecommendationQuiz() {
                   alt={recommendedBundle.name}
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-3 left-3 bg-[#7B1131] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                  {recommendedBundle.badge}
-                </span>
               </div>
 
               {/* Bundle Content */}

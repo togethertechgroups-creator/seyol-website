@@ -25,7 +25,7 @@ const stages: StageItem[] = [
     objectPosition: 'center 20%',
     products: [
       'Mother & Baby Complete Care Bundle',
-      'Baby Massage & Tummy Care Essentials Bundle',
+      'Baby Care Essentials Bundle',
       'Mother’s Postpartum Comfort Bundle',
     ],
     categoryTarget: 'bundles',
@@ -44,7 +44,7 @@ const stages: StageItem[] = [
       'Tummy Comfort Roll-On',
       'Ayurvedic Baby Kajal',
       'Traditional Sambirani Care Set',
-      'Baby Massage & Tummy Care Essentials Bundle',
+      'Baby Care Essentials Bundle',
     ],
     categoryTarget: 'baby-massage',
   },

@@ -310,16 +310,6 @@ export default function ProductsPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-                    <span className="px-3 py-1 rounded-full bg-[#7B1131] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
-                      {product.badge}
-                    </span>
-                    <span className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold text-[#3A1D1D] shadow-xs border border-white/80">
-                      {product.volume}
-                    </span>
-                  </div>
-
                   {/* Rating Floating Badge */}
                   <div className="absolute bottom-3 left-3.5 z-10 flex items-center space-x-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-bold text-[#3A1D1D] shadow-sm">
                     <Star className="w-3.5 h-3.5 fill-[#F5A623] text-[#F5A623]" />
@@ -346,6 +336,9 @@ export default function ProductsPage() {
                   {/* Price & Action Button (Homepage Format) */}
                   <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
                     <div>
+                      {product.volume && (
+                        <span className="block text-[11px] text-neutral-500 font-semibold">{product.volume}</span>
+                      )}
                       <span className="text-base sm:text-lg font-bold text-[#3A1D1D]">{product.displayPrice}</span>
                     </div>
 

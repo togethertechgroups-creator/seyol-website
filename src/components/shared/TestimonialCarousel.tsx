@@ -7,13 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Play,
-  Video,
-  X,
-  Sparkles,
-  Heart
+  X
 } from 'lucide-react';
 import { useAdminData, extractYouTubeId } from '../../context/AdminDataContext';
-import { Testimonial } from '../../types';
 
 interface ActiveVideo {
   url: string;
@@ -31,7 +27,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
   id = 'trusted-by-families',
   filterStage = 'all',
   heading,
-  subtitle = 'Real experiences from families who have welcomed SEYOL into their motherhood and parenting journey.'
+  subtitle = 'Hear from families who chose SEYOL in different stages of their parenthood journey.'
 }) => {
   const { testimonials } = useAdminData();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -47,14 +43,14 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
       : testimonials;
   const list = displayedTestimonials.length > 0 ? displayedTestimonials : testimonials;
 
-  // Fallback approved images if a testimonial doesn't have a thumbnail
+  // Placeholder local family portraits (replaceable from Admin CMS)
   const fallbackThumbnails = [
-    'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&q=80&w=800',
+    '/images/customer-review-1.jpg',
+    '/images/customer-review-2.jpg',
+    '/images/customer-review-3.jpg',
+    '/images/customer-review-4.jpg',
+    '/images/sey-family-review.jpg',
+    '/images/our-story/priya-arjun.jpg',
   ];
 
   // Helper to determine if direct video file
@@ -191,51 +187,75 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
         >
           {list.map((testimonial, idx) => {
             const vidId = extractYouTubeId(testimonial.youtubeUrl);
-            const hasVideo = Boolean(vidId || isDirectVideo(testimonial.youtubeUrl));
-            const cardThemeIndex = idx % 4;
+            const hasVideo = Boolean(vidId || isDirectVideo(testimonial.youtubeUrl) || testimonial.youtubeUrl);
 
-            // Thumbnail selection - use 16:9 mqdefault to avoid YouTube 4:3 letterbox black bars
-            let imageSrc =
-              testimonial.thumbnailImage ||
-              (vidId ? `https://img.youtube.com/vi/${vidId}/mqdefault.jpg` : fallbackThumbnails[idx % fallbackThumbnails.length]);
+            // Use custom uploaded thumbnail when set, otherwise warm family placeholder thumbnail
+            const placeholderThumb = fallbackThumbnails[idx % fallbackThumbnails.length];
+            const rawThumb = testimonial.thumbnailImage;
+            const imageSrc =
+              rawThumb && !rawThumb.includes('img.youtube.com')
+                ? rawThumb
+                : placeholderThumb;
 
-            if (imageSrc && imageSrc.includes('hqdefault.jpg')) {
-              imageSrc = imageSrc.replace('hqdefault.jpg', 'mqdefault.jpg');
-            }
-
-            // Branded Vibrant Reel/Story Themes matching modern aesthetic
+            // Attractive coloured horizontal card themes harmonized with SEYOL branding
             const themes = [
               {
-                // Theme 0: Deep Imperial Maroon
-                bgClass: 'bg-[#7B1131]',
-                pillBg: 'bg-[#FAF4EB]/95',
-                pillAuthor: 'text-[#2B1810]',
-                pillSubtitle: 'text-[#7B1131]',
+                // Theme 0: Soft Blush Rose
+                bgClass: 'bg-[#F5E1DF] border border-[#E5C4C0]',
+                quoteClass: 'text-[#3A1D1D]',
+                metaClass: 'text-[#7B1131]',
+                dividerClass: 'border-[#7B1131]/15',
+                starClass: 'fill-[#C89B3C] text-[#C89B3C]',
+                playClass: 'bg-[#7B1131] text-white hover:bg-[#5A0C24] ring-white/80',
               },
               {
-                // Theme 1: Deep Royal Midnight Berry
-                bgClass: 'bg-[#520B20]',
-                pillBg: 'bg-[#FFF5F7]/95',
-                pillAuthor: 'text-[#2B1810]',
-                pillSubtitle: 'text-[#8B1D3D]',
+                // Theme 1: Signature SEYOL Maroon
+                bgClass: 'bg-[#7B1131] border border-[#5A0C24]',
+                quoteClass: 'text-white/95',
+                metaClass: 'text-[#F6DEC6]',
+                dividerClass: 'border-white/15',
+                starClass: 'fill-[#E8C574] text-[#E8C574]',
+                playClass: 'bg-white text-[#7B1131] hover:bg-[#FAF4EB] ring-white/40',
               },
               {
-                // Theme 2: Vibrant Crimson Plum
-                bgClass: 'bg-[#851E3E]',
-                pillBg: 'bg-[#FFFBF5]/95',
-                pillAuthor: 'text-[#2B1810]',
-                pillSubtitle: 'text-[#69142E]',
+                // Theme 2: Botanical Sage Mist
+                bgClass: 'bg-[#DCE6DF] border border-[#BECDCE]',
+                quoteClass: 'text-[#1F352A]',
+                metaClass: 'text-[#2E5442]',
+                dividerClass: 'border-[#1F352A]/15',
+                starClass: 'fill-[#C89B3C] text-[#C89B3C]',
+                playClass: 'bg-[#2E5442] text-white hover:bg-[#1F3A2D] ring-white/80',
               },
               {
-                // Theme 3: Warm Cabernet Wine
-                bgClass: 'bg-[#69182E]',
-                pillBg: 'bg-[#FFF9F2]/95',
-                pillAuthor: 'text-[#2B1810]',
-                pillSubtitle: 'text-[#7B1131]',
+                // Theme 3: Warm Saffron Cream
+                bgClass: 'bg-[#F7ECD7] border border-[#E5D3B3]',
+                quoteClass: 'text-[#3A1D1D]',
+                metaClass: 'text-[#7B1131]',
+                dividerClass: 'border-[#3A1D1D]/15',
+                starClass: 'fill-[#C89B3C] text-[#C89B3C]',
+                playClass: 'bg-[#7B1131] text-white hover:bg-[#5A0C24] ring-white/80',
+              },
+              {
+                // Theme 4: Deep Plum Berry
+                bgClass: 'bg-[#581931] border border-[#421024]',
+                quoteClass: 'text-white/95',
+                metaClass: 'text-[#F6DEC6]',
+                dividerClass: 'border-white/15',
+                starClass: 'fill-[#E8C574] text-[#E8C574]',
+                playClass: 'bg-white text-[#581931] hover:bg-[#FAF4EB] ring-white/40',
+              },
+              {
+                // Theme 5: Warm Lavender Mauve
+                bgClass: 'bg-[#EAE2EE] border border-[#D4C6DC]',
+                quoteClass: 'text-[#31203B]',
+                metaClass: 'text-[#61346B]',
+                dividerClass: 'border-[#31203B]/15',
+                starClass: 'fill-[#C89B3C] text-[#C89B3C]',
+                playClass: 'bg-[#61346B] text-white hover:bg-[#492552] ring-white/80',
               },
             ];
 
-            const theme = themes[cardThemeIndex];
+            const theme = themes[idx % themes.length];
 
             const handleCardClick = () => {
               if (hasVideo && testimonial.youtubeUrl) {
@@ -259,48 +279,63 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                     handleCardClick();
                   }
                 }}
-                className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[410px] sm:h-[430px] rounded-[28px] flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
+                aria-label={hasVideo ? `Play testimonial video from ${testimonial.author}` : undefined}
+                className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[420px] sm:h-[440px] rounded-[28px] flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
               >
                 {/* ── 1. Review Quote & Video Play Controls ── */}
                 <div className="p-4 sm:p-5 pb-3 flex flex-col justify-between flex-1 relative z-10 space-y-2.5">
                   {/* Testimonial Quote Text */}
-                  <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
+                  <p className={`font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal line-clamp-4 ${theme.quoteClass}`}>
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
 
-                  {/* Bottom Row: 5 Gold Stars & Circular Play Button */}
-                  <div className="flex items-center justify-between pt-2 border-t border-white/15">
-                    {/* 5 Stars */}
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#E8C574] text-[#E8C574]" />
-                      ))}
+                  {/* Bottom Row: 5 Stars & Video Play Indicator */}
+                  <div className={`flex items-center justify-between pt-2 border-t ${theme.dividerClass}`}>
+                    <div className="space-y-0.5 min-w-0 pr-2">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
+                          <Star key={i} className={`w-3.5 h-3.5 ${theme.starClass}`} />
+                        ))}
+                      </div>
+                      <p className={`text-[11px] font-heading font-bold truncate ${theme.metaClass}`}>
+                        {testimonial.author}
+                      </p>
                     </div>
 
-                    {/* Circular Play Button */}
                     {hasVideo ? (
                       <div
-                        aria-label={`Watch video story of ${testimonial.author}`}
-                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#FAF4EB] text-[#7B1131] flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110 ring-2 ring-white/40 cursor-pointer"
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 group-hover:scale-110 ring-2 shrink-0 ${theme.playClass}`}
                       >
-                        <Play className="w-4 h-4 fill-[#7B1131] ml-0.5 group-hover:scale-110 transition-transform" />
+                        <Play className="w-4 h-4 fill-current ml-0.5" />
                       </div>
                     ) : (
-                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                      <div className="w-8 h-8 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center shrink-0">
                         <Quote className="w-3.5 h-3.5 opacity-80" />
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* ── 2. Lower Section: Parent/Family Photo (Fixed Container, Zero Distortion) ── */}
-                <div className="relative w-full h-[190px] sm:h-[205px] overflow-hidden shrink-0 group/photo bg-black/15">
-                  {/* Photo / Video Thumbnail */}
+                {/* ── 2. Lower Section: Clickable Family Thumbnail with Video Play Overlay ── */}
+                <div className="relative w-full h-[195px] sm:h-[210px] overflow-hidden shrink-0 group/photo bg-black/10">
                   <img
                     src={imageSrc}
                     alt={testimonial.author}
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.src !== window.location.origin + placeholderThumb) {
+                        img.src = placeholderThumb;
+                      }
+                    }}
                     className="w-full h-full object-cover object-[50%_20%] block group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
+                  {hasVideo && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent flex items-center justify-center transition-opacity duration-300">
+                      <div className="w-12 h-12 rounded-full bg-white/90 group-hover:bg-[#7B1131] text-[#7B1131] group-hover:text-white flex items-center justify-center shadow-xl ring-4 ring-white/35 transition-all duration-300 group-hover:scale-110">
+                        <Play className="w-5 h-5 fill-current ml-0.5" />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             );

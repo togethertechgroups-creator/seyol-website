@@ -268,23 +268,6 @@ export default function MostPopularResources() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
 
-                {/* Left Badge */}
-                {res.badge && (
-                  <div className="absolute top-3.5 left-3.5 z-10">
-                    <span
-                      className={`inline-block px-3 py-1 rounded-full text-[10px] font-heading font-extrabold tracking-wider shadow-xs ${
-                        res.badgeType === 'gold'
-                          ? 'bg-[#C8A45D] text-[#3A1D1D]'
-                          : res.badgeType === 'dark'
-                          ? 'bg-[#3A1D1D] text-white'
-                          : 'bg-[#7B1131] text-white'
-                      }`}
-                    >
-                      {res.badge}
-                    </span>
-                  </div>
-                )}
-
                 {/* Right Price Pill */}
                 <div className="absolute top-3.5 right-3.5 z-10">
                   <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-heading font-extrabold bg-white/95 text-[#7B1131] shadow-xs backdrop-blur-xs">
@@ -377,7 +360,6 @@ export default function MostPopularResources() {
                     required
                     value={downloadEmail}
                     onChange={(e) => setDownloadEmail(e.target.value)}
-                    placeholder="yourname@gmail.com"
                     className="w-full px-4 py-3 rounded-xl border border-[#E0D4C7] focus:outline-none focus:border-[#7B1131] text-xs text-[#3A1D1D] bg-[#FAF6EE]"
                   />
                 </div>

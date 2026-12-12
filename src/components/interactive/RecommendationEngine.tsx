@@ -349,10 +349,7 @@ export const RecommendationEngine: React.FC = () => {
                 className="bg-cream p-5 rounded-2xl border border-cream-border hover:border-gold/50 shadow-warm-sm hover:shadow-warm-md transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-maroon bg-maroon-soft px-2.5 py-1 rounded-full border border-maroon/20">
-                      1. In-Home Service
-                    </span>
+                  <div className="flex items-center justify-end">
                     <ShieldCheck className="w-4 h-4 text-maroon opacity-70" />
                   </div>
                   <h4 className="font-heading text-base font-bold text-brown leading-snug">
@@ -381,10 +378,7 @@ export const RecommendationEngine: React.FC = () => {
                 className="bg-cream p-5 rounded-2xl border border-cream-border hover:border-gold/50 shadow-warm-sm hover:shadow-warm-md transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gold-dark bg-gold/20 px-2.5 py-1 rounded-full border border-gold/30">
-                      2. Masterclass Workshop
-                    </span>
+                  <div className="flex items-center justify-end">
                     <Calendar className="w-4 h-4 text-gold-dark opacity-70" />
                   </div>
                   <h4 className="font-heading text-base font-bold text-brown leading-snug">
@@ -413,10 +407,7 @@ export const RecommendationEngine: React.FC = () => {
                 className="bg-cream p-5 rounded-2xl border border-cream-border hover:border-gold/50 shadow-warm-sm hover:shadow-warm-md transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-brown bg-cream-dark px-2.5 py-1 rounded-full border border-cream-border">
-                      3. Handcrafted Botanical
-                    </span>
+                  <div className="flex items-center justify-end">
                     <ShoppingBag className="w-4 h-4 text-brown opacity-70" />
                   </div>
                   <h4 className="font-heading text-base font-bold text-brown leading-snug">

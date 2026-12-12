@@ -93,7 +93,6 @@ const SeyolGuidanceForm = () => {
               id="fullName"
               type="text"
               name="fullName"
-              placeholder="Enter your full name"
               value={form.fullName}
               onChange={handleChange}
               required
@@ -107,7 +106,6 @@ const SeyolGuidanceForm = () => {
                 id="email"
                 type="email"
                 name="email"
-                placeholder="Enter your email"
                 value={form.email}
                 onChange={handleChange}
                 required
@@ -120,7 +118,6 @@ const SeyolGuidanceForm = () => {
                 id="phone"
                 type="tel"
                 name="phone"
-                placeholder="Enter your phone number"
                 value={form.phone}
                 onChange={handleChange}
               />
@@ -165,7 +162,6 @@ const SeyolGuidanceForm = () => {
               id="message"
               name="message"
               rows={5}
-              placeholder="Tell us how we can help you..."
               value={form.message}
               onChange={handleChange}
               required

@@ -22,7 +22,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
-  const [country, setCountry] = useState('India');
+  const [country, setCountry] = useState('Singapore');
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState<CallPreferredTime | ''>('');
   const [stage, setStage] = useState<CallStage | ''>('');
@@ -57,7 +57,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
     setFullName('');
     setWhatsapp('');
     setEmail('');
-    setCountry('India');
+    setCountry('Singapore');
     setPreferredDate('');
     setPreferredTime('');
     setStage('');
@@ -254,7 +254,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Priya Sundaram"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
                     />
                   </div>
@@ -269,7 +268,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                         required
                         value={whatsapp}
                         onChange={(e) => setWhatsapp(e.target.value)}
-                        placeholder="+91 98400 12345"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
                       />
                     </div>
@@ -284,7 +282,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@example.com"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
                     />
                   </div>
@@ -298,7 +295,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                       required
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      placeholder="e.g. India, Singapore, UAE"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
                     />
                   </div>
@@ -390,7 +386,6 @@ export const FifteenMinuteCallModal: React.FC = () => {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Describe any specific questions, postpartum concerns, or topics you would like to discuss during the 15-minute call (optional)..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all resize-none"
                 />
               </div>

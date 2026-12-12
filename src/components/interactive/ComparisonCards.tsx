@@ -101,10 +101,10 @@ export const ComparisonCards: React.FC = () => {
                   </h3>
                 </th>
 
-                {/* Column 3: SEYOL Signature Infant Massage & Bath */}
+                {/* Column 3: Signature Infant Massage & Bath */}
                 <th scope="col" className="px-4 sm:px-6 py-5 sm:py-6 w-[17%] min-w-[175px] align-top">
                   <h3 className="font-heading font-bold text-sm sm:text-base text-[#7B1131] leading-snug">
-                    SEYOL Signature Infant Massage &amp; Bath
+                    Signature Infant Massage &amp; Bath
                   </h3>
                 </th>
 
@@ -273,13 +273,13 @@ export const ComparisonCards: React.FC = () => {
 
                 {/* Confinement Nanny CTA */}
                 <td className="px-4 sm:px-6 py-5">
-                  <button
-                    onClick={() => openEnquiry({ serviceTitle: 'Stay-In Confinement Nanny Support' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group cursor-pointer text-left"
+                  <Link
+                    href="/services/stay-in-confinement-nanny-support"
+                    className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Enquire Nanny</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </Link>
                 </td>
 
                 {/* Hourly Newborn Support CTA */}
@@ -296,7 +296,7 @@ export const ComparisonCards: React.FC = () => {
                 {/* Consultation CTA */}
                 <td className="px-4 sm:px-6 py-5">
                   <Link
-                    href="/book"
+                    href="/book/general-consultation"
                     className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#7B1131] hover:text-[#5A0C24] transition-colors group"
                   >
                     <span>Book a Call</span>

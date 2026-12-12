@@ -213,7 +213,7 @@ export default function SeyolResourceBundles({ onCheckout }: SeyolResourceBundle
                 key={bundle.id}
                 className="bg-white rounded-3xl overflow-hidden border border-[#EAE1D5] hover:border-[#7B1131]/40 shadow-[0_4px_24px_rgba(58,29,29,0.05)] hover:shadow-[0_16px_36px_rgba(123,17,49,0.12)] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
               >
-                {/* Image Container with Badge */}
+                {/* Image Container */}
                 <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#FAF6EE]">
                   <Image
                     src={bundle.image}
@@ -223,21 +223,11 @@ export default function SeyolResourceBundles({ onCheckout }: SeyolResourceBundle
                     className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Top-Left Tag Badge */}
-                  <div className="absolute top-3.5 left-3.5 z-10">
-                    <span className="inline-block px-3 py-1 rounded-full text-[10px] font-heading font-extrabold uppercase tracking-wider bg-[#7B1131] text-white shadow-xs">
-                      {bundle.tag}
-                    </span>
-                  </div>
                 </div>
 
                 {/* Card Content */}
                 <div className="p-5 sm:p-5.5 flex flex-col flex-1 justify-between gap-4">
                   <div className="space-y-2">
-                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#C8A45D] block">
-                      {bundle.categoryKicker}
-                    </span>
 
                     <h3 className="font-heading text-lg sm:text-[19px] font-extrabold text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug min-h-[48px] flex items-center">
                       {bundle.title}

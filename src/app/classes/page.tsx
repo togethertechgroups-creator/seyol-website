@@ -165,7 +165,7 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 8: CLASS CALENDAR & ONLINE REGISTRATION (Interactive Schedule)    */}
       {/* ========================================================================= */}
-      <section id="calendar" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-cream-light/60 border-b border-cream-border">
+      <section id="calendar" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-cream-light/60 border-b border-cream-border scroll-mt-20">
         <div className="site-container mx-auto space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-3">
 

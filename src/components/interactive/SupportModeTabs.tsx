@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image, { StaticImageData } from 'next/image';
+import { useFifteenMinuteCall } from '../../context/FifteenMinuteCallContext';
 import { 
   Flower2, 
   GraduationCap, 
@@ -44,7 +45,7 @@ interface CardItem {
   imgSrc: StaticImageData | string;
   linkHref: string;
   actionText: string;
-  actionType?: 'link' | 'scroll' | 'enquiry';
+  actionType?: 'link' | 'scroll' | 'enquiry' | 'call';
   enquiryService?: string;
 }
 
@@ -93,7 +94,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'postpartum-massage-wrap',
         title: 'Postpartum Massage & Wrap',
         tag: 'Maternal Healing',
-        desc: 'Sacred 40-day Mandalam recovery, hot herbal Kizhi fomentation, uterine tonification, and traditional Bengkung belly binding.',
+        desc: 'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
         keyDetail: 'In-Home • 10 to 40 Days',
         imgSrc: postpartumWrapImg,
         linkHref: '/services/postpartum-massage-and-wrap',
@@ -105,7 +106,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'signature-infant-massage-bath',
         title: 'Signature Infant Massage & Bath',
         tag: 'Newborn Ritual',
-        desc: 'Traditional Indian newborn bodywork with safe head-holding, gentle colic relief strokes, and calming warm bath rituals.',
+        desc: 'Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.',
         keyDetail: 'In-Home • From Day 7+',
         imgSrc: infantMassageImg,
         linkHref: '/services/infant-massage-and-bath',
@@ -165,7 +166,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'birth-preparation-class',
         title: 'Birth Preparation Class',
         tag: 'Labour & Birth',
-        desc: 'Evidence-informed labour physiology, partner counterpressure comfort techniques, breathing rhythms, and hospital sanctuary prep.',
+        desc: 'Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.',
         keyDetail: 'Couples Workshop • 3.5 Hours',
         imgSrc: birthPrepImg,
         linkHref: '/classes/preparing-for-birth-with-seyol',
@@ -176,7 +177,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'newborn-care-class',
         title: 'Newborn Care Class for New Parents',
         tag: 'First 100 Days',
-        desc: 'Master safe handling, umbilical cord hygiene, diapering, temperature regulation, and soothing routines before baby arrives.',
+        desc: 'A practical class covering soothing, swaddling, bathing, diapering and everyday baby-care routines.',
         keyDetail: 'Hands-on Masterclass • 3 Hours',
         imgSrc: newbornCareImg,
         linkHref: '/classes/newborn-care-essentials-for-modern-parents',
@@ -187,7 +188,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'traditional-baby-massage-class',
         title: 'Traditional Baby Massage & Bath Class',
         tag: 'Hands-on Touch',
-        desc: 'Learn authentic South Indian strokes (Thokkanam), oil selection, colic relief pressure points, and gentle tub bathing rituals.',
+        desc: 'Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.',
         keyDetail: 'Practical Coaching • 2.5 Hours',
         imgSrc: babyMassageCopyImg,
         linkHref: '/classes/traditional-baby-massage-and-bath-workshop',
@@ -198,7 +199,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'postpartum-confinement-class',
         title: 'Postpartum & Confinement Preparation Class',
         tag: 'Sacred 40 Days',
-        desc: 'Prepare your home, family boundaries, nutrition (Pathiya Samayal), mental health, and physical healing roadmap for postpartum.',
+        desc: 'Learn how to prepare for postpartum recovery, traditional mother care, confinement routines, nutrition, rest and everyday recovery support.',
         keyDetail: 'Prenatal Planning • 3 Hours',
         imgSrc: confinementPrepImg,
         linkHref: '/classes/postpartum-and-confinement-preparation',
@@ -235,9 +236,9 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
     cards: [
       {
         id: 'baby-massage-tummy-care-bundle',
-        title: 'Baby Massage & Tummy Care Essentials Bundle',
+        title: 'Baby Care Essentials Bundle',
         tag: 'Colic & Digestion',
-        desc: 'Cold-Pressed Soothing Baby Oil paired with pure Hing & Ajwain Colic Roll-On for peaceful digestion and calm sleep.',
+        desc: 'A complete baby-care bundle featuring massage oils, bath powder, sambirani care, tummy roll-on and traditional baby kajal for everyday routines.',
         keyDetail: 'Baby Oil + Tummy Roll-On',
         imgSrc: wellnessProductImg,
         linkHref: '/products/colic-relief-tummy-roll-on',
@@ -248,7 +249,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'mothers-postpartum-comfort-bundle',
         title: "Mother's Postpartum Comfort Bundle",
         tag: 'Maternal Healing',
-        desc: 'Restorative Mother Massage Oil formulated with 28 classical herbs and Vethu Kuli herbal bath steeping sachets.',
+        desc: 'A postpartum recovery care bundle with Prasava Legiyam, restorative massage oil and herbal bath sachets to support after birth.',
         keyDetail: 'Restorative Oil + Herbal Bath Sachets',
         imgSrc: postpartumProductImg,
         linkHref: '/products/restorative-mother-postpartum-massage-oil',
@@ -259,7 +260,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'newborn-care-starter-bundle',
         title: 'Newborn Care Starter Bundle',
         tag: 'Digital Care Vault',
-        desc: 'Comprehensive digital guide vault covering the first 30 days, diapering, umbilical cord hygiene, feeding logs, and crying cues.',
+        desc: 'A collection of newborn-care guides covering the first 30 days, diaper and cord care, safe swaddling, soothing, feeding and sleep tracking.',
         keyDetail: '5 Printable & Digital Guides',
         imgSrc: babyCareProductImg,
         linkHref: '/resources#bundle-newborn-starter',
@@ -270,7 +271,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'baby-massage-bath-bundle',
         title: 'Baby Massage & Bath Bundle',
         tag: 'Bathing Ritual',
-        desc: 'Traditional Nalangu Maavu micro-milled bath powder, Soothing Baby Massage Oil, and step-by-step routine guides.',
+        desc: 'A collection of guides covering traditional Indian baby massage, daily massage routines, baby-safe oils, bathing techniques, bath safety and preparation.',
         keyDetail: 'Bath Powder + Oil + Routine Guides',
         imgSrc: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800',
         linkHref: '/resources#bundle-baby-massage-bath',
@@ -309,7 +310,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'foundation-care-pathway',
         title: 'Foundation Care Training Pathway',
         tag: 'New to Care (Pathway 1)',
-        desc: 'Designed for beginners entering maternal & newborn care. 6-week hybrid curriculum covering postpartum fundamentals and newborn handling.',
+        desc: 'For applicants with no previous confinement care experience or formal training who want to start from the foundations.',
         keyDetail: '6 Weeks • Theory + Studio Practicum',
         imgSrc: careerHeroImg,
         linkHref: '/careers/foundation-confinement-care',
@@ -320,7 +321,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'practical-care-pathway',
         title: 'Practical Care Training Pathway',
         tag: 'Practicum (Pathway 2)',
-        desc: 'For certified learners needing hands-on clinical confidence. Intensive studio bodywork, Kizhi preparation, and supervised case shadowing.',
+        desc: 'For applicants with relevant training or certification who need more hands-on practice and practical care experience.',
         keyDetail: '4 Weeks • Intensive Practicum',
         imgSrc: locationImg,
         linkHref: '/careers/practical-confinement-care',
@@ -331,7 +332,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'experienced-care-pathway',
         title: 'Experienced Care Provider Pathway',
         tag: 'Fast-Track (Pathway 3)',
-        desc: 'For seasoned traditional care matrons and ayahs looking to formalize expertise with clinical certification and standard safety protocols.',
+        desc: 'For applicants with hands-on confinement care experience but no formal training or certification.',
         keyDetail: 'Experience Assessment & Fast-Track',
         imgSrc: storiesImg,
         linkHref: '/careers#training-pathways',
@@ -342,7 +343,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'professional-care-pathway',
         title: 'Professional Care Provider Pathway',
         tag: 'Advanced (Pathway 4)',
-        desc: 'Advanced certification for certified practitioners seeking senior doula designation, high-needs maternal care, and leadership roles.',
+        desc: 'For applicants with both relevant training or certification and hands-on confinement care experience who are ready for assessment.',
         keyDetail: 'Advanced Mentorship & Placement',
         imgSrc: coFounderImg,
         linkHref: '/careers#training-pathways',
@@ -373,18 +374,18 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'book-15-min-call',
         title: 'Book a 15-Minute Call',
         tag: 'Complimentary Discovery',
-        desc: 'Schedule a zero-obligation 1-on-1 call with our senior care coordinator to discuss your dates, location, and ideal care plan.',
+        desc: 'Speak with SEYOL about your current situation, ideal care needs and the most suitable next step for you.',
         keyDetail: '15 Minutes • Phone or Video • Free',
         imgSrc: consultationImg,
         linkHref: '/book',
         actionText: 'Book a 15-Minute Call',
-        actionType: 'link'
+        actionType: 'call'
       },
       {
         id: 'general-consultation',
         title: 'General Consultation',
         tag: 'Bespoke Care Planning',
-        desc: 'Connect directly with our clinical care team for comprehensive maternal wellness consultation, hospital triage, and confinement guidance.',
+        desc: 'Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care, feeding and general mother-and-baby care concerns.',
         keyDetail: 'Personalized Triage & Roadmap',
         imgSrc: birthDoulaImg,
         linkHref: '/services/holistic-care-guidance-consultation',
@@ -396,7 +397,7 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
         id: 'find-my-next-step',
         title: 'Find My Next Step',
         tag: 'Interactive Stage Finder',
-        desc: 'Enter your estimated due date, pregnancy week, or baby’s age to reveal tailored clinical services and workshops curated specifically for you.',
+        desc: 'Enter your estimated due date, pregnancy week or baby’s age to discover the SEYOL services, classes, products and resources most relevant to your stage.',
         keyDetail: 'Instant Timeline Recommendations',
         imgSrc: infantMassageImg,
         linkHref: '#your-stage-next-step',
@@ -409,10 +410,16 @@ const SUPPORT_CATEGORIES: SupportCategoryConfig[] = [
 
 export const SupportModeTabs: React.FC = () => {
   const [activeTabId, setActiveTabId] = useState<SupportTabId>('care');
+  const { openCallBooking } = useFifteenMinuteCall();
 
   const activeCategory = SUPPORT_CATEGORIES.find(cat => cat.id === activeTabId) || SUPPORT_CATEGORIES[0];
 
   const handleAction = (card: CardItem, e: React.MouseEvent) => {
+    if (card.actionType === 'call' || card.id === 'book-15-min-call') {
+      e.preventDefault();
+      openCallBooking();
+      return;
+    }
     if (card.actionType === 'scroll' || card.linkHref === '#your-stage-next-step') {
       e.preventDefault();
       const target = document.getElementById('your-stage-next-step');
@@ -440,7 +447,7 @@ export const SupportModeTabs: React.FC = () => {
           </span>
         </h2>
         <p className="font-sans text-sm sm:text-base md:text-lg text-[#7A6363] max-w-2xl mx-auto leading-relaxed">
-          From hands-on maternal healing and live-in nannies to empowering classes and professional doula training — choose the support format that fits your life.
+          Choose the support that fits your life, from hands-on care and education to everyday support, training and personalised guidance.
         </p>
       </div>
 
@@ -483,7 +490,7 @@ export const SupportModeTabs: React.FC = () => {
           // Category 5 (Guide Me): 3 Distinct Clear Action Cards
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {activeCategory.cards.map((card) => {
-              const isScroll = card.actionType === 'scroll';
+              const isButtonAction = card.actionType === 'scroll' || card.actionType === 'call';
               return (
                 <div
                   key={card.id}
@@ -514,8 +521,9 @@ export const SupportModeTabs: React.FC = () => {
 
                   {/* Card Action */}
                   <div className="pt-6 border-t border-[#E8E0D2]/80 mt-6 space-y-2">
-                    {isScroll ? (
+                    {isButtonAction ? (
                       <button
+                        type="button"
                         onClick={(e) => handleAction(card, e)}
                         className="w-full py-3 px-4 rounded-xl bg-[#7B1131] hover:bg-[#5A0C24] text-white text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-sm hover:shadow-warm-md flex items-center justify-center gap-2 cursor-pointer"
                       >
@@ -582,16 +590,27 @@ export const SupportModeTabs: React.FC = () => {
           </div>
         )}
 
-        {/* Section Footer: Primary CTA */}
-        {activeCategory.primaryCta && (
+        {/* Section Footer: Primary & Secondary CTAs */}
+        {(activeCategory.primaryCta || activeCategory.secondaryCta) && (
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-            <Link
-              href={activeCategory.primaryCta.href}
-              className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] cursor-pointer"
-            >
-              <span>{activeCategory.primaryCta.text}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            {activeCategory.primaryCta && (
+              <Link
+                href={activeCategory.primaryCta.href}
+                className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] cursor-pointer"
+              >
+                <span>{activeCategory.primaryCta.text}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+            {activeCategory.secondaryCta && (
+              <Link
+                href={activeCategory.secondaryCta.href}
+                className="inline-flex items-center gap-2 bg-[#FAF6EE] hover:bg-[#7B1131] text-[#7B1131] hover:text-white border border-[#7B1131]/30 hover:border-[#7B1131] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-xs hover:shadow-warm-md hover:scale-[1.02] cursor-pointer"
+              >
+                <span>{activeCategory.secondaryCta.text}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         )}
 

@@ -45,7 +45,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-soothing-baby-oil',
         name: 'Soothing Baby Massage Oil',
-        shortBenefit: 'Nourishes delicate newborn skin barrier and promotes longer, deeper sleep cycles.',
+        shortBenefit: 'A gentle coconut-based massage oil for everyday baby massage and skin nourishment.',
         keyBenefit: '100% Edible-Grade Botanicals',
         categoryTag: 'Baby Massage',
         price: '$680',
@@ -59,7 +59,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-nourishing-baby-oil',
         name: 'Nourishing Baby Massage Oil',
-        shortBenefit: 'Fortified herbal sesame base with Ashwagandha & Bala to support muscle tone & growth.',
+        shortBenefit: 'An almond-based massage oil for a richer everyday baby massage routine.',
         keyBenefit: 'Supports Muscle & Bone Tone',
         categoryTag: 'Strengthening Massage',
         price: '$740',
@@ -73,7 +73,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-bath-powder',
         name: 'Gentle Baby Bath Powder',
-        shortBenefit: 'Traditional soap-free Nalangu Maavu with green gram & turmeric; prevents rashes.',
+        shortBenefit: 'A traditional herbal bath powder for gentle cleansing.',
         keyBenefit: 'Soap-Free Nalangu Maavu',
         categoryTag: 'Daily Bathing',
         price: '$520',
@@ -87,7 +87,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'traditional-sambirani-set',
         name: 'Traditional Sambirani Care Set',
-        shortBenefit: 'Pure benzoin dhoop fumer safely dries baby hair after bath and prevents chills.',
+        shortBenefit: 'A traditional after-bath care set with charcoal, a sambrani holder and Paal Sambrani powder.',
         keyBenefit: 'Prevents Post-Bath Chills',
         categoryTag: 'Bath Drying Ritual',
         price: '$580',
@@ -101,7 +101,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-tummy-roll-on',
         name: 'Tummy Comfort Roll-On',
-        shortBenefit: 'Rapid relief from trapped infant colic, gas & indigestion with Hing & Ajwain.',
+        shortBenefit: 'An easy-to-use tummy roll-on to support colic relief and digestion.',
         keyBenefit: 'Fast Colic & Gas Relief',
         categoryTag: 'Digestive Comfort',
         price: '$390',
@@ -115,7 +115,7 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'ayurvedic-baby-kajal',
         name: 'Ayurvedic Baby Kajal',
-        shortBenefit: 'Cooling castor oil, cow ghee & almond soot for 100% lead-free eye cleansing.',
+        shortBenefit: 'Natural kajal used by families as part of cultural practices for evil eye protection.',
         keyBenefit: '100% Herbal & Lead-Free',
         categoryTag: 'Traditional Eye Care',
         price: '$350',
@@ -219,7 +219,7 @@ export function ShopByRoutine() {
   };
 
   const sectionTitle = shopByRoutineData?.sectionTitle || 'Shop by Routine';
-  const sectionSubtitle = shopByRoutineData?.sectionSubtitle || 'Simple, time-tested products created for everyday moments of care.';
+  const sectionSubtitle = shopByRoutineData?.sectionSubtitle || 'Build your care routine with products selected for everyday baby care and postpartum support.';
 
   return (
     <section id="shop-by-routine" className="w-full bg-[#FAF6EE] text-[#3A1D1D] py-16 sm:py-20 lg:py-24 border-y border-[#EAE1D5] font-heading relative overflow-hidden scroll-mt-20">
@@ -309,13 +309,6 @@ export function ShopByRoutine() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                  {/* Top Volume Pill Badge */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-end z-10">
-                    <span className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#3a1d1d] shadow-xs border border-white/80">
-                      {product.volume}
-                    </span>
-                  </div>
-
                   {/* Rating Floating Badge on Image */}
                   <div className="absolute bottom-3 left-3.5 z-10 flex items-center space-x-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-bold text-[#3a1d1d] shadow-sm">
                     <Star className="w-3.5 h-3.5 fill-[#F5A623] text-[#F5A623]" />
@@ -342,6 +335,9 @@ export function ShopByRoutine() {
                   {/* Price & Add to Cart Button (Homepage ProductCard Format) */}
                   <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
                     <div>
+                      {product.volume && (
+                        <span className="block text-[11px] text-neutral-500 font-semibold">{product.volume}</span>
+                      )}
                       <span className="text-base sm:text-lg font-bold text-[#3a1d1d]">
                         {String(product.price || '').replace(/₹/g, '$')}
                       </span>

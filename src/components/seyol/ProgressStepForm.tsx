@@ -103,7 +103,6 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. Priyadharshini Sundaram"
                 className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
               />
             </div>
@@ -114,7 +113,6 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="+91 98400 00000"
                 className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
               />
             </div>
@@ -124,7 +122,6 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="priya@example.com"
                 className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
               />
             </div>
@@ -171,7 +168,6 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
                 type="text"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                placeholder="e.g. Adyar, Chennai"
                 className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
               />
             </div>
@@ -202,7 +198,7 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
               <div><strong>Name:</strong> {formData.name || 'Not specified'}</div>
               <div><strong>Phone:</strong> {formData.phone || 'Not specified'}</div>
               <div><strong>Stage:</strong> {formData.stage}</div>
-              <div><strong>Location:</strong> {formData.location || 'Chennai'}</div>
+              <div><strong>Location:</strong> {formData.location || 'Singapore'}</div>
             </div>
 
             <div>
@@ -211,7 +207,6 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
                 rows={3}
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="Mention any specific scar sensitivity, twin birth, or preferred matron timings..."
                 className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
               />
             </div>

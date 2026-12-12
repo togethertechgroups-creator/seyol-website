@@ -120,7 +120,6 @@ export const SmartCareFinder: React.FC = () => {
               type="text"
               value={eddOrAge}
               onChange={(e) => setEddOrAge(e.target.value)}
-              placeholder="e.g. October 2026 or 3 Weeks Old"
               className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
             />
           </div>

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Search,
   X,
+  Check,
   ChevronDown,
   Sparkles,
   Heart,
@@ -62,8 +63,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
   // Form fields
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [country, setCountry] = useState('India');
-  const [whatsappCountryCode, setWhatsappCountryCode] = useState('+91');
+  const [country, setCountry] = useState('Singapore');
+  const [whatsappCountryCode, setWhatsappCountryCode] = useState('+65');
+  const [dialingCountryName, setDialingCountryName] = useState('Singapore');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [journeyStage, setJourneyStage] = useState('');
   const [selectedOptions, setSelectedOptions] = useState<SelectedOptionItem[]>([]);
@@ -72,8 +74,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
 
   // Dropdown UI states
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isDialCodeOpen, setIsDialCodeOpen] = useState(false);
+  const [isCountryOpen, setIsCountryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dialCodeDropdownRef = useRef<HTMLDivElement>(null);
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
 
   // Submission UI states
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,23 +87,42 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<SeyolCareEnquiry | null>(null);
 
-  // Close dropdown when clicking outside
+  // Close dropdowns when clicking outside or pressing Escape
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (dropdownRef.current && !dropdownRef.current.contains(target)) {
         setIsDropdownOpen(false);
+      }
+      if (dialCodeDropdownRef.current && !dialCodeDropdownRef.current.contains(target)) {
+        setIsDialCodeOpen(false);
+      }
+      if (countryDropdownRef.current && !countryDropdownRef.current.contains(target)) {
+        setIsCountryOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsDropdownOpen(false);
+        setIsDialCodeOpen(false);
+        setIsCountryOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  // Sync country code when country selection changes (if empty or default)
+  // Sync country code when country selection changes
   const handleCountryChange = (selectedCountryName: string) => {
     setCountry(selectedCountryName);
     const found = COUNTRY_OPTIONS.find((c) => c.name === selectedCountryName);
     if (found) {
       setWhatsappCountryCode(found.code);
+      setDialingCountryName(found.name);
     }
   };
 
@@ -293,7 +318,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Deepika Sundaram"
                       className="w-full px-4 py-3 rounded-xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:border-transparent transition-all shadow-2xs"
                     />
                   </div>
@@ -312,7 +336,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. deepika@gmail.com"
                       className="w-full px-4 py-3 rounded-xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:border-transparent transition-all shadow-2xs"
                     />
                   </div>
@@ -325,21 +348,64 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                     >
                       WhatsApp Number <span className="text-[#7B1131]">*</span>
                     </label>
-                    <div className="flex gap-2">
-                      <div className="relative w-32 shrink-0">
-                        <select
+                    <div className="flex items-stretch gap-2.5">
+                      <div className="relative shrink-0" ref={dialCodeDropdownRef}>
+                        <button
+                          type="button"
                           aria-label="WhatsApp Country Dialing Code"
-                          value={whatsappCountryCode}
-                          onChange={(e) => setWhatsappCountryCode(e.target.value)}
-                          className="w-full px-3 py-3 rounded-xl bg-white border border-[#EAE1D5] text-xs sm:text-sm font-semibold text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131] appearance-none cursor-pointer shadow-2xs"
+                          aria-haspopup="listbox"
+                          aria-expanded={isDialCodeOpen}
+                          onClick={() => setIsDialCodeOpen((prev) => !prev)}
+                          className={`h-[46px] min-w-[162px] sm:min-w-[186px] max-w-[205px] px-3.5 rounded-xl bg-white border text-xs sm:text-sm font-semibold text-[#3A1D1D] flex items-center justify-between gap-2.5 cursor-pointer shadow-2xs transition-all ${
+                            isDialCodeOpen
+                              ? 'border-[#7B1131] ring-2 ring-[#7B1131]/15'
+                              : 'border-[#EAE1D5] hover:border-[#7B1131]/50'
+                          }`}
                         >
-                          {COUNTRY_OPTIONS.map((c) => (
-                            <option key={`${c.name}-${c.code}`} value={c.code}>
-                              {c.code} ({c.name})
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-3.5 h-3.5 text-[#7B1131] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <span className="truncate whitespace-nowrap">
+                            {whatsappCountryCode} ({dialingCountryName})
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#7B1131] shrink-0 transition-transform duration-200 ${
+                              isDialCodeOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+
+                        {isDialCodeOpen && (
+                          <div
+                            role="listbox"
+                            aria-label="WhatsApp Country Dialing Code"
+                            className="absolute top-full left-0 mt-2 w-64 sm:w-72 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-60 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
+                          >
+                            {COUNTRY_OPTIONS.map((c) => {
+                              const isSelected = dialingCountryName === c.name;
+                              return (
+                                <button
+                                  key={`${c.name}-${c.code}`}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={isSelected}
+                                  onClick={() => {
+                                    setWhatsappCountryCode(c.code);
+                                    setDialingCountryName(c.name);
+                                    setIsDialCodeOpen(false);
+                                  }}
+                                  className={`w-full px-3 py-2 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-[#7B1131] text-white font-bold'
+                                      : 'text-[#3A1D1D] hover:bg-[#FAF0EB] hover:text-[#7B1131] font-medium'
+                                  }`}
+                                >
+                                  <span className="truncate">
+                                    {c.code} ({c.name})
+                                  </span>
+                                  {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
 
                       <input
@@ -348,35 +414,73 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                         required
                         value={whatsappNumber}
                         onChange={(e) => setWhatsappNumber(e.target.value)}
-                        placeholder="e.g. 98401 22334"
-                        className="flex-1 min-w-0 px-4 py-3 rounded-xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:border-transparent transition-all shadow-2xs"
+                        className="flex-1 min-w-0 h-[46px] px-4 rounded-xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:border-transparent transition-all shadow-2xs"
                       />
                     </div>
                   </div>
 
                   {/* Field 4: Country of Residence */}
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5" ref={countryDropdownRef}>
                     <label
+                      id="enquiry_country_label"
                       htmlFor="enquiry_country"
                       className="block text-xs font-heading font-bold text-[#3A1D1D]"
                     >
                       Country of Residence <span className="text-[#7B1131]">*</span>
                     </label>
                     <div className="relative">
-                      <select
+                      <button
+                        type="button"
                         id="enquiry_country"
-                        required
-                        value={country}
-                        onChange={(e) => handleCountryChange(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131] appearance-none cursor-pointer shadow-2xs"
+                        aria-labelledby="enquiry_country_label"
+                        aria-haspopup="listbox"
+                        aria-expanded={isCountryOpen}
+                        onClick={() => setIsCountryOpen((prev) => !prev)}
+                        className={`w-full h-[46px] px-4 rounded-xl bg-white border text-sm text-[#3A1D1D] flex items-center justify-between gap-2.5 cursor-pointer shadow-2xs transition-all text-left ${
+                          isCountryOpen
+                            ? 'border-[#7B1131] ring-2 ring-[#7B1131]/15'
+                            : 'border-[#EAE1D5] hover:border-[#7B1131]/50'
+                        }`}
                       >
-                        {COUNTRY_OPTIONS.map((c) => (
-                          <option key={c.name} value={c.name}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-[#7B1131] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <span className="truncate font-medium">{country}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#7B1131] shrink-0 transition-transform duration-200 ${
+                            isCountryOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isCountryOpen && (
+                        <div
+                          role="listbox"
+                          aria-labelledby="enquiry_country_label"
+                          className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-60 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
+                        >
+                          {COUNTRY_OPTIONS.map((c) => {
+                            const isSelected = country === c.name;
+                            return (
+                              <button
+                                key={c.name}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onClick={() => {
+                                  handleCountryChange(c.name);
+                                  setIsCountryOpen(false);
+                                }}
+                                className={`w-full px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[#7B1131] text-white font-bold'
+                                    : 'text-[#3A1D1D] hover:bg-[#FAF0EB] hover:text-[#7B1131] font-medium'
+                                }`}
+                              >
+                                <span className="truncate">{c.name}</span>
+                                {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -469,7 +573,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Type to filter options (e.g. infant massage, doula, meal planner, bundles)..."
                             className="w-full pl-9 pr-8 py-2 rounded-xl bg-white border border-[#EAE1D5] text-xs sm:text-sm text-[#3A1D1D] placeholder:text-[#55403D]/50 focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
                             autoFocus
                           />
@@ -689,7 +792,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us a little more about what you are looking for or any questions you have."
                   className="w-full px-4 py-3 rounded-2xl bg-white border border-[#EAE1D5] text-sm text-[#3A1D1D] placeholder:text-[#55403D]/40 focus:outline-none focus:ring-2 focus:ring-[#7B1131] focus:border-transparent transition-all shadow-2xs leading-relaxed"
                 />
               </div>

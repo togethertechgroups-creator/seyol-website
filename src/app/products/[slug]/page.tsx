@@ -88,11 +88,6 @@ export default function ProductDetailPage() {
                 alt={product.title}
                 className="w-full h-full object-cover"
               />
-              {product.badge && (
-                <span className="absolute top-4 left-4 bg-maroon text-cream-light text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                  {product.badge}
-                </span>
-              )}
             </div>
           </div>
 

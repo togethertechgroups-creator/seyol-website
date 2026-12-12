@@ -23,7 +23,7 @@ export const QuickEnquiryModal: React.FC = () => {
   const [email, setEmail] = useState('');
   const [stage, setStage] = useState('pregnancy');
   const [dueDateOrAge, setDueDateOrAge] = useState('');
-  const [location, setLocation] = useState('Chennai');
+  const [location, setLocation] = useState('Singapore');
   const [preferredCare, setPreferredCare] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,7 +68,7 @@ export const QuickEnquiryModal: React.FC = () => {
           email: email.trim(),
           whatsappCountryCode: '',
           whatsappNumber: phone.trim(),
-          country: location.trim() || 'India',
+          country: location.trim() || 'Singapore',
           journeyStage: stageLabels[stage] || stage,
           selectedHelpOptions: [
             {
@@ -207,7 +207,6 @@ export const QuickEnquiryModal: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Priya Sundaram"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
@@ -220,7 +219,6 @@ export const QuickEnquiryModal: React.FC = () => {
                     <input
                       type="tel"
                       required
-                      placeholder="e.g. +91 98400 12345"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
@@ -237,7 +235,6 @@ export const QuickEnquiryModal: React.FC = () => {
                     <input
                       type="email"
                       required
-                      placeholder="e.g. priya@gmail.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
@@ -250,7 +247,6 @@ export const QuickEnquiryModal: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Adyar, Chennai (or Virtual)"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
@@ -261,11 +257,10 @@ export const QuickEnquiryModal: React.FC = () => {
                 {/* Due Date or Baby Age */}
                 <div>
                   <label className="block font-semibold text-brown mb-1">
-                    Estimated Due Date (EDD) or Baby's Current Age
+                    Estimated Due Date (EDD) or Baby&apos;s Current Age
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. EDD: 18 October 2026 or 4-week-old baby"
                     value={dueDateOrAge}
                     onChange={(e) => setDueDateOrAge(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
@@ -279,7 +274,6 @@ export const QuickEnquiryModal: React.FC = () => {
                   </label>
                   <textarea
                     rows={2}
-                    placeholder="e.g. Caesarean delivery planned, looking for 21-day mother and baby care combo..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"

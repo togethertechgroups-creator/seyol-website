@@ -40,7 +40,7 @@ const STAGES: StageCardData[] = [
     id: 'planning',
     stepNumber: '01',
     title: 'Planning for Pregnancy',
-    subtitle: 'Preconception tonification & fertility wellness',
+    subtitle: 'Preconception Support, Wellbeing & Preparation',
     image: '/assets4/preconception-support.jpeg',
     badge: 'Preconception',
   },
@@ -48,7 +48,7 @@ const STAGES: StageCardData[] = [
     id: 'pregnant',
     stepNumber: '02',
     title: 'Currently Pregnant',
-    subtitle: 'Trimester comfort, movement & tension relief',
+    subtitle: 'Pregnancy Care, Classes & Prenatal Support',
     image: '/assets4/prenatal-massage.jpg',
     badge: 'Pregnancy',
   },
@@ -56,7 +56,7 @@ const STAGES: StageCardData[] = [
     id: 'birth',
     stepNumber: '03',
     title: 'Preparing for Birth',
-    subtitle: 'Labour advocacy, partner coaching & sanctuary prep',
+    subtitle: 'Birth Preparation, Doula Support & Partner Guidance',
     image: '/assets4/birth-doula-support.jpg',
     badge: 'Birth Prep',
   },
@@ -64,7 +64,7 @@ const STAGES: StageCardData[] = [
     id: 'delivered',
     stepNumber: '04',
     title: 'Already Delivered',
-    subtitle: 'Sacred 40-day postpartum healing & baby bodywork',
+    subtitle: 'Postpartum Recovery, Newborn Care & Feeding Support',
     image: '/assets4/postpartum-massage-wrap.jpg',
     badge: 'Postpartum',
   },
@@ -72,7 +72,7 @@ const STAGES: StageCardData[] = [
     id: 'caregiver',
     stepNumber: '05',
     title: 'Become a SEYOL Caregiver',
-    subtitle: 'Accredited doula training & EA career placement',
+    subtitle: 'Caregiver Training, Certification & Career Opportunities',
     image: '/assets4/careers_training_hero.jpg',
     badge: 'Care Careers',
   },
@@ -81,12 +81,12 @@ const STAGES: StageCardData[] = [
 const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   planning: {
     stageName: 'Planning for Pregnancy',
-    headline: 'Preconception Care & Reproductive Wellness',
-    summary: 'A holistic preconception programme combining traditional women’s wellness practices with evidence-based fertility guidance, menstrual cycle awareness, and emotional grounding.',
+    headline: 'Planning for Pregnancy',
+    summary: 'Personalised support to help you prepare for pregnancy through cycle awareness, lifestyle guidance and traditional women’s wellness practices.',
     items: [
       {
         title: 'Preconception Support',
-        desc: 'A holistic preconception programme combining traditional women’s wellness practices with evidence-based fertility guidance, menstrual cycle awareness, and emotional grounding.',
+        desc: 'Personalised support to help you prepare for pregnancy through cycle awareness, lifestyle guidance and traditional women’s wellness practices.',
         href: '/services/preconception-support',
         ctaText: 'Explore Preconception Support',
       },
@@ -94,189 +94,177 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   },
   pregnant: {
     stageName: 'Currently Pregnant',
-    headline: 'Pregnancy Comfort & Maternal Equilibrium',
+    headline: 'Currently Pregnant',
     summary: 'Alleviate lumbar strain, sciatic ache, and fluid retention while preparing your body and mind for birth through evidence-informed prenatal care.',
     items: [
       {
         title: 'Prenatal Massage',
-        desc: 'Gentle, safe, side-lying clinical massage specifically calibrated for second and third trimester postural comfort and fluid drainage.',
+        desc: 'Soothing massage for the second and third trimester to help ease pregnancy-related tension and support everyday comfort.',
         href: '/services/prenatal-massage-therapy',
         ctaText: 'View Prenatal Massage',
       },
       {
-        title: 'Newborn Care Essentials',
-        desc: 'Comprehensive newborn care class covering soothing, swaddling, bathing, diapering, and essential parenting rhythms.',
+        title: 'Newborn Care Class for New Parents',
+        desc: 'A practical class covering soothing, swaddling, bathing, diapering and everyday baby-care routines.',
         href: '/classes/newborn-care-essentials-for-modern-parents',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Traditional Baby Massage & Bath Workshop',
-        desc: 'Hands-on training for parents in traditional Indian infant bodywork, colic relief strokes, and safe warm water bathing holds.',
+        title: 'Traditional Baby Massage & Bath Class',
+        desc: 'Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.',
         href: '/classes/traditional-baby-massage-and-bath-workshop',
-        ctaText: 'Explore Workshop',
+        ctaText: 'View Class',
       },
       {
-        title: 'Postpartum & Confinement Preparation',
-        desc: 'Master sacred fourth-trimester healing, Ayurvedic confinement nutrition, maternal restorative rest, and newborn bonding.',
+        title: 'Postpartum & Confinement Preparation Class',
+        desc: 'Learn how to prepare for postpartum recovery, traditional mother care, confinement routines, nutrition, rest and everyday recovery support.',
         href: '/classes/postpartum-and-confinement-preparation',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Breastfeeding & Bottle Feeding Basics',
-        desc: 'Master pain-free latching, colostrum harvesting, milk supply establishment, and balanced bottle feeding routines.',
+        title: 'Breastfeeding & Bottle Feeding Class',
+        desc: 'Learn breast preparation, latching techniques, breastfeeding and bottle-feeding positions, bottle types, sterilisation and feeding demonstrations.',
         href: '/classes/breastfeeding-and-bottle-feeding-basics',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Prenatal Movement & Comfort',
-        desc: 'Learn therapeutic pelvic alignment, gentle yoga stretches, and partner counterpressure methods for deep relief.',
+        title: 'Prenatal Movement & Comfort Class',
+        desc: 'Learn prenatal yoga, pregnancy-safe exercises, breathing and relaxation, birth-ball movements and positioning techniques for comfort.',
         href: '/classes/prenatal-movement-and-pelvic-comfort',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Pregnancy to Postpartum Nourishment',
-        desc: 'Master ancient healing food preparations, herbal tonics, and uterine strengthening nutrition for pregnancy and recovery.',
+        title: 'Pregnancy & Postpartum Nutrition Class',
+        desc: 'Learn nutrition for pregnancy and postpartum recovery, including balanced meals, traditional ingredients and everyday food planning tips.',
         href: '/classes/pregnancy-to-postpartum-traditional-nourishment',
         ctaText: 'Explore Workshop',
       },
       {
-        title: 'Partner & Family Preparation',
-        desc: 'Empowering partners and grandparents with practical newborn handling, caregiving roles, and family communication rhythms.',
+        title: 'Family & Helper Newborn Care Class',
+        desc: 'Newborn care training for family members and helpers, covering safe handling, swaddling, burping, soothing and everyday baby-care routines.',
         href: '/classes/partner-and-family-preparation-for-baby',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Everyday Baby Care Essentials',
-        desc: 'Thoughtful cold-pressed oils, gentle herbal cleansers, and soothing essentials for your baby’s everyday care routine.',
+        title: 'Baby Care Essentials Bundle',
+        desc: 'A complete baby-care bundle featuring massage oils, bath powder, sambirani care, tummy roll-on and traditional baby kajal for everyday routines.',
         href: '/products',
-        ctaText: 'Shop Baby Essentials',
+        ctaText: 'Shop Bundle',
       },
       {
-        title: 'Pregnancy Preparation Guide',
-        desc: 'A clinician-vetted downloadable guide with helpful information, hospital prep, and practical guidance for your next chapter.',
+        title: 'Pregnancy Comfort & Movement Bundle',
+        desc: 'A collection of guides covering prenatal massage safety, pregnancy-safe movement, partner massage, breathing, birth-ball exercises and pelvic floor routines.',
         href: '/resources/pregnancy-comfort-and-movement-bundle',
-        ctaText: 'Explore Guide',
+        ctaText: 'Explore Bundle',
       },
     ],
   },
   birth: {
     stageName: 'Preparing for Birth',
-    headline: 'Physiological Birth & Partner Labour Support',
+    headline: 'Preparing for Birth',
     summary: 'Enter your birthing room with calmness, physiological mastery, and continuous advocate support tailored to your birth sanctuary.',
     items: [
       {
-        title: 'Birth Support',
-        desc: 'Dedicated birth companion providing continuous one-on-one labour advocacy, active labour positioning, partner coaching, and physiological birth positions.',
+        title: 'Birth Doula Support',
+        desc: 'Personalised support before, during and after birth, including comfort measures, partner support and continuous labour presence.',
         href: '/services/birth-doula-support',
-        ctaText: 'View Doula Support',
+        ctaText: 'View Birth Doula Support',
       },
       {
-        title: 'Preparing for Birth with SEYOL',
-        desc: 'Hands-on labour breathing rhythms, hospital procedure clarity, partner coaching, and physiological birth masterclass.',
+        title: 'Birth Preparation Class',
+        desc: 'Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.',
         href: '/classes/preparing-for-birth-with-seyol',
-        ctaText: 'Explore Birth Workshop',
+        ctaText: 'Explore Class',
       },
     ],
   },
   delivered: {
     stageName: 'Already Delivered',
-    headline: 'Sacred 40-Day Postpartum Healing & Infant Bathing',
+    headline: 'Already Delivered',
     summary: 'Honour the sacred fourth trimester with traditional belly binding (Kattu), hot herbal bath fomentation, and expert infant bodywork.',
     items: [
       {
-        title: 'Infant Massage and Bath',
-        desc: 'Expert newborn bodywork, rhythmic stroke sequences, and calming traditional bath routines administered by compassionate pediatric nurses.',
+        title: 'Signature Infant Massage & Bath',
+        desc: 'Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.',
         href: '/services/infant-massage-and-bath',
         ctaText: 'View Service',
       },
       {
-        title: 'Postpartum Massage and Wrap',
-        desc: 'Traditional in-home recovery packages featuring full-body herbal oil massage, uterine tonification, hot herbal Kizhi fomentation, and cotton belly binding.',
+        title: 'Postpartum Massage & Wrap',
+        desc: 'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
         href: '/services/postpartum-massage-and-wrap',
         ctaText: 'View Postpartum Packages',
       },
       {
-        title: 'Stay-In Confinement Nanny',
-        desc: 'Experienced, vetted confinement nannies providing 24/7 round-the-clock newborn handling, mother recovery support, and confinement meals.',
+        title: 'Stay-In Confinement Nanny Support',
+        desc: 'Live-in support for mother and baby covering newborn care, feeding support, light household care and daily confinement meals.',
         href: '/services/stay-in-confinement-nanny-support',
-        ctaText: 'View Confinement Nanny',
+        ctaText: 'View Service',
       },
       {
         title: 'Lactation & Feeding Support',
-        desc: 'Personalised one-to-one clinical guidance for pain-free latching, engorgement relief, milk supply optimization, and gentle feeding rhythms.',
+        desc: 'Personalised breastfeeding support covering latch, feeding positions, pumping, milk storage and common feeding concerns.',
         href: '/services/lactation-and-breastfeeding-support',
-        ctaText: 'View Lactation Care',
+        ctaText: 'View Service',
       },
       {
-        title: 'Mother and Baby Combo',
-        desc: 'Synchronised dual care session providing maternal recovery bodywork alongside soothing newborn massage and traditional bath.',
+        title: 'Mother & Baby Combo Packages',
+        desc: 'In-home postpartum massage and wrap for the mother, paired with traditional baby massage and bathing for the newborn.',
         href: '/services/mother-and-baby-combo-packages',
-        ctaText: 'View Dual Packages',
+        ctaText: 'View Combo Packages',
       },
       {
         title: 'Hourly Newborn Support',
-        desc: 'Flexible, book-by-the-hour infant care, hands-on feeding help, calming routines, and restful respite for recovering parents.',
+        desc: 'Flexible newborn care by the hour to support recovering parents.',
         href: '/services/hourly-newborn-support',
-        ctaText: 'View Hourly Care',
+        ctaText: 'View Service',
       },
       {
-        title: 'Traditional Baby Massage & Bath Workshop',
-        desc: 'Hands-on training in traditional Indian infant bodywork, colic relief strokes, and safe warm water bathing holds.',
+        title: 'Traditional Baby Massage & Bath Class',
+        desc: 'Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.',
         href: '/classes/traditional-baby-massage-and-bath-workshop',
-        ctaText: 'Explore Workshop',
+        ctaText: 'View Class',
       },
       {
-        title: 'Breastfeeding & Bottle Feeding Basics',
-        desc: 'Master pain-free latching, colostrum harvesting, milk supply establishment, and balanced bottle feeding routines.',
+        title: 'Breastfeeding & Bottle Feeding Class',
+        desc: 'Learn breast preparation, latching techniques, breastfeeding and bottle-feeding positions, bottle types, sterilisation and feeding demonstrations.',
         href: '/classes/breastfeeding-and-bottle-feeding-basics',
         ctaText: 'Explore Class',
       },
       {
-        title: 'Partner & Family Preparation',
-        desc: 'Empowering partners and grandparents with practical newborn handling, caregiving roles, and family communication rhythms.',
+        title: 'Family & Helper Newborn Care Class',
+        desc: 'Newborn care training for family members and helpers, covering safe handling, swaddling, burping, soothing and everyday baby-care routines.',
         href: '/classes/partner-and-family-preparation-for-baby',
         ctaText: 'Explore Class',
       },
       {
-        title: 'All Products',
-        desc: 'Handcrafted Ayurvedic & Siddha formulations, cold-pressed oils, herbal bath sachets, and curated care bundles.',
-        href: '/products',
-        ctaText: 'Browse All Products',
-      },
-      {
-        title: 'Newborn Care Checklist',
-        desc: 'A practical, clinician-vetted checklist to help prepare for your baby’s first days, feeding routines, and diapering essentials.',
-        href: '/resources/essential-indian-hospital-bag-checklist',
-        ctaText: 'Download Checklist',
-      },
-      {
-        title: 'Baby Massage Basics',
-        desc: 'Step-by-step guidance on gentle newborn massage strokes, colic relief movements, and calming bath-time routines.',
-        href: '/resources/traditional-infant-massage-video-library',
-        ctaText: 'Explore Guide',
-      },
-      {
-        title: 'Postpartum Self-Care Guide',
-        desc: 'A comprehensive recovery guide covering physical healing, emotional wellbeing, warm herbal nutrition, and gentle rest.',
-        href: '/resources/the-sacred-40-days-confinement-guide',
-        ctaText: 'Download Guide',
-      },
-      {
-        title: 'Newborn Handling Essentials',
-        desc: 'Practical techniques for safe head support, ergonomic carrying, burping positions, and calming fussy newborns.',
+        title: 'Newborn Care Starter Bundle',
+        desc: 'A collection of newborn-care guides covering the first 30 days, diaper and cord care, safe swaddling, soothing, feeding and sleep tracking.',
         href: '/resources/newborn-care-starter-bundle',
-        ctaText: 'Explore Guide',
+        ctaText: 'Explore Bundle',
+      },
+      {
+        title: 'Baby Massage & Bath Bundle',
+        desc: 'A collection of guides covering traditional Indian baby massage, daily massage routines, baby-safe oils, bathing techniques, bath safety and preparation.',
+        href: '/resources/baby-massage-and-bath-bundle',
+        ctaText: 'Explore Bundle',
+      },
+      {
+        title: 'Postpartum Recovery & Confinement Bundle',
+        desc: 'A collection of resources covering postpartum recovery, massage, self-care, abdominal binding, confinement meals, traditional recipes and breastfeeding nutrition.',
+        href: '/resources/postpartum-recovery-and-confinement-bundle',
+        ctaText: 'Explore Bundle',
       },
     ],
   },
   caregiver: {
     stageName: 'Become a SEYOL Caregiver',
-    headline: 'Accredited Caregiver Training & Employment Agency Standards',
-    summary: 'Join Singapore and India’s premier mother & infant care network with licensed Ministry of Manpower (EA) accredited professional pathways.',
+    headline: 'Become a SEYOL Caregiver',
+    summary: '',
     items: [
       {
         title: 'Careers & Training',
-        desc: 'Accredited caregiver training pathways, certified doula and confinement nanny certifications, and professional career placement.',
+        desc: 'Practical mother and baby care training, skill development and assessment pathways for caregivers interested in future opportunities with SEYOL.',
         href: '/careers',
         ctaText: 'Explore Careers & Training',
       },
@@ -303,7 +291,7 @@ export const WhereAreYouRightNow: React.FC = () => {
   const activeRecommendation = selectedStage ? RECOMMENDATIONS[selectedStage] : null;
 
   return (
-    <section id="where-are-you" className="w-full py-12 sm:py-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="where-are-you" className="w-full py-12 sm:py-16 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       
       {/* ── Section Header ── */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
@@ -318,7 +306,7 @@ export const WhereAreYouRightNow: React.FC = () => {
         </h2>
 
         <p className="text-sm sm:text-base text-cream-light/90 font-sans max-w-2xl mx-auto leading-relaxed">
-          Tap any of the five stages below to instantly reveal tailored clinical services, workshops, and traditional care paths designed specifically for you. Tap a card to see the SEYOL options that fit your needs right now.
+          Tap a card to see the SEYOL options that fit your needs right now.
         </p>
       </div>
 
@@ -393,9 +381,11 @@ export const WhereAreYouRightNow: React.FC = () => {
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#7B1131] tracking-tight">
                 {activeRecommendation.headline}
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-700 max-w-2xl leading-relaxed">
-                {activeRecommendation.summary}
-              </p>
+              {activeRecommendation.summary && (
+                <p className="text-xs sm:text-sm text-neutral-700 max-w-2xl leading-relaxed">
+                  {activeRecommendation.summary}
+                </p>
+              )}
             </div>
 
             {/* Journey Stage Recommendations Grid */}

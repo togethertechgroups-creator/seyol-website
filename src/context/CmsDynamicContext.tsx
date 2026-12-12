@@ -6,10 +6,10 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 // STORAGE KEYS
 // =============================================================================
 const CMS_KEYS = {
-  SHOP_BY_ROUTINE: 'seyol_cms_shop_by_routine_v2',
-  SERVICES_CHOOSE_STAGE: 'seyol_cms_services_choose_stage_v2',
-  SERVICES_EXPLORE: 'seyol_cms_services_explore_v2',
-  SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v2',
+  SHOP_BY_ROUTINE: 'seyol_cms_shop_by_routine_v3',
+  SERVICES_CHOOSE_STAGE: 'seyol_cms_services_choose_stage_v3',
+  SERVICES_EXPLORE: 'seyol_cms_services_explore_v3',
+  SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v4',
   CLASSES_EXPLORE: 'seyol_cms_classes_explore_v2',
   CLASSES_POPULAR: 'seyol_cms_classes_popular_v2',
   PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v2',
@@ -381,7 +381,7 @@ export interface CmsHerStoryFamiliesData {
 
 export const defaultShopByRoutineData: CmsShopByRoutineData = {
   sectionTitle: 'Shop by Routine',
-  sectionSubtitle: 'Simple, time-tested products created for everyday moments of care.',
+  sectionSubtitle: 'Build your care routine with products selected for everyday baby care and postpartum support.',
   categories: [
     {
       id: 'baby-care',
@@ -392,7 +392,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-soothing-baby-oil',
           name: 'Soothing Baby Massage Oil',
-          shortBenefit: 'Nourishes delicate newborn skin barrier and promotes longer, deeper sleep cycles.',
+          shortBenefit: 'A gentle coconut-based massage oil for everyday baby massage and skin nourishment.',
           keyBenefit: '100% Edible-Grade Botanicals',
           categoryTag: 'Baby Massage',
           price: '$680',
@@ -406,7 +406,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-nourishing-baby-oil',
           name: 'Nourishing Baby Massage Oil',
-          shortBenefit: 'Fortified herbal sesame base with Ashwagandha & Bala to support muscle tone & growth.',
+          shortBenefit: 'An almond-based massage oil for a richer everyday baby massage routine.',
           keyBenefit: 'Supports Muscle & Bone Tone',
           categoryTag: 'Strengthening Massage',
           price: '$740',
@@ -420,7 +420,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-bath-powder',
           name: 'Gentle Baby Bath Powder',
-          shortBenefit: 'Traditional soap-free Nalangu Maavu with green gram & turmeric; prevents rashes.',
+          shortBenefit: 'A traditional herbal bath powder for gentle cleansing.',
           keyBenefit: 'Soap-Free Nalangu Maavu',
           categoryTag: 'Daily Bathing',
           price: '$520',
@@ -434,7 +434,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'traditional-sambirani-set',
           name: 'Traditional Sambirani Care Set',
-          shortBenefit: 'Pure benzoin dhoop fumer safely dries baby hair after bath and prevents chills.',
+          shortBenefit: 'A traditional after-bath care set with charcoal, a sambrani holder and Paal Sambrani powder.',
           keyBenefit: 'Prevents Post-Bath Chills',
           categoryTag: 'Bath Drying Ritual',
           price: '$580',
@@ -448,7 +448,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-tummy-roll-on',
           name: 'Tummy Comfort Roll-On',
-          shortBenefit: 'Rapid relief from trapped infant colic, gas & indigestion with Hing & Ajwain.',
+          shortBenefit: 'An easy-to-use tummy roll-on to support colic relief and digestion.',
           keyBenefit: 'Fast Colic & Gas Relief',
           categoryTag: 'Digestive Comfort',
           price: '$390',
@@ -462,7 +462,7 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'ayurvedic-baby-kajal',
           name: 'Ayurvedic Baby Kajal',
-          shortBenefit: 'Cooling castor oil, cow ghee & almond soot for 100% lead-free eye cleansing.',
+          shortBenefit: 'Natural kajal used by families as part of cultural practices for evil eye protection.',
           keyBenefit: '100% Herbal & Lead-Free',
           categoryTag: 'Traditional Eye Care',
           price: '$350',
@@ -530,12 +530,12 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
 
 export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
   sectionTitle: 'Choose by Stage',
-  sectionSubtitle: 'Wherever you are in your motherhood journey, find thoughtful care and guidance for your next step.',
+  sectionSubtitle: 'Explore our personalised care services, from preparing for pregnancy to caring for your newborn.',
   cards: [
     {
       id: 'planning',
       title: 'Planning for Pregnancy',
-      services: 'Preconception Support, General Consultation',
+      services: 'Preconception support, wellness & personalised guidance',
       imgSrc: '/assets4/guid-servicepg.jpg',
       imgAlt: 'Planning for Pregnancy Care',
       href: '/services/preconception-support',
@@ -544,7 +544,7 @@ export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
     {
       id: 'pregnancy',
       title: 'Pregnancy',
-      services: 'Prenatal Massage, Birth Doula Support, General Consultation',
+      services: 'Prenatal massage, maternal wellness & pregnancy support',
       imgSrc: '/assets4/pregnancy-servicepg.jpg',
       imgAlt: 'Pregnancy Care & Prenatal Massage',
       href: '/services/prenatal-massage-therapy',
@@ -553,7 +553,7 @@ export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
     {
       id: 'birth',
       title: 'Preparing for Birth',
-      services: 'Birth Doula Support, General Consultation',
+      services: 'Labour preparation, birth guidance & doula support',
       imgSrc: '/assets4/birth-doula-support.jpg',
       imgAlt: 'Preparing for Birth Doula Support',
       href: '/services/birth-doula-support',
@@ -562,7 +562,7 @@ export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
     {
       id: 'postpartum',
       title: 'Postpartum Recovery',
-      services: 'Postpartum Massage & Wrap, Mother & Baby Combo Packages, Stay-In Confinement Nanny Support, Lactation & Feeding Support, General Consultation',
+      services: 'Postpartum massage, confinement care & recovery',
       imgSrc: '/assets4/postpartum-servicepg.jpg',
       imgAlt: 'Postpartum Recovery & Confinement Care',
       href: '/services/postpartum-massage-and-wrap',
@@ -571,7 +571,7 @@ export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
     {
       id: 'newborn',
       title: 'Newborn & Baby Care',
-      services: 'SEYOL Signature Infant Massage & Bath, Hourly Newborn Support, Stay-In Confinement Nanny Support, Mother & Baby Combo Packages, Lactation & Feeding Support, General Consultation',
+      services: 'Infant massage & bath, feeding & newborn care support',
       imgSrc: '/assets4/newborn-servicepg.jpg',
       imgAlt: 'Newborn and Infant Care & Massage',
       href: '/services/infant-massage-and-bath',
@@ -582,36 +582,36 @@ export const defaultServicesChooseStageData: CmsServicesChooseStageData = {
 
 export const defaultServicesExploreData: CmsServicesExploreData = {
   sectionTitle: 'Explore SEYOL Services',
-  sectionSubtitle: 'Traditional South Indian postpartum wisdom, evidence-informed modern infant care, and compassionate family support across every milestone.',
+  sectionSubtitle: 'Discover our range of personalised care services, combining traditional Indian practices with modern knowledge to support you and your family at every stage.',
   services: [
     {
       id: 'preconception-support',
       title: 'Preconception Support',
-      description: 'Holistic wellness rituals, herbal nourishment, and expert guidance for couples preparing to conceive.',
-      bestFor: 'Couples & individuals planning ahead for a conscious pregnancy',
+      description: 'Personalised support to help you prepare for pregnancy through cycle awareness, lifestyle guidance and traditional women’s wellness practices.',
+      bestFor: 'Individuals and couples looking to improve their overall well-being and prepare for pregnancy.',
       link: '/services/preconception-support',
       imgSrc: '/assets4/Preconception Support.jpeg',
     },
     {
       id: 'prenatal-massage',
       title: 'Prenatal Massage',
-      description: 'Therapeutic Ayurvedic bodywork to alleviate lower back pain, reduce water retention, and ease prenatal fatigue.',
-      bestFor: 'Expecting mothers in their second and third trimesters',
+      description: 'Gentle massage for the second and third trimester to help ease pregnancy-related tension and support everyday comfort.',
+      bestFor: 'Expecting mothers seeking relief from muscle tension, physical discomfort and pregnancy-related fatigue.',
       link: '/services/prenatal-massage-therapy',
       imgSrc: '/assets4/Prenatal Massage.jpg',
     },
     {
       id: 'birth-doula-support',
       title: 'Birth Doula Support',
-      description: 'Continuous one-on-one physical comfort, breathwork, and emotional advocacy throughout labour and birth.',
-      bestFor: 'Parents seeking an empowered, calm, and guided childbirth experience',
+      description: 'Personalised support before, during and after birth, including comfort measures, partner support and continuous labour presence.',
+      bestFor: 'Expecting parents seeking greater confidence, comfort and continuous support throughout labour and birth.',
       link: '/services/birth-doula-support',
       imgSrc: '/assets4/Birth Doula Support.JPG',
     },
     {
       id: 'postpartum-massage-wrap',
       title: 'Postpartum Massage & Wrap',
-      description: 'Sacred postpartum herbal massage, warm herbal poultice (Kizhi), and traditional organic cotton belly binding (Kattu).',
+      description: 'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
       bestFor: 'Mothers recovering from vaginal or caesarean birth during the first 40 days',
       link: '/services/postpartum-massage-and-wrap',
       imgSrc: '/assets4/Postpartum Massage & Wrap.JPG',
@@ -619,42 +619,50 @@ export const defaultServicesExploreData: CmsServicesExploreData = {
     {
       id: 'signature-infant-massage-bath',
       title: 'Signature Infant Massage & Bath',
-      description: 'Authentic warm botanical oil massage and soothing herbal bath rituals to relieve colic, gas, and promote sound sleep.',
-      bestFor: 'Newborns and infants from 2 weeks through 12 months',
+      description: 'Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.',
+      bestFor: 'Parents looking to support better sleep, promote relaxation and establish a consistent daily routine for their newborn.',
       link: '/services/infant-massage-and-bath',
       imgSrc: '/assets4/baby bath.jpg',
     },
     {
       id: 'mother-baby-combo-packages',
       title: 'Mother & Baby Combo Packages',
-      description: 'Synchronized dual-care sessions combining restorative postpartum bodywork for mother and gentle bathing for baby.',
-      bestFor: 'Mother and newborn dyads desiring seamless, concurrent recovery care',
+      description: 'In-home postpartum massage and wrap for the mother, paired with traditional baby massage and bathing for the newborn.',
+      bestFor: 'Families seeking convenient, comprehensive care that supports both postpartum recovery and newborn care.',
       link: '/services/mother-and-baby-combo-packages',
       imgSrc: '/assets4/mother and baby.jpg',
     },
     {
       id: 'stay-in-confinement-nanny',
       title: 'Stay-In Confinement Nanny Support',
-      description: '24/7 dedicated in-home traditional care covering round-the-clock newborn care, confinement herbal nutrition, and maternal rest.',
-      bestFor: 'Families seeking comprehensive, around-the-clock home support for 28+ days',
+      description: 'Live-in support for mother and baby covering newborn care, feeding support, light household care and daily confinement meals.',
+      bestFor: 'Families seeking daily newborn care, confinement guidance and more time for rest and recovery.',
       link: '/services/stay-in-confinement-nanny-support',
       imgSrc: '/assets4/Stay-In Confinement Nanny.JPG',
     },
     {
       id: 'hourly-newborn-support',
       title: 'Hourly Newborn Support',
-      description: 'Flexible day or night respite care by certified newborn specialists and experienced traditional confinement matrons.',
-      bestFor: 'Parents needing short-term daytime respite, night feeds, or gentle routine guidance',
+      description: 'Flexible newborn care by the hour to support recovering parents.',
+      bestFor: 'Parents needing additional help with newborn care, time to rest or occasional caregiving support.',
       link: '/services/hourly-newborn-support',
       imgSrc: '/assets4/hourly new born.JPG',
     },
     {
       id: 'lactation-feeding-support',
       title: 'Lactation & Feeding Support',
-      description: 'Clinical and empathetic breastfeeding latch support, bottle transition protocols, and engorgement relief.',
-      bestFor: 'Parents navigating latch difficulties, milk supply concerns, or tongue-tie queries',
-      link: '/services/lactation-and-feeding-support',
+      description: 'Personalised breastfeeding support covering latch, feeding positions, pumping, milk storage and common feeding concerns.',
+      bestFor: 'Parents seeking personalised feeding routine, better latch techniques and greater confidence in feeding their baby.',
+      link: '/services/lactation-and-breastfeeding-support',
       imgSrc: '/assets4/lactation-care.jpg',
+    },
+    {
+      id: 'general-consultation',
+      title: 'General Consultation',
+      description: 'Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care and general mother-and-baby care concerns.',
+      bestFor: 'Individuals and families seeking clarity through professional guidance to make informed decisions.',
+      link: '/services/holistic-care-guidance-consultation',
+      imgSrc: '/assets4/care-guidance-consultation.jpg',
     },
   ],
 };
@@ -662,15 +670,15 @@ export const defaultServicesExploreData: CmsServicesExploreData = {
 export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
   sectionBadge: 'YOUR JOURNEY, YOUR WAY',
   sectionTitle: 'Popular Ways Families Begin',
-  sectionSubtitle: "Choose what feels right for you. We'll help you find the right care.",
-  searchPlaceholder: 'Search by need: massage, belly binding, nanny, doula...',
+  sectionSubtitle: 'Explore the services most trusted by families for postpartum recovery, newborn care and dedicated confinement support.',
+  searchPlaceholder: '',
   services: [
     {
       id: 'serv-infant-massage',
       slug: 'infant-massage-and-bath',
-      title: 'Infant Massage & Bath Support',
-      badge: 'POPULAR WITH NEWBORNS',
-      summary: 'Gentle, traditional South Indian newborn massage and warm herbal bath rituals designed to soothe colic, ease gas, and encourage restful sleep.',
+      title: 'Signature Infant Massage & Bath',
+      badge: 'BABY CARE',
+      summary: "From your baby's first bath to establishing a daily routine, let experienced hands guide you through these precious early months.",
       benefit: 'Relieves gas and colic, promotes deep sleep, and nurtures bonding through authentic touch.',
       price: 1800,
       priceDisplay: '₹1,800',
@@ -681,9 +689,9 @@ export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
     {
       id: 'serv-postpartum-wrap',
       slug: 'postpartum-massage-and-wrap',
-      title: 'Postpartum Massage & Belly Binding',
-      badge: 'MOTHER RECOVERY',
-      summary: 'Sacred fourth-trimester care featuring authentic herbal massage (Abhyanga), warm fomentation, and supportive cotton belly wrapping (Kattu).',
+      title: 'Postpartum Massage & Wrap',
+      badge: 'MOTHER CARE',
+      summary: 'While you adjust to life with your newborn, make time for your own body, comfort and recovery in your own home.',
       benefit: 'Aids uterine involution, relieves lower back tension, and provides sacred emotional holding.',
       price: 2400,
       priceDisplay: '₹2,400',
@@ -695,8 +703,8 @@ export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
       id: 'serv-combo-packages',
       slug: 'mother-and-baby-combo-packages',
       title: 'Mother & Baby Combo Packages',
-      badge: 'BEST VALUE',
-      summary: 'Comprehensive dual-care sessions providing nurturing postpartum recovery for mother and gentle daily massage and bath rituals for baby.',
+      badge: 'COMBINED CARE',
+      summary: 'Why arrange sessions separately when both mother and baby can receive dedicated attention in a single coordinated visit?',
       benefit: 'Synchronised care for mother and baby in one seamless, relaxing home visit.',
       price: 3800,
       priceDisplay: '₹3,800',
@@ -708,8 +716,8 @@ export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
       id: 'serv-confinement-nanny',
       slug: 'stay-in-confinement-nanny-support',
       title: 'Stay-In Confinement Nanny Support',
-      badge: 'AROUND-THE-CLOCK CARE',
-      summary: 'Dedicated 24/7 or 12-hour in-home stay-in care by verified, culturally sensitive confinement matrons skilled in traditional maternal nourishment.',
+      badge: 'LIVE-IN CARE',
+      summary: 'Navigate the early weeks with an experienced caregiver by your side, giving you more time to rest, recover and settle.',
       benefit: 'Round-the-clock peace of mind, expert newborn care, and traditional healing nutrition.',
       price: 45000,
       priceDisplay: 'From ₹45,000',

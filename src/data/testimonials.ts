@@ -13,7 +13,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'First-Time Parents Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=fK_36s2iuKk',
-    thumbnailImage: 'https://img.youtube.com/vi/fK_36s2iuKk/hqdefault.jpg',
+    thumbnailImage: '/images/customer-review-1.jpg',
     videoDuration: '06:40'
   },
   {
@@ -28,7 +28,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: '90-Day Infant Care Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=llMAbjfUTlo',
-    thumbnailImage: 'https://img.youtube.com/vi/llMAbjfUTlo/hqdefault.jpg',
+    thumbnailImage: '/images/customer-review-2.jpg',
     videoDuration: '08:15'
   },
   {
@@ -43,7 +43,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: '114 Massage & Wrap Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=L2LCUO0vHKY',
-    thumbnailImage: 'https://img.youtube.com/vi/L2LCUO0vHKY/hqdefault.jpg',
+    thumbnailImage: '/images/customer-review-3.jpg',
     videoDuration: '10:20'
   },
   {
@@ -58,7 +58,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'Sacred Confinement Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=NHM6fNE1Kvg',
-    thumbnailImage: 'https://img.youtube.com/vi/NHM6fNE1Kvg/hqdefault.jpg',
+    thumbnailImage: '/images/customer-review-4.jpg',
     videoDuration: '07:55'
   },
   {
@@ -73,7 +73,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'Pregnancy Care Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=IMh26Sg8ipg',
-    thumbnailImage: 'https://img.youtube.com/vi/IMh26Sg8ipg/hqdefault.jpg',
+    thumbnailImage: '/images/sey-family-review.jpg',
     videoDuration: '05:30'
   },
   {
@@ -88,7 +88,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'Eczema Healing Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=YNh2WXGwU94',
-    thumbnailImage: 'https://img.youtube.com/vi/YNh2WXGwU94/hqdefault.jpg',
+    thumbnailImage: '/images/our-story/priya-arjun.jpg',
     videoDuration: '09:10'
   }
 ];

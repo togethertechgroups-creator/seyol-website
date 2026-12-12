@@ -39,7 +39,7 @@ function BookPageContent() {
   const packageParam = searchParams.get('package');
 
   const [selectedService, setSelectedService] = useState<BookingServiceId>('postpartum-massage-wrap');
-  const [showAllServices, setShowAllServices] = useState<boolean>(false);
+  const [showAllServices, setShowAllServices] = useState<boolean>(!serviceParam);
 
   useEffect(() => {
     if (serviceParam) {
@@ -55,7 +55,10 @@ function BookPageContent() {
       );
       if (match) {
         setSelectedService(match.id);
+        setShowAllServices(false);
       }
+    } else {
+      setShowAllServices(true);
     }
   }, [serviceParam]);
 
@@ -114,7 +117,7 @@ function BookPageContent() {
         </section>
       ) : (
         /* Optional Expanded Service Selector Tabs Grid */
-        <section className="py-5 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full animate-fadeIn">
+        <section id="choose-service" className="py-5 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full animate-fadeIn">
           <div className="flex items-center justify-between pb-3 px-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-brown-muted">
               Choose One of Our 10 Dedicated Care Services

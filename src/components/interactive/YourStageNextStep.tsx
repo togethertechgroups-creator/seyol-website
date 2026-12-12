@@ -2,7 +2,110 @@
 
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { ChevronDown, Check } from "lucide-react";
 import "./YourStageNextStep.css";
+
+interface StageDropdownOption {
+  value: string;
+  label: string;
+}
+
+interface StageDropdownSelectProps {
+  id: string;
+  labelledBy: string;
+  options: StageDropdownOption[];
+  value: string;
+  onChange: (value: string) => void;
+}
+
+function StageDropdownSelect({
+  id,
+  labelledBy,
+  options,
+  value,
+  onChange,
+}: StageDropdownSelectProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const selectedOption = options.find((opt) => opt.value === value) || options[0];
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isOpen && listRef.current) {
+      const selectedEl = listRef.current.querySelector<HTMLElement>('[aria-selected="true"]');
+      selectedEl?.scrollIntoView({ block: "nearest" });
+    }
+  }, [isOpen]);
+
+  return (
+    <div className="stage-dropdown" ref={containerRef}>
+      <button
+        type="button"
+        id={id}
+        aria-labelledby={labelledBy}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`stage-dropdown-trigger ${isOpen ? "open" : ""}`}
+      >
+        <span className="stage-dropdown-value">{selectedOption?.label}</span>
+        <ChevronDown
+          className={`stage-dropdown-chevron ${isOpen ? "rotated" : ""}`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          className="stage-dropdown-menu"
+          role="listbox"
+          aria-labelledby={labelledBy}
+          ref={listRef}
+        >
+          {options.map((option) => {
+            const isSelected = option.value === value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(option.value);
+                  setIsOpen(false);
+                }}
+                className={`stage-dropdown-option ${isSelected ? "selected" : ""}`}
+              >
+                <span>{option.label}</span>
+                {isSelected && <Check className="w-4 h-4 shrink-0" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface RecommendationItem {
   type: string;
@@ -118,111 +221,150 @@ const recommendations: Record<string, RecommendationItem[]> = {
     },
   ],
 
-  sacred_confinement: [
+  newborn_early_postpartum: [
     {
       type: "service",
-      title: "Postpartum Massage & Bengkung Wrap",
+      title: "Mother & Baby Combo Packages",
       description:
-        "Sacred 40-day Mandalam recovery, hot herbal Kizhi fomentation, uterine tonification, and traditional belly binding.",
+        "In-home postpartum massage and wrap for the mother, paired with traditional baby massage and bathing for the newborn.",
+      icon: "♡",
+      link: "/services/mother-and-baby-combo-packages",
+    },
+    {
+      type: "service",
+      title: "Signature Infant Massage & Bath",
+      description:
+        "Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.",
+      icon: "♡",
+      link: "/services/infant-massage-and-bath",
+    },
+    {
+      type: "service",
+      title: "Stay-In Confinement Nanny Support",
+      description:
+        "Live-in support for mother and baby covering newborn care, feeding support, light household care and daily confinement meals.",
+      icon: "♡",
+      link: "/services/stay-in-confinement-nanny-support",
+    },
+    {
+      type: "service",
+      title: "Lactation & Feeding Support",
+      description:
+        "Personalised breastfeeding support covering latch, feeding positions, pumping, milk storage and common feeding concerns.",
+      icon: "♡",
+      link: "/services/lactation-and-breastfeeding-support",
+    },
+    {
+      type: "service",
+      title: "Postpartum Massage & Wrap",
+      description:
+        "Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.",
       icon: "♡",
       link: "/services/postpartum-massage-and-wrap",
     },
     {
-      type: "service",
-      title: "Hourly Newborn Support / Night Matron",
-      description:
-        "Gentle nocturnal infant care, safe bathing, and soothing support allowing mothers to get restorative sleep.",
-      icon: "♡",
-      link: "/services/hourly-newborn-support",
-    },
-    {
       type: "class",
-      title: "Newborn Care Essentials for Modern Parents",
+      title: "Traditional Baby Massage & Bath Class",
       description:
-        "Pediatric sleep foundations, soothing, swaddling holds, and gentle newborn bathing techniques.",
+        "Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.",
       icon: "✿",
-      link: "/classes/newborn-care-essentials-for-modern-parents",
+      link: "/classes/traditional-baby-massage-and-bath-workshop",
     },
     {
       type: "product",
-      title: "Traditional Vethu Kuli Bath Sachets",
+      title: "Baby Care Essentials Bundle",
       description:
-        "Herbal bath pouches boiled into healing water for deep muscle relief, lochia expulsion, and maternal restoration.",
+        "A complete baby-care bundle featuring massage oils, bath powder, sambirani care, tummy roll-on and traditional baby kajal for everyday routines.",
       icon: "◇",
       link: "/products",
     },
   ],
 
-  early_infant: [
+  early_baby_care: [
     {
       type: "service",
       title: "Signature Infant Massage & Bath",
       description:
-        "Traditional Indian newborn bodywork with safe head-holding, digestion colic strokes, and relaxing warm bath rituals.",
+        "Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.",
       icon: "♡",
       link: "/services/infant-massage-and-bath",
     },
     {
       type: "class",
-      title: "Traditional Baby Massage & Bath Workshop",
+      title: "Traditional Baby Massage & Bath Class",
       description:
-        "Master the physiological strokes, colic relief holds, and warm water bath rituals for your growing baby.",
+        "Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.",
       icon: "✿",
       link: "/classes/traditional-baby-massage-and-bath-workshop",
     },
     {
-      type: "resource",
-      title: "Newborn Sleep & Feeding Log Tracker",
-      description:
-        "Milestone monitoring template to track baby sleep cycles, feeding intervals, and wet diapers.",
-      icon: "▤",
-      link: "/resources",
-    },
-    {
       type: "product",
-      title: "Nalangu Maavu Herbal Bath Powder",
+      title: "Baby Care Essentials Bundle",
       description:
-        "Gentle, soap-free traditional herbal powder formulated with green gram and rose petals for sensitive infant skin.",
+        "A complete baby-care bundle featuring massage oils, bath powder, sambirani care, tummy roll-on and traditional baby kajal for everyday routines.",
       icon: "◇",
       link: "/products",
+    },
+    {
+      type: "resource",
+      title: "Baby Massage & Bath Bundle",
+      description:
+        "A collection of guides covering traditional Indian baby massage, daily massage routines, baby-safe oils, bathing techniques, bath safety and preparation.",
+      icon: "▤",
+      link: "/resources/baby-massage-and-bath-bundle",
+    },
+    {
+      type: "service",
+      title: "General Consultation",
+      description:
+        "Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care, feeding and general mother-and-baby care concerns.",
+      icon: "♡",
+      link: "/services/holistic-care-guidance-consultation",
     },
   ],
 
-  growing_baby: [
-    {
-      type: "service",
-      title: "Mother & Baby Combo Packages",
-      description:
-        "Restorative maternal bodywork combined with gentle baby massage routines for joint parent-child relaxation.",
-      icon: "♡",
-      link: "/services/mother-and-baby-combo-packages",
-    },
+  older_baby_care: [
     {
       type: "class",
-      title: "Partner & Family Preparation for Baby",
+      title: "Traditional Baby Massage & Bath Class",
       description:
-        "Hands-on baby care, family communication rhythms, and positive developmental play for growing infants.",
+        "Hands-on training for parents covering massage and bath preparation, traditional baby massage and safe bathing techniques.",
       icon: "✿",
-      link: "/classes/partner-and-family-preparation-for-baby",
-    },
-    {
-      type: "resource",
-      title: "Baby Weaning & Nourishment Guide",
-      description:
-        "Traditional, wholesome introduction to first solids, digestion support, and gentle pediatric nutrition.",
-      icon: "▤",
-      link: "/resources",
+      link: "/classes/traditional-baby-massage-and-bath-workshop",
     },
     {
       type: "product",
-      title: "Restorative Mother Massage Oil",
+      title: "Baby Care Essentials Bundle",
       description:
-        "Cold-pressed sesame, wild turmeric, and traditional herbal infusions to strengthen ongoing maternal recovery.",
+        "A complete baby-care bundle featuring massage oils, bath powder, sambirani care, tummy roll-on and traditional baby kajal for everyday routines.",
       icon: "◇",
       link: "/products",
     },
+    {
+      type: "resource",
+      title: "Baby Massage & Bath Bundle",
+      description:
+        "A collection of guides covering traditional Indian baby massage, daily massage routines, baby-safe oils, bathing techniques, bath safety and preparation.",
+      icon: "▤",
+      link: "/resources/baby-massage-and-bath-bundle",
+    },
+    {
+      type: "service",
+      title: "General Consultation",
+      description:
+        "Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care, feeding and general mother-and-baby care concerns.",
+      icon: "♡",
+      link: "/services/holistic-care-guidance-consultation",
+    },
   ],
 };
+
+function formatLocalDateInput(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 function getPregnancyWeek(edd: string): number {
   if (!edd) return 28;
@@ -239,118 +381,117 @@ function getPregnancyWeek(edd: string): number {
 
   const pregnancyDays = 280 - daysUntilDue;
 
-  if (pregnancyDays > 294) {
-    return 40;
-  }
-  if (pregnancyDays < 0) {
-    return 12;
+  if (pregnancyDays <= 0) {
+    return 1;
   }
 
   return Math.max(1, Math.min(42, Math.floor(pregnancyDays / 7)));
 }
 
-function getBabyAgeInDays(age: string | number, unit: string): number {
-  const value = Number(age);
+function getBabyStageFromMonths(months: number) {
+  const safeMonths = Number.isFinite(months)
+    ? Math.max(0, Math.min(12, Math.floor(months)))
+    : 0;
 
-  if (!Number.isFinite(value) || value < 0) return 30;
+  const subtitle =
+    safeMonths === 0
+      ? "Newborn (0 months)"
+      : safeMonths === 1
+        ? "1 month old"
+        : `${safeMonths} months old`;
 
-  const multipliers: Record<string, number> = {
-    days: 1,
-    weeks: 7,
-    months: 30.4375,
-    years: 365.25,
+  if (safeMonths <= 3) {
+    return {
+      title: "Newborn & Early Postpartum",
+      subtitle,
+      items: recommendations.newborn_early_postpartum,
+    };
+  }
+
+  if (safeMonths <= 6) {
+    return {
+      title: "Early Baby Care",
+      subtitle,
+      items: recommendations.early_baby_care,
+    };
+  }
+
+  return {
+    title: "Older Baby Care",
+    subtitle,
+    items: recommendations.older_baby_care,
   };
+}
 
-  return value * (multipliers[unit] ?? 1);
+function getPregnancyStageFromWeek(week: number, isApproximate: boolean) {
+  const prefix = isApproximate ? `Approximately week ${week} of pregnancy` : `Week ${week} of pregnancy`;
+
+  if (week <= 12) {
+    return {
+      title: "Early Pregnancy",
+      subtitle: prefix,
+      items: recommendations.early_pregnancy,
+    };
+  }
+  if (week <= 27) {
+    return {
+      title: "Mid Pregnancy",
+      subtitle: prefix,
+      items: recommendations.early_pregnancy,
+    };
+  }
+  if (week <= 35) {
+    return {
+      title: "Later Pregnancy",
+      subtitle: prefix,
+      items: recommendations.birth_prep,
+    };
+  }
+  return {
+    title: "Preparing for Birth",
+    subtitle: prefix,
+    items: recommendations.imminent_arrival,
+  };
 }
 
 function getStage(
   type: string,
-  values: { edd: string; week: string; age: string; unit: string }
+  values: { edd: string; week: string; babyAgeMonths: string }
 ) {
   if (type === "edd") {
-    const week = getPregnancyWeek(values.edd);
-
-    if (week < 28) {
-      return {
-        title: "Your Second Trimester Journey",
-        subtitle: `Approximately week ${week} of pregnancy • Maternal Vitality & Pelvic Comfort`,
-        items: recommendations.early_pregnancy,
-      };
-    } else if (week <= 36) {
-      return {
-        title: "Your Third Trimester Journey",
-        subtitle: `Approximately week ${week} of pregnancy • Labour & Birth Preparation`,
-        items: recommendations.birth_prep,
-      };
-    } else {
-      return {
-        title: "Your Imminent Arrival Journey",
-        subtitle: `Approximately week ${week} of pregnancy • Final Countdown & Confinement Setup`,
-        items: recommendations.imminent_arrival,
-      };
-    }
+    return getPregnancyStageFromWeek(getPregnancyWeek(values.edd), true);
   }
 
   if (type === "week") {
     const week = Number(values.week) || 28;
-
-    if (week < 28) {
-      return {
-        title: "Your Second Trimester Journey",
-        subtitle: `Week ${week} of pregnancy • Maternal Vitality & Pelvic Comfort`,
-        items: recommendations.early_pregnancy,
-      };
-    } else if (week <= 36) {
-      return {
-        title: "Your Third Trimester Journey",
-        subtitle: `Week ${week} of pregnancy • Childbirth & Doula Preparation`,
-        items: recommendations.birth_prep,
-      };
-    } else {
-      return {
-        title: "Your Imminent Arrival Journey",
-        subtitle: `Week ${week} of pregnancy • Final Birth & Confinement Preparation`,
-        items: recommendations.imminent_arrival,
-      };
-    }
+    return getPregnancyStageFromWeek(week, false);
   }
 
-  const days = getBabyAgeInDays(values.age, values.unit);
-
-  if (days <= 45) {
-    return {
-      title: "Your Sacred 40-Day Confinement Journey",
-      subtitle: `Your baby is ${Math.round(days)} days old • Sacred Fourth Trimester Healing`,
-      items: recommendations.sacred_confinement,
-    };
-  } else if (days <= 180) {
-    const months = (days / 30.4375).toFixed(1);
-    return {
-      title: "Your Early Infant Care Journey",
-      subtitle: `Your baby is approximately ${months} months old (${Math.round(days)} days) • Infant Massage & Daily Rituals`,
-      items: recommendations.early_infant,
-    };
-  } else {
-    const months = Math.round(days / 30.4375);
-    return {
-      title: "Your Growing Baby's Journey",
-      subtitle: `Your child is approximately ${months} months old • Milestone Support & Family Care`,
-      items: recommendations.growing_baby,
-    };
-  }
+  return getBabyStageFromMonths(Number(values.babyAgeMonths));
 }
 
 export function YourStageNextStep() {
+  const { minEdd, maxEdd, defaultEdd } = useMemo(() => {
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+
+    const maxDate = new Date(today);
+    maxDate.setDate(maxDate.getDate() + 42 * 7); // 42 weeks (294 days) limit
+
+    const defDate = new Date(today);
+    defDate.setDate(defDate.getDate() + 84); // 12 weeks in the future
+
+    return {
+      minEdd: formatLocalDateInput(today),
+      maxEdd: formatLocalDateInput(maxDate),
+      defaultEdd: formatLocalDateInput(defDate),
+    };
+  }, []);
+
   const [mode, setMode] = useState<string>("edd");
-  const [edd, setEdd] = useState<string>(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 84); // pre-populate with ~12 weeks in the future
-    return d.toISOString().split("T")[0];
-  });
+  const [edd, setEdd] = useState<string>(() => defaultEdd);
   const [week, setWeek] = useState<string>("28");
-  const [age, setAge] = useState<string>("2");
-  const [unit, setUnit] = useState<string>("months");
+  const [babyAgeMonths, setBabyAgeMonths] = useState<string>("0");
   const [filter, setFilter] = useState<string>("all");
   const [showResults, setShowResults] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
@@ -360,8 +501,8 @@ export function YourStageNextStep() {
   const stage = useMemo(() => {
     if (!showResults) return null;
 
-    return getStage(mode, { edd, week, age, unit });
-  }, [showResults, mode, edd, week, age, unit]);
+    return getStage(mode, { edd, week, babyAgeMonths });
+  }, [showResults, mode, edd, week, babyAgeMonths]);
 
   const visibleItems = stage?.items.filter(
     (item) => filter === "all" || item.type === filter
@@ -389,10 +530,14 @@ export function YourStageNextStep() {
     e.preventDefault();
     setError("");
 
-    if (mode === "edd" && !edd) {
-      const d = new Date();
-      d.setDate(d.getDate() + 84);
-      setEdd(d.toISOString().split("T")[0]);
+    if (mode === "edd") {
+      if (!edd) {
+        setEdd(defaultEdd);
+      } else if (edd < minEdd || edd > maxEdd) {
+        setShowResults(false);
+        setError(`Please select a date between today and 42 weeks from now (${maxEdd}).`);
+        return;
+      }
     }
 
     setFilter("all");
@@ -400,12 +545,12 @@ export function YourStageNextStep() {
     scrollToResults();
   };
 
-  // Automatically scroll down to the suggested recommendations as soon as results are generated
+  // Scroll down when results first open so live age/week adjustments do not jump the viewport
   useEffect(() => {
-    if (showResults && stage) {
+    if (showResults) {
       scrollToResults();
     }
-  }, [showResults, stage]);
+  }, [showResults]);
 
   return (
     <section className="stage-section" id="your-stage-next-step">
@@ -424,7 +569,6 @@ export function YourStageNextStep() {
           </h2>
 
           <p>
-            Every stage deserves the right support.
             Tell us where you are in your journey and
             discover the SEYOL support that suits you.
           </p>
@@ -449,10 +593,6 @@ export function YourStageNextStep() {
           </div>
 
           <div className="stage-form-area">
-            <p className="stage-form-subtitle !mt-0">
-              Choose an option to discover your next step.
-            </p>
-
             {/* Selection Tabs */}
             <div className="stage-tabs">
               <button
@@ -484,81 +624,72 @@ export function YourStageNextStep() {
 
               {mode === "edd" && (
                 <div className="stage-field">
-                  {/* Pregnancy input label: Estimated Due Date */}
-                  <label htmlFor="stage-edd-input">Estimated Due Date</label>
+                  <label htmlFor="stage-edd-input">What is your estimated due date?</label>
 
                   <input
                     id="stage-edd-input"
                     type="date"
+                    min={minEdd}
+                    max={maxEdd}
                     value={edd}
                     onChange={(e) => {
                       setEdd(e.target.value);
+                      setError("");
                       setShowResults(false);
                     }}
                     required
                   />
-
-                  <small>
-                    Select your expected delivery date to calculate your current trimester recommendations.
-                  </small>
                 </div>
               )}
 
               {mode === "week" && (
                 <div className="stage-field">
-                  <label htmlFor="stage-week-select">How many weeks pregnant are you?</label>
+                  <label id="stage-week-label" htmlFor="stage-week-select">
+                    How many weeks pregnant are you?
+                  </label>
 
-                  <select
+                  <StageDropdownSelect
                     id="stage-week-select"
+                    labelledBy="stage-week-label"
                     value={week}
-                    onChange={(e) => {
-                      setWeek(e.target.value);
+                    onChange={(val) => {
+                      setWeek(val);
                       setShowResults(false);
                     }}
-                  >
-                    {Array.from({ length: 42 }, (_, i) => (
-                      <option key={i + 1} value={i + 1}>
-                        Week {i + 1}
-                      </option>
-                    ))}
-                  </select>
+                    options={Array.from({ length: 42 }, (_, i) => ({
+                      value: String(i + 1),
+                      label: `Week ${i + 1}`,
+                    }))}
+                  />
                 </div>
               )}
 
               {mode === "baby" && (
                 <div className="stage-field">
-                  <label htmlFor="stage-age-input">How old is your baby?</label>
+                  <label id="stage-age-label" htmlFor="stage-age-select">
+                    How old is your baby (in months)?
+                  </label>
 
-                  <div className="baby-age-input">
-                    <input
-                      id="stage-age-input"
-                      type="number"
-                      min="0"
-                      max="3650"
-                      step="any"
-                      value={age}
-                      onChange={(e) => {
-                        setAge(e.target.value);
-                        setShowResults(false);
-                      }}
-                      placeholder="Enter age"
-                      required
-                    />
-
-                    <select
-                      value={unit}
-                      aria-label="Baby age unit"
-                      onChange={(e) => {
-                        setUnit(e.target.value);
-                        setShowResults(false);
-                      }}
-                    >
-                      <option value="days">Days</option>
-                      <option value="weeks">Weeks</option>
-                      <option value="months">Months</option>
-                      <option value="years">Years</option>
-                    </select>
-                  </div>
+                  <StageDropdownSelect
+                    id="stage-age-select"
+                    labelledBy="stage-age-label"
+                    value={babyAgeMonths}
+                    onChange={(val) => {
+                      setBabyAgeMonths(val);
+                      setError("");
+                      setShowResults(true);
+                    }}
+                    options={[
+                      { value: "0", label: "0 months (Newborn)" },
+                      ...Array.from({ length: 12 }, (_, i) => {
+                        const month = i + 1;
+                        return {
+                          value: String(month),
+                          label: `${month} ${month === 1 ? "month" : "months"}`,
+                        };
+                      }),
+                    ]}
+                  />
                 </div>
               )}
 
@@ -621,13 +752,9 @@ export function YourStageNextStep() {
             <div className="stage-cards">
               {visibleItems && visibleItems.map((item) => (
                 <article className="stage-card" key={item.title}>
-                  <span className="stage-card-type">
-                    {item.type}
-                  </span>
-
                   <h4>{item.title}</h4>
 
-                  <p>{item.description}</p>
+                  {mode === "baby" && <p>{item.description}</p>}
 
                   <Link href={item.link}>
                     Explore More <span>↗</span>

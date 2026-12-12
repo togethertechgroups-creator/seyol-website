@@ -82,7 +82,6 @@ export default function StayConnectedResources() {
                 id="sc-email"
                 className="sc-email-input"
                 type="email"
-                placeholder="Enter your email address"
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}

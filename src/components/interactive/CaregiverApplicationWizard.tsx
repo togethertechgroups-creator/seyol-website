@@ -398,7 +398,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     <User className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                     <input
                       type="text"
-                      placeholder="e.g. Kamala Devi / Tan Siew Mei"
                       value={formData.fullName}
                       onChange={(e) => handleInputChange('fullName', e.target.value)}
                       className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -456,7 +455,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                       <Phone className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                       <input
                         type="tel"
-                        placeholder="e.g. +65 9123 4567 / +60 12 345 6789"
                         value={formData.whatsappNumber}
                         onChange={(e) => handleInputChange('whatsappNumber', e.target.value)}
                         className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -475,7 +473,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                       <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                       <input
                         type="email"
-                        placeholder="e.g. caregiver@example.com"
                         value={formData.emailAddress}
                         onChange={(e) => handleInputChange('emailAddress', e.target.value)}
                         className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -511,7 +508,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Citizen, PR, Work Permit, LTVP, etc."
                       value={formData.residencyStatus}
                       onChange={(e) => handleInputChange('residencyStatus', e.target.value)}
                       className={`w-full px-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -738,7 +734,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. WSQ Postnatal Care Certificate / Nursing Diploma / St John Ambulance First Aid"
                       value={formData.p2CompletedCourse}
                       onChange={(e) => handleInputChange('p2CompletedCourse', e.target.value)}
                       className={`w-full px-4 py-2.5 rounded-xl bg-white border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -886,7 +881,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. 8 families, 15+ mothers"
                       value={formData.p3FamiliesSupported}
                       onChange={(e) => handleInputChange('p3FamiliesSupported', e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -997,7 +991,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Certified Postnatal Matron, Registered Nurse, Certified Doula"
                       value={formData.p4CompletedCourse}
                       onChange={(e) => handleInputChange('p4CompletedCourse', e.target.value)}
                       className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -1208,7 +1201,6 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                   </label>
                   <textarea
                     rows={3}
-                    placeholder="Tell us what inspires you to care for postpartum mothers and infants, and what values you bring..."
                     value={formData.motivationStatement}
                     onChange={(e) => handleInputChange('motivationStatement', e.target.value)}
                     className={`w-full p-3.5 rounded-xl bg-white border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold ${

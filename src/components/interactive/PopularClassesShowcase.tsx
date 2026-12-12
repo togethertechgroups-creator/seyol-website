@@ -254,10 +254,7 @@ export const PopularClassesShowcase: React.FC = () => {
                   </div>
                   
                   <div className="text-right">
-                    <span className="text-[10.5px] uppercase font-bold text-[#B7791F] bg-[#FFF8E7] border border-[#F3E5AB] px-2.5 py-0.5 rounded-full inline-block">
-                      Partner Free
-                    </span>
-                    <span className="text-xs font-semibold text-[#4A3E3D] block mt-1">
+                    <span className="text-xs font-semibold text-[#4A3E3D] block">
                       {cls.duration} • <span className="text-[#7B1131]">{cls.modeShort}</span>
                     </span>
                   </div>

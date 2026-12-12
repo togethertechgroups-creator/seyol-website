@@ -28,7 +28,7 @@ const CORE_OFFERINGS: CoreOffering[] = [
     categoryType: 'service',
     title: 'Signature Infant Massage & Bath',
     description:
-      'Traditional Indian newborn bodywork with safe head-holding, gentle colic relief strokes, and calming warm bath rituals.',
+      'Traditional Indian baby massage and bathing adapted for modern families, with gentle massage and safe bathing methods.',
     imgSrc: infantMassageImg,
     linkHref: '/services/infant-massage-and-bath',
     actionText: 'Explore Service',
@@ -39,7 +39,7 @@ const CORE_OFFERINGS: CoreOffering[] = [
     categoryType: 'service',
     title: 'Postpartum Massage & Wrap',
     description:
-      'Sacred 40-day Mandalam recovery, hot herbal Kizhi fomentation, uterine tonification, and traditional Bengkung belly binding.',
+      'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
     imgSrc: postpartumWrapImg,
     linkHref: '/services/postpartum-massage-and-wrap',
     actionText: 'Explore Service',
@@ -50,10 +50,10 @@ const CORE_OFFERINGS: CoreOffering[] = [
     categoryType: 'class',
     title: 'Birth Preparation Class',
     description:
-      'Evidence-informed labour physiology, partner counterpressure comfort techniques, breathing rhythms, and hospital sanctuary prep.',
+      'Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.',
     imgSrc: birthPrepImg,
     linkHref: '/classes/preparing-for-birth-with-seyol',
-    actionText: 'Book a Class',
+    actionText: 'Explore Class',
   },
   {
     id: 'postpartum-prep-class',
@@ -61,10 +61,10 @@ const CORE_OFFERINGS: CoreOffering[] = [
     categoryType: 'class',
     title: 'Postpartum & Confinement Preparation Class',
     description:
-      'Master sacred fourth-trimester healing, Ayurvedic confinement nutrition, maternal restorative rest, and newborn bonding.',
+      'Learn how to prepare for postpartum recovery, traditional mother care, confinement routines, nutrition, rest and everyday recovery support.',
     imgSrc: confinementPrepImg,
     linkHref: '/classes/postpartum-and-confinement-preparation',
-    actionText: 'Book a Class',
+    actionText: 'Explore Class',
   },
 ];
 
@@ -89,7 +89,7 @@ export const MostParentsStartHere: React.FC = () => {
           </h2>
           
           <p className="text-[#6E5652] text-sm sm:text-base leading-[1.8] max-w-2xl mx-auto">
-            Discover SEYOL&apos;s core clinical services and parent-empowering workshops designed to support every sacred stage of your motherhood journey.
+            Explore SEYOL’s most popular service and class options for pregnancy, birth and postpartum recovery.
           </p>
         </header>
 
@@ -113,19 +113,6 @@ export const MostParentsStartHere: React.FC = () => {
                   className="object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                
-                {/* Category Badge on Image */}
-                <div className="absolute top-3.5 left-3.5 z-10">
-                  <span 
-                    className={`inline-block px-3 py-1 rounded-full text-[10px] font-heading font-extrabold tracking-wider shadow-xs ${
-                      item.categoryType === 'service'
-                        ? 'bg-[#7B1131] text-white border border-white/20'
-                        : 'bg-[#C8A45D] text-[#3A1D1D] border border-white/30'
-                    }`}
-                  >
-                    {item.category}
-                  </span>
-                </div>
               </div>
 
               {/* Card Content */}

@@ -345,7 +345,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                           required
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          placeholder="Your full name"
                           className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
                         />
                       </div>
@@ -360,7 +359,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
                           className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
                         />
                       </div>
@@ -375,7 +373,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                           required
                           value={whatsappNumber}
                           onChange={(e) => setWhatsappNumber(e.target.value)}
-                          placeholder="+65 9123 4567"
                           className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
                         />
                       </div>
@@ -447,7 +444,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                           required
                           value={socialProfile}
                           onChange={(e) => setSocialProfile(e.target.value)}
-                          placeholder="@username, instagram.com/... or website"
                           className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
                         />
                       </div>
@@ -517,7 +513,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                         required
                         value={whyPartner}
                         onChange={(e) => setWhyPartner(e.target.value)}
-                        placeholder="Tell us about your community, why you connect with our care values, or your collaboration ideas..."
                         className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all resize-none"
                       />
                     </div>
@@ -531,7 +526,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                         rows={2}
                         value={anythingElse}
                         onChange={(e) => setAnythingElse(e.target.value)}
-                        placeholder="Any additional links, upcoming campaigns, or questions for our team..."
                         className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all resize-none"
                       />
                     </div>

@@ -99,7 +99,7 @@ export const HELP_CATEGORIES: HelpCategoryGroup[] = [
       'Rejuvenating Herbal Bath Sachet',
       'Restorative Mother Massage Oil',
       'Traditional Sambirani Care Set',
-      'Baby Massage & Tummy Care Essentials Bundle',
+      'Baby Care Essentials Bundle',
       'Mother’s Postpartum Comfort Bundle',
       'Mother & Baby Complete Care Bundle',
     ],
@@ -141,13 +141,13 @@ export const HELP_CATEGORIES: HelpCategoryGroup[] = [
 
 export interface CountryCodeItem {
   name: string;
-  code: string; // e.g. "+91"
+  code: string; // e.g. "+65"
   flag?: string;
 }
 
 export const COUNTRY_OPTIONS: CountryCodeItem[] = [
-  { name: 'India', code: '+91' },
   { name: 'Singapore', code: '+65' },
+  { name: 'India', code: '+91' },
   { name: 'Malaysia', code: '+60' },
   { name: 'United Arab Emirates', code: '+971' },
   { name: 'United Kingdom', code: '+44' },

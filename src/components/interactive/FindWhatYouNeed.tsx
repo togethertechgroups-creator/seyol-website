@@ -131,7 +131,7 @@ const TOPICS_DIRECTORY: TopicDirectoryItem[] = [
       { name: 'Gentle Baby Bath Powder', href: '/shop/bath-time' },
       { name: 'Tummy Comfort Roll-On', href: '/shop/tummy-comfort' },
       { name: 'Traditional Sambirani Care Set', href: '/shop/sambirani-set' },
-      { name: 'Baby Massage & Tummy Care Essentials Bundle', href: '/shop/baby-bundles' },
+      { name: 'Baby Care Essentials Bundle', href: '/shop/baby-bundles' },
     ],
     resources: [
       { name: 'Baby Massage & Bath Bundle' },
@@ -207,7 +207,7 @@ export default function FindWhatYouNeed({ onSelectResource }: FindWhatYouNeedPro
   });
 
   return (
-    <section id="find-what-you-need" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream border-b border-[#EAE1D5]">
+    <section id="find-what-you-need" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream border-b border-[#EAE1D5] scroll-mt-20">
       <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12 font-sans">
         
         {/* Section Header */}

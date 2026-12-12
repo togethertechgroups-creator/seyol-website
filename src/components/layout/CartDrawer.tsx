@@ -70,8 +70,8 @@ export const CartDrawer: React.FC = () => {
     phone: '',
     email: '',
     street: '',
-    city: 'Chennai',
-    state: 'Tamil Nadu',
+    city: 'Singapore',
+    state: 'Singapore',
     pincode: '',
     paymentMethod: 'stripe' as 'stripe' | 'cod' | 'whatsapp',
     notes: '',
@@ -112,7 +112,7 @@ export const CartDrawer: React.FC = () => {
           orderType: 'product',
           shippingAddress: {
             street: formData.street.trim(),
-            city: formData.city.trim() || 'Chennai',
+            city: formData.city.trim() || 'Singapore',
             state: formData.state.trim() || 'Tamil Nadu',
             pincode: formData.pincode.trim() || '600001',
           },
@@ -463,7 +463,6 @@ export const CartDrawer: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Priya Sundaram"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -476,7 +475,6 @@ export const CartDrawer: React.FC = () => {
                       <input
                         type="tel"
                         required
-                        placeholder="e.g. +91 98401 23456"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-medium"
@@ -486,7 +484,6 @@ export const CartDrawer: React.FC = () => {
                       <label className="font-bold text-brown block mb-1">Email (Optional)</label>
                       <input
                         type="email"
-                        placeholder="e.g. priya@gmail.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -506,7 +503,6 @@ export const CartDrawer: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="Flat/House No, Building, Street name"
                       value={formData.street}
                       onChange={(e) => setFormData({ ...formData, street: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -519,7 +515,6 @@ export const CartDrawer: React.FC = () => {
                       <input
                         type="text"
                         required
-                        placeholder="Chennai"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -530,7 +525,6 @@ export const CartDrawer: React.FC = () => {
                       <input
                         type="text"
                         required
-                        placeholder="Tamil Nadu"
                         value={formData.state}
                         onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -541,7 +535,6 @@ export const CartDrawer: React.FC = () => {
                       <input
                         type="text"
                         required
-                        placeholder="600020"
                         value={formData.pincode}
                         onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-bold"
@@ -589,7 +582,6 @@ export const CartDrawer: React.FC = () => {
                     <label className="font-bold text-brown block mb-1">Care &amp; Delivery Notes (Optional)</label>
                     <textarea
                       rows={2}
-                      placeholder="e.g. Leave package at security, infant asleep"
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                       className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon text-[11px]"
@@ -700,7 +692,6 @@ export const CartDrawer: React.FC = () => {
                     <form onSubmit={handleApplyCoupon} className="flex gap-2">
                       <input
                         type="text"
-                        placeholder="Coupon code (e.g. SEYOL10)"
                         value={couponInput}
                         onChange={(e) => {
                           setCouponInput(e.target.value);

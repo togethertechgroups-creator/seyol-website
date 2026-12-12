@@ -61,6 +61,19 @@ export default function HomePage() {
   const { homeSettings } = useAdminData();
   const milestoneSectionRef = useRef<HTMLElement>(null);
 
+  const scrollToWhereAreYou = () => {
+    const target =
+      typeof document !== 'undefined' ? document.getElementById('where-are-you') : null;
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', '#where-are-you');
+      }
+      return;
+    }
+    router.push('/start-here#where-are-you');
+  };
+
   const heroSlides = [
     {
       id: 'brand',
@@ -69,7 +82,7 @@ export default function HomePage() {
       headingSerif: 'Modern Families',
       subtext: 'A Singapore-born care ecosystem supporting families through pregnancy, birth, postpartum recovery, newborn care, education, products and resources.',
       ctaPrimaryText: 'Start Your Care Journey',
-      ctaPrimaryAction: () => openEnquiry({ serviceTitle: 'Start Your Care Journey' }),
+      ctaPrimaryAction: scrollToWhereAreYou,
       ctaSecondaryText: 'Explore Services',
       ctaSecondaryAction: () => router.push('/services'),
       image: homeSettings?.heroSlide1Image || heroBg3,
@@ -81,7 +94,7 @@ export default function HomePage() {
       headingSerif: 'Modern Families',
       subtext: 'One-to-one and group classes for confident parenthood and baby care.',
       ctaPrimaryText: 'View Calendar',
-      ctaPrimaryAction: () => router.push('/classes'),
+      ctaPrimaryAction: () => router.push('/classes#calendar'),
       ctaSecondaryText: 'Explore Classes',
       ctaSecondaryAction: () => router.push('/classes'),
       image: homeSettings?.heroSlide2Image || heroBg1,
@@ -94,7 +107,7 @@ export default function HomePage() {
       headingSerif: 'Modern Families',
       subtext: "Traditional care essentials for mother and baby's daily routine.",
       ctaPrimaryText: 'View bundles',
-      ctaPrimaryAction: () => router.push('/products'),
+      ctaPrimaryAction: () => router.push('/products#build-your-routine'),
       ctaSecondaryText: 'Shop products',
       ctaSecondaryAction: () => router.push('/products'),
       image: homeSettings?.heroSlide3Image || heroBg2,
@@ -106,7 +119,7 @@ export default function HomePage() {
       headingSerif: 'Modern Families',
       subtext: 'Guides, checklists and videos to support every stage of care.',
       ctaPrimaryText: 'Find What You Need',
-      ctaPrimaryAction: () => router.push('/resources'),
+      ctaPrimaryAction: () => router.push('/resources#find-what-you-need'),
       ctaSecondaryText: 'Browse Resources',
       ctaSecondaryAction: () => router.push('/resources'),
       image: homeSettings?.heroSlide4Image || heroBg3,
@@ -278,7 +291,7 @@ export default function HomePage() {
               className="italic font-serif font-normal"
               style={{ fontFamily: "'Times New Roman', Times, serif" }}
             >
-              For Every New Beginning.
+              For Every New <strong className="font-bold">Beginning.</strong>
             </span>
           </span>
         }
@@ -352,7 +365,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-xl mx-auto leading-relaxed">
-              Rooted in ancestral tradition, professionally delivered, and thoughtfully shaped for modern family life.
+              Traditional Indian mother and baby care, professionally delivered and thoughtfully adapted for modern families.
             </p>
           </div>
 
@@ -595,7 +608,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-xl mx-auto leading-relaxed">
-              Compare our services, classes, nanny support, hourly care, and consultations side-by-side to choose the right fit for your family.
+              Compare SEYOL’s care options side by side to see which type of support best matches your needs, routine and stage.
             </p>
           </div>
 
@@ -629,7 +642,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
-              Claim our comprehensive Free New Parent Starter Pack — featuring 5 essential checklists, feeding logs, and postpartum guides.
+              Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
             </p>
           </div>
 
@@ -653,7 +666,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-xl mx-auto leading-relaxed">
-              Tell us what support you need, and our senior care team will connect you with the right doulas, educators, or specialists.
+              Tell us what you need help with and we’ll guide you towards the most suitable SEYOL service, class, product, resource or next step.
             </p>
           </div>
 

@@ -1,67 +1,91 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Search } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useCmsContent } from '../../context/CmsDynamicContext';
 import { servicesData } from '../../data/services';
-import { ServiceCard } from '../shared/ServiceCard';
-import { Service } from '../../types';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+
+interface PopularCategoryOverride {
+  slug: string;
+  categoryLabel: string;
+  title: string;
+  summary: string;
+  fallbackImage: string;
+}
+
+const POPULAR_SERVICE_OVERRIDES: PopularCategoryOverride[] = [
+  {
+    slug: 'infant-massage-and-bath',
+    categoryLabel: 'BABY CARE',
+    title: 'Signature Infant Massage & Bath',
+    summary:
+      "From your baby's first bath to establishing a daily routine, let experienced hands guide you through these precious early months.",
+    fallbackImage: '/assets4/baby bath.jpg',
+  },
+  {
+    slug: 'postpartum-massage-and-wrap',
+    categoryLabel: 'MOTHER CARE',
+    title: 'Postpartum Massage & Wrap',
+    summary:
+      'While you adjust to life with your newborn, make time for your own body, comfort and recovery in your own home.',
+    fallbackImage: '/assets4/postpartum-massage-wrap.jpg',
+  },
+  {
+    slug: 'mother-and-baby-combo-packages',
+    categoryLabel: 'COMBINED CARE',
+    title: 'Mother & Baby Combo Packages',
+    summary:
+      'Why arrange sessions separately when both mother and baby can receive dedicated attention in a single coordinated visit?',
+    fallbackImage: '/assets4/mother and baby.jpg',
+  },
+  {
+    slug: 'stay-in-confinement-nanny-support',
+    categoryLabel: 'LIVE-IN CARE',
+    title: 'Stay-In Confinement Nanny Support',
+    summary:
+      'Navigate the early weeks with an experienced caregiver by your side, giving you more time to rest, recover and settle.',
+    fallbackImage: '/assets4/stay-in-confinement-nanny.jpg',
+  },
+];
 
 export const ServiceFinder: React.FC = () => {
   const { services, servicesSettings } = useAdminData();
   const { servicesPopularWaysData } = useCmsContent();
-  const { openEnquiry } = useQuickEnquiry();
-  const allServices: Service[] = (services && services.length > 0) ? services : servicesData;
+  const allServices = services && services.length > 0 ? services : servicesData;
 
-  const POPULAR_SLUGS = [
-    'infant-massage-and-bath',
-    'postpartum-massage-and-wrap',
-    'mother-and-baby-combo-packages',
-    'stay-in-confinement-nanny-support',
-  ];
-
-  // Resolve popular services, overriding with CMS Popular Ways data if edited
-  const popularServices = POPULAR_SLUGS.map((slug) => {
-    const base = allServices.find((s) => s.slug === slug) || servicesData.find((s) => s.slug === slug);
-    if (!base) return null;
-    const cmsItem = servicesPopularWaysData?.services?.find((s) => s.slug === slug || s.id === base.id);
-    if (cmsItem) {
-      return {
-        ...base,
-        title: cmsItem.title || base.title,
-        summary: cmsItem.summary || base.summary,
-        benefit: cmsItem.benefit || base.benefit,
-        heroImage: cmsItem.image || base.heroImage,
-        pricingGuide: cmsItem.priceDisplay || base.pricingGuide,
-      } as Service;
-    }
-    return base;
-  }).filter((s): s is Service => Boolean(s));
-
-  const [searchQuery, setSearchQuery] = useState<string>('');
-
-  const filteredServices = popularServices.filter((service) => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return true;
-    return (
-      service.title.toLowerCase().includes(query) ||
-      service.summary.toLowerCase().includes(query) ||
-      service.benefit.toLowerCase().includes(query)
+  const cards = POPULAR_SERVICE_OVERRIDES.map((item) => {
+    const base =
+      allServices.find((s) => s.slug === item.slug) ||
+      servicesData.find((s) => s.slug === item.slug);
+    const cmsItem = servicesPopularWaysData?.services?.find(
+      (s) => s.slug === item.slug || (base && s.id === base.id)
     );
+
+    const image = cmsItem?.image || base?.heroImage || item.fallbackImage;
+    return {
+      slug: item.slug,
+      href: `/services/${item.slug}`,
+      categoryLabel: item.categoryLabel,
+      title: item.title,
+      summary: item.summary,
+      image,
+      imagePosition: base?.imagePosition || 'center center',
+    };
   });
 
   const renderTitle = () => {
-    const title = servicesPopularWaysData?.sectionTitle || servicesSettings?.sectionTitle || 'Popular Ways Families Begin';
+    const title =
+      servicesPopularWaysData?.sectionTitle ||
+      servicesSettings?.sectionTitle ||
+      'Popular Ways Families Begin';
     if (title.includes('Begin')) {
       const parts = title.split('Begin');
       return (
         <>
           {parts[0]}
           <span
-            className="italic font-serif"
+            className="italic font-serif font-bold text-[#E8C574]"
             style={{ fontFamily: "'Times New Roman', Times, serif" }}
           >
             Begin
@@ -73,63 +97,60 @@ export const ServiceFinder: React.FC = () => {
     return title;
   };
 
-  const sectionSubtitle = servicesPopularWaysData?.sectionSubtitle || servicesSettings?.sectionSubtitle || "Choose what feels right for you. We'll help you find the right care.";
-  const searchPlaceholder = servicesPopularWaysData?.searchPlaceholder || servicesSettings?.searchPlaceholder || 'Search by need: massage, belly binding, nanny, doula...';
+  const rawSubtitle =
+    servicesPopularWaysData?.sectionSubtitle ||
+    servicesSettings?.sectionSubtitle ||
+    '';
+  const sectionSubtitle =
+    !rawSubtitle || rawSubtitle.includes('Choose what feels right for you')
+      ? 'Explore the services most trusted by families for postpartum recovery, newborn care and dedicated confinement support.'
+      : rawSubtitle;
 
   return (
-    <div className="w-full space-y-8 font-sans">
+    <div className="w-full space-y-10 sm:space-y-12 font-sans">
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-2.5">
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold text-[#651F32] tracking-tight leading-[1.25]">
+      <div className="text-center max-w-2xl mx-auto space-y-3">
+        <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.2]">
           {renderTitle()}
         </h2>
-        <p className="text-xs sm:text-sm text-[#6E5652] leading-relaxed">
+        <p className="text-xs sm:text-sm md:text-base text-white/90 leading-relaxed">
           {sectionSubtitle}
         </p>
       </div>
 
-      {/* Search Bar Only (Filtered categories and stage filters removed per request) */}
-      <div className="w-full max-w-3xl mx-auto">
-        <div className="relative w-full">
-          <Search className="w-4 h-4 text-brown-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            placeholder={searchPlaceholder}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-14 py-3.5 rounded-2xl bg-white border border-cream-border text-sm text-brown focus:outline-none focus:ring-2 focus:ring-maroon/20 focus:border-maroon placeholder-brown-muted/70 shadow-warm-xs transition-all font-medium"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-brown-muted hover:text-maroon font-semibold cursor-pointer px-2.5 py-1 rounded-lg bg-cream hover:bg-cream-dark transition-colors"
-            >
-              Clear
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Services Display */}
-      {filteredServices.length === 0 ? (
-        <div className="py-16 text-center bg-cream-light rounded-2xl border border-cream-border space-y-3">
-          <p className="text-sm text-brown-muted">
-            No services matched &ldquo;{searchQuery}&rdquo;. Try searching for a broader term.
-          </p>
-          <button
-            onClick={() => setSearchQuery('')}
-            className="px-4 py-2 rounded-xl bg-maroon text-cream-light text-xs font-bold cursor-pointer"
+      {/* 4 Fully Clickable Service Cards (No Search Bar, No Inner Buttons) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+        {cards.map((card) => (
+          <Link
+            key={card.slug}
+            href={card.href}
+            className="group bg-white rounded-[26px] border border-white/20 overflow-hidden shadow-[0_14px_36px_rgba(30,5,12,0.28)] hover:shadow-[0_22px_48px_rgba(20,3,8,0.4)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full cursor-pointer text-left"
           >
-            Clear Search
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
-        </div>
-      )}
+            {/* Card Image */}
+            <div className="relative h-[225px] sm:h-[245px] w-full overflow-hidden shrink-0 bg-[#FAF0EB]">
+              <img
+                src={card.image}
+                alt={card.title}
+                style={{ objectPosition: card.imagePosition }}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </div>
+
+            {/* Card Content */}
+            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-start space-y-2.5 bg-white">
+              <span className="text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#7B1131]">
+                {card.categoryLabel}
+              </span>
+              <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
+                {card.title}
+              </h3>
+              <p className="font-sans text-xs sm:text-[13.5px] text-[#55403D] leading-relaxed">
+                {card.summary}
+              </p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

@@ -773,9 +773,6 @@ export default function ServiceDetailPage() {
                       <div className="w-10 h-10 rounded-2xl bg-maroon-soft border border-maroon/20 flex items-center justify-center text-maroon font-heading font-extrabold text-sm shadow-xs group-hover:bg-[#7B1131] group-hover:text-cream-light transition-colors duration-300">
                         {String(idx + 1).padStart(2, '0')}
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-brown-muted bg-cream px-3 py-1 rounded-full border border-cream-border">
-                        {pkg.badge || 'Care Tier'}
-                      </span>
                     </div>
 
                     <div className="space-y-1">

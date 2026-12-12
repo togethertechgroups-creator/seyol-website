@@ -29,10 +29,6 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
   const imageSrc = imgError || !product.image ? fallbackImage : product.image;
   const detailHref = `/products/${product.slug || product.id}`;
   const numericPrice = Number(product.price) || 0;
-  const visibleTags = (product.tags || [])
-    .map((t) => t.trim())
-    .filter((t) => t.length > 0)
-    .slice(0, 2);
 
   return (
     <div className="bg-white rounded-3xl border border-[#EADBCC]/90 overflow-hidden shadow-warm-sm hover:shadow-warm-xl hover:border-[#7B1131]/30 transition-all duration-500 flex flex-col group h-full font-sans relative border-t-4 hover:border-t-[#7B1131] hover:-translate-y-1.5">
@@ -50,25 +46,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
-        {/* Top Badges */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
-          {product.badge ? (
-            <span className="px-3 py-1 rounded-full bg-[#7B1131] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
-              {product.badge}
-            </span>
-          ) : (
-            <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#7B1131] text-[10px] font-extrabold uppercase tracking-wider shadow-xs border border-white/80">
-              100% Botanical
-            </span>
-          )}
-
-          {/* Volume Pill */}
-          <span className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-[#3a1d1d] shadow-xs border border-white/80">
-            {product.volume}
-          </span>
-        </div>
-
-        {/* Rating Floating Badge */}
+        {/* Rating Floating Indicator */}
         <div className="absolute bottom-3 left-3.5 z-10 flex items-center space-x-1.5 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-bold text-[#3a1d1d] shadow-sm">
           <Star className="w-3.5 h-3.5 fill-gold text-gold" />
           <span>{product.rating}</span>
@@ -89,24 +67,14 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
           <p className="text-xs text-neutral-600 line-clamp-2 leading-relaxed font-normal">
             {product.shortDescription}
           </p>
-
-          {/* Botanical Feature Tags */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {visibleTags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="text-[10px] font-semibold px-2.5 py-0.5 rounded-md bg-[#FAF7F2] text-[#7B1131] border border-[#EADBCC]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* Price & Action Button */}
         <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
           <div>
-            <div className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Apothecary Rate</div>
+            {product.volume && (
+              <div className="text-[11px] text-neutral-500 font-semibold">{product.volume}</div>
+            )}
             <div className="font-heading font-extrabold text-xl sm:text-2xl text-[#7B1131] leading-tight">
               ₹{numericPrice.toLocaleString()}
             </div>

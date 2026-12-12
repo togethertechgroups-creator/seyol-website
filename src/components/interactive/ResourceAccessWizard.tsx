@@ -314,7 +314,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                     <User className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                     <input
                       type="text"
-                      placeholder="Enter your full name"
                       value={formData.fullName}
                       onChange={(e) => handleInputChange('fullName', e.target.value)}
                       className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
@@ -339,7 +338,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                     <Mail className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                     <input
                       type="email"
-                      placeholder="name@example.com"
                       value={formData.email}
                       onChange={(e) => handleInputChange('email', e.target.value)}
                       className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
@@ -364,7 +362,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                     <Phone className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
                     <input
                       type="tel"
-                      placeholder="e.g. +91 98400 00000"
                       value={formData.phone}
                       onChange={(e) => handleInputChange('phone', e.target.value)}
                       className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
@@ -547,7 +544,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Doula, Midwife in training, Nursing student"
                     value={formData.intendedUserCustom || ''}
                     onChange={(e) => handleInputChange('intendedUserCustom', e.target.value)}
                     className="w-full px-4 py-2.5 rounded-xl bg-cream border border-cream-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -577,7 +573,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Priya & Karthik"
                         value={formData.recipientName}
                         onChange={(e) => handleInputChange('recipientName', e.target.value)}
                         className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -595,7 +590,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. priya@example.com or +91 98400..."
                         value={formData.recipientContact}
                         onChange={(e) => handleInputChange('recipientContact', e.target.value)}
                         className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
@@ -614,7 +608,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                     </label>
                     <textarea
                       rows={2}
-                      placeholder="e.g. Wishing you both immense peace and joy as you welcome your little one! With love from Meera."
                       value={formData.giftMessage || ''}
                       onChange={(e) => handleInputChange('giftMessage', e.target.value)}
                       className="w-full px-3.5 py-2 rounded-xl bg-white border border-gold-border text-xs text-brown focus:outline-none focus:ring-2 focus:ring-gold"
@@ -953,7 +946,6 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                       <Tag className="w-4 h-4 absolute left-3 top-2.5 text-brown-muted" />
                       <input
                         type="text"
-                        placeholder="e.g. SEYOL10 or MOTHERHOOD"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
                         disabled={!!appliedCoupon}

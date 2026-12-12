@@ -230,7 +230,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        placeholder="e.g. Priyadharshini"
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -246,7 +245,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        placeholder="name@example.com"
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -262,7 +260,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.phone}
                         onChange={handleChange}
                         required
-                        placeholder="+65 / +60 / +91 ..."
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -278,7 +275,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.currentCityCountry}
                         onChange={handleChange}
                         required
-                        placeholder="e.g. Singapore, Kuala Lumpur, Chennai"
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -348,7 +344,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.preferredWorkLocation}
                         onChange={handleChange}
                         required
-                        placeholder="Town, state or country"
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -379,7 +374,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                         value={formData.languagesSpoken}
                         onChange={handleChange}
                         required
-                        placeholder="e.g. English, Tamil, Malay, Mandarin"
                         className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                       />
                     </div>
@@ -422,7 +416,6 @@ export default function ApplyToJoinSeyol({ initialPathwayId }: ApplyToJoinSeyolP
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Share your caregiving background, certifications, motivations, or any questions..."
                       className="w-full px-4 py-3 rounded-xl border border-[#D5C7B8] focus:border-[#7B1131] focus:ring-2 focus:ring-[#7B1131]/20 outline-none text-xs sm:text-sm text-[#3A1D1D] bg-[#FFFCF8]"
                     />
                   </div>

@@ -119,7 +119,6 @@ export const StageNextStepCalculator: React.FC = () => {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder={currentConfig.placeholder}
               className="w-full px-4 sm:px-5 py-3 rounded-2xl bg-[#630D26] border border-white/20 text-white placeholder-cream-light/50 text-xs sm:text-sm focus:outline-none focus:border-gold transition-colors"
             />
           </div>

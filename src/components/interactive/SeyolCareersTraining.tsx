@@ -171,7 +171,7 @@ export function SeyolCareersTraining() {
                   name="fullName"
                   value={form.fullName}
                   onChange={updateField}
-                  placeholder="Enter your full name"
+
                   autoComplete="name"
                   required
                 />
@@ -185,7 +185,7 @@ export function SeyolCareersTraining() {
                   name="email"
                   value={form.email}
                   onChange={updateField}
-                  placeholder="Enter your email"
+
                   autoComplete="email"
                   required
                 />
@@ -199,7 +199,7 @@ export function SeyolCareersTraining() {
                   name="phone"
                   value={form.phone}
                   onChange={updateField}
-                  placeholder="Enter your phone number"
+
                   autoComplete="tel"
                   required
                 />
@@ -259,7 +259,7 @@ export function SeyolCareersTraining() {
                   name="message"
                   value={form.message}
                   onChange={updateField}
-                  placeholder="Share your background, interests and goals..."
+
                   rows={5}
                   required
                 />

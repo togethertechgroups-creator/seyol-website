@@ -17,7 +17,7 @@ export const HowToStartWithSeyol: React.FC = () => {
         >
           How to Start{' '}
           <span
-            className="italic font-serif"
+            className="italic font-serif font-bold"
             style={{ fontFamily: "'Times New Roman', Times, serif" }}
           >
             with SEYOL
@@ -130,10 +130,10 @@ export const HowToStartWithSeyol: React.FC = () => {
 
         </div>
 
-        {/* Centered Pill Button leading to Booking Form in Maroon */}
+        {/* Centered Pill Button leading to Service Selector + Booking Form in Maroon */}
         <div className="mt-14 sm:mt-16 flex justify-center">
           <Link
-            href="/book"
+            href="/book#choose-service"
             className="px-10 py-3.5 sm:px-12 sm:py-4 rounded-full bg-[#651F32] hover:bg-[#481323] text-white text-sm sm:text-[15px] font-semibold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] inline-block text-center cursor-pointer"
           >
             Get started
