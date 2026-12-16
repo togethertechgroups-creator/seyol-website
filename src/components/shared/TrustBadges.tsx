@@ -39,8 +39,8 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
     {
       numericValue: mothers.val,
       suffix: mothers.suf,
-      label: 'Mothers Supported',
-      desc: 'Guided and supported through every step of motherhood.',
+      label: 'Babies Supported',
+      desc: 'Nurtured through pregnancy, postpartum confinement recovery, and newborn early days.',
       icon: Heart,
       watermarkIcon: Baby,
     },
@@ -216,14 +216,13 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
           {/* 3 White Floating Stat Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch pt-2">
             {communityStats.map((stat, i) => {
-              const Icon = stat.icon;
               const Watermark = stat.watermarkIcon;
               return (
                 <div
                   key={i}
                   className="bg-white rounded-3xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] border border-cream-border/80 transition-all duration-300 flex flex-col justify-between space-y-3 group hover:-translate-y-1.5 relative overflow-hidden text-left"
                 >
-                  {/* Top Header Row: Stat Number + Circular Icon */}
+                  {/* Top Header Row: Stat Number */}
                   <div className="flex items-center justify-between w-full">
                     {/* Stat Number with Count-Up Animation */}
                     <div className="font-heading font-black text-4xl sm:text-5xl text-[#7B1131] tracking-tight">
@@ -232,11 +231,6 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
                         suffix={stat.suffix}
                         duration={1.8}
                       />
-                    </div>
-
-                    {/* Circular Icon in Soft Pink Tone */}
-                    <div className="w-12 h-12 rounded-full bg-[#fcedeb] text-[#7B1131] flex items-center justify-center border border-[#f5d0cb] shadow-2xs group-hover:scale-105 group-hover:bg-[#7B1131] group-hover:text-white transition-all duration-300 flex-shrink-0">
-                      <Icon className="w-5 h-5" />
                     </div>
                   </div>
 

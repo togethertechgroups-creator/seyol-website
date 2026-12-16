@@ -9,7 +9,7 @@ export const servicesData: Service[] = [
     tagline: 'Cultivating bodily harmony, uterine nourishment, and emotional readiness for conception.',
     stages: ['preconception'],
     category: 'clinical-tradition',
-    summary: "A holistic preconception programme combining traditional women's wellness practices with evidence-based fertility guidance, menstrual cycle awareness, and emotional grounding.",
+    summary: "Personalised support to help you prepare for pregnancy through cycle awareness, lifestyle guidance and traditional women’s wellness practices.",
     benefit: 'Understand your menstrual cycle, ovulation and fertility window while building emotional readiness and reducing stress.',
     bestFor: 'Couples planning to conceive naturally or preparing for assisted reproductive journeys (IUI/IVF) wanting holistic bodily preparation.',
     recommendedTimeline: '3 to 6 months prior to planned conception.',

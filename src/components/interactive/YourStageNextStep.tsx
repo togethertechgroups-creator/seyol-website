@@ -118,106 +118,157 @@ interface RecommendationItem {
 const recommendations: Record<string, RecommendationItem[]> = {
   early_pregnancy: [
     {
-      type: "service",
-      title: "Prenatal Massage Therapy",
-      description:
-        "Specialized side-lying clinical massage to relieve early pregnancy fatigue, lumbar tension, and pelvic ache.",
-      icon: "♡",
-      link: "/services/prenatal-massage-therapy",
-    },
-    {
       type: "class",
-      title: "Prenatal Movement & Pelvic Comfort",
+      title: "Pregnancy & Postpartum Nutrition Class",
       description:
-        "Gentle movement masterclass teaching maternal pelvic alignment, breathing techniques, and posture support.",
+        "Learn nutrition for pregnancy and postpartum recovery, including balanced meals, traditional ingredients and everyday food planning tips.",
       icon: "✿",
-      link: "/classes/prenatal-movement-and-pelvic-comfort",
-    },
-    {
-      type: "resource",
-      title: "Pregnancy to Postpartum Nourishment Guide",
-      description:
-        "Traditional Ayurvedic & Siddha nutritional wisdom for vitality across your second and third trimesters.",
-      icon: "▤",
       link: "/classes/pregnancy-to-postpartum-traditional-nourishment",
     },
     {
-      type: "product",
-      title: "Maternal Body Comfort & Belly Oil",
+      type: "resource",
+      title: "Pregnancy Comfort & Movement Bundle",
       description:
-        "Hydrating herbal belly oil formulated to nourish stretching skin and improve dermal elasticity.",
-      icon: "◇",
-      link: "/products",
-    },
-  ],
-
-  birth_prep: [
-    {
-      type: "service",
-      title: "Birth Doula Support",
-      description:
-        "Dedicated birth companion providing continuous labour advocacy, partner coaching, and physiological birth positions.",
-      icon: "♡",
-      link: "/services/birth-doula-support",
+        "A collection of guides covering prenatal massage safety, pregnancy-safe movement, partner massage, breathing, birth-ball exercises and pelvic floor routines.",
+      icon: "▤",
+      link: "/resources/pregnancy-comfort-and-movement-bundle",
     },
     {
       type: "class",
-      title: "Preparing for Birth with SEYOL",
+      title: "Birth Preparation Class",
       description:
-        "Comprehensive childbirth workshop covering labor breathing rhythms, birth comfort, and hospital sanctuary prep.",
+        "Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.",
       icon: "✿",
       link: "/classes/preparing-for-birth-with-seyol",
     },
     {
       type: "service",
-      title: "Stay-In Confinement Nanny Consultation",
+      title: "General Consultation",
       description:
-        "Advance reservation and matching with vetted, experienced confinement nannies for 24/7 post-birth home care.",
+        "Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care and general mother-and-baby care concerns.",
       icon: "♡",
-      link: "/services/stay-in-confinement-nanny-support",
-    },
-    {
-      type: "resource",
-      title: "Hospital Bag & Birth Sanctuary Checklist",
-      description:
-        "A practical, clinician-vetted checklist for labour comfort, hospital documentation, and home arrival.",
-      icon: "▤",
-      link: "/resources",
+      link: "/services/holistic-care-guidance-consultation",
     },
   ],
 
-  imminent_arrival: [
+  mid_pregnancy: [
     {
       type: "service",
-      title: "Postpartum & Confinement Advance Reservation",
+      title: "Prenatal Massage",
       description:
-        "Lock in your sacred 40-day postpartum confinement dates, herbal wrap package, and doula care schedule.",
+        "Gentle massage for the second and third trimester to help ease pregnancy-related tension and support everyday comfort.",
+      icon: "♡",
+      link: "/services/prenatal-massage-therapy",
+    },
+    {
+      type: "service",
+      title: "Birth Doula Support",
+      description:
+        "Personalised support before, during and after birth, including comfort measures, partner support and continuous labour presence.",
+      icon: "♡",
+      link: "/services/birth-doula-support",
+    },
+    {
+      type: "class",
+      title: "Prenatal Movement & Comfort Class",
+      description:
+        "Learn prenatal yoga, pregnancy-safe exercises, breathing and relaxation, birth-ball movements and positioning techniques for comfort.",
+      icon: "✿",
+      link: "/classes/prenatal-movement-and-pelvic-comfort",
+    },
+    {
+      type: "resource",
+      title: "Pregnancy Comfort & Movement Bundle",
+      description:
+        "A collection of guides covering prenatal massage safety, pregnancy-safe movement, partner massage, breathing, birth-ball exercises and pelvic floor routines.",
+      icon: "▤",
+      link: "/resources/pregnancy-comfort-and-movement-bundle",
+    },
+  ],
+
+  later_pregnancy: [
+    {
+      type: "service",
+      title: "Birth Doula Support",
+      description:
+        "Personalised support before, during and after birth, including comfort measures, partner support and continuous labour presence.",
+      icon: "♡",
+      link: "/services/birth-doula-support",
+    },
+    {
+      type: "service",
+      title: "Postpartum Massage & Wrap",
+      description:
+        "Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.",
       icon: "♡",
       link: "/services/postpartum-massage-and-wrap",
     },
     {
       type: "class",
-      title: "Breastfeeding & Bottle Feeding Basics",
+      title: "Birth Preparation Class",
       description:
-        "Master pain-free latching, colostrum harvesting, milk supply establishment, and feeding setup.",
+        "Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.",
       icon: "✿",
-      link: "/classes/breastfeeding-and-bottle-feeding-basics",
+      link: "/classes/preparing-for-birth-with-seyol",
     },
     {
-      type: "resource",
-      title: "The Sacred 40-Day Confinement Guide",
+      type: "service",
+      title: "Mother & Baby Combo Packages",
       description:
-        "South Indian postpartum recovery handbook covering Pathiya Samayal healing foods and herbal bathing rituals.",
-      icon: "▤",
-      link: "/resources",
+        "In-home postpartum massage and wrap for the mother, paired with traditional baby massage and bathing for the newborn.",
+      icon: "♡",
+      link: "/services/mother-and-baby-combo-packages",
     },
     {
       type: "product",
-      title: "SEY Baby Care Essentials",
+      title: "Mother & Baby Complete Care Bundle",
       description:
-        "Pure cold-pressed virgin coconut massage oil and traditional herbal bath powder for newborn arrival.",
+        "A complete mother-and-baby product bundle designed to support traditional postpartum and everyday baby-care routines.",
       icon: "◇",
-      link: "/products",
+      link: "/products#build-your-routine",
+    },
+  ],
+
+  preparing_for_birth: [
+    {
+      type: "service",
+      title: "Birth Doula Support",
+      description:
+        "Personalised support before, during and after birth, including comfort measures, partner support and continuous labour presence.",
+      icon: "♡",
+      link: "/services/birth-doula-support",
+    },
+    {
+      type: "service",
+      title: "Stay-In Confinement Nanny Support",
+      description:
+        "Live-in support for mother and baby covering newborn care, feeding support, light household care and daily confinement meals.",
+      icon: "♡",
+      link: "/services/stay-in-confinement-nanny-support",
+    },
+    {
+      type: "service",
+      title: "Mother & Baby Combo Packages",
+      description:
+        "In-home postpartum massage and wrap for the mother, paired with traditional baby massage and bathing for the newborn.",
+      icon: "♡",
+      link: "/services/mother-and-baby-combo-packages",
+    },
+    {
+      type: "class",
+      title: "Birth Preparation Class",
+      description:
+        "Learn about labour stages, birth options, partner support, comfort techniques, hospital preparation and practical ways to prepare for birth.",
+      icon: "✿",
+      link: "/classes/preparing-for-birth-with-seyol",
+    },
+    {
+      type: "resource",
+      title: "Birth Preparation Toolkit",
+      description:
+        "A collection of resources covering hospital preparation, birth planning, labour stages, birth positions, partner support and labour comfort techniques.",
+      icon: "▤",
+      link: "/resources/birth-preparation-toolkit",
     },
   ],
 
@@ -317,7 +368,7 @@ const recommendations: Record<string, RecommendationItem[]> = {
       type: "service",
       title: "General Consultation",
       description:
-        "Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care, feeding and general mother-and-baby care concerns.",
+        "Personalised guidance from postpartum recovery through newborn care and general mother-and-baby care concerns.",
       icon: "♡",
       link: "/services/holistic-care-guidance-consultation",
     },
@@ -352,7 +403,7 @@ const recommendations: Record<string, RecommendationItem[]> = {
       type: "service",
       title: "General Consultation",
       description:
-        "Personalised guidance from preconception through pregnancy, birth, postpartum recovery, newborn care, feeding and general mother-and-baby care concerns.",
+        "Personalised guidance from postpartum recovery through newborn care and general mother-and-baby care concerns.",
       icon: "♡",
       link: "/services/holistic-care-guidance-consultation",
     },
@@ -429,28 +480,28 @@ function getPregnancyStageFromWeek(week: number, isApproximate: boolean) {
   if (week <= 12) {
     return {
       title: "Early Pregnancy",
-      subtitle: prefix,
+      subtitle: `${prefix} • Weeks 1–12`,
       items: recommendations.early_pregnancy,
     };
   }
   if (week <= 27) {
     return {
       title: "Mid Pregnancy",
-      subtitle: prefix,
-      items: recommendations.early_pregnancy,
+      subtitle: `${prefix} • Weeks 13–27`,
+      items: recommendations.mid_pregnancy,
     };
   }
   if (week <= 35) {
     return {
       title: "Later Pregnancy",
-      subtitle: prefix,
-      items: recommendations.birth_prep,
+      subtitle: `${prefix} • Weeks 28–35`,
+      items: recommendations.later_pregnancy,
     };
   }
   return {
     title: "Preparing for Birth",
-    subtitle: prefix,
-    items: recommendations.imminent_arrival,
+    subtitle: `${prefix} • Weeks 36–42`,
+    items: recommendations.preparing_for_birth,
   };
 }
 
@@ -492,7 +543,6 @@ export function YourStageNextStep() {
   const [edd, setEdd] = useState<string>(() => defaultEdd);
   const [week, setWeek] = useState<string>("28");
   const [babyAgeMonths, setBabyAgeMonths] = useState<string>("0");
-  const [filter, setFilter] = useState<string>("all");
   const [showResults, setShowResults] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
 
@@ -504,15 +554,10 @@ export function YourStageNextStep() {
     return getStage(mode, { edd, week, babyAgeMonths });
   }, [showResults, mode, edd, week, babyAgeMonths]);
 
-  const visibleItems = stage?.items.filter(
-    (item) => filter === "all" || item.type === filter
-  );
-
   const handleModeChange = (value: string) => {
     setMode(value);
     setShowResults(false);
     setError("");
-    setFilter("all");
   };
 
   const scrollToResults = () => {
@@ -540,7 +585,6 @@ export function YourStageNextStep() {
       }
     }
 
-    setFilter("all");
     setShowResults(true);
     scrollToResults();
   };
@@ -633,9 +677,17 @@ export function YourStageNextStep() {
                     max={maxEdd}
                     value={edd}
                     onChange={(e) => {
-                      setEdd(e.target.value);
+                      const val = e.target.value;
+                      setEdd(val);
+                      if (val && (val < minEdd || val > maxEdd)) {
+                        setShowResults(false);
+                        setError(`Please select a date between today and 42 weeks from now (${maxEdd}).`);
+                        return;
+                      }
                       setError("");
-                      setShowResults(false);
+                      if (val) {
+                        setShowResults(true);
+                      }
                     }}
                     required
                   />
@@ -654,7 +706,8 @@ export function YourStageNextStep() {
                     value={week}
                     onChange={(val) => {
                       setWeek(val);
-                      setShowResults(false);
+                      setError("");
+                      setShowResults(true);
                     }}
                     options={Array.from({ length: 42 }, (_, i) => ({
                       value: String(i + 1),
@@ -728,45 +781,19 @@ export function YourStageNextStep() {
               </button>
             </div>
 
-            {/* Filters */}
-            <div className="stage-filters">
-              {[
-                ["all", "All"],
-                ["service", "Services"],
-                ["class", "Classes"],
-                ["resource", "Resources"],
-                ["product", "Products"],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={filter === value ? "selected" : ""}
-                  onClick={() => setFilter(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
             {/* Cards */}
             <div className="stage-cards">
-              {visibleItems && visibleItems.map((item) => (
+              {stage.items.map((item) => (
                 <article className="stage-card" key={item.title}>
                   <h4>{item.title}</h4>
 
-                  {mode === "baby" && <p>{item.description}</p>}
+                  {item.description && <p>{item.description}</p>}
 
                   <Link href={item.link}>
                     Explore More <span>↗</span>
                   </Link>
                 </article>
               ))}
-
-              {visibleItems && visibleItems.length === 0 && (
-                <p className="stage-empty">
-                  No recommendations in this category yet.
-                </p>
-              )}
             </div>
           </div>
         )}

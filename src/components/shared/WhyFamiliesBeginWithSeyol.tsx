@@ -4,13 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Users,
-  Star,
-  ShieldCheck,
-  Award,
-  CheckCircle2,
   ArrowRight,
-  Sparkles,
   Quote
 } from 'lucide-react';
 import StatsCounter from '../ui/StatsCounter';
@@ -28,6 +22,7 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
     return { val: isNaN(num) ? defaultVal : num, suf: suf || '+' };
   };
 
+  const babies = parseStat(homeSettings?.mothersSupported, 2400);
   const families = parseStat(homeSettings?.familiesSupported, 1800);
 
   const rawFounderTitle = homeSettings?.founderTitle?.trim() || '';
@@ -39,7 +34,10 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
       : rawFounderTitle;
   const rawFounderSubtitle = homeSettings?.founderSubtitle?.trim() || '';
   const displayFounderSubtitle =
-    !rawFounderSubtitle || rawFounderSubtitle.includes('Singapore & India')
+    !rawFounderSubtitle ||
+    rawFounderSubtitle.includes('Singapore & India') ||
+    rawFounderSubtitle.toLowerCase().includes('founder & childbirth educator') ||
+    rawFounderSubtitle.toLowerCase().includes('founder &amp; childbirth educator')
       ? 'Certified Birth & Postpartum Doula · Childbirth Educator'
       : rawFounderSubtitle;
 
@@ -48,13 +46,16 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
       numericValue: 9,
       suffix: '+',
       label: 'Years of Experience',
-      icon: Users,
+    },
+    {
+      numericValue: babies.val,
+      suffix: babies.suf,
+      label: 'Babies Supported',
     },
     {
       numericValue: families.val,
       suffix: families.suf,
       label: 'Families Supported',
-      icon: Star,
     },
   ];
 
@@ -150,16 +151,14 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
         {/* Part B: Unified Community Impact Shelf */}
         <div className="relative z-10 pt-2 space-y-8">
 
-          {/* 2 Modern Floating Stat Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 max-w-3xl mx-auto items-stretch">
-            {communityStats.map((stat, i) => {
-              const Icon = stat.icon;
-              return (
+          {/* 3 Modern Floating Stat Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
+            {communityStats.map((stat, i) => (
                 <div
                   key={i}
                   className="bg-white rounded-3xl p-6 sm:p-7 shadow-[0_8px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.1)] border border-[#EAE1D5] transition-all duration-300 flex flex-col justify-between space-y-3 group hover:-translate-y-1.5 relative overflow-hidden text-left"
                 >
-                  {/* Top Row: Counter Number + Icon Badge */}
+                  {/* Top Row: Counter Number */}
                   <div className="flex items-center justify-between w-full">
                     <div className="font-heading font-black text-4xl sm:text-5xl text-[#7B1131] tracking-tight">
                       <StatsCounter
@@ -167,10 +166,6 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
                         suffix={stat.suffix}
                         duration={1.8}
                       />
-                    </div>
-
-                    <div className="w-12 h-12 rounded-full bg-[#FAF0EB] text-[#7B1131] flex items-center justify-center border border-[#EAC8D2] shadow-2xs group-hover:scale-110 group-hover:bg-[#7B1131] group-hover:text-white transition-all duration-300 shrink-0">
-                      <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
@@ -184,8 +179,7 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
                     <div className="w-2 h-2 rounded-full bg-[#7B1131] absolute -top-[3px] right-0 ring-2 ring-white" />
                   </div>
                 </div>
-              );
-            })}
+              ))}
           </div>
 
         </div>

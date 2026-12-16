@@ -95,7 +95,7 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   pregnant: {
     stageName: 'Currently Pregnant',
     headline: 'Currently Pregnant',
-    summary: 'Alleviate lumbar strain, sciatic ache, and fluid retention while preparing your body and mind for birth through evidence-informed prenatal care.',
+    summary: '',
     items: [
       {
         title: 'Prenatal Massage',

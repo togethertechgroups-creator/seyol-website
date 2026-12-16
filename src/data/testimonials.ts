@@ -73,7 +73,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'Pregnancy Care Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=IMh26Sg8ipg',
-    thumbnailImage: '/images/sey-family-review.jpg',
+    thumbnailImage: '/images/during-pregnancy.jpg',
     videoDuration: '05:30'
   },
   {
@@ -88,7 +88,7 @@ export const testimonialsData: Testimonial[] = [
     verifiedParent: true,
     babyAgeOrWeek: 'Eczema Healing Journey',
     youtubeUrl: 'https://www.youtube.com/watch?v=YNh2WXGwU94',
-    thumbnailImage: '/images/our-story/priya-arjun.jpg',
+    thumbnailImage: '/images/baby-arrived.jpg',
     videoDuration: '09:10'
   }
 ];

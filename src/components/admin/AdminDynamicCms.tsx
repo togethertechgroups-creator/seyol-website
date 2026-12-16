@@ -816,7 +816,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">
-                      Mothers Supported Counter
+                      Babies Supported Counter
                     </label>
                     <input
                       type="text"

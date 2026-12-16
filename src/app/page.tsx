@@ -288,10 +288,13 @@ export default function HomePage() {
           <span>
             Traditional Care.{' '}
             <span
-              className="italic font-serif font-normal"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              className="italic font-serif"
+              style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 400 }}
             >
-              For Every New <strong className="font-bold">Beginning.</strong>
+              For Every New{' '}
+              <strong className="font-bold" style={{ fontWeight: 800 }}>
+                Beginning.
+              </strong>
             </span>
           </span>
         }

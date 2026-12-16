@@ -643,7 +643,14 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
               const merged = defaultServicesData.map((def) => {
                 const found = parsed.find((s) => s.id === def.id);
                 if (!found) return def;
-                return { ...def, ...found };
+                const mergedItem = { ...def, ...found };
+                if (
+                  mergedItem.summary &&
+                  mergedItem.summary.toLowerCase().includes('holistic preconception programme')
+                ) {
+                  mergedItem.summary = def.summary;
+                }
+                return mergedItem;
               });
               const customServices = parsed.filter((p) => !defaultServicesData.some((def) => def.id === p.id));
               setServices([...merged, ...customServices]);
@@ -669,7 +676,22 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         if (savedHomeSettings) {
           try {
             const parsed = JSON.parse(savedHomeSettings);
-            setHomeSettings({ ...defaultHomeSettings, ...parsed });
+            const merged = { ...defaultHomeSettings, ...parsed };
+            if (
+              !merged.founderTitle ||
+              merged.founderTitle.toLowerCase().includes('founder & childbirth educator') ||
+              merged.founderTitle.toLowerCase().includes('jemma')
+            ) {
+              merged.founderTitle = defaultHomeSettings.founderTitle;
+            }
+            if (
+              !merged.founderSubtitle ||
+              merged.founderSubtitle.includes('Singapore & India') ||
+              merged.founderSubtitle.toLowerCase().includes('founder & childbirth educator')
+            ) {
+              merged.founderSubtitle = defaultHomeSettings.founderSubtitle;
+            }
+            setHomeSettings(merged);
           } catch {
             setHomeSettings(defaultHomeSettings);
           }
