@@ -62,7 +62,16 @@ export const ServiceFinder: React.FC = () => {
       (s) => s.slug === item.slug || (base && s.id === base.id)
     );
 
-    const image = cmsItem?.image || base?.heroImage || item.fallbackImage;
+    const rawCmsImage = cmsItem?.image;
+    const image =
+      item.slug === 'stay-in-confinement-nanny-support' &&
+      rawCmsImage?.includes('Stay-In Confinement Nanny.JPG')
+        ? item.fallbackImage
+        : rawCmsImage || base?.heroImage || item.fallbackImage;
+    const imagePosition =
+      item.slug === 'stay-in-confinement-nanny-support'
+        ? '55% 47%'
+        : base?.imagePosition || 'center center';
     return {
       slug: item.slug,
       href: `/services/${item.slug}`,
@@ -70,7 +79,7 @@ export const ServiceFinder: React.FC = () => {
       title: item.title,
       summary: item.summary,
       image,
-      imagePosition: base?.imagePosition || 'center center',
+      imagePosition,
     };
   });
 
@@ -107,7 +116,7 @@ export const ServiceFinder: React.FC = () => {
       : rawSubtitle;
 
   return (
-    <div className="w-full space-y-10 sm:space-y-12 font-sans">
+    <div className="w-full max-w-6xl xl:max-w-[1280px] mx-auto space-y-10 sm:space-y-12 font-sans">
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.2]">
@@ -118,38 +127,62 @@ export const ServiceFinder: React.FC = () => {
         </p>
       </div>
 
-      {/* 4 Fully Clickable Service Cards (No Search Bar, No Inner Buttons) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
-        {cards.map((card) => (
-          <Link
-            key={card.slug}
-            href={card.href}
-            className="group bg-white rounded-[26px] border border-white/20 overflow-hidden shadow-[0_14px_36px_rgba(30,5,12,0.28)] hover:shadow-[0_22px_48px_rgba(20,3,8,0.4)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full cursor-pointer text-left"
-          >
-            {/* Card Image */}
-            <div className="relative h-[225px] sm:h-[245px] w-full overflow-hidden shrink-0 bg-[#FAF0EB]">
+      {/* Asymmetric 3-Column Bento Mosaic (Tall Left + 2 Top Right + Wide Bottom Right, No Buttons) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+        {cards.map((card, idx) => {
+          const layoutClasses =
+            idx === 0
+              ? 'lg:row-span-2 min-h-[340px] sm:min-h-[390px] lg:min-h-[540px]'
+              : idx === 3
+                ? 'md:col-span-2 lg:col-span-2 min-h-[260px] sm:min-h-[270px] lg:min-h-[258px]'
+                : 'lg:col-span-1 min-h-[250px] sm:min-h-[260px] lg:min-h-[258px]';
+
+          return (
+            <Link
+              key={card.slug}
+              href={card.href}
+              className={`group relative rounded-[22px] sm:rounded-[26px] border border-[#E8C574]/30 hover:border-[#E8C574]/75 overflow-hidden shadow-[0_16px_40px_rgba(20,3,8,0.35)] hover:shadow-[0_24px_52px_rgba(14,2,6,0.5)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-end cursor-pointer text-left bg-[#2B0610] ${layoutClasses}`}
+            >
+              {/* Full-Bleed Background Photography */}
               <img
                 src={card.image}
                 alt={card.title}
                 style={{ objectPosition: card.imagePosition }}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               />
-            </div>
 
-            {/* Card Content */}
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-start space-y-2.5 bg-white">
-              <span className="text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#7B1131]">
-                {card.categoryLabel}
-              </span>
-              <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
-                {card.title}
-              </h3>
-              <p className="font-sans text-xs sm:text-[13.5px] text-[#55403D] leading-relaxed">
-                {card.summary}
-              </p>
-            </div>
-          </Link>
-        ))}
+              {/* Rich SEYOL Maroon-Anchored Gradient Vignette for Readability */}
+              {idx === 3 ? (
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#21050D]/92 via-[#2B0712]/55 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#21050D]/75 via-transparent to-transparent pointer-events-none" />
+                </>
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-t from-[#21050D]/95 via-[#300814]/60 to-[#21050D]/15 pointer-events-none" />
+              )}
+
+              {/* Overlay Content Anchored at Bottom-Left */}
+              <div className="relative z-10 p-5 sm:p-6 lg:p-7 space-y-1.5 sm:space-y-2">
+                <span className="block text-[10.5px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#E8C574]">
+                  {card.categoryLabel}
+                </span>
+                <h3
+                  className="text-xl sm:text-2xl lg:text-[23px] font-bold text-white group-hover:text-[#F6DF9F] transition-colors leading-snug drop-shadow-xs"
+                  style={{ fontFamily: 'Georgia, serif' }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  className={`font-sans text-xs sm:text-[13.5px] text-white/90 leading-relaxed drop-shadow-xs ${
+                    idx === 3 ? 'max-w-lg' : 'max-w-md'
+                  }`}
+                >
+                  {card.summary}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

@@ -241,6 +241,12 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     updateHerStoryFounder,
     herStoryFamiliesData,
     updateHerStoryFamilies,
+    prenatalFaqData,
+    updatePrenatalFaq,
+    resetPrenatalFaq,
+    doulaFaqData,
+    updateDoulaFaq,
+    resetDoulaFaq,
     resetAllCmsToDefault,
   } = useCmsContent();
 
@@ -1228,6 +1234,151 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               ))}
             </div>
           </div>
+
+          {/* Section E & F: Service Page FAQ Editors (Prenatal Massage & Birth Doula Support) */}
+          {[
+            {
+              key: 'prenatal-faq',
+              heading: 'Prenatal Massage — FAQ Section',
+              subtitle: 'Manage the heading and Q&A items shown on the Prenatal Massage page.',
+              idPrefix: 'prenatal-faq',
+              defaultQuestion: 'New Prenatal Massage Question',
+              data: prenatalFaqData,
+              update: updatePrenatalFaq,
+              reset: resetPrenatalFaq,
+            },
+            {
+              key: 'doula-faq',
+              heading: 'Birth Doula Support — FAQ Section',
+              subtitle: 'Manage the heading and Q&A items shown on the Birth Doula Support page.',
+              idPrefix: 'doula-faq',
+              defaultQuestion: 'New Birth Doula Question',
+              data: doulaFaqData,
+              update: updateDoulaFaq,
+              reset: resetDoulaFaq,
+            },
+          ].map((faqGroup) => (
+            <div
+              key={faqGroup.key}
+              className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-stone-900">
+                    {faqGroup.heading}
+                  </h3>
+                  <p className="text-xs text-stone-500 mt-0.5">{faqGroup.subtitle}</p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      faqGroup.reset();
+                      notify(`Reset ${faqGroup.heading} to default`);
+                    }}
+                    className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      faqGroup.update({
+                        faqs: [
+                          ...faqGroup.data.faqs,
+                          {
+                            id: `${faqGroup.idPrefix}-${Date.now()}`,
+                            q: faqGroup.defaultQuestion,
+                            a: 'Enter the answer for expectant mothers here.',
+                          },
+                        ],
+                      });
+                      notify(`Added new item to ${faqGroup.heading}`);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add FAQ</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  FAQ Section Heading
+                </label>
+                <input
+                  type="text"
+                  value={faqGroup.data.sectionTitle}
+                  onChange={(e) => faqGroup.update({ sectionTitle: e.target.value })}
+                  className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                />
+              </div>
+
+              <div className="space-y-3">
+                {faqGroup.data.faqs.map((faq, fIdx) => (
+                  <div
+                    key={faq.id}
+                    className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-stone-800">
+                        Question {fIdx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          faqGroup.update({
+                            faqs: faqGroup.data.faqs.filter((item) => item.id !== faq.id),
+                          });
+                          notify('FAQ removed');
+                        }}
+                        className="text-red-500 hover:text-red-700 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Question
+                      </label>
+                      <input
+                        type="text"
+                        value={faq.q}
+                        onChange={(e) => {
+                          const updated = faqGroup.data.faqs.map((item) =>
+                            item.id === faq.id ? { ...item, q: e.target.value } : item,
+                          );
+                          faqGroup.update({ faqs: updated });
+                        }}
+                        className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded-lg bg-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Answer
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={faq.a}
+                        onChange={(e) => {
+                          const updated = faqGroup.data.faqs.map((item) =>
+                            item.id === faq.id ? { ...item, a: e.target.value } : item,
+                          );
+                          faqGroup.update({ faqs: updated });
+                        }}
+                        className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded-lg bg-white resize-none"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

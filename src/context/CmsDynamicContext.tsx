@@ -9,7 +9,7 @@ const CMS_KEYS = {
   SHOP_BY_ROUTINE: 'seyol_cms_shop_by_routine_v3',
   SERVICES_CHOOSE_STAGE: 'seyol_cms_services_choose_stage_v3',
   SERVICES_EXPLORE: 'seyol_cms_services_explore_v3',
-  SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v4',
+  SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v5',
   CLASSES_EXPLORE: 'seyol_cms_classes_explore_v2',
   CLASSES_POPULAR: 'seyol_cms_classes_popular_v2',
   PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v2',
@@ -23,6 +23,8 @@ const CMS_KEYS = {
   RESOURCES_FREE_LEARNING: 'seyol_cms_resources_free_learning_v2',
   HER_STORY_FOUNDER: 'seyol_cms_her_story_founder_v2',
   HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v2',
+  PRENATAL_FAQ: 'seyol_cms_prenatal_faq_v1',
+  DOULA_FAQ: 'seyol_cms_doula_faq_v1',
 };
 
 // =============================================================================
@@ -375,6 +377,28 @@ export interface CmsHerStoryFamiliesData {
   stories: FamilyStoryItem[];
 }
 
+export interface PrenatalFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsPrenatalFaqData {
+  sectionTitle: string;
+  faqs: PrenatalFaqItem[];
+}
+
+export interface DoulaFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsDoulaFaqData {
+  sectionTitle: string;
+  faqs: DoulaFaqItem[];
+}
+
 // =============================================================================
 // DEFAULT DATA CONSTANTS
 // =============================================================================
@@ -722,7 +746,7 @@ export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
       price: 45000,
       priceDisplay: 'From ₹45,000',
       priceNote: '14, 21, or 28-day stay-in placements',
-      image: '/assets4/Stay-In Confinement Nanny.JPG',
+      image: '/assets4/stay-in-confinement-nanny.jpg',
       link: '/services/stay-in-confinement-nanny-support',
     },
   ],
@@ -1584,6 +1608,48 @@ export const defaultHerStoryFamiliesData: CmsHerStoryFamiliesData = {
   ],
 };
 
+export const defaultPrenatalFaqData: CmsPrenatalFaqData = {
+  sectionTitle: 'Quick Answers Before You Book',
+  faqs: [
+    {
+      id: 'prenatal-faq-1',
+      q: 'When can I start prenatal massage?',
+      a: 'Prenatal massage is available from 16 weeks of pregnancy onwards, subject to your individual health and pregnancy suitability. If you have pregnancy complications, consult your healthcare provider before booking.',
+    },
+    {
+      id: 'prenatal-faq-2',
+      q: 'How often should I have a prenatal massage?',
+      a: 'We generally recommend one session per week from 16 weeks of pregnancy, increasing to twice a week from around 30–32 weeks.',
+    },
+    {
+      id: 'prenatal-faq-3',
+      q: 'How is prenatal massage different from a regular massage?',
+      a: "Prenatal massage uses modified techniques, appropriate pressure and supportive body positioning to accommodate the physical changes of pregnancy, with particular attention to the mother's safety and comfort.",
+    },
+  ],
+};
+
+export const defaultDoulaFaqData: CmsDoulaFaqData = {
+  sectionTitle: 'Quick Answers Before You Book',
+  faqs: [
+    {
+      id: 'doula-faq-1',
+      q: 'What is a birth doula?',
+      a: 'A birth doula is a trained professional who provides physical, emotional and informational support to mothers and their partners before, during and after childbirth.',
+    },
+    {
+      id: 'doula-faq-2',
+      q: 'When should I book a birth doula?',
+      a: "We recommend booking during your second trimester to allow sufficient time for birth preparation and to secure your doula's availability.",
+    },
+    {
+      id: 'doula-faq-3',
+      q: 'Does a birth doula replace my doctor or midwife?',
+      a: 'No. A birth doula provides non-medical support and works alongside your maternity care team without interfering with clinical procedures or medical decisions.',
+    },
+  ],
+};
+
 // =============================================================================
 // CONTEXT INTERFACE
 // =============================================================================
@@ -1682,6 +1748,16 @@ interface CmsDynamicContextType {
   ) => void;
   resetHerStoryFamilies: () => void;
 
+  // Prenatal Massage FAQs
+  prenatalFaqData: CmsPrenatalFaqData;
+  updatePrenatalFaq: (data: Partial<CmsPrenatalFaqData>) => void;
+  resetPrenatalFaq: () => void;
+
+  // Birth Doula Support FAQs
+  doulaFaqData: CmsDoulaFaqData;
+  updateDoulaFaq: (data: Partial<CmsDoulaFaqData>) => void;
+  resetDoulaFaq: () => void;
+
   // Global reset
   resetAllCmsToDefault: () => void;
 }
@@ -1777,6 +1853,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [resourcesFreeLearningData, setResourcesFreeLearningData] = useState<CmsResourcesFreeLearningData>(defaultResourcesFreeLearningData);
   const [herStoryFounderData, setHerStoryFounderData] = useState<CmsHerStoryFounderData>(defaultHerStoryFounderData);
   const [herStoryFamiliesData, setHerStoryFamiliesData] = useState<CmsHerStoryFamiliesData>(defaultHerStoryFamiliesData);
+  const [prenatalFaqData, setPrenatalFaqData] = useState<CmsPrenatalFaqData>(defaultPrenatalFaqData);
+  const [doulaFaqData, setDoulaFaqData] = useState<CmsDoulaFaqData>(defaultDoulaFaqData);
 
   // Load from localStorage & IndexedDB on mount & sync updates live across tabs
   useEffect(() => {
@@ -1836,6 +1914,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.HER_STORY_FAMILIES:
           setHerStoryFamiliesData({ ...defaultHerStoryFamiliesData, ...(val as any) });
           break;
+        case CMS_KEYS.PRENATAL_FAQ:
+          setPrenatalFaqData({ ...defaultPrenatalFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.DOULA_FAQ:
+          setDoulaFaqData({ ...defaultDoulaFaqData, ...(val as any) });
+          break;
         default:
           break;
       }
@@ -1870,6 +1954,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
         setHerStoryFounderData(load(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData));
         setHerStoryFamiliesData(load(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData));
+        setPrenatalFaqData(load(CMS_KEYS.PRENATAL_FAQ, defaultPrenatalFaqData));
+        setDoulaFaqData(load(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData));
 
         // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
         const idbEntries = await idbGetAll();
@@ -2112,6 +2198,22 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData, setHerStoryFamiliesData);
   };
 
+  const updatePrenatalFaq = (data: Partial<CmsPrenatalFaqData>) => {
+    const next = { ...prenatalFaqData, ...data };
+    persist(CMS_KEYS.PRENATAL_FAQ, next, setPrenatalFaqData);
+  };
+  const resetPrenatalFaq = () => {
+    persist(CMS_KEYS.PRENATAL_FAQ, defaultPrenatalFaqData, setPrenatalFaqData);
+  };
+
+  const updateDoulaFaq = (data: Partial<CmsDoulaFaqData>) => {
+    const next = { ...doulaFaqData, ...data };
+    persist(CMS_KEYS.DOULA_FAQ, next, setDoulaFaqData);
+  };
+  const resetDoulaFaq = () => {
+    persist(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData, setDoulaFaqData);
+  };
+
   const resetAllCmsToDefault = () => {
     resetShopByRoutine();
     resetServicesChooseStage();
@@ -2130,6 +2232,8 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetResourcesFreeLearning();
     resetHerStoryFounder();
     resetHerStoryFamilies();
+    resetPrenatalFaq();
+    resetDoulaFaq();
   };
 
   return (
@@ -2187,6 +2291,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         herStoryFamiliesData,
         updateHerStoryFamilies,
         resetHerStoryFamilies,
+        prenatalFaqData,
+        updatePrenatalFaq,
+        resetPrenatalFaq,
+        doulaFaqData,
+        updateDoulaFaq,
+        resetDoulaFaq,
         resetAllCmsToDefault,
       }}
     >

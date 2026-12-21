@@ -645,8 +645,16 @@ export const AdminDataProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                 if (!found) return def;
                 const mergedItem = { ...def, ...found };
                 if (
+                  def.id === 'preconception-care' &&
+                  mergedItem.title === 'Preconception Nurturing & Preparation'
+                ) {
+                  mergedItem.title = def.title;
+                }
+                if (
                   mergedItem.summary &&
-                  mergedItem.summary.toLowerCase().includes('holistic preconception programme')
+                  (mergedItem.summary.toLowerCase().includes('holistic preconception programme') ||
+                    (def.id === 'preconception-care' &&
+                      mergedItem.summary.includes('cycle awareness, lifestyle guidance')))
                 ) {
                   mergedItem.summary = def.summary;
                 }

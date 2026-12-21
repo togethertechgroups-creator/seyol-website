@@ -57,10 +57,15 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
   if (variant === 'press') {
     return (
       <section
-        aria-label="Featured media publications"
+        aria-label="IN THE PRESS AS SEEN IN"
         className="w-full bg-[#FAF5EE] border-y border-[#E6DACB] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
       >
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-8 sm:gap-14 md:gap-20">
+        <div className="max-w-5xl mx-auto space-y-5">
+          <h2 className="text-center text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.22em] text-[#7B1131]">
+            IN THE PRESS AS SEEN IN
+          </h2>
+
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 md:gap-20">
           {/* 1. MeWatch */}
           <a
             href="https://www.mewatch.sg/show/TheiThroli-30368"
@@ -132,6 +137,7 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
               </span>
             </div>
           </a>
+          </div>
         </div>
       </section>
     );

@@ -26,15 +26,41 @@ import {
   Smile,
   Zap,
   Star,
-  Play
+  Play,
+  PhoneCall
 } from 'lucide-react';
 import { useAdminData } from '../../../context/AdminDataContext';
 import { BookingServiceId } from '../../../types/booking';
 import { productsData } from '../../../data/products';
 import { classesData } from '../../../data/classes';
 import { TestimonialCarousel } from '../../../components/shared/TestimonialCarousel';
+import { EmailCapture } from '../../../components/shared/EmailCapture';
 import { useQuickEnquiry } from '../../../context/QuickEnquiryContext';
 import { useBookingModal } from '../../../context/BookingModalContext';
+import { useFifteenMinuteCall } from '../../../context/FifteenMinuteCallContext';
+import { useRequestPricing } from '../../../context/RequestPricingContext';
+import { useCmsContent } from '../../../context/CmsDynamicContext';
+import { PreconceptionExploreSection } from '../../../components/services/PreconceptionExploreSection';
+import { PreconceptionRightForYouSection } from '../../../components/services/PreconceptionRightForYouSection';
+import {
+  PrenatalHighlightsSection,
+  PrenatalSupportBodySection,
+  PrenatalRightForYouSection,
+  PrenatalRelatedSection,
+} from '../../../components/services/PrenatalMassageSections';
+import {
+  DoulaHighlightsSection,
+  DoulaSupportBirthSection,
+  DoulaRightForYouSection,
+  DoulaPackagesSection,
+  DoulaRelatedSection,
+} from '../../../components/services/BirthDoulaSections';
+import {
+  PostpartumHighlightsSection,
+  PostpartumRoutineSection,
+  PostpartumRecoverySection,
+  PostpartumRightForYouSection,
+} from '../../../components/services/PostpartumCareSections';
 import benefitImg1 from '../../../assets4/ChatGPT Image Aug 19, 2026, 07_28_27 PM.png';
 import benefitImg2 from '../../../assets4/ChatGPT Image Aug 19, 2026, 07_42_32 PM.png';
 import lactationCareImg from '../../../assets4/lactation-care.jpg';
@@ -95,6 +121,21 @@ const combinedPackages = [
     infantSessions: '120 Sessions of Infant Massage & Bath',
     postpartumSessions: '60 Sessions of Postpartum Massage & Wrap',
     waLink: 'https://wa.link/cxpviv',
+  },
+];
+
+const preconceptionFaqs = [
+  {
+    q: 'When should I book a preconception consultation?',
+    a: 'Ideally, begin preparing a few months before you plan to conceive. However, you can also benefit from a consultation if you have already started trying.',
+  },
+  {
+    q: 'Can my partner attend the consultation with me?',
+    a: 'Yes. We encourage both partners to participate, as preconception preparation involves the readiness of both prospective parents.',
+  },
+  {
+    q: 'How long does the consultation last?',
+    a: 'Each consultation lasts approximately 60 minutes.',
   },
 ];
 
@@ -178,11 +219,14 @@ const lactationFaqs = [
 
 export default function ServiceDetailPage() {
   const { services, bookingConfigs, combinedPackages } = useAdminData();
+  const { prenatalFaqData, doulaFaqData } = useCmsContent();
   const params = useParams();
   const rawSlug = (params?.slug as string) || '';
   const cleanSlug = decodeURIComponent(rawSlug).toLowerCase().replace(/\s+/g, '-').trim();
   const { openEnquiry } = useQuickEnquiry();
   const { openBooking } = useBookingModal();
+  const { openCallBooking } = useFifteenMinuteCall();
+  const { openPricingModal } = useRequestPricing();
 
   const [openPostpartumFaq, setOpenPostpartumFaq] = useState<number | null>(null);
   const [openLactationFaq, setOpenLactationFaq] = useState<number | null>(null);
@@ -195,10 +239,13 @@ export default function ServiceDetailPage() {
 
   const isPreconceptionPage = cleanSlug.includes('preconception');
   const isPrenatalPage = cleanSlug.includes('prenatal');
+  const isDoulaPage = cleanSlug.includes('doula');
   const isPostpartumMassagePage =
     cleanSlug.includes('postpartum-massage') ||
     cleanSlug.includes('postnatal') ||
     (cleanSlug.includes('postpartum') && !cleanSlug.includes('combo'));
+  const useServicesStyleHero =
+    isPreconceptionPage || isPrenatalPage || isDoulaPage || isPostpartumMassagePage;
   const isInfantBathPage = cleanSlug.includes('infant') || cleanSlug.includes('baby-massage');
   const isMotherBabyComboPage = cleanSlug.includes('combo');
   const isNannyPage = cleanSlug.includes('nanny');
@@ -262,7 +309,165 @@ export default function ServiceDetailPage() {
       {/* ========================================================================= */}
       {/* 1. HERO SHOWCASE SECTION                                                  */}
       {/* ========================================================================= */}
-      <section className="pt-24 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
+      {useServicesStyleHero ? (
+        <div className="w-full bg-white">
+          <section className="px-2 sm:px-4 lg:px-6 pt-20 sm:pt-24 lg:pt-26 pb-4 sm:pb-6 max-w-[98%] 2xl:max-w-[1780px] mx-auto w-full">
+            <div className="relative rounded-3xl sm:rounded-[36px] overflow-hidden min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] bg-[#FAF6EE] text-[#3A1D1D] flex flex-col justify-center p-6 sm:p-12 lg:p-16 shadow-warm-lg border border-[#EAE1D5]">
+              {/* Right-Aligned Hero Photography with Seamless Left Feather into #FAF6EE */}
+              <div
+                className={`absolute inset-y-0 right-0 z-0 overflow-hidden pointer-events-none select-none ${
+                  isPrenatalPage ? 'w-full' : 'w-full lg:w-[60%] xl:w-[58%]'
+                }`}
+              >
+                <img
+                  src={
+                    isPreconceptionPage &&
+                    (!service.heroImage || service.heroImage.includes('preconception-consultation'))
+                      ? '/images/customer-review-4.jpg'
+                      : service.heroImage
+                  }
+                  alt={service.title}
+                  style={{
+                    objectPosition: isDoulaPage
+                      ? '35% top'
+                      : isPrenatalPage
+                        ? '72% 28%'
+                        : isPostpartumMassagePage
+                          ? 'center 35%'
+                          : isPreconceptionPage
+                            ? '60% 28%'
+                            : service.imagePosition || 'center 35%',
+                  }}
+                  className="w-full h-full object-cover"
+                />
+                {/* Seamless left fade blending smoothly into the #FAF6EE text area */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-r from-[#FAF6EE] to-transparent ${
+                    isPrenatalPage
+                      ? 'via-[#FAF6EE]/92 md:via-[#FAF6EE]/75'
+                      : isDoulaPage || isPostpartumMassagePage
+                        ? 'via-[#FAF6EE]/75 lg:via-[#FAF6EE]/22'
+                        : 'via-[#FAF6EE]/88 lg:via-[#FAF6EE]/45'
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE]/85 via-transparent to-transparent lg:hidden" />
+              </div>
+
+              {/* Left Text Content */}
+              <div
+                className={`relative z-10 space-y-4 sm:space-y-6 text-left ${
+                  isPrenatalPage || isDoulaPage || isPostpartumMassagePage
+                    ? 'max-w-xl lg:max-w-2xl'
+                    : 'max-w-xl lg:max-w-[46%] xl:max-w-[48%]'
+                }`}
+              >
+                <h1
+                  className={`font-heading font-extrabold leading-[1.14] tracking-tight text-[#3A1D1D] ${
+                    isPrenatalPage || isDoulaPage || isPostpartumMassagePage
+                      ? 'text-3xl sm:text-4xl md:text-5xl lg:text-[54px]'
+                      : 'text-3xl sm:text-4xl md:text-5xl lg:text-[52px]'
+                  }`}
+                >
+                  {isPreconceptionPage ? (
+                    <>
+                      Preparing for Pregnancy,{' '}
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Before Pregnancy
+                      </span>
+                    </>
+                  ) : isPrenatalPage ? (
+                    <>
+                      Nurturing You, As You{' '}
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Nurture Life
+                      </span>
+                    </>
+                  ) : isPostpartumMassagePage ? (
+                    <>
+                      Nurturing the Mother,
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Restoring the Body
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      By Your Side,
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        When It Matters Most
+                      </span>
+                    </>
+                  )}
+                </h1>
+
+                <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed max-w-lg">
+                  {isPrenatalPage
+                    ? 'As your body changes throughout pregnancy, give it the care and attention it deserves. Our specialised prenatal massage combines traditional Indian massage techniques guided by modern safety standards to ease muscular tension, relieve everyday discomfort and promote relaxation.'
+                    : isDoulaPage
+                      ? 'Prepare for childbirth with personalised guidance and professional support from our certified birth doulas. From birth preparation to labour and the postpartum transition, we provide physical comfort, emotional reassurance and informed guidance for you and your partner.'
+                      : isPostpartumMassagePage
+                        ? 'Give your body the care and attention it deserves after childbirth. Rooted in traditional Indian postpartum practices, our personalised massage and wrapping services help relieve muscular tension, support physical recovery and promote relaxation during your confinement period.'
+                        : service.summary}
+                </p>
+
+                {/* Compact Meta Info Row (omitted on Prenatal, Birth Doula & Postpartum so hero matches main Services page) */}
+                {!isPrenatalPage && !isDoulaPage && !isPostpartumMassagePage && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg bg-white/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#EAE1D5] text-xs">
+                    <div>
+                      <div className="text-[10px] uppercase font-bold text-[#7B1131] tracking-wider">
+                        Session Duration
+                      </div>
+                      <div className="font-semibold text-[#3A1D1D] mt-0.5">{service.duration}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase font-bold text-[#7B1131] tracking-wider">
+                        When Can You Start
+                      </div>
+                      <div className="font-semibold text-[#3A1D1D] mt-0.5">
+                        {service.recommendedTimeline}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* CTA Buttons (Matching Services Page Hero) */}
+                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => openPricingModal(service.title)}
+                    className="px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#600D26] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+                  >
+                    <span>Request Pricing</span>
+                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openCallBooking()}
+                    className="px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-white text-[#7B1131] border border-[#EAE1D5] hover:border-[#7B1131]/40 font-heading font-bold text-xs sm:text-sm tracking-wide shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+                  >
+                    <PhoneCall className="w-4 h-4 text-[#7B1131]" />
+                    <span>Book a 15-Minute Call</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : (
+        <section className="pt-24 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Details */}
@@ -393,15 +598,15 @@ export default function ServiceDetailPage() {
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <button
                 onClick={() =>
-                  openEnquiry({
-                    serviceTitle: isNannyPage
+                  openPricingModal(
+                    isNannyPage
                       ? `${service.title} (${selectedNannyDuration} Package)`
                       : service.title,
-                  })
+                  )
                 }
                 className="px-7 py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs sm:text-sm shadow-warm-md hover:scale-105 transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
-                <span>Get Free Price Quotation</span>
+                <span>Request Pricing</span>
                 <ArrowRight className="w-4 h-4 text-gold-light" />
               </button>
             </div>
@@ -422,10 +627,99 @@ export default function ServiceDetailPage() {
 
         </div>
       </section>
+      )}
 
       {/* ========================================================================= */}
-      {/* 2. BENEFITS OF SERVICE SECTION (Rose / Maroon Luxury Layout)              */}
+      {/* PRECONCEPTION 4-PILLAR FOCUS SECTION (Right after Hero)                   */}
       {/* ========================================================================= */}
+      {isPreconceptionPage && (
+        <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#7B1131] border-t border-[#600D26]/40 border-b border-[#C89D4B]/25">
+          <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto px-2 sm:px-6 md:px-10 lg:px-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              {[
+                {
+                  title: '60-Minute Consultation',
+                  description:
+                    'Ample time to discuss your concerns, understand your needs and prepare ahead.',
+                  iconBg: 'bg-[#D9ED82]',
+                  iconColor: 'text-[#3F5913]',
+                  Icon: Clock,
+                },
+                {
+                  title: 'Certified Professionals',
+                  description:
+                    'Professional guidance from internationally certified doulas and childbirth educators.',
+                  iconBg: 'bg-[#E2D7FA]',
+                  iconColor: 'text-[#4C2A85]',
+                  Icon: ShieldCheck,
+                },
+                {
+                  title: 'Flexible Consultation Modes',
+                  description:
+                    'In-person sessions in Singapore and virtual sessions accessible from anywhere in the world.',
+                  iconBg: 'bg-[#BCEEEF]',
+                  iconColor: 'text-[#145C63]',
+                  Icon: MapPin,
+                },
+                {
+                  title: 'One-to-One Support',
+                  description:
+                    'Personalised attention and guidance tailored to your individual needs, lifestyle and pregnancy goals.',
+                  iconBg: 'bg-[#D9ED82]',
+                  iconColor: 'text-[#3F5913]',
+                  Icon: Heart,
+                },
+              ].map((card) => {
+                const IconComponent = card.Icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="rounded-2xl bg-[#FAF6EE] border border-[#EAE0D0] p-6 sm:p-7 shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col items-start"
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-full ${card.iconBg} ${card.iconColor} flex items-center justify-center mb-5 shrink-0`}
+                    >
+                      <IconComponent className="w-5 h-5 stroke-[1.9]" />
+                    </div>
+                    <h3 className="font-heading text-base sm:text-lg font-bold text-[#3D1B22] mb-2.5">
+                      {card.title}
+                    </h3>
+                    <p className="font-sans text-xs sm:text-sm text-[#4A2E33] leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ========================================================================= */}
+      {/* PRENATAL, BIRTH DOULA & POSTPARTUM SECTION 2: 4 FEATURE CARDS             */}
+      {/* ========================================================================= */}
+      {isPrenatalPage && <PrenatalHighlightsSection />}
+      {isDoulaPage && <DoulaHighlightsSection />}
+      {isPostpartumMassagePage && <PostpartumHighlightsSection />}
+
+      {/* ========================================================================= */}
+      {/* 2. BENEFITS / EXPLORE / BODY / BIRTH / POSTPARTUM ROUTINE (3rd Section)   */}
+      {/* ========================================================================= */}
+      {isPrenatalPage ? (
+        <PrenatalSupportBodySection />
+      ) : isPreconceptionPage ? (
+        <PreconceptionExploreSection />
+      ) : isDoulaPage ? (
+        <DoulaSupportBirthSection />
+      ) : isPostpartumMassagePage ? (
+        <>
+          <PostpartumRoutineSection />
+          <PostpartumRecoverySection />
+          <PostpartumRightForYouSection
+            onBookPostpartum={() => openBooking({ serviceId: 'postpartum-massage-wrap' })}
+          />
+        </>
+      ) : (
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#872341] via-[#6d132c] to-[#4a0b1c] text-white relative overflow-hidden border-y border-maroon-dark/50">
         {/* Ambient Glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
@@ -562,11 +856,12 @@ export default function ServiceDetailPage() {
 
         </div>
       </section>
+      )}
 
       {/* ========================================================================= */}
-      {/* 3. HOW IS IT DONE? SECTION (Omitted for Preconception per Requirement 1)   */}
+      {/* 3. HOW IS IT DONE? SECTION (Omitted on Preconception, Prenatal, Doula & Postpartum) */}
       {/* ========================================================================= */}
-      {!isPreconceptionPage && (
+      {!isPreconceptionPage && !isPrenatalPage && !isDoulaPage && !isPostpartumMassagePage && (
         <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-cream-border">
           <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
@@ -730,8 +1025,29 @@ export default function ServiceDetailPage() {
       )}
 
       {/* ========================================================================= */}
-      {/* 5. COMBINED PACKAGES SECTION (Ultra-Premium Bento Grid)                   */}
+      {/* 5. COMBINED PACKAGES / ELIGIBILITY SECTIONS                               */}
       {/* ========================================================================= */}
+      {isDoulaPage ? (
+        <>
+          <DoulaRightForYouSection
+            onBookDoula={() => openBooking({ serviceId: 'birth-doula-support' })}
+          />
+          <DoulaPackagesSection
+            onBookPackage={(packageId) =>
+              openBooking({ serviceId: 'birth-doula-support', packageId })
+            }
+            onRequestPricing={(packageName) => openPricingModal(packageName)}
+          />
+        </>
+      ) : isPrenatalPage ? (
+        <PrenatalRightForYouSection
+          onBookPrenatal={() => openBooking({ serviceId: 'prenatal-massage' })}
+        />
+      ) : isPreconceptionPage ? (
+        <PreconceptionRightForYouSection
+          onBookConsultation={() => openBooking({ serviceId: 'preconception-support' })}
+        />
+      ) : !isPostpartumMassagePage ? (
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cream/40 border-b border-cream-border relative overflow-hidden">
         <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto space-y-12 relative z-10">
           
@@ -835,10 +1151,12 @@ export default function ServiceDetailPage() {
 
         </div>
       </section>
+      ) : null}
 
       {/* ========================================================================= */}
-      {/* 6. WHAT OUR CLIENTS HAVE TO SAY ABOUT SEYOL?                              */}
+      {/* 6. WHAT OUR CLIENTS HAVE TO SAY ABOUT SEYOL? (Omitted on Prenatal & Doula) */}
       {/* ========================================================================= */}
+      {!isPrenatalPage && !isDoulaPage && (
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
         <div className="bg-[#f5e3df] text-brown rounded-3xl p-8 sm:p-12 shadow-warm-lg border border-cream-border relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
           {/* Left Text and CTA */}
@@ -887,24 +1205,40 @@ export default function ServiceDetailPage() {
           <div className="w-6 h-6 rounded-full bg-white absolute bottom-16 right-4 pointer-events-none" />
         </div>
       </section>
+      )}
 
       {/* ========================================================================= */}
-      {/* 7. FREQUENTLY ASKED QUESTIONS (Postpartum Accordion)                      */}
+      {/* 7. FREQUENTLY ASKED QUESTIONS (Accordion — Section 5 on Prenatal)         */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-cream-border">
         <div className="max-w-4xl mx-auto space-y-10">
           
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-4xl lg:text-[44px] font-extrabold text-[#7B1131] tracking-tight">
-              Frequently Asked Questions
+              {isDoulaPage
+                ? doulaFaqData.sectionTitle || 'Quick Answers Before You Book'
+                : isPrenatalPage
+                  ? prenatalFaqData.sectionTitle || 'Quick Answers Before You Book'
+                  : isPreconceptionPage
+                    ? 'Quick Answers Before You Book'
+                    : 'Frequently Asked Questions'}
             </h2>
-            <p className="text-xs sm:text-sm text-brown-muted">
-              Clear answers regarding postpartum scheduling, packages, and recovery guidelines.
-            </p>
+            {!isPreconceptionPage && !isPrenatalPage && !isDoulaPage && (
+              <p className="text-xs sm:text-sm text-brown-muted">
+                Clear answers regarding postpartum scheduling, packages, and recovery guidelines.
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
-            {postpartumFaqs.map((faq, idx) => {
+            {(isDoulaPage
+              ? doulaFaqData.faqs
+              : isPrenatalPage
+                ? prenatalFaqData.faqs
+                : isPreconceptionPage
+                  ? preconceptionFaqs
+                  : postpartumFaqs
+            ).map((faq, idx) => {
               const isOpen = openPostpartumFaq === idx;
               return (
                 <div
@@ -937,8 +1271,15 @@ export default function ServiceDetailPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 8. LACTATION SUPPORT SECTION (Overlapping Card Layout)                    */}
+      {/* RELATED SERVICES & CLASSES SECTION (Prenatal Sec 6 & Birth Doula Sec 7)   */}
       {/* ========================================================================= */}
+      {isPrenatalPage && <PrenatalRelatedSection />}
+      {isDoulaPage && <DoulaRelatedSection />}
+
+      {/* ========================================================================= */}
+      {/* 8. LACTATION SUPPORT SECTION (Omitted on Prenatal Massage & Birth Doula)  */}
+      {/* ========================================================================= */}
+      {!isPrenatalPage && !isDoulaPage && (
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFDF9] via-cream to-[#FBF8F2] border-b border-cream-border relative overflow-hidden">
         <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto space-y-16 relative z-10">
           
@@ -969,10 +1310,10 @@ export default function ServiceDetailPage() {
 
               <div className="pt-1">
                 <button
-                  onClick={() => openEnquiry({ serviceTitle: 'Lactation Support Consultation' })}
+                  onClick={() => openPricingModal('Lactation Support Consultation')}
                   className="px-6 py-2.5 bg-[#7B1131] hover:bg-[#5e0c24] text-white font-bold text-xs rounded-sm transition-colors shadow-sm cursor-pointer"
                 >
-                  Get Free Price Quotation
+                  Request Pricing
                 </button>
               </div>
             </div>
@@ -1039,13 +1380,42 @@ export default function ServiceDetailPage() {
 
         </div>
       </section>
+      )}
 
       {/* ========================================================================= */}
-      {/* 8. WHAT OUR CLIENTS HAVE TO SAY ABOUT SEYOL? (YouTube Video Reviews)      */}
+      {/* TESTIMONIALS (Trusted by Families at Every Stage)                         */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
-        <TestimonialCarousel filterStage={service.stages[0] || 'all'} />
+        <TestimonialCarousel
+          filterStage={isPrenatalPage || isDoulaPage ? 'all' : service.stages[0] || 'all'}
+        />
       </section>
+
+      {/* ========================================================================= */}
+      {/* EXISTING RESOURCE SECTION (Your First SEYOL Resource)                     */}
+      {/* ========================================================================= */}
+      {(isPrenatalPage || isDoulaPage) && (
+        <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
+          <div className="max-w-6xl mx-auto space-y-8">
+            <div className="text-center space-y-2.5">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+                Your First SEYOL{' '}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Resource
+                </span>
+              </h2>
+              <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
+                Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
+              </p>
+            </div>
+
+            <EmailCapture />
+          </div>
+        </section>
+      )}
 
     </div>
   );

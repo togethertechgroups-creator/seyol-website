@@ -21,6 +21,8 @@ import { PortalAuthModal } from '../components/auth/PortalAuthModal';
 import { ScrollObserver } from '../components/shared/ScrollObserver';
 import { FifteenMinuteCallProvider } from '../context/FifteenMinuteCallContext';
 import { FifteenMinuteCallModal } from '../components/booking/FifteenMinuteCallModal';
+import { RequestPricingProvider } from '../context/RequestPricingContext';
+import { RequestPricingModal } from '../components/interactive/RequestPricingModal';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -92,6 +94,7 @@ export default function RootLayout({
                   <PortalDataProvider>
                   <BookingModalProvider>
                     <FifteenMinuteCallProvider>
+                    <RequestPricingProvider>
                     <QuickEnquiryProvider>
                       <Header />
                       <ScrollObserver />
@@ -99,12 +102,14 @@ export default function RootLayout({
                       <Footer />
                       <CartDrawer />
                       <QuickEnquiryModal />
+                      <RequestPricingModal />
                       <BookingWizardModal />
                       <PortalAuthModal />
                       <StickyJourneyCTA />
                       <FloatingHelpWidget />
                       <FifteenMinuteCallModal />
                     </QuickEnquiryProvider>
+                    </RequestPricingProvider>
                   </FifteenMinuteCallProvider>
                   </BookingModalProvider>
                   </PortalDataProvider>
