@@ -1509,7 +1509,7 @@ export default function ServiceDetailPage() {
       {/* ========================================================================= */}
       {/* EXISTING RESOURCE SECTION (Your First SEYOL Resource)                     */}
       {/* ========================================================================= */}
-      {(isPrenatalPage || isDoulaPage || isInfantBathPage) && (
+      {(isPrenatalPage || isDoulaPage || isInfantBathPage || isMotherBabyComboPage) && (
         <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
           <div className="max-w-6xl mx-auto space-y-8">
             <div className="text-center space-y-2.5">

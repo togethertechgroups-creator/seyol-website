@@ -6,7 +6,7 @@ import {
   Globe, Users, ShoppingCart, ShoppingBag, 
   CreditCard, BarChart3, Settings as SettingsIcon, 
   LogOut, Calendar, Clock, Menu, X, CheckCircle2,
-  MessageSquareText, FileText
+  MessageSquareText, FileText, Gift
 } from 'lucide-react';
 import { AdminWebsiteManager } from '../../components/admin/AdminWebsiteManager';
 import { AdminProductCatalog } from '../../components/admin/AdminProductCatalog';
@@ -14,6 +14,7 @@ import { AdminClientEditor } from '../../components/admin/AdminClientEditor';
 import { AdminCallAppointments } from '../../components/admin/AdminCallAppointments';
 import { AdminEnquiryManager } from '../../components/admin/AdminEnquiryManager';
 import { AdminPricingRequestsManager } from '../../components/admin/AdminPricingRequestsManager';
+import { AdminStarterPackManager } from '../../components/admin/AdminStarterPackManager';
 import { AdminOrderManager } from '../../components/admin/AdminOrderManager';
 import { AdminPaymentManager } from '../../components/admin/AdminPaymentManager';
 import { AdminReportsAnalytics } from '../../components/admin/AdminReportsAnalytics';
@@ -23,10 +24,10 @@ import { useAdminData } from '../../context/AdminDataContext';
 import { usePortalData } from '../../context/PortalDataContext';
 import { useRequestPricing } from '../../context/RequestPricingContext';
 
-type AdminModule = 'customers' | 'calls' | 'enquiries' | 'pricing' | 'orders' | 'website' | 'products' | 'payments' | 'reports' | 'settings';
+type AdminModule = 'customers' | 'calls' | 'enquiries' | 'pricing' | 'starter-pack' | 'orders' | 'website' | 'products' | 'payments' | 'reports' | 'settings';
 
 export default function AdminPage() {
-  const { orders, products } = useAdminData();
+  const { orders, products, guideLeads } = useAdminData();
   const { allClientData } = usePortalData();
   const { requests: pricingRequests } = useRequestPricing();
 
@@ -147,6 +148,13 @@ export default function AdminPage() {
           badgeColor: 'bg-amber-100 text-amber-800 font-bold',
         },
         {
+          id: 'starter-pack' as AdminModule,
+          label: 'Starter Pack Leads',
+          icon: Gift,
+          badge: guideLeads.length > 0 ? guideLeads.length : null,
+          badgeColor: 'bg-emerald-100 text-emerald-800 font-bold',
+        },
+        {
           id: 'orders' as AdminModule,
           label: 'Store Orders',
           icon: ShoppingCart,
@@ -203,6 +211,7 @@ export default function AdminPage() {
       case 'calls': return '15-Minute Consultation Calls';
       case 'enquiries': return 'Care Enquiries & Guidance Requests';
       case 'pricing': return 'Pricing Requests & WhatsApp PDF Delivery';
+      case 'starter-pack': return 'Free New Parent Starter Pack Leads';
       case 'orders': return 'Store Orders & Dispatch Pipeline';
       case 'products': return 'Botanical Products & Bundles';
       case 'payments': return 'Invoices & Stripe Billing';
@@ -453,6 +462,7 @@ export default function AdminPage() {
             {activeTab === 'calls' && <AdminCallAppointments onNotify={showToast} />}
             {activeTab === 'enquiries' && <AdminEnquiryManager onNotify={showToast} />}
             {activeTab === 'pricing' && <AdminPricingRequestsManager onNotify={showToast} />}
+            {activeTab === 'starter-pack' && <AdminStarterPackManager onNotify={showToast} />}
             {activeTab === 'orders' && <AdminOrderManager />}
             {activeTab === 'products' && <AdminProductCatalog onNotify={showToast} />}
             {activeTab === 'website' && <AdminWebsiteManager onNotify={showToast} />}
