@@ -247,6 +247,15 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     doulaFaqData,
     updateDoulaFaq,
     resetDoulaFaq,
+    infantFaqData,
+    updateInfantFaq,
+    resetInfantFaq,
+    comboPackagesData,
+    updateComboPackages,
+    resetComboPackages,
+    comboFaqData,
+    updateComboFaq,
+    resetComboFaq,
     resetAllCmsToDefault,
   } = useCmsContent();
 
@@ -1257,6 +1266,26 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               update: updateDoulaFaq,
               reset: resetDoulaFaq,
             },
+            {
+              key: 'infant-faq',
+              heading: 'Signature Infant Massage & Bath — FAQ Section',
+              subtitle: 'Manage the heading and Q&A items shown on the Signature Infant Massage & Bath page.',
+              idPrefix: 'infant-faq',
+              defaultQuestion: 'New Infant Massage Question',
+              data: infantFaqData,
+              update: updateInfantFaq,
+              reset: resetInfantFaq,
+            },
+            {
+              key: 'combo-faq',
+              heading: 'Mother & Baby Combo — FAQ Section',
+              subtitle: 'Manage the heading and Q&A items shown on the Mother & Baby Combo Packages page.',
+              idPrefix: 'combo-faq',
+              defaultQuestion: 'New Combo Package Question',
+              data: comboFaqData,
+              update: updateComboFaq,
+              reset: resetComboFaq,
+            },
           ].map((faqGroup) => (
             <div
               key={faqGroup.key}
@@ -1379,6 +1408,218 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               </div>
             </div>
           ))}
+
+          {/* Section G: Mother & Baby Combo Packages Editor (Standard & Premium Tabs) */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Mother &amp; Baby Combo — Explore Our Packages (Standard &amp; Premium)
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Manage SSC Standard and SPC Premium package names, pricing, inclusions, and highlights.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetComboPackages();
+                    notify('Reset Combo Packages to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateComboPackages({
+                      packages: [
+                        ...comboPackagesData.packages,
+                        {
+                          id: `combo-custom-${Date.now()}`,
+                          name: 'New SSC Package',
+                          tier: 'standard',
+                          included: ['15 Sessions of Infant Massage & Bath', '10 Sessions of Postpartum Massage & Wrap'],
+                          isPopular: false,
+                        },
+                      ],
+                    });
+                    notify('Added new Combo Package');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Combo Package</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {comboPackagesData.packages.map((pkg) => (
+                <div
+                  key={pkg.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">{pkg.name}</span>
+                    <div className="flex items-center gap-2">
+                      <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7B1131] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(pkg.isPopular)}
+                          onChange={(e) => {
+                            updateComboPackages({
+                              packages: comboPackagesData.packages.map((item) =>
+                                item.id === pkg.id ? { ...item, isPopular: e.target.checked } : item,
+                              ),
+                            });
+                          }}
+                        />
+                        <span>Most Popular</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateComboPackages({
+                            packages: comboPackagesData.packages.filter((item) => item.id !== pkg.id),
+                          });
+                          notify(`Removed ${pkg.name}`);
+                        }}
+                        className="text-red-500 hover:text-red-700 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Package Name
+                      </label>
+                      <input
+                        type="text"
+                        value={pkg.name}
+                        onChange={(e) => {
+                          updateComboPackages({
+                            packages: comboPackagesData.packages.map((item) =>
+                              item.id === pkg.id ? { ...item, name: e.target.value } : item,
+                            ),
+                          });
+                        }}
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Category Tab
+                      </label>
+                      <select
+                        value={pkg.tier}
+                        onChange={(e) => {
+                          updateComboPackages({
+                            packages: comboPackagesData.packages.map((item) =>
+                              item.id === pkg.id
+                                ? { ...item, tier: e.target.value as 'standard' | 'premium' }
+                                : item,
+                            ),
+                          });
+                        }}
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      >
+                        <option value="standard">Standard</option>
+                        <option value="premium">Premium</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Price (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={pkg.priceDisplay || ''}
+                        onChange={(e) => {
+                          updateComboPackages({
+                            packages: comboPackagesData.packages.map((item) =>
+                              item.id === pkg.id ? { ...item, priceDisplay: e.target.value } : item,
+                            ),
+                          });
+                        }}
+                        className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Included Items (one per line)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={pkg.included.join('\n')}
+                      onChange={(e) => {
+                        updateComboPackages({
+                          packages: comboPackagesData.packages.map((item) =>
+                            item.id === pkg.id
+                              ? { ...item, included: e.target.value.split('\n').filter(Boolean) }
+                              : item,
+                          ),
+                        });
+                      }}
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+
+                  {pkg.tier === 'premium' && (
+                    <div>
+                      <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                        Postpartum Care Details (one per line)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={(pkg.postpartumDetails || []).join('\n')}
+                        onChange={(e) => {
+                          updateComboPackages({
+                            packages: comboPackagesData.packages.map((item) =>
+                              item.id === pkg.id
+                                ? {
+                                    ...item,
+                                    postpartumDetails: e.target.value.split('\n').filter(Boolean),
+                                  }
+                                : item,
+                            ),
+                          });
+                        }}
+                        className="w-full px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Short Description (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={pkg.description || ''}
+                      onChange={(e) => {
+                        updateComboPackages({
+                          packages: comboPackagesData.packages.map((item) =>
+                            item.id === pkg.id ? { ...item, description: e.target.value } : item,
+                          ),
+                        });
+                      }}
+                      className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 

@@ -25,6 +25,9 @@ const CMS_KEYS = {
   HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v2',
   PRENATAL_FAQ: 'seyol_cms_prenatal_faq_v1',
   DOULA_FAQ: 'seyol_cms_doula_faq_v1',
+  INFANT_FAQ: 'seyol_cms_infant_faq_v1',
+  COMBO_PACKAGES: 'seyol_cms_combo_packages_v2',
+  COMBO_FAQ: 'seyol_cms_combo_faq_v1',
 };
 
 // =============================================================================
@@ -397,6 +400,45 @@ export interface DoulaFaqItem {
 export interface CmsDoulaFaqData {
   sectionTitle: string;
   faqs: DoulaFaqItem[];
+}
+
+export interface InfantFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsInfantFaqData {
+  sectionTitle: string;
+  faqs: InfantFaqItem[];
+}
+
+export interface ComboPackageItem {
+  id: string;
+  name: string;
+  tier: 'standard' | 'premium';
+  included: string[];
+  description?: string;
+  postpartumDetails?: string[];
+  priceDisplay?: string;
+  isPopular?: boolean;
+}
+
+export interface CmsComboPackagesData {
+  sectionTitle: string;
+  sectionSubtitle: string;
+  packages: ComboPackageItem[];
+}
+
+export interface ComboFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsComboFaqData {
+  sectionTitle: string;
+  faqs: ComboFaqItem[];
 }
 
 // =============================================================================
@@ -1650,6 +1692,242 @@ export const defaultDoulaFaqData: CmsDoulaFaqData = {
   ],
 };
 
+export const defaultInfantFaqData: CmsInfantFaqData = {
+  sectionTitle: 'Quick Answers Before You Book',
+  faqs: [
+    {
+      id: 'infant-faq-1',
+      q: 'When can I start infant massage and bath sessions for my baby?',
+      a: 'Our sessions can begin from the day after your baby is discharged from the hospital, provided your baby is well.',
+    },
+    {
+      id: 'infant-faq-2',
+      q: 'How often should my baby receive a massage and bath?',
+      a: "We recommend daily sessions until at least a month to establish a consistent infant care routine. Sessions can also be scheduled according to your family's preferences.",
+    },
+    {
+      id: 'infant-faq-3',
+      q: 'What type of oil do you recommend for infant massage?',
+      a: "We can use warmed coconut or almond-based massage oils which are more suited to Singapore's hot and humid climate.",
+    },
+  ],
+};
+
+export const defaultComboPackagesData: CmsComboPackagesData = {
+  sectionTitle: 'Explore Our Packages',
+  sectionSubtitle:
+    'Every mother and baby has different care needs. Our combined packages offer flexible combinations of postpartum massage and infant massage and bath sessions, allowing you to choose what best suits your family.',
+  packages: [
+    // TAB 1: STANDARD PACKAGES (SSC Package 1 - 7)
+    {
+      id: 'ssc-pkg-1',
+      name: 'SSC Package 1',
+      tier: 'standard',
+      included: [
+        '15 Sessions of Infant Massage & Bath',
+        '10 Sessions of Postpartum Massage & Wrap',
+      ],
+      description:
+        'Comprehensive 1-month traditional postpartum rejuvenation and newborn massage.',
+      isPopular: false,
+    },
+    {
+      id: 'ssc-pkg-2',
+      name: 'SSC Package 2',
+      tier: 'standard',
+      included: [
+        '15 Sessions of Infant Massage & Bath',
+        '15 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'ssc-pkg-3',
+      name: 'SSC Package 3',
+      tier: 'standard',
+      included: [
+        '20 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'ssc-pkg-4',
+      name: 'SSC Package 4',
+      tier: 'standard',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '15 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: true,
+    },
+    {
+      id: 'ssc-pkg-5',
+      name: 'SSC Package 5',
+      tier: 'standard',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'ssc-pkg-6',
+      name: 'SSC Package 6',
+      tier: 'standard',
+      included: [
+        '40 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'ssc-pkg-7',
+      name: 'SSC Package 7',
+      tier: 'standard',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '30 Sessions of Postpartum Massage & Wrap',
+      ],
+      isPopular: false,
+    },
+    // TAB 2: PREMIUM PACKAGES (SPC Package 1 - 7)
+    {
+      id: 'spc-pkg-1',
+      name: 'SPC Package 1',
+      tier: 'premium',
+      included: [
+        '15 Sessions of Infant Massage & Bath',
+        '10 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '3 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '3 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '3 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'spc-pkg-2',
+      name: 'SPC Package 2',
+      tier: 'premium',
+      included: [
+        '15 Sessions of Infant Massage & Bath',
+        '15 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '4 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'spc-pkg-3',
+      name: 'SPC Package 3',
+      tier: 'premium',
+      included: [
+        '20 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '8 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '6 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'spc-pkg-4',
+      name: 'SPC Package 4',
+      tier: 'premium',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '15 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '4 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: true,
+    },
+    {
+      id: 'spc-pkg-5',
+      name: 'SPC Package 5',
+      tier: 'premium',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '8 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '6 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'spc-pkg-6',
+      name: 'SPC Package 6',
+      tier: 'premium',
+      included: [
+        '40 Sessions of Infant Massage & Bath',
+        '20 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '8 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '6 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '1 Session of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+    {
+      id: 'spc-pkg-7',
+      name: 'SPC Package 7',
+      tier: 'premium',
+      included: [
+        '30 Sessions of Infant Massage & Bath',
+        '30 Sessions of Postpartum Care',
+      ],
+      postpartumDetails: [
+        '15 Sessions of Full-Body Ayurvedic Oil Massage + Breast Massage + Abdominal Wrapping',
+        '6 Sessions of Full-Body Ayurvedic Oil Massage + Hot Compress Massage + Abdominal Wrapping',
+        '5 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Scrub + Abdominal Wrapping',
+        '4 Sessions of Full-Body Ayurvedic Oil Massage + Full-Body Herbal Bath + Full-Body Smoke (Sambirani) Therapy / Vaginal Steam Therapy',
+      ],
+      isPopular: false,
+    },
+  ],
+};
+
+export const defaultComboFaqData: CmsComboFaqData = {
+  sectionTitle: 'Quick Answers Before You Book',
+  faqs: [
+    {
+      id: 'combo-faq-1',
+      q: 'What is the difference between the Standard and Premium Combo Packages?',
+      a: 'Both packages include our Signature Infant Massage & Bath service. The difference lies in the postpartum care sessions, with Premium packages incorporating additional traditional herbal treatments and massage therapies.',
+    },
+    {
+      id: 'combo-faq-2',
+      q: 'Do both services need to start on the same day?',
+      a: 'No. Infant massage and bath can begin earlier, while postpartum massage can commence according to your delivery type and recovery progress.',
+    },
+    {
+      id: 'combo-faq-3',
+      q: 'How long does each service take?',
+      a: 'Each Infant Massage & Bath session takes 50 minutes, while each Postpartum Care session takes 60 minutes.',
+    },
+  ],
+};
+
 // =============================================================================
 // CONTEXT INTERFACE
 // =============================================================================
@@ -1758,6 +2036,20 @@ interface CmsDynamicContextType {
   updateDoulaFaq: (data: Partial<CmsDoulaFaqData>) => void;
   resetDoulaFaq: () => void;
 
+  // Signature Infant Massage & Bath FAQs
+  infantFaqData: CmsInfantFaqData;
+  updateInfantFaq: (data: Partial<CmsInfantFaqData>) => void;
+  resetInfantFaq: () => void;
+
+  // Mother & Baby Combo Packages & FAQs
+  comboPackagesData: CmsComboPackagesData;
+  updateComboPackages: (data: Partial<CmsComboPackagesData>) => void;
+  resetComboPackages: () => void;
+
+  comboFaqData: CmsComboFaqData;
+  updateComboFaq: (data: Partial<CmsComboFaqData>) => void;
+  resetComboFaq: () => void;
+
   // Global reset
   resetAllCmsToDefault: () => void;
 }
@@ -1855,6 +2147,9 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [herStoryFamiliesData, setHerStoryFamiliesData] = useState<CmsHerStoryFamiliesData>(defaultHerStoryFamiliesData);
   const [prenatalFaqData, setPrenatalFaqData] = useState<CmsPrenatalFaqData>(defaultPrenatalFaqData);
   const [doulaFaqData, setDoulaFaqData] = useState<CmsDoulaFaqData>(defaultDoulaFaqData);
+  const [infantFaqData, setInfantFaqData] = useState<CmsInfantFaqData>(defaultInfantFaqData);
+  const [comboPackagesData, setComboPackagesData] = useState<CmsComboPackagesData>(defaultComboPackagesData);
+  const [comboFaqData, setComboFaqData] = useState<CmsComboFaqData>(defaultComboFaqData);
 
   // Load from localStorage & IndexedDB on mount & sync updates live across tabs
   useEffect(() => {
@@ -1920,6 +2215,15 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.DOULA_FAQ:
           setDoulaFaqData({ ...defaultDoulaFaqData, ...(val as any) });
           break;
+        case CMS_KEYS.INFANT_FAQ:
+          setInfantFaqData({ ...defaultInfantFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.COMBO_PACKAGES:
+          setComboPackagesData({ ...defaultComboPackagesData, ...(val as any) });
+          break;
+        case CMS_KEYS.COMBO_FAQ:
+          setComboFaqData({ ...defaultComboFaqData, ...(val as any) });
+          break;
         default:
           break;
       }
@@ -1956,6 +2260,9 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setHerStoryFamiliesData(load(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData));
         setPrenatalFaqData(load(CMS_KEYS.PRENATAL_FAQ, defaultPrenatalFaqData));
         setDoulaFaqData(load(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData));
+        setInfantFaqData(load(CMS_KEYS.INFANT_FAQ, defaultInfantFaqData));
+        setComboPackagesData(load(CMS_KEYS.COMBO_PACKAGES, defaultComboPackagesData));
+        setComboFaqData(load(CMS_KEYS.COMBO_FAQ, defaultComboFaqData));
 
         // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
         const idbEntries = await idbGetAll();
@@ -2214,6 +2521,30 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData, setDoulaFaqData);
   };
 
+  const updateInfantFaq = (data: Partial<CmsInfantFaqData>) => {
+    const next = { ...infantFaqData, ...data };
+    persist(CMS_KEYS.INFANT_FAQ, next, setInfantFaqData);
+  };
+  const resetInfantFaq = () => {
+    persist(CMS_KEYS.INFANT_FAQ, defaultInfantFaqData, setInfantFaqData);
+  };
+
+  const updateComboPackages = (data: Partial<CmsComboPackagesData>) => {
+    const next = { ...comboPackagesData, ...data };
+    persist(CMS_KEYS.COMBO_PACKAGES, next, setComboPackagesData);
+  };
+  const resetComboPackages = () => {
+    persist(CMS_KEYS.COMBO_PACKAGES, defaultComboPackagesData, setComboPackagesData);
+  };
+
+  const updateComboFaq = (data: Partial<CmsComboFaqData>) => {
+    const next = { ...comboFaqData, ...data };
+    persist(CMS_KEYS.COMBO_FAQ, next, setComboFaqData);
+  };
+  const resetComboFaq = () => {
+    persist(CMS_KEYS.COMBO_FAQ, defaultComboFaqData, setComboFaqData);
+  };
+
   const resetAllCmsToDefault = () => {
     resetShopByRoutine();
     resetServicesChooseStage();
@@ -2234,6 +2565,9 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetHerStoryFamilies();
     resetPrenatalFaq();
     resetDoulaFaq();
+    resetInfantFaq();
+    resetComboPackages();
+    resetComboFaq();
   };
 
   return (
@@ -2297,6 +2631,15 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         doulaFaqData,
         updateDoulaFaq,
         resetDoulaFaq,
+        infantFaqData,
+        updateInfantFaq,
+        resetInfantFaq,
+        comboPackagesData,
+        updateComboPackages,
+        resetComboPackages,
+        comboFaqData,
+        updateComboFaq,
+        resetComboFaq,
         resetAllCmsToDefault,
       }}
     >
