@@ -73,11 +73,6 @@ export default function WhatSEYOLLooksFor() {
           </div>
 
         </div>
-
-        {/* Subtle Bottom Separation Line with Accent Circle */}
-        <div className="seyol-looks-for-footer-divider">
-          <span className="seyol-accent-circle" aria-hidden="true" />
-        </div>
       </div>
     </section>
   );

@@ -14,19 +14,19 @@ const PILLS: PracticePill[] = [
   {
     id: 'explain',
     tag: 'Explain',
-    subtitle: 'Core Principles & Safe Care',
+    subtitle: '',
     icon: BookOpen,
   },
   {
     id: 'demonstrate',
     tag: 'Demonstrate',
-    subtitle: 'Step-by-Step Senior Matron Guidance',
+    subtitle: '',
     icon: Sparkles,
   },
   {
     id: 'practise',
     tag: 'Practise',
-    subtitle: 'Hands-on Supervised Execution',
+    subtitle: '',
     icon: CheckCircle2,
   },
 ];

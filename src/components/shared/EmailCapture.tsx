@@ -60,7 +60,17 @@ const JOURNEY_STAGES = [
   'Supporting a parent or family',
 ] as const;
 
-export const EmailCapture: React.FC = () => {
+export interface EmailCaptureProps {
+  bundleTitle?: string;
+  bundleDescription?: string;
+  formTitle?: string;
+}
+
+export const EmailCapture: React.FC<EmailCaptureProps> = ({
+  bundleTitle = 'Free New Parent Starter Pack',
+  bundleDescription = 'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+  formTitle = 'Get Your Free Starter Pack',
+}) => {
   const { addGuideLead } = useAdminData();
 
   const [name, setName] = useState('');
@@ -264,10 +274,10 @@ export const EmailCapture: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3A1D1D] tracking-tight leading-tight">
-                Free New Parent Starter Pack
+                {bundleTitle}
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#55403D] leading-relaxed">
-                Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
+                {bundleDescription}
               </p>
             </div>
 
@@ -323,7 +333,7 @@ export const EmailCapture: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5" noValidate>
                   <div className="space-y-1">
                     <h4 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight">
-                      Get Your Free Starter Pack
+                      {formTitle}
                     </h4>
                     <p className="font-sans text-xs sm:text-sm text-[#55403D]">
                       Fill in your details below and we&apos;ll immediately send your downloadable pack.

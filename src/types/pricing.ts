@@ -1,4 +1,4 @@
-export type PricingRequestStatus = 'Pending' | 'Accepted';
+export type PricingRequestStatus = 'Pending' | 'Accepted' | 'Sent';
 
 export interface PricingRequest {
   id: string;

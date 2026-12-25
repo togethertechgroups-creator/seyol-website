@@ -1,134 +1,83 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { useCmsContent } from '../../context/CmsDynamicContext';
-import { 
-  FileText, 
-  CheckCircle2, 
-  Download, 
-  BookOpen, 
-  ArrowRight, 
-  Sparkles,
-  Layers
-} from 'lucide-react';
-
-interface StageData {
-  id: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  resources: {
-    title: string;
-    type: 'Guide' | 'Checklist' | 'Template' | 'Sheet' | 'Chart' | 'e-Booklet' | 'Log' | 'Planner' | 'Poster';
-  }[];
-}
-
-const STAGES: StageData[] = [
-  {
-    id: 'during-pregnancy',
-    title: 'During Pregnancy',
-    subtitle: 'Nurture comfort, movement and trimester wellness',
-    image: '/images/during-pregnancy.jpg',
-    resources: [
-      { title: 'Prenatal Massage Safety Guide', type: 'Guide' },
-      { title: 'Pregnancy-Safe Exercise Guide by Trimester', type: 'Guide' },
-      { title: 'Birth Ball Exercises Guide', type: 'Guide' },
-      { title: 'Pelvic Floor Exercise Routine', type: 'Guide' },
-      { title: 'Partner Massage Techniques', type: 'Guide' },
-      { title: 'Breathing & Relaxation Techniques', type: 'Guide' },
-    ],
-  },
-  {
-    id: 'preparing-for-birth',
-    title: 'Preparing for Birth',
-    subtitle: 'Labour support, birthing plans and birth pack checklists',
-    image: '/images/preparing-for-baby.jpg',
-    resources: [
-      { title: 'Hospital Bag Checklist', type: 'Checklist' },
-      { title: 'Birth Plan Template', type: 'Template' },
-      { title: 'Stages of Labour Explained Guide', type: 'Guide' },
-      { title: 'Birthing Positions Illustrated Sheet', type: 'Sheet' },
-      { title: 'Partner’s Guide to Labour Support', type: 'Guide' },
-      { title: 'Acupressure Points for Labour Comfort Chart', type: 'Chart' },
-    ],
-  },
-  {
-    id: 'first-days-after-birth',
-    title: 'The First Days After Birth',
-    subtitle: 'Immediate neonatal handling, latching and feeding routines',
-    image: '/images/baby-arrived.jpg',
-    resources: [
-      { title: 'Newborn Care Guide: The First 30 Days', type: 'Guide' },
-      { title: 'Newborn Feeding & Sleep Log', type: 'Log' },
-      { title: 'Diaper Changing & Umbilical Cord Care Guide', type: 'Guide' },
-      { title: 'Safe Swaddling Step-by-Step Sheet', type: 'Sheet' },
-      { title: 'Baby Cry & Soothing Techniques Chart', type: 'Chart' },
-      { title: 'Latching Techniques Illustrated Guide', type: 'Guide' },
-      { title: 'Breastfeeding Positions Poster', type: 'Poster' },
-      { title: 'Bottle Feeding & Sterilisation Checklist', type: 'Checklist' },
-      { title: 'Pumping & Milk Storage Guide', type: 'Guide' },
-      { title: 'Breastfeeding Troubleshooting Guide', type: 'Guide' },
-    ],
-  },
-  {
-    id: 'postpartum-confinement',
-    title: 'Postpartum & Confinement',
-    subtitle: 'Sacred maternal recovery, belly wrap & nutrition wisdom',
-    image: '/images/preparing-postpartum.jpg',
-    resources: [
-      { title: 'Postpartum Recovery Timeline', type: 'Chart' },
-      { title: 'Benefits of Postpartum Massage e-Booklet', type: 'e-Booklet' },
-      { title: 'Abdominal Binding Guide', type: 'Guide' },
-      { title: 'Confinement Meal Planner', type: 'Planner' },
-      { title: 'Traditional Confinement Recipes e-Book', type: 'e-Booklet' },
-      { title: 'Breastfeeding Nutrition Guide', type: 'Guide' },
-      { title: 'Self-Massage Techniques', type: 'Guide' },
-    ],
-  },
-  {
-    id: 'newborn-early-baby-care',
-    title: 'Newborn & Early Baby Care',
-    subtitle: 'Daily infant hygiene, bath holds, cord care and sleep safety',
-    image: '/assets4/stage-baby-care.png',
-    resources: [
-      { title: 'Newborn Care Guide: The First 30 Days', type: 'Guide' },
-      { title: 'Diaper, Changing & Umbilical Cord Care Guide', type: 'Guide' },
-      { title: 'Safe Swaddling Step-by-Step Sheet', type: 'Sheet' },
-      { title: 'Baby Cry & Soothing Techniques Chart', type: 'Chart' },
-      { title: 'Newborn Feeding & Sleep Log', type: 'Log' },
-    ],
-  },
-];
+import {
+  INDIVIDUAL_DIGITAL_RESOURCES,
+  INDIVIDUAL_RESOURCE_BY_ID,
+  PARENTHOOD_STAGE_DEFINITIONS,
+} from '../../data/resourcesCatalog';
+import { DigitalResourceProductCard } from '../resources/DigitalResourceProductCard';
 
 interface ChooseByStageProps {
   onBrowseResources?: (stage: string) => void;
 }
 
 export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps) {
-  const { resourcesChooseStageData } = useCmsContent();
-  const stagesList = (resourcesChooseStageData?.stages && resourcesChooseStageData.stages.length > 0)
-    ? resourcesChooseStageData.stages
-    : STAGES;
+  const { resourcesChooseStageData, resourcesDigitalData } = useCmsContent();
+
+  // Merge CMS stage titles/subtitles/images while resolving linked single records cleanly
+  const stagesList = useMemo(() => {
+    return PARENTHOOD_STAGE_DEFINITIONS.map((canonicalStage) => {
+      const cmsStage = resourcesChooseStageData?.stages?.find(
+        (s) => s.id === canonicalStage.id,
+      );
+      return {
+        id: canonicalStage.id,
+        title: cmsStage?.title || canonicalStage.title,
+        subtitle: cmsStage?.subtitle || canonicalStage.subtitle,
+        image: cmsStage?.image || canonicalStage.image,
+        resourceIds: canonicalStage.resourceIds,
+      };
+    });
+  }, [resourcesChooseStageData]);
+
+  // Build single-record lookup allowing CMS overrides of individual digital resources
+  const resourceLookup = useMemo(() => {
+    const map = { ...INDIVIDUAL_RESOURCE_BY_ID };
+    resourcesDigitalData?.resources?.forEach((cmsItem) => {
+      if (map[cmsItem.id]) {
+        map[cmsItem.id] = {
+          ...map[cmsItem.id],
+          title: cmsItem.title || map[cmsItem.id].title,
+          description: cmsItem.whoItIsFor || map[cmsItem.id].description,
+          image: cmsItem.image || map[cmsItem.id].image,
+          price: typeof cmsItem.price === 'number' ? cmsItem.price : map[cmsItem.id].price,
+        };
+      }
+    });
+    return map;
+  }, [resourcesDigitalData]);
 
   const [activeStageId, setActiveStageId] = useState<string>('during-pregnancy');
 
-  const activeStage = stagesList.find((s) => s.id === activeStageId) || stagesList[0] || STAGES[0];
+  const activeStage =
+    stagesList.find((s) => s.id === activeStageId) || stagesList[0];
+
+  const activeResources = useMemo(() => {
+    return activeStage.resourceIds
+      .map((id) => resourceLookup[id])
+      .filter(Boolean);
+  }, [activeStage, resourceLookup]);
 
   const handleStageClick = (stageId: string) => {
     setActiveStageId(stageId);
-    if (onBrowseResources) {
-      onBrowseResources(stageId);
-    }
+    onBrowseResources?.(stageId);
   };
 
-  const title = resourcesChooseStageData?.sectionTitle || 'Choose by Stage';
-  const subtitle = resourcesChooseStageData?.sectionSubtitle || 'Select where you are in your parenthood journey to explore curated educational guides, checklists and safe traditional care tools.';
+  const title = resourcesChooseStageData?.sectionTitle || 'Resources by Parenthood Stage';
+  const subtitle =
+    resourcesChooseStageData?.sectionSubtitle ||
+    'From preparing for pregnancy to caring for your little one, discover helpful resources to guide you through every stage of your parenthood journey.';
 
   return (
-    <section id="choose-stage" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5]">
+    <section
+      id="choose-stage"
+      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5]"
+    >
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-14 font-sans">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
@@ -151,7 +100,7 @@ export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps)
           </p>
         </div>
 
-        {/* 5 Stage Cards Grid Following Previous Pages Format */}
+        {/* 5 Stage Cards Grid (Clean without resource-count badges) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 lg:gap-4.5">
           {stagesList.map((stage) => {
             const isActive = stage.id === activeStageId;
@@ -175,27 +124,18 @@ export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps)
                     alt={stage.title}
                     fill
                     unoptimized
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 z-[1]" />
                 </div>
 
                 {/* Card Content */}
                 <div className="relative z-10 w-full space-y-1.5 text-white">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8C574]">
-                      {stage.resources.length} Resources
-                    </span>
-                    {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-[#E8C574] ring-2 ring-white" />
-                    )}
-                  </div>
-
                   <h3 className="font-heading text-base sm:text-[17px] font-extrabold text-white leading-snug drop-shadow-md">
                     {stage.title}
                   </h3>
 
-                  <p className="text-[11px] text-[#FAF0EB]/90 leading-snug line-clamp-2">
+                  <p className="text-[11px] text-[#FAF0EB]/90 leading-snug line-clamp-3">
                     {stage.subtitle}
                   </p>
 
@@ -209,58 +149,30 @@ export default function ChooseByStage({ onBrowseResources }: ChooseByStageProps)
           })}
         </div>
 
-        {/* Selected Stage Resources Panel */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-[#EAE1D5] shadow-warm-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#EAE1D5]">
-            <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#7B1131]">
-                Active Stage Collection
-              </span>
-              <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D]">
-                {activeStage.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#6E5652]">
-                {activeStage.subtitle}
-              </p>
-            </div>
-
-            <div className="shrink-0 flex items-center space-x-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#FAF0EB] text-[#7B1131] border border-[#EAC8D2] text-xs font-bold">
-                {activeStage.resources.length} Guides &amp; Checklists
-              </span>
-            </div>
+        {/* Selected Stage Resources Grid (No repeated descriptions, no count badges) */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-between border-b border-[#EAE1D5] pb-4">
+            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D]">
+              {activeStage.title}
+            </h3>
           </div>
 
-          {/* Resources Grid for this stage */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-            {activeStage.resources.map((res, idx) => (
-              <div
-                key={idx}
-                className="p-4 sm:p-5 rounded-2xl bg-[#FAF6EE] border border-[#EAE1D5] hover:border-[#7B1131]/40 hover:bg-white transition-all shadow-xs flex flex-col justify-between space-y-3 group"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-end">
-                    <FileText className="w-4 h-4 text-[#C8A45D]" />
-                  </div>
-
-                  <h4 className="font-heading font-bold text-sm sm:text-base text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
-                    {res.title}
-                  </h4>
-                </div>
-
-                <div className="pt-2 border-t border-[#EAE1D5]/60 flex items-center justify-between text-xs font-semibold text-[#7B1131]">
-                  <span>Free PDF Resource</span>
-                  <span className="flex items-center space-x-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>Instant View</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {activeResources.map((res) => (
+              <DigitalResourceProductCard
+                key={`${activeStage.id}-${res.id}`}
+                id={res.id}
+                title={res.title}
+                description={res.description}
+                price={res.price}
+                image={res.image}
+              />
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
 }
+
+export { INDIVIDUAL_DIGITAL_RESOURCES };

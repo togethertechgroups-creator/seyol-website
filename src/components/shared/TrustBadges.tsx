@@ -13,7 +13,15 @@ import StatsCounter from '../ui/StatsCounter';
 import communityBgSrc from '../../assets4/community-bg.png';
 import { useAdminData } from '../../context/AdminDataContext';
 
-export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> = ({ variant = 'full' }) => {
+export const TrustBadges: React.FC<{
+  variant?: 'full' | 'compact' | 'press';
+  pressHeading?: string;
+  mewatchUrl?: string;
+}> = ({
+  variant = 'full',
+  pressHeading = 'IN THE PRESS AS SEEN IN',
+  mewatchUrl = 'https://www.mewatch.sg/show/TheiThroli-30368',
+}) => {
   const { homeSettings } = useAdminData();
 
   // Helper to parse numeric string like "2,400+" or "300+"
@@ -57,18 +65,18 @@ export const TrustBadges: React.FC<{ variant?: 'full' | 'compact' | 'press' }> =
   if (variant === 'press') {
     return (
       <section
-        aria-label="IN THE PRESS AS SEEN IN"
+        aria-label={pressHeading}
         className="w-full bg-[#FAF5EE] border-y border-[#E6DACB] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-5xl mx-auto space-y-5">
           <h2 className="text-center text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.22em] text-[#7B1131]">
-            IN THE PRESS AS SEEN IN
+            {pressHeading}
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 md:gap-20">
           {/* 1. MeWatch */}
           <a
-            href="https://www.mewatch.sg/show/TheiThroli-30368"
+            href={mewatchUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Watch SEYOL feature on mewatch"

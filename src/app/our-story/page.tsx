@@ -1,228 +1,242 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
-
-const Model3DViewer = dynamic(
-  () => import('@/components/shared/Model3DViewer'),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[440px] sm:h-[500px] lg:h-[540px] flex items-center justify-center">
-        <div className="w-10 h-10 rounded-full border-3 border-[#A87C4F]/30 border-t-[#721832] animate-spin" />
-      </div>
-    ),
-  }
-);
-import { 
-  Heart, 
-  Leaf, 
-  Users, 
-  BookOpen,
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertTriangle,
-  ArrowRight,
-  Star,
-  Quote,
-  Award,
-  MessageSquareHeart,
-  ChevronLeft,
-  ChevronRight,
-  Flower2,
-  Baby,
-  Sprout,
-  Calendar,
-  X
-} from 'lucide-react';
-
 import {
-  useCmsContent,
-  type FamilyStoryItem,
-} from '../../context/CmsDynamicContext';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
-import { Scroll01, Scroll01Item } from '@/components/ui/scroll-01';
-import BeamBorder from '@/components/ui/border-beam';
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  GraduationCap,
+  HeartHandshake,
+  Package,
+} from 'lucide-react';
+import { useCmsContent } from '../../context/CmsDynamicContext';
+import { TrustBadges } from '../../components/shared/TrustBadges';
+import { TestimonialCarousel } from '../../components/shared/TestimonialCarousel';
 
-// Milestones timeline data
-const milestones = [
+interface EcosystemNode {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+}
+
+const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
-    year: '2020',
-    title: 'The Idea',
-    desc: 'A vision to support families better.',
+    id: 'services',
+    title: 'Services',
+    description: 'Being there for mothers and babies when they need us most.',
+    href: '/services',
   },
   {
-    year: '2021',
-    title: 'The Beginning',
-    desc: 'SEYOL was founded with the first services.',
+    id: 'classes',
+    title: 'Classes',
+    description: 'Helping families feel prepared for every new chapter.',
+    href: '/classes',
   },
   {
-    year: '2022',
-    title: 'Growing Support',
-    desc: 'Expanded services and reached more families.',
+    id: 'products',
+    title: 'Products',
+    description: 'Bringing the care we practise into the products you use.',
+    href: '/products',
   },
   {
-    year: '2023',
-    title: 'Wider Impact',
-    desc: 'Built a trusted network and community.',
+    id: 'resources',
+    title: 'Resources',
+    description: 'Making our knowledge available whenever and wherever you need it.',
+    href: '/resources',
   },
   {
-    year: '2024+',
-    title: 'Looking Ahead',
-    desc: 'More services, more families, greater impact.',
+    id: 'careers',
+    title: 'Careers & Training',
+    description: 'Passing on our knowledge to those who share our passion for care.',
+    href: '/careers',
   },
 ];
 
 export default function OurStoryPage() {
-  const { openEnquiry } = useQuickEnquiry();
-  const { herStoryFounderData, herStoryFamiliesData } = useCmsContent();
-  const [activeEcosystemIdx, setActiveEcosystemIdx] = useState<number>(4);
-  const [selectedStory, setSelectedStory] = useState<FamilyStoryItem | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const { herStoryFounderData } = useCmsContent();
 
-  const founderCareItems: Scroll01Item[] = herStoryFounderData.items.map((item) => ({
-    title: item.title,
-    subtitle: item.subtitle,
-    description: item.description,
-    quote: item.quote?.trim() ? item.quote : undefined,
-    author: item.author?.trim() ? item.author : undefined,
-    media: item.media?.trim() ? item.media : undefined,
-    mediaClassName: item.mediaClassName || 'object-cover object-top',
-  }));
+  const jemmaItem = herStoryFounderData?.items?.[0];
+  const janetItem = herStoryFounderData?.items?.[1];
 
-  const familyStories = herStoryFamiliesData.stories;
-  const railStories = familyStories.length >= 2 ? [...familyStories, ...familyStories] : familyStories;
+  const jemmaDesignation =
+    jemmaItem?.subtitle ||
+    'Founder of SEYOL | Mother of Four | Certified Birth & Postpartum Doula | Certified Childbirth Educator';
+  const jemmaParagraphs = (
+    jemmaItem?.description ||
+    "Before SEYOL, I was a mother of four working in scientific research. Like many mothers, much of what I knew about caring for my children came from personal experience, learning through trial and error.\n\nMy journey into mother and baby care began when a close friend asked me to teach her daughter how to bathe her newborn. It made me realise how many new mothers needed someone to guide them through the early days of motherhood.\n\nOne family led to another, and through word-of-mouth recommendations, I found myself caring for more and more mothers and babies. I wanted to understand not only the traditional practices I had learnt over the years, but also the science behind them. With the encouragement of my family, particularly my husband, I pursued professional training and eventually founded SEYOL.\n\nSEYOL is more than a business to me. It is a part of who I am, where I come from and what I hope to leave behind."
+  )
+    .split(/\n\n+/)
+    .filter(Boolean);
+  const jemmaImage = jemmaItem?.media?.trim() || '/images/our-story/founder.png';
 
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || familyStories.length < 2) return;
+  const janetDesignation =
+    janetItem?.subtitle || 'Ms Janet Francis | Certified Birth & Postpartum Doula';
+  const janetParagraphs = (
+    janetItem?.description ||
+    'Growing up watching her mother care for mothers and babies, Janet developed an appreciation for maternal and newborn care from a young age. At just 16, she began learning alongside her mother, eventually pursuing professional training as a birth and postpartum doula.\n\nToday, Jemma and Janet bring together two generations of knowledge, experience and fresh perspectives. Their shared passion allows SEYOL to preserve its cultural roots while adapting to the needs of modern families.\n\nMore than a mother-daughter team, they share a purpose: to carry forward a family legacy of care.'
+  )
+    .split(/\n\n+/)
+    .filter(Boolean);
+  const janetImage = janetItem?.media?.trim() || '/images/our-story/co-founder.png';
 
-    let animId: number;
-    const speed = 0.8;
-
-    const step = () => {
-      if (!isPaused && el && el.scrollWidth > el.clientWidth) {
-        el.scrollLeft += speed;
-        if (el.scrollLeft >= el.scrollWidth / 2) {
-          el.scrollLeft = 0;
-        }
-      }
-      animId = requestAnimationFrame(step);
-    };
-
-    animId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animId);
-  }, [isPaused, familyStories.length]);
+  const scrollToStory = () => {
+    const el = document.getElementById('story-behind-seyol');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="flex flex-col w-full min-h-screen bg-[#FAF6F0] text-[#3A1D1D] antialiased selection:bg-[#721832] selection:text-white">
+    <div className="flex flex-col w-full min-h-screen bg-[#FAF6F0] text-[#3A1D1D] antialiased selection:bg-[#7B1131] selection:text-white">
+      {/* ========================================================================= */}
+      {/* SECTION 1 – HERO SECTION (Centered Maroon Design)                       */}
+      {/* ========================================================================= */}
+      <section
+        style={{ backgroundColor: '#7B1131' }}
+        className="w-full bg-[#7B1131] text-white pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-4 sm:px-6 lg:px-8 border-b border-[#5A0C24]"
+      >
+        <div className="max-w-4xl mx-auto text-center space-y-7 sm:space-y-8">
+          <h1
+            className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-normal text-white tracking-tight leading-[1.22]"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            We&apos;re on a mission to make pregnancy and parenthood a more supported journey.
+          </h1>
 
-      {/* ========================================================================= */}
-      {/* HERO SECTION — THE STORY BEHIND SEYOL */}
-      {/* ========================================================================= */}
-      <section className="relative overflow-hidden bg-[#FAF5EE] text-[#3A1D1D] pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-30 lg:pb-16 border-b border-[#EAE1D5]">
-        
-        {/* Soft Ambient Background Elements */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0">
-          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#EADCCB]/30 blur-3xl" />
-          <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#FAF0E4]/60 blur-3xl" />
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button
+              type="button"
+              onClick={scrollToStory}
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-md bg-[#4E0B1F] hover:bg-[#3A0716] text-white border border-white/25 font-sans font-semibold text-xs sm:text-sm tracking-wide transition-all cursor-pointer shadow-sm"
+            >
+              Discover Our Story
+            </button>
+
+            <Link
+              href="/services"
+              className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-md bg-white hover:bg-[#FAF6F0] text-[#7B1131] font-sans font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm"
+            >
+              Explore Our Care
+            </Link>
+          </div>
         </div>
+      </section>
 
-        {/* Foreground Content */}
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Heading, Subheading, Narrative, Quote & CTAs */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left max-w-xl">
-              {/* Eyebrow */}
-              <div className="text-xs sm:text-[13px] font-bold tracking-[0.2em] text-[#8C6D4F] uppercase">
-                OUR STORY · OUR PURPOSE · OUR HEART
-              </div>
-
-              {/* Main Heading */}
-              <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[56px] xl:text-[62px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.12]">
-                The Story Behind SEYOL
-              </h1>
-
-              {/* Subheading in italic maroon */}
-              <div className="font-serif italic text-lg sm:text-xl md:text-2xl font-bold text-[#721832] leading-snug">
-                Born from care. Built around families.
-              </div>
-
-              {/* Paragraphs */}
-              <p className="font-sans text-xs sm:text-sm md:text-[15px] text-[#5C4541] leading-relaxed">
-                Every family deserves thoughtful care, gentle guidance and support through life&apos;s most meaningful beginnings.
-              </p>
-
-              <p className="font-sans text-xs sm:text-sm md:text-[15px] text-[#5C4541] leading-relaxed">
-                SEYOL was envisioned around a simple purpose: bringing care, knowledge and meaningful support closer to mothers, babies and families.
-              </p>
-
-              {/* Quote Card */}
-              <div className="bg-[#F4ECE3] rounded-2xl p-5 sm:p-6 border border-[#EAE0D4] space-y-1.5 shadow-sm">
-                <blockquote className="font-serif italic text-base sm:text-lg font-bold text-[#721832] leading-snug">
-                  “Care is more than a service. It&apos;s a feeling every family deserves.”
-                </blockquote>
-                <div className="text-xs sm:text-[13px] text-[#6E5652] font-medium">
-                  The heart behind SEYOL
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
-                <a
-                  href="#meet-jemma"
-                  className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full bg-[#721832] hover:bg-[#5a0c24] text-white text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 group"
-                >
-                  <span>Discover Our Journey</span>
-                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-200" />
-                </a>
-
-                <Link
-                  href="/services"
-                  className="inline-flex items-center text-xs sm:text-sm font-bold text-[#721832] hover:text-[#5a0c24] hover:underline transition-colors"
-                >
-                  Explore What We Do
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive 3D Baby Model */}
-            <div className="lg:col-span-5 flex items-center justify-center relative w-full">
-              <div className="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#A87C4F]/15 via-[#E8C5A5]/25 to-transparent blur-3xl pointer-events-none" />
-              <Model3DViewer
-                modelUrl="/models/tiny_wonder.glb?v=3"
-                className="w-full h-[440px] sm:h-[500px] lg:h-[540px]"
-              />
-            </div>
-
+      {/* ========================================================================= */}
+      {/* SECTION 2 – THE STORY BEHIND SEYOL (Meet Ms Jemma Francis)                */}
+      {/* ========================================================================= */}
+      <section
+        id="story-behind-seyol"
+        className="py-16 sm:py-20 lg:py-24 border-b border-[#EAE1D5] bg-[#FAF6F0] scroll-mt-16"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+          {/* Section Title: The Story Behind SEYOL ("SEYOL" bold & italic) */}
+          <div className="text-center">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+              The Story Behind{' '}
+              <span
+                className="italic font-bold font-serif text-[#7B1131]"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                SEYOL
+              </span>
+            </h2>
           </div>
 
-        </div>
+          {/* Founder Grid: Photo Left, Narrative Right */}
+          <div
+            id="meet-jemma"
+            className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-20"
+          >
+            <div className="md:col-span-5 flex justify-center">
+              <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-[#F2EAE0]">
+                <img
+                  src={jemmaImage}
+                  alt="Meet Ms Jemma Francis"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
 
+            <div className="md:col-span-7 space-y-4 text-left">
+              <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7B1131] tracking-tight leading-[1.15]">
+                Meet Ms{' '}
+                <span
+                  className="italic font-bold font-serif"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Jemma Francis
+                </span>
+              </h3>
+
+              <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium leading-relaxed">
+                {jemmaDesignation}
+              </div>
+
+              <div className="space-y-3.5 font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed pt-1">
+                {jemmaParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 01 & 02 — MEET MS JEMMA FRANCIS & A MOTHER-DAUGHTER CARE TEAM (SCROLL-01) */}
+      {/* SECTION 3 – A MOTHER-DAUGHTER CARE TEAM (Image on Right)                  */}
       {/* ========================================================================= */}
-      <section id="meet-jemma" className="py-14 sm:py-18 lg:py-20 border-b border-[#EAE1D5] scroll-mt-16 bg-[#FAF6F0]">
+      <section className="py-16 sm:py-20 lg:py-24 border-b border-[#EAE1D5] bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Scroll01 items={founderCareItems} />
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left: Narrative Content */}
+            <div className="md:col-span-7 md:order-1 space-y-4 text-left">
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7B1131] tracking-tight leading-[1.18]">
+                A Mother-Daughter{' '}
+                <span className="font-extrabold underline decoration-[#7B1131] underline-offset-4">
+                  Care Team
+                </span>
+              </h2>
+
+              <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
+                {janetDesignation}
+              </div>
+
+              <div className="space-y-3.5 font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed pt-1">
+                {janetParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Portrait Image */}
+            <div className="md:col-span-5 md:order-2 flex justify-center">
+              <div className="relative w-full max-w-[380px] aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border-4 border-[#FAF6F0] bg-[#F2EAE0]">
+                <img
+                  src={janetImage}
+                  alt="Ms Janet Francis — A Mother-Daughter Care Team"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 03 — WHY SEYOL EXISTS */}
+      {/* SECTION 4 – WHY SEYOL EXISTS (#EEDDE2 BG)                                 */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 lg:py-20 border-b border-[#EAE1D5]">
+      <section
+        id="method"
+        style={{ backgroundColor: '#EEDDE2' }}
+        className="w-full py-16 sm:py-20 lg:py-24 bg-[#EEDDE2] border-b border-[#E2CCD3] scroll-mt-20"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-            {/* Left Photo of Mother Leaning Over Baby */}
+            {/* Left Photo */}
             <div className="md:col-span-4 flex justify-center md:justify-start">
               <div className="w-full max-w-[280px] sm:max-w-[320px] aspect-[4/5] rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-[#F2EAE0] relative">
                 <Image
@@ -237,827 +251,373 @@ export default function OurStoryPage() {
               </div>
             </div>
 
-            {/* Right Story */}
+            {/* Right Narrative */}
             <div className="md:col-span-8 space-y-5 text-left">
-              <div className="space-y-1">
-                <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#721832] tracking-tight leading-[1.18]">
-                  Why SEYOL Exists
-                </h2>
-                <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
-                  The gap we saw. The support we provide.
-                </div>
-              </div>
-
-              <div className="space-y-2.5 font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed">
-                <p>
-                  When a mother is preparing for birth or caring for a new baby, having the right support around her can make all the difference. For families who value traditional Indian mother and baby care, finding that kind of trusted and professional support is not always easy.
-                </p>
-                <p>
-                  SEYOL was created to give families a place they can confidently turn to, dependable and centred around their needs during pregnancy, birth and the early months with baby.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 04 — THE SEYOL METHOD */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 lg:py-20 border-b border-[#EAE1D5] bg-[#F7F1E7]/40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-
-          {/* Section Header */}
-          <div className="space-y-3 text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#721832] tracking-tight leading-[1.18]">
-              The SEYOL Method
-            </h2>
-            <div className="font-serif italic text-sm sm:text-base text-[#A87C4F] font-medium">
-              Care with Intention. Rooted in Tradition.
-            </div>
-            <p className="font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed pt-1">
-              We bring the wisdom of traditional Indian mother and baby care together with the needs of modern families — thoughtful, reassuring, and rooted in three guiding principles:
-            </p>
-          </div>
-
-          {/* 3 Method Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-
-            {/* Card 1: Personalised Care */}
-            <BeamBorder
-              size="md"
-              colorVariant="maroon"
-              theme="light"
-              borderRadius={24}
-              beamWidth={2}
-              strength={1.5}
-              duration={4.2}
-              style={{ '--rim-inner-opacity': 0.12 } as React.CSSProperties}
-              className="h-full rounded-3xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-            >
-              <div className="bg-[#FAF5ED] rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] text-center space-y-4 flex flex-col justify-between h-full">
-                <div className="space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full border border-[#721832]/30 flex items-center justify-center text-[#721832] bg-white/70 shadow-xs">
-                    <Heart className="w-6 h-6 stroke-[1.6]" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#721832]">
-                      Personalised Care
-                    </h3>
-                    <p className="font-sans text-xs sm:text-sm text-[#6E5551] leading-relaxed">
-                      Every family&apos;s journey is unique. We take the time to understand individual needs and provide support that feels personal, thoughtful, and relevant to each family.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </BeamBorder>
-
-            {/* Card 2: Tradition Meets Modern Life */}
-            <BeamBorder
-              size="md"
-              colorVariant="maroon"
-              theme="light"
-              borderRadius={24}
-              beamWidth={2}
-              strength={1.5}
-              duration={4.8}
-              style={{ '--rim-inner-opacity': 0.12 } as React.CSSProperties}
-              className="h-full rounded-3xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-            >
-              <div className="bg-[#FAF5ED] rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] text-center space-y-4 flex flex-col justify-between h-full">
-                <div className="space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full border border-[#721832]/30 flex items-center justify-center text-[#721832] bg-white/70 shadow-xs">
-                    <Leaf className="w-6 h-6 stroke-[1.6]" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#721832]">
-                      Tradition Meets Modern Life
-                    </h3>
-                    <p className="font-sans text-xs sm:text-sm text-[#6E5551] leading-relaxed">
-                      We value the knowledge and practices passed down through generations, adapting traditional care to fit the realities of today&apos;s families and lifestyles.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </BeamBorder>
-
-            {/* Card 3: Family-Centred Support */}
-            <BeamBorder
-              size="md"
-              colorVariant="maroon"
-              theme="light"
-              borderRadius={24}
-              beamWidth={2}
-              strength={1.5}
-              duration={5.4}
-              style={{ '--rim-inner-opacity': 0.12 } as React.CSSProperties}
-              className="h-full rounded-3xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-            >
-              <div className="bg-[#FAF5ED] rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] text-center space-y-4 flex flex-col justify-between h-full">
-                <div className="space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full border border-[#721832]/30 flex items-center justify-center text-[#721832] bg-white/70 shadow-xs">
-                    <Users className="w-6 h-6 stroke-[1.6]" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#721832]">
-                      Family-Centred Support
-                    </h3>
-                    <p className="font-sans text-xs sm:text-sm text-[#6E5551] leading-relaxed">
-                      Care goes beyond the mother and baby. We recognise the importance of family, emotional reassurance, and creating a supportive environment throughout the journey.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </BeamBorder>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 05 — FROM SERVICES TO A CARE ECOSYSTEM */}
-      {/* ========================================================================= */}
-      <section id="ecosystem" className="py-14 sm:py-18 lg:py-22 border-b border-[#EAE1D5] bg-[#FBF7F0]/60 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 relative z-10">
-          
-          {/* Centered Section Header */}
-          <div className="space-y-3 text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#721832] tracking-tight leading-[1.15]">
-              From Services to a Care Ecosystem
-            </h2>
-            <div className="font-serif italic text-base sm:text-lg text-[#A87C4F] font-medium">
-              More than one service. A complete circle of care.
-            </div>
-            <p className="font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed pt-1">
-              What began as a single service has grown into a holistic care ecosystem — supporting families at every stage with thoughtful, continuous care.
-            </p>
-          </div>
-
-          {/* Bottom Row: 5 Connected Service Cards */}
-          <div className="relative pt-2">
-            {/* Continuous Connecting Track Line (Desktop) */}
-            <div 
-              className="hidden md:block absolute top-1/2 -translate-y-1/2 left-[8%] right-[8%] h-[2px] bg-[#D4BA9E] z-0 pointer-events-none" 
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 lg:gap-8 relative z-10">
-              {[
-                {
-                  id: 'mother-baby',
-                  title: 'Mother &\nBaby Care',
-                  image: '/images/our-story/ecosystem-mother-baby.png?v=thin-2',
-                },
-                {
-                  id: 'consultation',
-                  title: 'Consultation &\nGuidance',
-                  image: '/images/our-story/ecosystem-consultation.png?v=thin-2',
-                },
-                {
-                  id: 'family-support',
-                  title: 'Family Support\nServices',
-                  image: '/images/our-story/ecosystem-family-support.png?v=thin-2',
-                },
-                {
-                  id: 'wellness-recovery',
-                  title: 'Wellness &\nRecovery',
-                  image: '/images/our-story/ecosystem-wellness.png?v=thin-2',
-                },
-                {
-                  id: 'postpartum-support',
-                  title: 'Postpartum\nSupport',
-                  image: '/images/our-story/ecosystem-postpartum.png?v=thin-2',
-                },
-              ].map((service, idx) => {
-                const isActive = activeEcosystemIdx === idx;
-                return (
-                  <div
-                    key={service.id}
-                    onClick={() => setActiveEcosystemIdx(idx)}
-                    className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-between h-[225px] select-none ${
-                      isActive
-                        ? 'bg-[#721832] text-white shadow-xl ring-2 ring-[#A87C4F]/70'
-                        : 'bg-[#FAF5ED] text-[#721832] border border-[#E6D9C8] hover:shadow-md hover:border-[#A87C4F]/50'
-                    }`}
-                  >
-                    {/* Inter-card Connector line and dot to next card (Desktop) */}
-                    {idx < 4 && (
-                      <div className="hidden md:flex absolute left-full top-1/2 -translate-y-1/2 w-6 lg:w-8 items-center justify-center pointer-events-none z-20">
-                        <div className="w-full h-[2px] bg-[#D4BA9E]" />
-                        <span className="absolute w-2.5 h-2.5 rounded-full bg-[#A87C4F] ring-2 ring-[#FAF5ED] shadow-xs" />
-                      </div>
-                    )}
-
-                    {/* Circular Logo/Icon Container */}
-                    <div
-                      className={`w-16 h-16 sm:w-18 sm:h-18 rounded-full flex items-center justify-center p-3 transition-all duration-300 ${
-                        isActive
-                          ? 'bg-white shadow-md border-2 border-[#A87C4F]'
-                          : 'bg-[#FBF1EA] border border-[#F0DFD0] shadow-2xs'
-                      }`}
-                    >
-                      <Image
-                        src={service.image}
-                        alt={service.title.replace('\n', ' ')}
-                        width={44}
-                        height={44}
-                        className="w-full h-full object-contain brightness-0"
-                      />
-                    </div>
-
-                    {/* Service Title */}
-                    <h3 className={`font-heading font-bold text-sm sm:text-[15px] leading-snug whitespace-pre-line text-center my-auto transition-colors duration-200 ${
-                      isActive ? 'text-white' : 'text-[#721832]'
-                    }`}>
-                      {service.title}
-                    </h3>
-
-                    {/* Small Accent Line at Bottom */}
-                    <div
-                      className="w-7 h-[2px] rounded-full mx-auto mt-2 transition-colors duration-300"
-                      style={{ backgroundColor: isActive ? '#E8C5A5' : '#C29B72' }}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 06 — OUR JOURNEY SO FAR */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 lg:py-20 border-b border-[#EAE1D5] bg-[#F7F1E7]/40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-          
-          {/* Section Header */}
-          <div className="space-y-1 text-left">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#721832] tracking-tight leading-[1.18]">
-              Our Journey So Far
-            </h2>
-            <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
-              Small steps. Big milestones.
-            </div>
-          </div>
-
-          {/* Milestone Timeline */}
-          <div className="relative">
-            {/* Desktop View (md: and up) — Alternating Top & Bottom with Continuous Forward Arrow */}
-            <div className="hidden md:block relative">
-              {/* Baseline running through all dots with arrow at the end */}
-              <div className="flex items-center absolute top-[124px] left-3.5 right-0 -translate-y-1/2 z-0 pointer-events-none">
-                {/* Solid burgundy line */}
-                <div className="h-[2px] bg-[#721832]/25 flex-1" />
-                {/* Arrowhead indicating continuous journey into the future */}
-                <svg 
-                  className="w-4 h-4 text-[#721832] -ml-1 flex-shrink-0" 
-                  viewBox="0 0 16 16" 
-                  fill="currentColor"
-                  aria-hidden="true"
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#7B1131] tracking-tight leading-[1.18]">
+                Why SEYOL{' '}
+                <span
+                  className="italic font-bold font-serif"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
                 >
-                  <polygon points="4,2 14,8 4,14" />
-                </svg>
-              </div>
+                  Exists
+                </span>
+              </h2>
 
-              {/* 5-Column Alternating Grid */}
-              <div className="grid grid-cols-5 gap-4 lg:gap-6 relative z-10">
-                {milestones.map((milestone, idx) => {
-                  const isTop = idx % 2 === 1; // Odd indices (1, 3: 2021, 2023) -> Top; Even (0, 2, 4: 2020, 2022, 2024+) -> Bottom
-                  const isCurrent = idx === 4; // 2024+ Looking Ahead
-
-                  return (
-                    <div key={idx} className="group flex flex-col text-left select-none">
-                      {/* Top Slot (h-[110px]) */}
-                      {isTop ? (
-                        <div className="h-[110px] flex flex-col justify-end pb-3 space-y-1">
-                          <div className="font-heading font-black text-sm lg:text-base text-[#721832] group-hover:text-[#A87C4F] transition-colors duration-200">
-                            {milestone.year}
-                          </div>
-                          <div className="font-sans font-bold text-xs sm:text-sm text-[#4A3531]">
-                            {milestone.title}
-                          </div>
-                          <p className="font-sans text-[11px] sm:text-xs text-[#6E5551] leading-relaxed">
-                            {milestone.desc}
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="h-[110px]" />
-                      )}
-
-                      {/* Middle Dot Slot (h-7 = 28px) */}
-                      <div className="h-7 flex items-center justify-start">
-                        <div
-                          className={`w-7 h-7 rounded-full border-2 border-[#721832] flex items-center justify-center shadow-xs transition-all duration-300 z-10 ${
-                            isCurrent
-                              ? 'bg-[#721832] text-white ring-4 ring-[#721832]/20 scale-105'
-                              : 'bg-[#FAF5ED] text-[#721832] group-hover:scale-115 group-hover:bg-[#721832] group-hover:text-white'
-                          }`}
-                        >
-                          <span className="w-2 h-2 rounded-full bg-current" />
-                        </div>
-                      </div>
-
-                      {/* Bottom Slot (h-[110px]) */}
-                      {!isTop ? (
-                        <div className="h-[110px] pt-3 space-y-1">
-                          <div className="font-heading font-black text-sm lg:text-base text-[#721832] group-hover:text-[#A87C4F] transition-colors duration-200">
-                            {milestone.year}
-                          </div>
-                          <div className="font-sans font-bold text-xs sm:text-sm text-[#4A3531]">
-                            {milestone.title}
-                          </div>
-                          <p className="font-sans text-[11px] sm:text-xs text-[#6E5551] leading-relaxed">
-                            {milestone.desc}
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="h-[110px]" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Mobile View (< md) — Clean Vertical Connected Timeline with Forward Arrow at Bottom */}
-            <div className="md:hidden space-y-6 relative border-l-2 border-[#721832]/30 ml-3.5 pl-6 pt-1 pb-4">
-              {milestones.map((milestone, idx) => {
-                const isCurrent = idx === 4;
-                return (
-                  <div key={idx} className="relative space-y-1 text-left">
-                    {/* Dot anchored to vertical line */}
-                    <div
-                      className={`absolute -left-[35px] top-0.5 w-5 h-5 rounded-full border-2 border-[#721832] flex items-center justify-center ${
-                        isCurrent ? 'bg-[#721832] text-white' : 'bg-[#FAF5ED] text-[#721832]'
-                      }`}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                    </div>
-                    <div className="font-heading font-black text-sm text-[#721832]">
-                      {milestone.year}
-                    </div>
-                    <div className="font-sans font-bold text-xs text-[#4A3531]">
-                      {milestone.title}
-                    </div>
-                    <p className="font-sans text-[11px] text-[#6E5551] leading-relaxed">
-                      {milestone.desc}
-                    </p>
-                  </div>
-                );
-              })}
-
-              {/* Mobile vertical line downward arrow */}
-              <div className="absolute -left-[5px] bottom-0 translate-y-full pt-0.5">
-                <svg className="w-2.5 h-2.5 text-[#721832]" viewBox="0 0 16 16" fill="currentColor">
-                  <polygon points="2,4 8,14 14,4" />
-                </svg>
+              <div className="space-y-3.5 font-sans text-xs sm:text-sm md:text-base text-[#4A2E33] leading-relaxed">
+                <p>
+                  For generations, knowledge of Indian mother and baby care was passed down within families. Today, changing lifestyles, smaller households and families living far apart mean that many parents no longer have access to the same support.
+                </p>
+                <p>
+                  SEYOL was created to bridge this gap, bringing generations of knowledge together with professional expertise and adapting meaningful cultural practices to modern family life.
+                </p>
+                <p>
+                  At the heart of everything we do is a simple belief: every mother deserves to be cared for, every baby deserves a nurturing beginning, and every family deserves someone to turn to.
+                </p>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 07 — RECOGNITION & TRUST */}
+      {/* SECTION 5 – FROM SERVICES TO A CARE ECOSYSTEM (Staggered Bento Grid)      */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-20 lg:py-24 border-b border-[#EAE1D5] bg-[#FAF6F0] relative overflow-hidden">
-        
-        {/* Soft Warm Ambient Background Glows */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0">
-          <div className="absolute top-1/4 -right-24 w-80 h-80 rounded-full bg-[#FAF0E4]/70 blur-3xl" />
-          <div className="absolute bottom-10 -left-20 w-80 h-80 rounded-full bg-[#EADCCB]/50 blur-3xl" />
-        </div>
-
+      <section
+        id="ecosystem"
+        className="py-16 sm:py-20 lg:py-24 border-b border-[#EAE1D5] bg-[#FAF6F0] relative overflow-hidden"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14 relative z-10">
-
-          {/* Top Story & Visual Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-            {/* Left: Narrative, Typography & Media Prestige */}
-            <div className="lg:col-span-7 space-y-6 text-left">
-              
-              {/* Eyebrow Kicker */}
-              <div className="inline-flex items-center space-x-3">
-                <span className="text-xs sm:text-[13px] font-bold tracking-[0.22em] text-[#8C6D4F] uppercase">
-                  RECOGNITION &amp; TRUST
-                </span>
-                <span className="w-16 sm:w-24 h-[1.5px] bg-[#A87C4F]/60" />
-              </div>
-
-              {/* Two-Tone Master Headline (Website Brand Colors: Maroon & Gold) */}
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold tracking-tight leading-[1.14]">
-                <span className="block text-[#721832]">Care You Can Trust.</span>
-                <span className="block font-serif italic text-[#A87C4F] font-normal mt-1">
-                  A Tradition You Can Believe In.
-                </span>
-              </h2>
-
-              {/* Narrative Paragraph */}
-              <p className="font-sans text-sm sm:text-[15px] md:text-base text-[#5C4541] leading-relaxed max-w-xl">
-                At SEYOL, trust is built through thoughtful care, transparency, and a deep respect for traditional Indian mother and baby care practices. We are committed to creating meaningful experiences for mothers and babies through quality, compassion, and a family-first approach.
-              </p>
-
-            </div>
-
-            {/* Right: Portrait Visual */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[340px] sm:max-w-[370px] group">
-                
-                {/* Decorative Subtle Maroon/Gold Halo Backdrop */}
-                <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#721832]/15 via-[#A87C4F]/20 to-transparent blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Portrait Photo Container */}
-                <div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#F2EAE0]">
-                  <Image
-                    src="/images/our-story/hero-mother-baby-portrait.jpg"
-                    alt="Seyol traditional maternal and baby care"
-                    fill
-                    unoptimized
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                    sizes="(max-width: 768px) 340px, 370px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-
-          {/* Bottom: Dynamic Full-Width Stats Strip (Website Warm Cream & Maroon Theme) */}
-          <div className="w-full rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FAF5ED] via-[#FFFDF9] to-[#FAF5ED] border border-[#E8DFD3] p-5 sm:p-7 shadow-xs">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-[#E8DFD3]">
-              
-              {/* Stat 1: 10,000+ Happy Families */}
-              <div className="flex items-center space-x-3 sm:space-x-4 md:px-5 lg:px-7 group">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-[#721832] group-hover:scale-110 transition-transform duration-300 shrink-0">
-                  <Users className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
-                </div>
-                <div className="text-left">
-                  <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#721832] tracking-tight leading-none">
-                    10,000+
-                  </div>
-                  <div className="text-xs sm:text-[13px] text-[#5C4541] font-sans font-medium mt-1.5">
-                    Happy Families
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 2: 50+ Traditional Care Products */}
-              <div className="flex items-center space-x-3 sm:space-x-4 md:px-5 lg:px-7 group">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAF0E4] border border-[#E8DFD3] flex items-center justify-center text-[#721832] shadow-2xs group-hover:scale-110 transition-transform duration-300 shrink-0">
-                  <Leaf className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.7]" />
-                </div>
-                <div className="text-left">
-                  <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#721832] tracking-tight leading-none">
-                    50+
-                  </div>
-                  <div className="text-xs sm:text-[13px] text-[#5C4541] font-sans font-medium mt-1.5">
-                    Traditional Care Products
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 3: 4.8/5 Customer Rating */}
-              <div className="flex items-center space-x-3 sm:space-x-4 md:px-5 lg:px-7 group">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-[#721832] group-hover:scale-110 transition-transform duration-300 shrink-0">
-                  <Heart className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
-                </div>
-                <div className="text-left">
-                  <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#721832] tracking-tight leading-none">
-                    4.8/5
-                  </div>
-                  <div className="text-xs sm:text-[13px] text-[#5C4541] font-sans font-medium mt-1.5">
-                    Customer Rating
-                  </div>
-                </div>
-              </div>
-
-              {/* Stat 4: 100% Mother & Baby Focused */}
-              <div className="flex items-center space-x-3 sm:space-x-4 md:px-5 lg:px-7 group">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-[#721832] group-hover:scale-110 transition-transform duration-300 shrink-0">
-                  <Sprout className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.6]" />
-                </div>
-                <div className="text-left">
-                  <div className="font-heading text-2xl sm:text-3xl lg:text-[32px] font-bold text-[#721832] tracking-tight leading-none">
-                    100%
-                  </div>
-                  <div className="text-xs sm:text-[13px] text-[#5C4541] font-sans font-medium mt-1.5">
-                    Mother &amp; Baby Focused
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 08 — FAMILIES WE HAVE WALKED WITH */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 lg:py-20 border-b border-[#EAE1D5] bg-[#F7F1E7]/40 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-
-          {/* Section Header (Centered) */}
-          <div className="space-y-2 text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[40px] font-bold text-[#721832] tracking-tight leading-[1.18]">
-              {herStoryFamiliesData.sectionTitle}
+          {/* Header (Subtitle removed; exact updated description) */}
+          <div className="space-y-3 text-center max-w-2xl mx-auto">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#7B1131] tracking-tight leading-[1.16]">
+              From Services to a{' '}
+              <span
+                className="italic font-bold font-serif"
+                style={{ fontFamily: "'Times New Roman', Times, serif" }}
+              >
+                Care Ecosystem
+              </span>
             </h2>
-            {herStoryFamiliesData.sectionSubtitle && (
-              <div className="font-serif italic text-xs sm:text-sm text-[#A87C4F] font-medium">
-                {herStoryFamiliesData.sectionSubtitle}
-              </div>
-            )}
-            {herStoryFamiliesData.sectionDescription && (
-              <p className="font-sans text-xs sm:text-sm text-[#5C4541] leading-relaxed pt-1">
-                {herStoryFamiliesData.sectionDescription}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Auto-scrolling Rail */}
-        {familyStories.length === 0 ? (
-          <div className="max-w-xl mx-auto px-4 mt-8 text-center">
-            <p className="font-serif italic text-sm text-[#8C6D4F]">
-              Stories from the families we have walked with will be shared soon.
+            <p className="font-sans text-xs sm:text-sm md:text-base text-[#5C4541] leading-relaxed pt-1">
+              What began with caring for mothers and babies has grown into a connected ecosystem, shaped by the needs of the families we serve.
             </p>
           </div>
-        ) : (
-        <div className="relative mt-8">
-          {/* Subtle Gradient Edge Masks */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-r from-[#FAF6F0] via-[#FAF6F0]/80 to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-20 bg-gradient-to-l from-[#FAF6F0] via-[#FAF6F0]/80 to-transparent z-10" />
 
-          <div
-            ref={scrollRef}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onTouchStart={() => setIsPaused(true)}
-            onTouchEnd={() => setIsPaused(false)}
-            className={`flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none py-2 px-4 sm:px-8 select-none cursor-grab active:cursor-grabbing ${
-              familyStories.length === 1 ? 'justify-center' : ''
-            }`}
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {railStories.map((story, idx) => {
-              const themes = [
-                {
-                  bgClass: 'bg-[#7B1131]',
-                  pillBg: 'bg-[#FAF4EB]/95',
-                  pillAuthor: 'text-[#2B1810]',
-                  pillSubtitle: 'text-[#7B1131]',
-                },
-                {
-                  bgClass: 'bg-[#520B20]',
-                  pillBg: 'bg-[#FFF5F7]/95',
-                  pillAuthor: 'text-[#2B1810]',
-                  pillSubtitle: 'text-[#8B1D3D]',
-                },
-                {
-                  bgClass: 'bg-[#851E3E]',
-                  pillBg: 'bg-[#FFFBF5]/95',
-                  pillAuthor: 'text-[#2B1810]',
-                  pillSubtitle: 'text-[#69142E]',
-                },
-                {
-                  bgClass: 'bg-[#69182E]',
-                  pillBg: 'bg-[#FFF9F2]/95',
-                  pillAuthor: 'text-[#2B1810]',
-                  pillSubtitle: 'text-[#7B1131]',
-                },
-              ];
-              const theme = themes[idx % 4];
-              const ratingCount = Math.max(1, Math.min(5, story.rating || 5));
-
-              return (
-                <div
-                  key={`${story.id}-${idx}`}
-                  onClick={() => setSelectedStory(story)}
-                  className={`snap-start w-[285px] sm:w-[315px] md:w-[335px] h-[410px] sm:h-[430px] rounded-[28px] flex flex-col justify-between flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.bgClass}`}
-                >
-                  {/* ── 1. Story Quote & Rating ── */}
-                  <div className="p-4 sm:p-5 pb-3 flex flex-col justify-between flex-1 relative z-10 space-y-2.5">
-                    <div className="space-y-2">
-                      <p className="font-sans font-medium text-[13px] sm:text-[13.5px] leading-relaxed tracking-normal text-white/95 line-clamp-4">
-                        &ldquo;{story.quote}&rdquo;
-                      </p>
-                      {story.author?.trim() && (
-                        <p className="font-serif italic text-xs text-white/80">
-                          — {story.author}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="flex items-center justify-between pt-2 border-t border-white/15">
-                      <div className="flex items-center gap-0.5">
-                        {Array.from({ length: ratingCount }).map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-[#E8C574] text-[#E8C574]" />
-                        ))}
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
-                        <Quote className="w-3.5 h-3.5 opacity-80" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ── 2. Lower Section: Photo (Fixed Container, Zero Distortion) ── */}
-                  <div className="relative w-full h-[190px] sm:h-[205px] overflow-hidden shrink-0 group/photo bg-black/15">
-                    {story.image ? (
-                      <Image
-                        src={story.image}
-                        alt={story.tag || 'SEYOL Family Story'}
-                        fill
-                        unoptimized
-                        className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-700 ease-out"
-                        sizes="(max-width: 640px) 285px, 335px"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#5A0E24]/50 text-white/40">
-                        <Heart className="w-10 h-10" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        )}
-
-        {/* View More Stories Button (Below the cards) */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10 flex items-center justify-center text-center">
-          <button
-            type="button"
-            onClick={() => openEnquiry({ serviceTitle: 'Families We Have Walked With - Story Consultation' })}
-            className="group inline-flex items-center space-x-2.5 px-7 py-3 rounded-full bg-[#721832] hover:bg-[#5a0c24] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.02] cursor-pointer"
-          >
-            <span>View More Stories</span>
-            <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-200" />
-          </button>
-        </div>
-
-        {/* Optional Story Detail Modal / Lightbox */}
-        {selectedStory && (
-          <div
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
-            onClick={() => setSelectedStory(null)}
-          >
-            <div
-              className="bg-[#FAF5ED] rounded-3xl max-w-lg w-full overflow-hidden border border-[#E8DFD3] shadow-2xl relative animate-in fade-in zoom-in-95 duration-200"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedStory(null)}
-                aria-label="Close modal"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors cursor-pointer"
+          {/* 3-Column Staggered Bento Grid (adapted from The SEYOL Method) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 items-start">
+            {/* ==================== COLUMN 1: SHORT TOP + TALL BOTTOM ==================== */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
+              {/* Card 1: Services (Short Photo Card -> /services) */}
+              <Link
+                href={ECOSYSTEM_NODES[0].href}
+                className="group relative rounded-3xl overflow-hidden h-[280px] sm:h-[300px] lg:h-[285px] shadow-warm-md border border-[#EAE1D5] block hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <Image
+                  src="/assets4/birth-doula-support.jpg"
+                  alt="Services — Being there for mothers and babies when they need us most"
+                  fill
+                  unoptimized
+                  className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/50 to-[#1A0308]/25" />
 
-              <div className="relative w-full h-64 sm:h-72 bg-[#F2EAE0]">
-                {selectedStory.image ? (
-                  <Image
-                    src={selectedStory.image}
-                    alt={selectedStory.tag || 'SEYOL Family Story'}
-                    fill
-                    unoptimized
-                    className="object-cover object-center"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#721832]/30">
-                    <Heart className="w-12 h-12" />
+                <div className="relative z-10 p-7 sm:p-8 flex flex-col justify-between h-full text-left">
+                  <div className="space-y-2.5 max-w-[280px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-heading text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug">
+                        {ECOSYSTEM_NODES[0].title}
+                      </h3>
+                      <ArrowRight className="w-4 h-4 text-[#E8C574] opacity-85 group-hover:translate-x-1 transition-transform shrink-0" />
+                    </div>
+                    <p className="font-sans text-xs sm:text-[13px] text-white/90 leading-relaxed">
+                      {ECOSYSTEM_NODES[0].description}
+                    </p>
                   </div>
-                )}
-              </div>
+                </div>
+              </Link>
 
-              <div className="p-6 space-y-4">
-                {selectedStory.tag && (
-                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#721832]/10 text-[#721832] text-[11px] font-bold uppercase tracking-wider">
-                    {selectedStory.tag}
+              {/* Card 2: Resources (Tall Concentric Arcs Card -> /resources) */}
+              <Link
+                href={ECOSYSTEM_NODES[3].href}
+                className="group relative rounded-3xl overflow-hidden h-[420px] sm:h-[450px] lg:h-[435px] bg-gradient-to-b from-[#24050E] via-[#1A030A] to-[#100206] text-white shadow-warm-lg border border-[#3D1220] p-7 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300"
+              >
+                <div className="relative z-10 space-y-2.5 max-w-[280px] text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug">
+                      {ECOSYSTEM_NODES[3].title}
+                    </h3>
+                    <ArrowRight className="w-4 h-4 text-[#E8C574] opacity-85 group-hover:translate-x-1 transition-transform shrink-0" />
                   </div>
-                )}
-                <p className="font-serif italic text-sm sm:text-base text-[#4A3531] leading-relaxed">
-                  &ldquo;{selectedStory.quote}&rdquo;
-                </p>
-                {selectedStory.author?.trim() && (
-                  <p className="text-xs font-semibold text-[#8C6D4F]">
-                    — {selectedStory.author}
+                  <p className="font-sans text-xs sm:text-[13px] text-white/80 leading-relaxed">
+                    {ECOSYSTEM_NODES[3].description}
                   </p>
-                )}
+                </div>
 
-                <div className="pt-4 border-t border-[#EAE1D5] flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedStory(null);
-                      openEnquiry({ serviceTitle: 'Story Consultation' });
-                    }}
-                    className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-[#721832] text-white text-xs font-semibold hover:bg-[#5a0c24] transition-colors"
+                {/* Concentric Radar Motif */}
+                <div className="relative w-full h-56 sm:h-64 flex items-end justify-center mt-2 pointer-events-none select-none overflow-hidden">
+                  <svg viewBox="0 0 300 220" className="w-full h-full overflow-visible">
+                    <defs>
+                      <radialGradient id="ecosystemRadarGlow" cx="50%" cy="95%" r="60%">
+                        <stop offset="0%" stopColor="#7B1131" stopOpacity="0.65" />
+                        <stop offset="60%" stopColor="#4A0A1E" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="#100206" stopOpacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="150" cy="210" r="145" fill="url(#ecosystemRadarGlow)" />
+                    <circle cx="150" cy="210" r="145" fill="none" stroke="#C8A45D" strokeOpacity="0.16" strokeWidth="1" />
+                    <circle cx="150" cy="210" r="112" fill="none" stroke="#C8A45D" strokeOpacity="0.22" strokeWidth="1" />
+                    <circle cx="150" cy="210" r="78" fill="none" stroke="#C8A45D" strokeOpacity="0.30" strokeWidth="1" />
+                    <circle cx="150" cy="210" r="46" fill="none" stroke="#C8A45D" strokeOpacity="0.45" strokeWidth="1" />
+                    <line x1="150" y1="210" x2="215" y2="112" stroke="#E8C574" strokeOpacity="0.6" strokeWidth="1.25" />
+                    <circle cx="215" cy="112" r="7" fill="#E8C574" fillOpacity="0.2" />
+                    <circle cx="215" cy="112" r="3.5" fill="#FFFDF9" />
+                    <circle cx="150" cy="210" r="22" fill="#7B1131" stroke="#C8A45D" strokeOpacity="0.5" strokeWidth="1" />
+                  </svg>
+                </div>
+              </Link>
+            </div>
+
+            {/* ==================== COLUMN 2: TALL TOP + SHORT BOTTOM ==================== */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
+              {/* Card 3: SEYOL Ecosystem Hub (Tall Rich Maroon Card) */}
+              <div className="relative rounded-3xl overflow-hidden h-[420px] sm:h-[450px] lg:h-[435px] bg-gradient-to-br from-[#8C1B3C] via-[#7B1131] to-[#550A1F] text-white shadow-warm-xl border border-[#7B1131] p-7 sm:p-8 flex flex-col justify-between">
+                <div
+                  className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#C8A45D]/15 blur-3xl pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                <div className="relative z-10 space-y-2.5 text-left">
+                  <h3 className="font-heading text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug">
+                    Care{' '}
+                    <span
+                      className="italic font-serif font-bold text-[#F5D793]"
+                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                    >
+                      Ecosystem
+                    </span>
+                  </h3>
+                  <p className="font-sans text-xs sm:text-[13px] text-white/85 leading-relaxed">
+                    What began with caring for mothers and babies has grown into a connected ecosystem, shaped by the needs of the families we serve.
+                  </p>
+                </div>
+
+                {/* Stacked Clickable Ecosystem Pill List (matching Method Card 2 motif) */}
+                <div className="relative z-10 mt-auto pt-4 flex flex-col items-center space-y-2.5">
+                  <Link
+                    href="/services"
+                    className="w-[88%] flex items-center justify-between gap-2.5 rounded-2xl bg-[#2A0812]/70 border border-white/10 px-4 py-2.5 backdrop-blur-sm hover:bg-[#2A0812]/90 transition-colors"
                   >
-                    <span>Enquire Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-[#E8C574]">
+                        <HeartHandshake className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="font-heading font-bold text-xs text-white/95">
+                        Services
+                      </span>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E8C574]" />
+                  </Link>
+
+                  <Link
+                    href="/classes"
+                    className="w-full flex items-center justify-between gap-2.5 rounded-2xl bg-[#FFFDF9] text-[#3A1D1D] px-4 py-3 shadow-2xl border border-white hover:scale-[1.01] transition-transform"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-full bg-[#7B1131]/10 flex items-center justify-center shrink-0 text-[#7B1131]">
+                        <GraduationCap className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="font-heading font-bold text-xs sm:text-[13px] text-[#3A1D1D]">
+                        Classes
+                      </span>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#7B1131]" />
+                  </Link>
+
+                  <div className="w-[90%] grid grid-cols-3 gap-1.5">
+                    <Link
+                      href="/products"
+                      className="flex items-center justify-center gap-1 rounded-xl bg-[#F7F1E8] hover:bg-white text-[#3A1D1D] px-2 py-2 text-[10px] font-heading font-bold transition-colors"
+                    >
+                      <Package className="w-3 h-3 text-[#7B1131] shrink-0" />
+                      <span className="truncate">Products</span>
+                    </Link>
+                    <Link
+                      href="/resources"
+                      className="flex items-center justify-center gap-1 rounded-xl bg-[#F7F1E8] hover:bg-white text-[#3A1D1D] px-2 py-2 text-[10px] font-heading font-bold transition-colors"
+                    >
+                      <BookOpen className="w-3 h-3 text-[#7B1131] shrink-0" />
+                      <span className="truncate">Resources</span>
+                    </Link>
+                    <Link
+                      href="/careers"
+                      className="flex items-center justify-center gap-1 rounded-xl bg-[#F7F1E8] hover:bg-white text-[#3A1D1D] px-2 py-2 text-[10px] font-heading font-bold transition-colors"
+                    >
+                      <Briefcase className="w-3 h-3 text-[#7B1131] shrink-0" />
+                      <span className="truncate">Careers</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
+
+              {/* Card 4: Classes (Short Cream-Blush Card -> /classes) */}
+              <Link
+                href={ECOSYSTEM_NODES[1].href}
+                className="group relative rounded-3xl overflow-hidden h-[280px] sm:h-[300px] lg:h-[285px] bg-gradient-to-br from-[#FAF2EC] via-[#F6E9DF] to-[#EEDFD2] text-[#3A1D1D] shadow-warm-md border border-[#E6D6C8] p-7 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300"
+              >
+                <div className="space-y-2.5 max-w-[280px] relative z-10 text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#7B1131] tracking-tight leading-snug">
+                      {ECOSYSTEM_NODES[1].title}
+                    </h3>
+                    <ArrowRight className="w-4 h-4 text-[#7B1131] group-hover:translate-x-1 transition-transform shrink-0" />
+                  </div>
+                  <p className="font-sans text-xs sm:text-[13px] text-[#5C4541] leading-relaxed">
+                    {ECOSYSTEM_NODES[1].description}
+                  </p>
+                </div>
+
+                {/* Stacked Pill Accent Motif */}
+                <div className="relative z-10 flex flex-col items-end space-y-2 pt-2">
+                  <div className="inline-flex items-center gap-2 bg-[#7B1131] text-white px-4 py-2 rounded-2xl rounded-br-sm shadow-warm-sm">
+                    <GraduationCap className="w-3.5 h-3.5 text-[#E8C574] shrink-0" />
+                    <span className="font-heading text-xs font-bold">Classes</span>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 bg-white text-[#7B1131] px-4 py-2 rounded-2xl rounded-tr-sm border border-[#E6D6C8] shadow-sm">
+                    <span className="font-sans text-[11px] font-semibold">Explore</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            {/* ==================== COLUMN 3: SHORT TOP + TALL BOTTOM ==================== */}
+            <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7 md:col-span-2 lg:col-span-1">
+              {/* Card 5: Careers & Training (Short Warm Cream Wireframe Globe Card -> /careers) */}
+              <Link
+                href={ECOSYSTEM_NODES[4].href}
+                className="group relative rounded-3xl overflow-hidden h-[280px] sm:h-[300px] lg:h-[285px] bg-gradient-to-br from-[#F5EFE6] via-[#EEE5D8] to-[#E5D9C8] text-[#3A1D1D] shadow-warm-md border border-[#E0D3C3] p-7 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300"
+              >
+                <div className="relative z-20 space-y-2.5 max-w-[280px] text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#7B1131] tracking-tight leading-snug">
+                      {ECOSYSTEM_NODES[4].title}
+                    </h3>
+                    <ArrowRight className="w-4 h-4 text-[#7B1131] group-hover:translate-x-1 transition-transform shrink-0" />
+                  </div>
+                  <p className="font-sans text-xs sm:text-[13px] text-[#5C4541] leading-relaxed">
+                    {ECOSYSTEM_NODES[4].description}
+                  </p>
+                </div>
+
+                {/* Wireframe Globe Motif */}
+                <div className="relative w-full h-28 flex items-center justify-center pointer-events-none select-none mt-1">
+                  <svg viewBox="0 0 220 120" className="w-48 h-28 opacity-40" aria-hidden="true">
+                    <circle cx="110" cy="60" r="46" fill="none" stroke="#C8A45D" strokeWidth="1" />
+                    <ellipse cx="110" cy="60" rx="22" ry="46" fill="none" stroke="#C8A45D" strokeWidth="0.9" />
+                    <ellipse cx="110" cy="60" rx="46" ry="18" fill="none" stroke="#C8A45D" strokeWidth="0.9" />
+                    <line x1="64" y1="60" x2="156" y2="60" stroke="#7B1131" strokeOpacity="0.4" strokeWidth="0.8" />
+                  </svg>
+
+                  <div className="absolute left-1 bottom-2 inline-flex items-center gap-1.5 bg-white/95 text-[#3A1D1D] px-3 py-1.5 rounded-full text-[11px] font-heading font-semibold shadow-sm border border-[#E6D9C9]">
+                    <span className="w-2 h-2 rounded-full bg-[#C8A45D]" />
+                    <span>Careers</span>
+                  </div>
+                  <div className="absolute right-1 bottom-6 inline-flex items-center gap-1.5 bg-[#7B1131] text-white px-3 py-1.5 rounded-full text-[11px] font-heading font-semibold shadow-sm">
+                    <span className="w-2 h-2 rounded-full bg-[#E8C574]" />
+                    <span>Training</span>
+                  </div>
+                </div>
+              </Link>
+
+              {/* Card 6: Products (Tall Photo Card -> /products) */}
+              <Link
+                href={ECOSYSTEM_NODES[2].href}
+                className="group relative rounded-3xl overflow-hidden h-[420px] sm:h-[450px] lg:h-[435px] bg-[#FAF6F0] shadow-warm-lg border border-[#EAE1D5] block hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300"
+              >
+                <Image
+                  src="/images/soothing-baby-massage-oil.png"
+                  alt="Products — Bringing the care we practise into the products you use"
+                  fill
+                  unoptimized
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/40 to-[#1A0308]/25" />
+
+                <div className="relative z-10 p-7 sm:p-8 flex flex-col justify-between h-full text-left">
+                  <div className="space-y-2.5 max-w-[280px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-heading text-xl sm:text-[22px] font-bold text-white tracking-tight leading-snug">
+                        {ECOSYSTEM_NODES[2].title}
+                      </h3>
+                      <ArrowRight className="w-4 h-4 text-[#E8C574] opacity-85 group-hover:translate-x-1 transition-transform shrink-0" />
+                    </div>
+                    <p className="font-sans text-xs sm:text-[13px] text-white/90 leading-relaxed">
+                      {ECOSYSTEM_NODES[2].description}
+                    </p>
+                  </div>
+                </div>
+              </Link>
             </div>
           </div>
-        )}
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 09 — BEGIN YOUR SEYOL JOURNEY (HERITAGE BOTTOM CTA BANNER) */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-18 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="relative rounded-3xl overflow-hidden border border-[#EAE1D5] shadow-sm bg-[#FAF6F0] min-h-[440px] sm:min-h-[480px] flex items-center">
-            
-            {/* Background Image: Mother & Baby in warm maroon and cream palette */}
-            <div className="absolute inset-0 pointer-events-none select-none z-0">
-              <Image
-                src="/images/our-story/begin-seyol-journey-clean.jpg"
-                alt="Mother and sleeping newborn baby"
-                fill
-                priority
-                unoptimized
-                className="object-cover object-right md:object-[right_center]"
-              />
-              {/* Soft progressive fade gradient so text remains ultra legible across all screen sizes */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F0] via-[#FAF6F0]/95 sm:via-[#FAF6F0]/85 md:via-[#FAF6F0]/30 to-transparent w-full md:w-[68%]" />
-            </div>
-
-            {/* Foreground Content Container (constrained width so it never overlaps the mother's shoulder) */}
-            <div className="relative z-10 p-6 sm:p-10 md:p-12 lg:p-14 max-w-xl md:max-w-2xl lg:max-w-[620px] w-full text-left space-y-4 sm:space-y-5">
-              
-              {/* Top Botanical Emblem (Gold & Maroon) */}
-              <div className="inline-flex items-center space-x-3">
-                <span className="w-12 sm:w-16 h-[1.5px] bg-[#A87C4F]/60" />
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#721832]" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 23 C16 16, 11 9, 16 4 C21 9, 16 16, 16 23 Z" />
-                  <path d="M16 23 C11 21, 6 15, 7 9 C13 9, 15 16, 16 23 Z" />
-                  <path d="M16 23 C21 21, 26 15, 25 9 C19 9, 17 16, 16 23 Z" />
-                </svg>
-                <span className="w-12 sm:w-16 h-[1.5px] bg-[#A87C4F]/60" />
-              </div>
-
-              {/* Two-Tone Master Headline (Website Brand Colors: Maroon & Gold) */}
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-tight leading-[1.14]">
-                <span className="block text-[#721832]">Begin Your</span>
-                <span className="block mt-1">
-                  <span className="text-[#721832]">SEYOL</span>{' '}
-                  <span className="font-serif italic text-[#A87C4F] font-normal">Journey</span>
-                </span>
-              </h2>
-
-              {/* Narrative Description (Brand Text Color) */}
-              <p className="font-sans text-xs sm:text-sm md:text-[15px] text-[#5C4541] leading-relaxed max-w-md sm:max-w-lg">
-                Every mother deserves gentle care and support. Let us guide you through your postnatal recovery and newborn care journey with personalised care at home.
-              </p>
-
-              {/* 3 Action Buttons (Maroon, Cream & Gold brand palette) */}
-              <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 max-w-lg">
-                <Link
-                  href="/services"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#721832] hover:bg-[#5a0c24] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm hover:shadow group"
-                >
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </Link>
-
-                <Link
-                  href="/services#packages"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white hover:bg-[#FAF5ED] text-[#721832] border border-[#721832]/35 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-2xs group"
-                >
-                  <span>View Our Packages</span>
-                  <ArrowRight className="w-4 h-4 text-[#721832]/80 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => openEnquiry({ serviceTitle: 'Free Consultation' })}
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#A87C4F] hover:bg-[#92693D] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-sm hover:shadow group cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4 text-white shrink-0" />
-                  <span>Book a Free Consultation</span>
-                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </button>
-              </div>
-
-            </div>
-          </div>
-
         </div>
       </section>
 
+      {/* ========================================================================= */}
+      {/* SECTION 6 – PRESS STRIP (AS SEEN IN)                                      */}
+      {/* ========================================================================= */}
+      <TrustBadges
+        variant="press"
+        pressHeading="AS SEEN IN"
+        mewatchUrl="https://www.mewatch.sg/show/Ethiroli-30368"
+      />
+
+      {/* ========================================================================= */}
+      {/* SECTION 7 – TESTIMONIALS (Families We Have Walked With, No Button)        */}
+      {/* ========================================================================= */}
+      <TestimonialCarousel
+        id="families-walked-with"
+        heading={
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+            Families We Have{' '}
+            <span
+              className="italic font-bold font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Walked With
+            </span>
+          </h2>
+        }
+        subtitle=""
+      />
+
+      {/* ========================================================================= */}
+      {/* SECTION 8 – FINAL CTA SECTION                                             */}
+      {/* ========================================================================= */}
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6F0]">
+        <div className="max-w-4xl mx-auto text-center space-y-7 bg-white rounded-3xl border border-[#EAE1D5] shadow-warm-md px-6 sm:px-12 py-12 sm:py-16">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.2]">
+            Every family has a story.{' '}
+            <span
+              className="italic font-bold font-serif text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Let us be part of yours.
+            </span>
+          </h2>
+
+          <div>
+            <Link
+              href="/#your-stage-next-step"
+              className="inline-flex items-center space-x-2 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-[1.02] transition-all"
+            >
+              <span>Begin Your SEYOL Journey</span>
+              <ArrowRight className="w-4 h-4 text-white" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

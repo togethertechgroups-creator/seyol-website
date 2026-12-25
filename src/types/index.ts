@@ -340,6 +340,7 @@ export interface CartItem {
   id: string;
   title: string;
   price: number;
+  currency?: 'SGD' | 'INR';
   volumeOrType: string;
   image: string;
   quantity: number;

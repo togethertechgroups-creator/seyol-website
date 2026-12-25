@@ -6,7 +6,7 @@ import {
   Sparkles, Plus, Trash2, Upload, Check,
   ExternalLink, RotateCcw,
   GraduationCap, ShoppingBag, Briefcase, BookOpen,
-  RefreshCw, AlertTriangle, Heart
+  RefreshCw, AlertTriangle, Heart, ChevronUp, ChevronDown
 } from 'lucide-react';
 import {
   useCmsContent,
@@ -18,6 +18,7 @@ import {
 import { useAdminData, extractYouTubeId } from '../../context/AdminDataContext';
 import { CustomSelect } from '../ui/CustomSelect';
 import { type Product } from '../../types';
+import { AdminNannyCmsEditor } from './AdminNannyCmsEditor';
 
 interface AdminDynamicCmsProps {
   onNotify?: (msg: string) => void;
@@ -256,6 +257,21 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     comboFaqData,
     updateComboFaq,
     resetComboFaq,
+    lactationFaqData,
+    updateLactationFaq,
+    resetLactationFaq,
+    consultationFaqData,
+    updateConsultationFaq,
+    resetConsultationFaq,
+    careerFaqData,
+    updateCareerFaq,
+    resetCareerFaq,
+    resourcesFaqData,
+    updateResourcesFaq,
+    resetResourcesFaq,
+    classesFaqData,
+    updateClassesFaq,
+    resetClassesFaq,
     resetAllCmsToDefault,
   } = useCmsContent();
 
@@ -1286,6 +1302,26 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               update: updateComboFaq,
               reset: resetComboFaq,
             },
+            {
+              key: 'lactation-faq',
+              heading: 'Lactation & Feeding Support — FAQ Section',
+              subtitle: 'Manage the heading and Q&A items shown on the Lactation & Feeding Support page.',
+              idPrefix: 'lactation-faq',
+              defaultQuestion: 'New Lactation & Feeding Question',
+              data: lactationFaqData,
+              update: updateLactationFaq,
+              reset: resetLactationFaq,
+            },
+            {
+              key: 'consultation-faq',
+              heading: 'General Consultation — FAQ Section',
+              subtitle: 'Add, edit, delete, and reorder FAQ questions shown on the General Consultation page.',
+              idPrefix: 'consultation-faq',
+              defaultQuestion: 'New General Consultation Question',
+              data: consultationFaqData,
+              update: updateConsultationFaq,
+              reset: resetConsultationFaq,
+            },
           ].map((faqGroup) => (
             <div
               key={faqGroup.key}
@@ -1352,22 +1388,57 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                     key={faq.id}
                     className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-stone-800">
                         Question {fIdx + 1}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          faqGroup.update({
-                            faqs: faqGroup.data.faqs.filter((item) => item.id !== faq.id),
-                          });
-                          notify('FAQ removed');
-                        }}
-                        className="text-red-500 hover:text-red-700 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={fIdx === 0}
+                          onClick={() => {
+                            if (fIdx === 0) return;
+                            const nextFaqs = [...faqGroup.data.faqs];
+                            const [moved] = nextFaqs.splice(fIdx, 1);
+                            nextFaqs.splice(fIdx - 1, 0, moved);
+                            faqGroup.update({ faqs: nextFaqs });
+                            notify('Moved question up');
+                          }}
+                          title="Move Up"
+                          className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                        >
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={fIdx === faqGroup.data.faqs.length - 1}
+                          onClick={() => {
+                            if (fIdx >= faqGroup.data.faqs.length - 1) return;
+                            const nextFaqs = [...faqGroup.data.faqs];
+                            const [moved] = nextFaqs.splice(fIdx, 1);
+                            nextFaqs.splice(fIdx + 1, 0, moved);
+                            faqGroup.update({ faqs: nextFaqs });
+                            notify('Moved question down');
+                          }}
+                          title="Move Down"
+                          className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                        >
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            faqGroup.update({
+                              faqs: faqGroup.data.faqs.filter((item) => item.id !== faq.id),
+                            });
+                            notify('FAQ removed');
+                          }}
+                          title="Delete FAQ"
+                          className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
 
                     <div>
@@ -1620,6 +1691,11 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
               ))}
             </div>
           </div>
+
+          <AdminNannyCmsEditor
+            onNotify={notify}
+            onJumpToTestimonials={() => setActivePage('home')}
+          />
         </div>
       )}
 
@@ -1728,7 +1804,7 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         onNotify={notify}
                       />
 
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-3 gap-2">
                         <div>
                           <label className="block text-[10px] font-bold text-stone-600">Class Title</label>
                           <input
@@ -1736,6 +1812,16 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                             data-cms-title-input="true"
                             value={cls.title}
                             onChange={(e) => updateExploreClassItem(cIdx, { title: e.target.value })}
+                            className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-stone-600">Price Label</label>
+                          <input
+                            type="text"
+                            value={cls.priceDisplay || ''}
+                            onChange={(e) => updateExploreClassItem(cIdx, { priceDisplay: e.target.value })}
+                            placeholder="From $110 Onwards"
                             className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
                           />
                         </div>
@@ -2027,6 +2113,156 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                 })}
               </div>
             )}
+          </div>
+
+          {/* Section C: Classes Page FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Classes Page — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Classes page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetClassesFaq();
+                    notify('Reset Classes FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateClassesFaq({
+                      faqs: [
+                        ...classesFaqData.faqs,
+                        {
+                          id: `cls-faq-${Date.now()}`,
+                          q: 'New Class Question',
+                          a: 'Enter the answer for expectant parents and learners here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Classes FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={classesFaqData.sectionTitle}
+                onChange={(e) => updateClassesFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {classesFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...classesFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateClassesFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= classesFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= classesFaqData.faqs.length - 1) return;
+                          const next = [...classesFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateClassesFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateClassesFaq({
+                            faqs: classesFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = classesFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateClassesFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = classesFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateClassesFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -2513,6 +2749,151 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Career FAQ Editor (Add, Edit, Delete, Reorder) */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Career &amp; Join SEYOL — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Careers page.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetCareerFaq();
+                    notify('Reset Career FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateCareerFaq({
+                      faqs: [
+                        ...careerFaqData.faqs,
+                        {
+                          id: `career-faq-${Date.now()}`,
+                          q: 'New Caregiver Question',
+                          a: 'Enter answer details here...',
+                        },
+                      ],
+                    });
+                    notify('Added new FAQ to Career page');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={careerFaqData.sectionTitle}
+                onChange={(e) => updateCareerFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {careerFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...careerFaqData.faqs];
+                          const [moved] = next.splice(fIdx, 1);
+                          next.splice(fIdx - 1, 0, moved);
+                          updateCareerFaq({ faqs: next });
+                          notify('Moved question up');
+                        }}
+                        title="Move Up"
+                        className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                      >
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx === careerFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= careerFaqData.faqs.length - 1) return;
+                          const next = [...careerFaqData.faqs];
+                          const [moved] = next.splice(fIdx, 1);
+                          next.splice(fIdx + 1, 0, moved);
+                          updateCareerFaq({ faqs: next });
+                          notify('Moved question down');
+                        }}
+                        title="Move Down"
+                        className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateCareerFaq({
+                            faqs: careerFaqData.faqs.filter((item) => item.id !== faq.id),
+                          });
+                          notify('Removed Career FAQ');
+                        }}
+                        title="Delete FAQ"
+                        className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="text"
+                    value={faq.q}
+                    onChange={(e) =>
+                      updateCareerFaq({
+                        faqs: careerFaqData.faqs.map((item) =>
+                          item.id === faq.id ? { ...item, q: e.target.value } : item,
+                        ),
+                      })
+                    }
+                    className="w-full px-3 py-1.5 text-xs font-bold border border-stone-200 rounded-lg bg-white"
+                  />
+                  <textarea
+                    rows={2}
+                    value={faq.a}
+                    onChange={(e) =>
+                      updateCareerFaq({
+                        faqs: careerFaqData.faqs.map((item) =>
+                          item.id === faq.id ? { ...item, a: e.target.value } : item,
+                        ),
+                      })
+                    }
+                    className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded-lg bg-white resize-none"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -3052,6 +3433,162 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                         updateResourcesFreeLearning({ videos: newSocials });
                       }}
                       className="w-full px-2 py-1 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section G: Questions Before You Purchase or Sign Up? (Resources FAQ Editor) */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Resources Page — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Resources page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetResourcesFaq();
+                    notify('Reset Resources FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateResourcesFaq({
+                      faqs: [
+                        ...resourcesFaqData.faqs,
+                        {
+                          id: `res-faq-${Date.now()}`,
+                          q: 'New Resource Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Resources FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={resourcesFaqData.sectionTitle}
+                onChange={(e) => updateResourcesFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {resourcesFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const nextFaqs = [...resourcesFaqData.faqs];
+                          const [moved] = nextFaqs.splice(fIdx, 1);
+                          nextFaqs.splice(fIdx - 1, 0, moved);
+                          updateResourcesFaq({ faqs: nextFaqs });
+                          notify('Moved question up');
+                        }}
+                        title="Move Up"
+                        className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                      >
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx === resourcesFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= resourcesFaqData.faqs.length - 1) return;
+                          const nextFaqs = [...resourcesFaqData.faqs];
+                          const [moved] = nextFaqs.splice(fIdx, 1);
+                          nextFaqs.splice(fIdx + 1, 0, moved);
+                          updateResourcesFaq({ faqs: nextFaqs });
+                          notify('Moved question down');
+                        }}
+                        title="Move Down"
+                        className="p-1 rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 text-stone-600 cursor-pointer"
+                      >
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateResourcesFaq({
+                            faqs: resourcesFaqData.faqs.filter((item) => item.id !== faq.id),
+                          });
+                          notify('FAQ removed');
+                        }}
+                        title="Delete FAQ"
+                        className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = resourcesFaqData.faqs.map((item) =>
+                          item.id === faq.id ? { ...item, q: e.target.value } : item,
+                        );
+                        updateResourcesFaq({ faqs: updated });
+                      }}
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = resourcesFaqData.faqs.map((item) =>
+                          item.id === faq.id ? { ...item, a: e.target.value } : item,
+                        );
+                        updateResourcesFaq({ faqs: updated });
+                      }}
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
                     />
                   </div>
                 </div>

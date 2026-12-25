@@ -77,6 +77,17 @@ export const CartDrawer: React.FC = () => {
     notes: '',
   });
 
+  const isDigitalOnly = cart.length > 0 && cart.every((i) => i.isDigital);
+  const cartCurrency: 'SGD' | 'INR' = cart.some((i) => i.currency === 'SGD') ? 'SGD' : 'INR';
+  const isFreeOrder = total <= 0;
+
+  const formatMoney = (amount: number, itemCurrency?: 'SGD' | 'INR', isZeroFree = false) => {
+    if (isZeroFree && amount <= 0) return 'FREE';
+    const cur = itemCurrency || cartCurrency;
+    if (cur === 'SGD') return amount <= 0 ? 'FREE' : `S$${Number(amount).toFixed(2)}`;
+    return `₹${Number(amount).toLocaleString('en-IN')}`;
+  };
+
   if (!isOpen) return null;
 
   const handleApplyCoupon = (e: React.FormEvent) => {
@@ -91,8 +102,71 @@ export const CartDrawer: React.FC = () => {
 
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.street) {
-      alert('Please fill in your Name, Phone Number, and Delivery Address.');
+    if (!formData.name || (!isDigitalOnly && (!formData.phone || !formData.street)) || (isDigitalOnly && !formData.email && !formData.phone)) {
+      alert(
+        isDigitalOnly
+          ? 'Please fill in your Name and Email or Phone Number for digital resource access.'
+          : 'Please fill in your Name, Phone Number, and Delivery Address.'
+      );
+      return;
+    }
+
+    // Free Resource Orders (S$0 / FREE): complete immediately without collecting payment
+    if (isFreeOrder) {
+      setIsSubmitting(true);
+      const randomDigits = Math.floor(10000 + Math.random() * 90000);
+      const orderNum = `SEY-${randomDigits}`;
+      const orderId = `ord-${Date.now()}`;
+
+      const freeOrder: ProductOrder = {
+        id: orderId,
+        orderNumber: orderNum,
+        createdAt: new Date().toISOString(),
+        customerName: formData.name.trim(),
+        customerPhone: formData.phone.trim() || '-',
+        customerEmail: formData.email.trim() || 'customer@seyolcare.com',
+        shippingAddress: {
+          street: formData.street.trim() || 'Digital Delivery',
+          city: formData.city.trim() || 'Singapore',
+          state: formData.state.trim() || 'Singapore',
+          pincode: formData.pincode.trim() || '000000',
+        },
+        items: cart.map((item) => ({
+          productId: item.id,
+          title: item.title,
+          volumeOrType: item.volumeOrType,
+          price: item.price,
+          quantity: item.quantity,
+          image: item.image,
+        })),
+        subtotal: 0,
+        discount: 0,
+        shippingFee: 0,
+        totalAmount: 0,
+        paymentMethod: 'card',
+        paymentStatus: 'paid',
+        orderStatus: 'confirmed',
+        orderType: 'product',
+        currency: cartCurrency,
+        notes: formData.notes.trim() || 'Complimentary Free Digital Resource Order ($0)',
+        timeline: [
+          {
+            status: 'confirmed',
+            timestamp: new Date().toISOString(),
+            note: 'Complimentary free resource access confirmed without payment.',
+            actor: 'SEYOL Digital Library',
+          },
+        ],
+      };
+
+      addOrder(freeOrder);
+      const freeInv = buildSeyolInvoiceFromOrder(freeOrder);
+      addGeneratedInvoice(freeInv);
+      setConfirmedOrder(freeOrder);
+      setConfirmedInvoice(freeInv);
+      clearCart();
+      setIsSubmitting(false);
+      setStep('success');
       return;
     }
 
@@ -103,7 +177,7 @@ export const CartDrawer: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount: total,
-          currency: 'inr',
+          currency: cartCurrency.toLowerCase(),
           title: `SEYOL Order (${cart.length} item${cart.length > 1 ? 's' : ''})`,
           subtitle: cart.map((i) => `${i.title} (${i.volumeOrType}) x${i.quantity}`).join(', '),
           customerName: formData.name.trim(),
@@ -111,10 +185,10 @@ export const CartDrawer: React.FC = () => {
           customerPhone: formData.phone.trim(),
           orderType: 'product',
           shippingAddress: {
-            street: formData.street.trim(),
+            street: formData.street.trim() || (isDigitalOnly ? 'Digital Delivery' : ''),
             city: formData.city.trim() || 'Singapore',
-            state: formData.state.trim() || 'Tamil Nadu',
-            pincode: formData.pincode.trim() || '600001',
+            state: formData.state.trim() || 'Singapore',
+            pincode: formData.pincode.trim() || '238801',
           },
           items: cart.map((item) => ({
             productId: item.id,
@@ -380,11 +454,17 @@ export const CartDrawer: React.FC = () => {
                 <div className="bg-white rounded-2xl p-4 border border-cream-border text-left text-xs space-y-2.5 shadow-xs">
                   <div className="flex justify-between border-b border-cream-border/60 pb-2">
                     <span className="text-brown-muted">Total Amount:</span>
-                    <span className="font-bold text-maroon text-sm font-serif">₹{confirmedOrder.totalAmount}</span>
+                    <span className="font-bold text-maroon text-sm font-serif">
+                      {confirmedOrder.totalAmount <= 0
+                        ? 'FREE'
+                        : formatMoney(confirmedOrder.totalAmount, confirmedOrder.currency === 'SGD' ? 'SGD' : 'INR')}
+                    </span>
                   </div>
                   <div className="flex justify-between border-b border-cream-border/60 pb-2">
                     <span className="text-brown-muted">Payment Mode:</span>
-                    <span className="font-bold uppercase text-brown">{confirmedOrder.paymentMethod}</span>
+                    <span className="font-bold uppercase text-brown">
+                      {confirmedOrder.totalAmount <= 0 ? 'FREE ACCESS' : confirmedOrder.paymentMethod}
+                    </span>
                   </div>
                   {confirmedOrder.stripePaymentIntentId && (
                     <div className="flex justify-between border-b border-cream-border/60 pb-2">
@@ -471,19 +551,24 @@ export const CartDrawer: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="font-bold text-brown block mb-1">Phone Number *</label>
+                      <label className="font-bold text-brown block mb-1">
+                        Phone Number {isDigitalOnly ? '(Optional)' : '*'}
+                      </label>
                       <input
                         type="tel"
-                        required
+                        required={!isDigitalOnly}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-medium"
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-brown block mb-1">Email (Optional)</label>
+                      <label className="font-bold text-brown block mb-1">
+                        Email {isDigitalOnly ? '*' : '(Optional)'}
+                      </label>
                       <input
                         type="email"
+                        required={isDigitalOnly}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
@@ -492,64 +577,71 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-cream-border space-y-3 shadow-2xs">
-                  <div className="flex items-center space-x-2 font-bold text-maroon border-b border-cream-border/60 pb-2">
-                    <MapPin className="w-4 h-4 text-gold-dark" />
-                    <span>Delivery Address</span>
-                  </div>
+                {!isDigitalOnly && (
+                  <div className="bg-white p-4 rounded-2xl border border-cream-border space-y-3 shadow-2xs">
+                    <div className="flex items-center space-x-2 font-bold text-maroon border-b border-cream-border/60 pb-2">
+                      <MapPin className="w-4 h-4 text-gold-dark" />
+                      <span>Delivery Address</span>
+                    </div>
 
-                  <div>
-                    <label className="font-bold text-brown block mb-1">Street Address / House No *</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.street}
-                      onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
-                      <label className="font-bold text-brown block mb-1">City *</label>
+                      <label className="font-bold text-brown block mb-1">Street Address / House No *</label>
                       <input
                         type="text"
-                        required
-                        value={formData.city}
-                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                        required={!isDigitalOnly}
+                        value={formData.street}
+                        onChange={(e) => setFormData({ ...formData, street: e.target.value })}
                         className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
                       />
                     </div>
-                    <div>
-                      <label className="font-bold text-brown block mb-1">State *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.state}
-                        onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
-                      />
-                    </div>
-                    <div>
-                      <label className="font-bold text-brown block mb-1">Pincode *</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.pincode}
-                        onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-bold"
-                      />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div>
+                        <label className="font-bold text-brown block mb-1">City *</label>
+                        <input
+                          type="text"
+                          required={!isDigitalOnly}
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
+                        />
+                      </div>
+                      <div>
+                        <label className="font-bold text-brown block mb-1">State *</label>
+                        <input
+                          type="text"
+                          required={!isDigitalOnly}
+                          value={formData.state}
+                          onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-medium"
+                        />
+                      </div>
+                      <div>
+                        <label className="font-bold text-brown block mb-1">Pincode *</label>
+                        <input
+                          type="text"
+                          required={!isDigitalOnly}
+                          value={formData.pincode}
+                          onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-bold"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 <div className="bg-white p-4 rounded-2xl border border-cream-border space-y-3 shadow-2xs">
                   <div className="flex items-center space-x-2 font-bold text-maroon border-b border-cream-border/60 pb-2">
                     <CreditCard className="w-4 h-4 text-gold-dark" />
-                    <span>Payment Method</span>
+                    <span>{isFreeOrder ? 'Complimentary Access' : 'Payment Method'}</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {isFreeOrder ? (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium">
+                      Free digital resources do not require payment. Click below to confirm your access details.
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {[
                       { id: 'stripe', label: 'Online Payment (Cards / GPay / NetBanking)', icon: '💳', badge: 'Instant' },
                       { id: 'cod', label: 'Cash on Delivery', icon: '💵' },
@@ -577,6 +669,7 @@ export const CartDrawer: React.FC = () => {
                       </button>
                     ))}
                   </div>
+                  )}
 
                   <div>
                     <label className="font-bold text-brown block mb-1">Care &amp; Delivery Notes (Optional)</label>
@@ -660,7 +753,7 @@ export const CartDrawer: React.FC = () => {
                         </button>
                       </div>
                       <span className="font-bold text-xs text-maroon">
-                        ₹{item.price * item.quantity}
+                        {formatMoney(item.price * item.quantity, item.currency, true)}
                       </span>
                     </div>
                   </div>
@@ -719,21 +812,23 @@ export const CartDrawer: React.FC = () => {
               <div className="space-y-1.5 text-xs text-brown-muted pt-2 border-t border-cream-border">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-brown">₹{subtotal}</span>
+                  <span className="font-semibold text-brown">{formatMoney(subtotal)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-maroon font-semibold">
                     <span>Routine &amp; Bundle Savings</span>
-                    <span>-₹{discount}</span>
+                    <span>-{formatMoney(discount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between">
-                  <span>Standard Dispatched Shipping</span>
-                  <span className="text-gold-dark font-medium">FREE Across India</span>
-                </div>
+                {!isDigitalOnly && (
+                  <div className="flex justify-between">
+                    <span>Standard Dispatched Shipping</span>
+                    <span className="text-gold-dark font-medium">FREE</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm font-bold text-maroon pt-1 border-t border-cream-border">
                   <span>Total Payable</span>
-                  <span className="text-base">₹{total}</span>
+                  <span className="text-base">{formatMoney(total, undefined, true)}</span>
                 </div>
               </div>
 
@@ -749,7 +844,7 @@ export const CartDrawer: React.FC = () => {
                     }}
                     className="w-full py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs tracking-wide shadow-warm-sm transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer"
                   >
-                    <span>Proceed to Delivery &amp; Address</span>
+                    <span>{isFreeOrder ? 'Proceed to Free Access' : isDigitalOnly ? 'Proceed to Digital Checkout' : 'Proceed to Delivery & Address'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 ) : (
@@ -762,17 +857,22 @@ export const CartDrawer: React.FC = () => {
                     {isSubmitting ? (
                       <span className="flex items-center space-x-2">
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Redirecting to Payment...</span>
+                        <span>{isFreeOrder ? 'Confirming Free Access...' : 'Redirecting to Payment...'}</span>
                       </span>
+                    ) : isFreeOrder ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-gold-light" />
+                        <span>Complete Free Access (FREE)</span>
+                      </>
                     ) : formData.paymentMethod === 'stripe' ? (
                       <>
                         <CreditCard className="w-4 h-4 text-gold-light" />
-                        <span>Proceed to Payment (₹{total})</span>
+                        <span>Proceed to Payment ({formatMoney(total)})</span>
                       </>
                     ) : (
                       <>
                         <CheckCircle2 className="w-4 h-4 text-gold-light" />
-                        <span>Place Order Now (₹{total})</span>
+                        <span>Place Order Now ({formatMoney(total)})</span>
                       </>
                     )}
                   </button>

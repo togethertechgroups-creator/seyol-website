@@ -70,7 +70,7 @@ export async function PATCH(req: Request) {
   try {
     const body = (await req.json()) as {
       id?: string;
-      status?: 'Pending' | 'Accepted';
+      status?: 'Pending' | 'Accepted' | 'Sent';
       origin?: string;
       requestSnapshot?: PricingRequest;
       settingsSnapshot?: PricingSettings;
@@ -157,12 +157,26 @@ export async function PATCH(req: Request) {
       }
     }
 
+    let resolvedStatus = nextStatus;
+    if (nextStatus === 'Accepted' && deliveryMode === 'cloud_api') {
+      resolvedStatus = 'Sent';
+    }
+
     const updatedItem: PricingRequest = {
       ...target,
-      status: nextStatus,
-      acceptedAt: nextStatus === 'Accepted' ? new Date().toISOString() : undefined,
-      deliveryMode: nextStatus === 'Accepted' ? deliveryMode : undefined,
-      deliveryNote: nextStatus === 'Accepted' ? deliveryNote : undefined,
+      status: resolvedStatus,
+      acceptedAt:
+        resolvedStatus === 'Accepted' || resolvedStatus === 'Sent'
+          ? target.acceptedAt || new Date().toISOString()
+          : undefined,
+      deliveryMode:
+        resolvedStatus === 'Accepted' || resolvedStatus === 'Sent'
+          ? deliveryMode
+          : undefined,
+      deliveryNote:
+        resolvedStatus === 'Accepted' || resolvedStatus === 'Sent'
+          ? deliveryNote
+          : target.deliveryNote,
     };
 
     const updatedList = requests.map((item) => (item.id === id ? updatedItem : item));

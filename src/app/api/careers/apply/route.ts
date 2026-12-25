@@ -3,9 +3,9 @@ import { appendEnquiry } from '@/lib/enquiriesStore';
 
 export async function POST(request: Request) {
   try {
-    let body: any = {};
+    let body: Record<string, any> = {};
     try {
-      body = await request.json();
+      body = (await request.json()) as Record<string, any>;
     } catch {
       try {
         const formData = await request.formData();
@@ -17,72 +17,111 @@ export async function POST(request: Request) {
 
     const {
       fullName,
+      dob,
+      age,
       email,
       phone,
       currentCityCountry,
+      residencyStatus,
+      hasCertification,
+      hasExperience,
+      pathwayId,
+      pathwayLabel,
+      interestedLearningArea,
+      completedCertificate,
+      certificateFileName,
+      practiceAreas,
+      yearsOfExperience,
+      workedCountries,
+      familiesSupportedCount,
+      careTypesProvided,
+      preferredWorkCountry,
+      preferredWorkType,
+      availableFrom,
+      motivation,
+      willingToAttendInterview,
+      preferredInterviewTiming,
+      applicationAcknowledgement,
+      trainingReviewAcknowledgement,
+      privacyConsent,
+      // Legacy compatibility fallbacks
       preferredCategory,
       caregivingExperience,
       preferredWorkLocation,
-      availableFrom,
       languagesSpoken,
       workAuthorisation,
       interest,
       experience,
       message,
-      consent
+      consent,
     } = body;
 
     if (!fullName || !email) {
       return NextResponse.json(
-        { error: 'Full name and email are required.' },
-        { status: 400 }
+        { error: 'Full name and email address are required.' },
+        { status: 400 },
       );
     }
 
-    const applicationDetails = {
-      timestamp: new Date().toISOString(),
-      fullName,
-      email,
-      phone: phone || 'Not provided',
-      currentCityCountry: currentCityCountry || 'Not specified',
-      preferredCategory: preferredCategory || interest || 'Stay-in Confinement Nanny',
-      caregivingExperience: caregivingExperience || experience || 'Not specified',
-      preferredWorkLocation: preferredWorkLocation || 'Flexible',
-      availableFrom: availableFrom || 'Immediately',
-      languagesSpoken: languagesSpoken || 'Not specified',
-      workAuthorisation: workAuthorisation || 'Not specified',
-      message: message || '',
-      consent: !!consent,
-      recipientEmail: 'hello@seyolpregnancycare.com'
-    };
+    const resolvedPathway =
+      pathwayLabel || preferredCategory || interest || 'SEYOL Caregiver Application';
+    const resolvedLocation =
+      preferredWorkCountry || preferredWorkLocation || 'Open to discuss';
+    const resolvedWorkType = preferredWorkType || 'Stay-in confinement nanny';
+    const resolvedExperience =
+      yearsOfExperience || caregivingExperience || experience || 'Not specified';
+    const resolvedResidency = residencyStatus || workAuthorisation || 'Not specified';
 
-    console.log('[SEYOL RECRUITMENT APPLICATION RECEIVED]:', applicationDetails);
+    const detailParts = [
+      dob ? `DOB: ${dob}${age !== undefined && age !== '' ? ` (Age ${age})` : ''}` : '',
+      `Residency/Pass: ${resolvedResidency}`,
+      hasCertification !== undefined ? `Certification: ${hasCertification ? 'Yes' : 'No'}` : '',
+      hasExperience !== undefined ? `Experience: ${hasExperience ? 'Yes' : 'No'}` : '',
+      `Pathway: ${resolvedPathway}`,
+      interestedLearningArea ? `Learning Interest: ${interestedLearningArea}` : '',
+      completedCertificate ? `Completed Course/Cert: ${completedCertificate}` : '',
+      certificateFileName ? `Uploaded Certificate: ${certificateFileName}` : '',
+      Array.isArray(practiceAreas) && practiceAreas.length > 0
+        ? `Practice Areas: ${practiceAreas.join(', ')}`
+        : '',
+      yearsOfExperience ? `Years Experience: ${yearsOfExperience}` : '',
+      Array.isArray(workedCountries) && workedCountries.length > 0
+        ? `Worked In: ${workedCountries.join(', ')}`
+        : '',
+      familiesSupportedCount ? `Families Supported: ${familiesSupportedCount}` : '',
+      Array.isArray(careTypesProvided) && careTypesProvided.length > 0
+        ? `Care Provided: ${careTypesProvided.join(', ')}`
+        : '',
+      `Preferred Country: ${resolvedLocation}`,
+      `Work Type: ${resolvedWorkType}`,
+      `Available From: ${availableFrom || 'Immediately'}`,
+      willingToAttendInterview ? `Interview Willingness: ${willingToAttendInterview}` : '',
+      preferredInterviewTiming ? `Interview Timing: ${preferredInterviewTiming}` : '',
+      languagesSpoken ? `Languages: ${languagesSpoken}` : '',
+      motivation || message ? `Motivation: ${motivation || message}` : '',
+      pathwayId ? `Pathway ID: ${pathwayId}` : '',
+      applicationAcknowledgement !== undefined
+        ? `Consents: AppAck=${Boolean(applicationAcknowledgement)}, TrainingAck=${Boolean(trainingReviewAcknowledgement)}, Privacy=${Boolean(privacyConsent || consent)}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' | ');
 
-    // Store in Care Enquiries so all submissions appear in Admin Care Enquiries
     appendEnquiry({
       fullName: String(fullName).trim(),
       email: String(email).trim().toLowerCase(),
       whatsappCountryCode: '',
       whatsappNumber: String(phone || '').trim(),
       whatsappFull: String(phone || 'Not provided').trim(),
-      country: String(currentCityCountry || preferredWorkLocation || 'Careers & Training').trim(),
+      country: String(currentCityCountry || resolvedLocation || 'Careers & Training').trim(),
       selectedHelpOptions: [
         {
           category: 'Careers & Training',
-          option: String(applicationDetails.preferredCategory),
+          option: String(resolvedPathway),
         },
       ],
-      journeyStage: `Careers & Training (${applicationDetails.caregivingExperience})`,
-      message: [
-        `Preferred Category: ${applicationDetails.preferredCategory}`,
-        `Experience: ${applicationDetails.caregivingExperience}`,
-        `Work Location: ${applicationDetails.preferredWorkLocation}`,
-        `Available From: ${applicationDetails.availableFrom}`,
-        `Languages: ${applicationDetails.languagesSpoken}`,
-        message ? `Message: ${message}` : '',
-      ]
-        .filter(Boolean)
-        .join(' | '),
+      journeyStage: `Careers (${resolvedPathway} • ${resolvedExperience})`,
+      message: detailParts,
     });
 
     if (process.env.RESEND_API_KEY) {
@@ -91,45 +130,48 @@ export async function POST(request: Request) {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           },
           body: JSON.stringify({
             from: 'SEYOL Careers <noreply@seyolpregnancycare.com>',
             to: ['hello@seyolpregnancycare.com'],
-            subject: `New SEYOL Caregiver Application from ${fullName} (${applicationDetails.preferredCategory})`,
+            subject: `New SEYOL Caregiver Application from ${fullName} (${resolvedPathway})`,
             html: `
-              <h2>New SEYOL Recruitment Application</h2>
+              <h2>New SEYOL Caregiver Application</h2>
               <p><strong>Name:</strong> ${fullName}</p>
               <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Phone / WhatsApp:</strong> ${phone || 'N/A'}</p>
-              <p><strong>Current Location:</strong> ${currentCityCountry || 'N/A'}</p>
-              <p><strong>Preferred Category:</strong> ${applicationDetails.preferredCategory}</p>
-              <p><strong>Experience:</strong> ${applicationDetails.caregivingExperience}</p>
-              <p><strong>Preferred Work Location:</strong> ${applicationDetails.preferredWorkLocation}</p>
-              <p><strong>Available From:</strong> ${applicationDetails.availableFrom}</p>
-              <p><strong>Languages Spoken:</strong> ${applicationDetails.languagesSpoken}</p>
-              <p><strong>Work Authorisation:</strong> ${applicationDetails.workAuthorisation}</p>
-              <p><strong>Applicant Message:</strong></p>
-              <blockquote>${message || 'None provided'}</blockquote>
+              <p><strong>WhatsApp:</strong> ${phone || 'N/A'}</p>
+              <p><strong>DOB / Age:</strong> ${dob || 'N/A'} (${age ?? 'N/A'})</p>
+              <p><strong>Country / Residency:</strong> ${currentCityCountry || 'N/A'} (${resolvedResidency})</p>
+              <p><strong>Pathway:</strong> ${resolvedPathway}</p>
+              <p><strong>Work Preference:</strong> ${resolvedLocation} — ${resolvedWorkType} (Available: ${availableFrom || 'N/A'})</p>
+              <p><strong>Details:</strong> ${detailParts}</p>
               <p><small>Submitted on ${new Date().toLocaleString()}</small></p>
-            `
-          })
+            `,
+          }),
         });
       } catch (err) {
         console.error('[Resend Email Error - Careers Apply]:', err);
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      message: 'Your application has been received. Our recruitment team will review your details and contact suitable candidates shortly.',
-      data: applicationDetails
-    });
-  } catch (error: any) {
-    console.error('[CAREERS APPLY ROUTE ERROR]:', error);
     return NextResponse.json(
-      { error: 'An unexpected error occurred while processing your application.' },
-      { status: 500 }
+      {
+        success: true,
+        message: 'Your application has been received by our recruitment team.',
+        application: {
+          fullName,
+          email,
+          pathway: resolvedPathway,
+        },
+      },
+      { status: 200 },
+    );
+  } catch (error) {
+    console.error('Error processing career application:', error);
+    return NextResponse.json(
+      { error: 'Internal server error while processing application' },
+      { status: 500 },
     );
   }
 }

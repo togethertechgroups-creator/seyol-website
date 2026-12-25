@@ -56,9 +56,6 @@ export default function SeyolCareersDifferent() {
               <div className="absolute inset-0 bg-gradient-to-b from-[#1A0308]/90 via-[#1A0308]/60 to-[#1A0308]/25 pointer-events-none" />
 
               <div className="relative z-10 space-y-2 max-w-sm">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E8C574]">
-                  Block 01
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug drop-shadow-sm">
                   Training Based on Real Care
                 </h3>
@@ -71,9 +68,6 @@ export default function SeyolCareersDifferent() {
             {/* Block 4: Priority Consideration (Col 1 Bottom - TALL Card) */}
             <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#3D0A18] bg-gradient-to-b from-[#24050E] via-[#1A030A] to-[#100206] text-white">
               <div className="relative z-10 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E8C574]">
-                  Block 04
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
                   Priority Consideration
                 </h3>
@@ -118,15 +112,9 @@ export default function SeyolCareersDifferent() {
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-[#C8A45D]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="relative z-10 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#E8C574]">
-                  Block 02
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug">
                   Learn Through Practice
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/85 leading-relaxed max-w-xs">
-                  Explain, Demonstrate, Practise — structured hands-on coaching where theory directly translates into calm, capable care.
-                </p>
               </div>
 
               {/* Rotating 3D Stacked Floating Pills (Explain, Demonstrate, Practise) */}
@@ -138,9 +126,6 @@ export default function SeyolCareersDifferent() {
             {/* Block 5: Professional Standards from the Start (Col 2 Bottom - SHORT Card) */}
             <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#EAD5CD] bg-gradient-to-br from-[#FAF2EC] via-[#F6E9DF] to-[#EEDFD2] text-[#3A1D1D]">
               <div className="relative z-10 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7B1131]">
-                  Block 05
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
                   Professional Standards from the Start
                 </h3>
@@ -172,9 +157,6 @@ export default function SeyolCareersDifferent() {
             {/* Block 3: A Path Beyond Training (Col 3 Top - SHORT Card) */}
             <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[280px] sm:h-[300px] lg:h-[285px] flex flex-col justify-between p-6 sm:p-7 border border-[#DDD0BF] bg-gradient-to-br from-[#F5EFE6] via-[#EEE5D8] to-[#E5D9C8] text-[#3A1D1D]">
               <div className="relative z-10 space-y-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7B1131]">
-                  Block 03
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
                   A Path Beyond Training
                 </h3>
@@ -195,9 +177,6 @@ export default function SeyolCareersDifferent() {
             {/* Block 6: Continue Growing with SEYOL (Col 3 Bottom - TALL Card) */}
             <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-warm-md hover:shadow-warm-xl transition-all duration-300 h-[420px] sm:h-[450px] lg:h-[435px] flex flex-col justify-between p-6 sm:p-7 border border-[#C8A45D]/40 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#F2E8DC] text-[#3A1D1D]">
               <div className="relative z-10 space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7B1131]">
-                  Block 06
-                </span>
                 <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] tracking-tight leading-snug">
                   Continue Growing with SEYOL
                 </h3>
@@ -212,20 +191,14 @@ export default function SeyolCareersDifferent() {
                   <div className="w-9 h-9 rounded-xl bg-[#FAF0EB] text-[#7B1131] flex items-center justify-center shrink-0">
                     <TrendingUp className="w-4 h-4" />
                   </div>
-                  <div className="space-y-0.5">
-                    <div className="font-heading font-bold text-xs text-[#3A1D1D]">Continuous Experience</div>
-                    <div className="text-[11px] text-[#6E5652]">Multi-household placements</div>
-                  </div>
+                  <div className="font-heading font-bold text-xs text-[#3A1D1D]">Continuous Experience</div>
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-white border border-[#EAE1D5] shadow-xs flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-xl bg-[#FAF0EB] text-[#7B1131] flex items-center justify-center shrink-0">
                     <Star className="w-4 h-4" />
                   </div>
-                  <div className="space-y-0.5">
-                    <div className="font-heading font-bold text-xs text-[#3A1D1D]">Matron Mentorship</div>
-                    <div className="text-[11px] text-[#6E5652]">Guidance on every assignment</div>
-                  </div>
+                  <div className="font-heading font-bold text-xs text-[#3A1D1D]">Doula Mentorship</div>
                 </div>
               </div>
             </div>

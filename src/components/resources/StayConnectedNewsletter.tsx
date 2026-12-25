@@ -6,16 +6,21 @@ import { Check, AlertCircle } from 'lucide-react';
 
 export default function StayConnectedNewsletter() {
   const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [receiveUpdates, setReceiveUpdates] = useState(false);
+  const [agreePrivacy, setAgreePrivacy] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim()) {
+      setErrorMessage('Please enter your email address.');
+      setStatus('error');
+      return;
+    }
 
-    if (!consent) {
-      setErrorMessage('Please check the box to confirm your consent to receive updates.');
+    if (!agreePrivacy) {
+      setErrorMessage('Please agree to SEYOL’s Privacy Policy to join the mailing list.');
       setStatus('error');
       return;
     }
@@ -29,7 +34,8 @@ export default function StayConnectedNewsletter() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: email.trim(),
-          consent,
+          consent: agreePrivacy,
+          marketingUpdates: receiveUpdates,
           source: 'resources-page-footer',
         }),
       });
@@ -40,34 +46,37 @@ export default function StayConnectedNewsletter() {
 
       setStatus('success');
       setEmail('');
-      setConsent(false);
-    } catch (err: any) {
+      setReceiveUpdates(false);
+      setAgreePrivacy(false);
+    } catch (err: unknown) {
       setStatus('error');
-      setErrorMessage(err.message || 'Something went wrong. Please try again.');
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Something went wrong. Please try again.',
+      );
     }
   };
 
   return (
-    <section 
-      id="stay-connected" 
-      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D]"
+    <section
+      id="stay-connected"
+      style={{ backgroundColor: '#7B1131' }}
+      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#7B1131] text-[#FAF6EE] border-t border-[#5A0C24]"
     >
       <div className="max-w-4xl mx-auto space-y-6 font-sans">
-        
-        {/* Heading & Subtitle exactly matching user prompt and reference image */}
+        {/* Heading & Subtitle */}
         <div className="space-y-2 text-left">
-          <h2 className="font-heading text-xl sm:text-2xl md:text-[28px] font-extrabold text-[#2C1810] tracking-tight">
+          <h2 className="font-heading text-xl sm:text-2xl md:text-[28px] font-extrabold text-white tracking-tight">
             Stay Connected with SEYOL
           </h2>
-          <p className="text-sm sm:text-base text-[#55403D] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#EAD9DC] leading-relaxed">
             Be the first to hear about new resources, class launches, practical tips and updates from SEYOL.
           </p>
         </div>
 
         {/* Success Message Banner */}
         {status === 'success' && (
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center space-x-2.5">
-            <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-white/10 border border-[#E8C574]/50 text-[#FAF6EE] text-sm flex items-center space-x-2.5">
+            <Check className="w-5 h-5 text-[#E8C574] shrink-0" />
             <span>
               Thank you for subscribing! You are now subscribed to receive SEYOL updates, guides, and upcoming launches.
             </span>
@@ -76,78 +85,78 @@ export default function StayConnectedNewsletter() {
 
         {/* Error Message */}
         {status === 'error' && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center space-x-2.5">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-[#4A091C] border border-[#F2B8C6]/40 text-[#FFE5EC] text-xs flex items-center space-x-2.5">
+            <AlertCircle className="w-4 h-4 text-[#F2B8C6] shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
-        {/* Form matching attached image format */}
+        {/* Form on Maroon background */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Email input + Button row */}
           <div className="flex flex-col sm:flex-row items-stretch gap-3">
             <input
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-5 py-3.5 rounded-xl border border-[#C8B8AB] focus:outline-none focus:border-[#7B1131] text-sm text-[#3A1D1D] placeholder:text-[#8C7672] bg-white transition-colors"
+              aria-label="Email address"
+              className="flex-1 px-5 py-3.5 rounded-xl border border-white/25 focus:outline-none focus:border-[#E8C574] text-sm text-[#3A1D1D] placeholder:text-[#8C7672] bg-white transition-colors"
             />
 
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="px-7 py-3.5 rounded-xl bg-[#7B1131] hover:bg-[#5A0C24] text-white font-heading font-bold text-sm tracking-wide shrink-0 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-7 py-3.5 rounded-xl bg-[#FAF6EE] hover:bg-white text-[#7B1131] font-heading font-bold text-sm tracking-wide shrink-0 transition-all cursor-pointer shadow-xs disabled:opacity-50"
             >
               {status === 'loading' ? 'Joining...' : 'Join the Mailing List'}
             </button>
           </div>
 
-          {/* Consent Checkbox */}
-          <div className="flex items-start space-x-2.5 pt-1">
-            <input
-              type="checkbox"
-              id="newsletter-consent"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="w-4 h-4 mt-0.5 rounded border-[#C8B8AB] text-[#7B1131] focus:ring-[#7B1131] accent-[#7B1131] cursor-pointer"
-            />
-            <label 
-              htmlFor="newsletter-consent" 
-              className="text-xs sm:text-[13px] text-[#55403D] leading-snug cursor-pointer select-none"
-            >
-              I’d like to receive SEYOL updates on resources, classes, services, products and upcoming launches by email. I agree to SEYOL’s{' '}
-              <Link href="/privacy-policy" className="text-[#7B1131] underline hover:text-[#5A0C24]">
-                Privacy Policy
-              </Link>.
-            </label>
+          {/* Two Independent Checkboxes */}
+          <div className="space-y-2.5 pt-1">
+            <div className="flex items-start space-x-2.5">
+              <input
+                type="checkbox"
+                id="newsletter-marketing-updates"
+                checked={receiveUpdates}
+                onChange={(e) => setReceiveUpdates(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-white/40 bg-white text-[#7B1131] focus:ring-[#E8C574] accent-[#E8C574] cursor-pointer shrink-0"
+              />
+              <label
+                htmlFor="newsletter-marketing-updates"
+                className="text-xs sm:text-[13px] text-[#EAD9DC] leading-snug cursor-pointer select-none"
+              >
+                I’d like to receive SEYOL updates on resources, classes, services, products and upcoming launches by email.
+              </label>
+            </div>
+
+            <div className="flex items-start space-x-2.5">
+              <input
+                type="checkbox"
+                id="newsletter-privacy-consent"
+                checked={agreePrivacy}
+                onChange={(e) => setAgreePrivacy(e.target.checked)}
+                required
+                className="w-4 h-4 mt-0.5 rounded border-white/40 bg-white text-[#7B1131] focus:ring-[#E8C574] accent-[#E8C574] cursor-pointer shrink-0"
+              />
+              <label
+                htmlFor="newsletter-privacy-consent"
+                className="text-xs sm:text-[13px] text-[#EAD9DC] leading-snug cursor-pointer select-none"
+              >
+                I agree to SEYOL’s{' '}
+                <Link
+                  href="/legal/privacy-policy"
+                  className="text-[#FAF6EE] underline hover:text-white font-semibold"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </label>
+            </div>
           </div>
-
-          {/* ReCAPTCHA / Legal Note matching attached image */}
-          <p className="text-[11px] text-[#8C7672] leading-normal pt-1">
-            This site is protected by reCAPTCHA and the Google{' '}
-            <a 
-              href="https://policies.google.com/privacy" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="underline text-[#8C7672] hover:text-[#3A1D1D]"
-            >
-              Privacy Policy
-            </a>{' '}
-            and{' '}
-            <a 
-              href="https://policies.google.com/terms" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="underline text-[#8C7672] hover:text-[#3A1D1D]"
-            >
-              Terms of Service
-            </a>{' '}
-            apply.
-          </p>
         </form>
-
       </div>
     </section>
   );

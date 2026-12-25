@@ -39,7 +39,9 @@ export const TRAINING_PATHWAY_STEPS = [
 export default function SeyolTrainingSections() {
   const handleGetStarted = (e: React.MouseEvent) => {
     e.preventDefault();
-    const formEl = document.getElementById('apply-wizard') || document.getElementById('registration-form');
+    const formEl =
+      document.getElementById('training-registration') ||
+      document.getElementById('registration-form');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => {
@@ -47,7 +49,7 @@ export default function SeyolTrainingSections() {
         if (input) input.focus();
       }, 400);
     } else {
-      window.location.href = '/careers/apply';
+      window.location.href = '/careers/training#training-registration';
     }
   };
 
@@ -58,12 +60,12 @@ export default function SeyolTrainingSections() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            The SEYOL{' '}
+            How to Start with{' '}
             <span
               className="italic font-serif text-[#7B1131]"
               style={{ fontFamily: "'Times New Roman', Times, serif" }}
             >
-              Training Pathway
+              SEYOL
             </span>
           </h2>
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-xl mx-auto leading-relaxed">
@@ -142,7 +144,7 @@ export default function SeyolTrainingSections() {
         {/* Action Button: Get started */}
         <div className="text-center pt-2">
           <a
-            href="#apply-wizard"
+            href="#training-registration"
             onClick={handleGetStarted}
             className="inline-flex items-center justify-center gap-2 px-9 py-3.5 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
           >

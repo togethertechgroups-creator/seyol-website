@@ -20,8 +20,7 @@ import {
   EyeOff,
   ChevronDown,
   Volume2,
-  Settings,
-  Share2
+  Settings
 } from 'lucide-react';
 import { gatedVideosData } from '../../data/resources';
 import { useVideoAuth } from '../../context/VideoAuthContext';
@@ -59,15 +58,6 @@ export const GatedVideoPlayer: React.FC = () => {
 
   // Verified playback url from backend
   const [verifiedEmbedUrl, setVerifiedEmbedUrl] = useState<string | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
-
-  const handleShare = () => {
-    if (typeof window !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2200);
-    }
-  };
 
   const activeVideoIndex = videos.findIndex((v: any) => v.id === activeVideoId);
   const activeVideo = videos[activeVideoIndex >= 0 ? activeVideoIndex : 0] || videos[0];
@@ -175,28 +165,18 @@ export const GatedVideoPlayer: React.FC = () => {
     }
   };
 
-  const handleFillDemo = () => {
-    setEmailInput('parent@seyol.com');
-    setPasswordInput('password123');
-    setAuthMode('login');
-    setFormError(null);
-  };
-
   return (
-    <section 
+    <section
       id="video-library"
-      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5]"
+      className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] text-[#3A1D1D] border-b border-[#EAE1D5] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12 font-sans">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            {resourcesVideoLibraryData?.sectionTitle ? (
-              resourcesVideoLibraryData.sectionTitle
-            ) : (
+            {(resourcesVideoLibraryData?.sectionTitle || 'Access the SEYOL Video Library').includes('Video Library') ? (
               <>
-                Access the SEYOL{' '}
+                {(resourcesVideoLibraryData?.sectionTitle || 'Access the SEYOL Video Library').replace('Video Library', '')}
                 <span
                   className="italic font-serif text-[#7B1131]"
                   style={{ fontFamily: "'Times New Roman', Times, serif" }}
@@ -204,16 +184,19 @@ export const GatedVideoPlayer: React.FC = () => {
                   Video Library
                 </span>
               </>
+            ) : (
+              resourcesVideoLibraryData?.sectionTitle || 'Access the SEYOL Video Library'
             )}
           </h2>
 
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            {resourcesVideoLibraryData?.sectionSubtitle || 'Filmed in HD with SEYOL educators and real families demonstrating real-time techniques, setup hacks, and care routines.'}
+            {resourcesVideoLibraryData?.sectionSubtitle ||
+              'Watch step-by-step techniques and guided routines led by experienced maternal educators.'}
           </p>
 
-          {/* Unlock / Auth Status Pill */}
-          <div className="pt-2 flex justify-center">
-            {isUnlocked ? (
+          {/* Unlocked User Status Pill (only displayed when logged in) */}
+          {isUnlocked && (
+            <div className="pt-2 flex justify-center">
               <div className="inline-flex items-center space-x-3 bg-[#FAF0EB] border border-[#EAC8D2] px-4 py-2 rounded-full text-xs text-[#7B1131] font-semibold">
                 <Unlock className="w-3.5 h-3.5 text-[#C8A45D]" />
                 <span>Unlocked for {userName || userEmail || 'Valued Parent'}</span>
@@ -227,17 +210,8 @@ export const GatedVideoPlayer: React.FC = () => {
                   <span>Log out</span>
                 </button>
               </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleOpenModal('signup')}
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white text-xs font-bold transition-all shadow-xs cursor-pointer hover:scale-[1.02]"
-              >
-                <Lock className="w-3.5 h-3.5 text-[#C8A45D]" />
-                <span>Unlock Full Video Library</span>
-              </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Main Video Section Layout (Player + Playlist Sidebar) */}
@@ -291,22 +265,14 @@ export const GatedVideoPlayer: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Center Locked Box (exact gated content from Image 2) */}
+                  {/* Center Auth Overlay (lock icon & badge removed as requested) */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white space-y-3.5 z-10 bg-black/35">
-                    {/* Circle Lock Icon */}
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#7B1131] text-[#C8A45D] flex items-center justify-center border-2 border-[#C8A45D]/70 shadow-2xl transform transition-transform group-hover:scale-110">
-                      <Lock className="w-6 h-6 sm:w-7 sm:h-7" />
-                    </div>
-
                     <div className="space-y-1.5 max-w-xl">
-                      <span className="inline-block px-3 py-1 rounded-full bg-[#7B1131]/90 text-[10px] sm:text-[11px] font-bold text-[#F5DEB3] tracking-widest uppercase border border-[#C8A45D]/40">
-                        LOGIN REQUIRED TO WATCH VIDEOS
-                      </span>
                       <h4 className="font-heading text-base sm:text-xl md:text-2xl font-extrabold text-white pt-1 leading-snug drop-shadow-md">
                         {activeVideo.title}
                       </h4>
                       <p className="text-xs sm:text-sm text-[#F2E2DD] max-w-md mx-auto leading-relaxed font-light">
-                        Please Log In or Sign Up to Access the SEYOL Video Library and watch full guided routines.
+                        Log in or create your account to unlock the SEYOL Video Library and learn at your own pace.
                       </p>
                     </div>
 
@@ -320,7 +286,6 @@ export const GatedVideoPlayer: React.FC = () => {
                         }}
                         className="px-6 py-2.5 rounded-full bg-[#C8A45D] hover:bg-[#d6b572] text-[#3A1D1D] font-heading font-extrabold text-xs shadow-md flex items-center space-x-2 transition-all cursor-pointer hover:scale-[1.02]"
                       >
-                        <Lock className="w-3.5 h-3.5" />
                         <span>Log In to Watch</span>
                       </button>
 
@@ -337,45 +302,24 @@ export const GatedVideoPlayer: React.FC = () => {
                       </button>
                     </div>
                   </div>
-
-                  {/* Bottom Bar inside player */}
-                  <div className="absolute bottom-0 inset-x-0 px-4 py-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between text-[11px] text-[#F2E2DD] z-20">
-                    <span className="uppercase tracking-widest text-[9px] sm:text-[10px] font-bold text-[#C8A45D]">
-                      CONDUCTED BY SEYOL CARE SPECIALIST : CERTIFIED BIRTH &amp; POSTPARTUM DOULA
-                    </span>
-                    <span className="font-semibold text-[10px] text-white/80">
-                      0:00 / {activeVideo.duration}
-                    </span>
-                  </div>
                 </div>
               )}
             </div>
 
-            {/* Active Video Details Box (Simple format matching reference image) */}
+            {/* Active Video Details Box (Share button removed, CMS description preserved) */}
             <div className="bg-[#FAF4ED] p-5 sm:p-6 rounded-2xl border border-[#E8DEC8] space-y-3 font-sans text-[#3A1D1D]">
               {/* Title */}
               <h3 className="font-heading text-base sm:text-lg md:text-xl font-extrabold text-[#2C1810] leading-snug">
                 {activeVideo.title}
               </h3>
 
-              {/* Meta row + Share button with divider line */}
+              {/* Meta row */}
               <div className="flex items-center justify-between text-xs text-[#7B6A65] pb-3 border-b border-[#D8CDC0]">
                 <div className="flex items-center space-x-2">
-                  <span>1,420 views</span>
-                  <span>•</span>
                   <span>{activeVideo.category}</span>
                   <span>•</span>
                   <span>{activeVideo.duration}</span>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  className="flex items-center space-x-1.5 font-bold uppercase tracking-wider text-[11px] sm:text-xs text-[#5C4541] hover:text-[#7B1131] transition-colors cursor-pointer"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span>{isCopied ? 'COPIED!' : 'SHARE'}</span>
-                </button>
               </div>
 
               {/* Simple narrative description */}
@@ -393,11 +337,11 @@ export const GatedVideoPlayer: React.FC = () => {
           {/* RIGHT: Playlist Sidebar (Following Image 1 format with Image 2 content) */}
           <div className="lg:col-span-4 bg-white rounded-3xl border border-[#EAE1D5] p-5 sm:p-6 shadow-xs space-y-4">
             
-            {/* Playlist Header (like Image 1) */}
+            {/* Playlist Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-[#EAE1D5]">
               <div>
                 <h4 className="font-heading text-sm sm:text-base font-extrabold text-[#3A1D1D]">
-                  Member Video Guides
+                  Exclusive Video Guides
                 </h4>
                 <span className="text-xs font-bold text-[#8C7672]">
                   {activeVideoIndex + 1} / {videos.length}
@@ -446,16 +390,10 @@ export const GatedVideoPlayer: React.FC = () => {
                         alt={vid.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                        {isUnlocked ? (
-                          <div className="w-6 h-6 rounded-full bg-white/90 flex items-center justify-center shadow-xs">
-                            <Play className="w-3 h-3 text-[#7B1131] fill-[#7B1131] ml-0.5" />
-                          </div>
-                        ) : (
-                          <div className="w-6 h-6 rounded-full bg-[#7B1131]/95 flex items-center justify-center border border-[#C8A45D]/50 shadow-xs">
-                            <Lock className="w-2.5 h-2.5 text-[#F5DEB3]" />
-                          </div>
-                        )}
+                      <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+                        <div className="w-6 h-6 rounded-full bg-white/90 flex items-center justify-center shadow-xs">
+                          <Play className="w-3 h-3 text-[#7B1131] fill-[#7B1131] ml-0.5" />
+                        </div>
                       </div>
                       <span className="absolute bottom-1 right-1 bg-black/80 text-[9px] font-bold text-white px-1 py-0.2 rounded-xs">
                         {vid.duration}
@@ -470,31 +408,11 @@ export const GatedVideoPlayer: React.FC = () => {
                       <div className="text-[10px] text-[#8C7672] font-semibold mt-0.5">
                         {vid.category}
                       </div>
-                      {!isUnlocked && (
-                        <div className="text-[10px] text-[#7B1131] font-semibold flex items-center space-x-1 mt-0.5">
-                          <Lock className="w-2.5 h-2.5" />
-                          <span>Login required</span>
-                        </div>
-                      )}
                     </div>
                   </div>
                 );
               })}
             </div>
-
-            {/* Quick Demo Login Pill for effortless testing */}
-            {!isUnlocked && (
-              <div className="pt-2 border-t border-[#EAE1D5] text-center">
-                <button
-                  type="button"
-                  onClick={handleFillDemo}
-                  className="text-[11px] text-[#8C7672] hover:text-[#7B1131] underline cursor-pointer"
-                >
-                  Quick Demo: Click here to preview with test credentials
-                </button>
-              </div>
-            )}
-
           </div>
 
         </div>
@@ -676,16 +594,6 @@ export const GatedVideoPlayer: React.FC = () => {
                   </>
                 )}
               </button>
-
-              <div className="pt-2 text-center">
-                <button
-                  type="button"
-                  onClick={handleFillDemo}
-                  className="text-[11px] text-[#7B1131] hover:underline font-semibold"
-                >
-                  ⚡ Autofill with test demo account (parent@seyol.com)
-                </button>
-              </div>
             </form>
           </div>
         </div>

@@ -2,146 +2,106 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  Star, 
-  ArrowRight, 
-  Clock, 
-  MapPin, 
-  Users, 
-  CheckCircle2, 
-  ShieldCheck,
-  Calendar
-} from 'lucide-react';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
-import { useCmsContent } from '../../context/CmsDynamicContext';
+import { useCmsContent, defaultClassesPopularData } from '../../context/CmsDynamicContext';
 
-interface PopularClassItem {
+interface StartWithClassCard {
   id: string;
   slug: string;
+  categoryLabel: string;
   title: string;
-  tagline: string;
-  whoItIsFor: string;
+  description: string;
   image: string;
-  duration: string;
-  mode: string;
-  modeShort: string;
-  pricing: number;
-  priceNote: string;
-  rating: string;
-  graduatesCount: string;
-  highlights: string[];
+  imagePosition?: string;
 }
 
-const POPULAR_CLASSES: PopularClassItem[] = [
+const DEFAULT_START_WITH_CARDS: StartWithClassCard[] = [
+  {
+    id: 'baby-massage',
+    slug: 'traditional-baby-massage-and-bath-workshop',
+    categoryLabel: 'TRADITIONAL CARE',
+    title: 'Traditional Baby Massage & Bath Class',
+    description:
+      "There's something special about being able to massage and bathe your own baby. Learn the traditional techniques passed down through generations and make them part of your baby's daily routine.",
+    image: '/assets4/baby bath.jpg',
+    imagePosition: 'center center',
+  },
   {
     id: 'birth-prep',
     slug: 'preparing-for-birth-with-seyol',
+    categoryLabel: 'LABOUR & CHILDBIRTH',
     title: 'Birth Preparation Class',
-    tagline: 'Master physiological birth mechanics, active breathing techniques, and hands-on partner labour support.',
-    whoItIsFor: 'Pregnant women in 2nd or 3rd trimester and their birth partners wanting physiological birth mechanics and labour comfort.',
+    description:
+      'You may not be able to predict how your birth will unfold, but you and your partner can walk into the experience feeling informed, prepared and empowered.',
     image: '/images/training-maternity-support.jpg',
-    duration: '3.0 Hours',
-    mode: 'Live Interactive Online & Studio (Chennai)',
-    modeShort: 'Studio & Online',
-    pricing: 2200,
-    priceNote: 'Couple Pass • Partner Admitted Free',
-    rating: '4.98/5 Rating',
-    graduatesCount: '2,800+ Couples Graduated',
-    highlights: [
-      'Physiological birth mechanics, hormonal cascade & labour stages',
-      'Active pain-coping: rhythmic breathing, vocal toning & movement',
-      'Hands-on partner counter-pressure, hip squeezes & birth positions',
-      'Hospital bag sanctuary packing, birth preferences & informed consent'
-    ]
+    imagePosition: 'center 25%',
   },
   {
     id: 'newborn-care',
     slug: 'newborn-care-essentials-for-modern-parents',
+    categoryLabel: 'PARENTING ESSENTIALS',
     title: 'Newborn Care Class for New Parents',
-    tagline: 'Demystify the first 100 days. Build rock-solid confidence in swaddling, paediatric sleep, and infant soothing.',
-    whoItIsFor: 'First-time and expectant parents preparing for day-to-day newborn routines, soothing, sleep, and hygiene.',
+    description:
+      "Your baby doesn't come with an instruction manual. Get a head start on parenthood by learning the skills you'll need from day one.",
     image: '/images/training-newborn-care.jpg',
-    duration: '2.0 Hours',
-    mode: 'Live Interactive Online (Zoom HD)',
-    modeShort: 'Live Online',
-    pricing: 1500,
-    priceNote: 'Couple Pass • Partner Admitted Free',
-    rating: '4.99/5 Rating',
-    graduatesCount: '3,400+ Parents Trained',
-    highlights: [
-      'Decoding the 5 primary newborn hunger, tiredness, and crying cues',
-      'Paediatric safe sleep practices, room temperature & safe swaddling',
-      'Effective burping mechanics, diapering & umbilical cord stump hygiene',
-      'Establishing gentle day/night conditioning and daily rhythm'
-    ]
+    imagePosition: 'center 25%',
   },
   {
-    id: 'baby-massage',
-    slug: 'traditional-baby-massage-and-bath-workshop',
-    title: 'Traditional Baby Massage & Bath Class',
-    tagline: 'Hands-on masterclass in time-tested Ayurvedic & Siddha infant touch, colic soothing, and warm bath rituals.',
-    whoItIsFor: 'Expectant parents in 3rd trimester and parents with newborns aged 0–6 months. Both parents are welcomed together.',
-    image: '/images/training-infant-massage.jpg',
-    duration: '2.5 Hours',
-    mode: 'In-Person Studio (Chennai) & Live Interactive Online',
-    modeShort: 'Studio & Online',
-    pricing: 1800,
-    priceNote: 'Couple Pass • Partner Admitted Free',
-    rating: '5.0/5 Rating',
-    graduatesCount: '3,200+ Parents Trained',
-    highlights: [
-      'Traditional Indian infant massage strokes & neuro-developmental bonding',
-      'Specialized colic, gas, and reflux soothing routines (I Love U & bicycle strokes)',
-      'Safe warm bath hold, water temperature check & herbal wash powders',
-      'Hands-on practice with weighted anatomical simulation dolls'
-    ]
+    id: 'feeding-class',
+    slug: 'breastfeeding-and-bottle-feeding-basics',
+    categoryLabel: 'FEEDING',
+    title: 'Breastfeeding & Bottle Feeding Class',
+    description:
+      'Breastfeeding, pumping or bottle feeding? Take the guesswork out of feeding by understanding your options and discovering what works best for you and your baby.',
+    image: '/images/preparing-for-baby.jpg',
+    imagePosition: 'center 25%',
   },
-  {
-    id: 'postpartum-prep',
-    slug: 'postpartum-and-confinement-preparation',
-    title: 'Postpartum & Confinement Preparation Class',
-    tagline: 'Holistic preparation for fourth trimester healing, traditional South Indian belly binding, and maternal recovery.',
-    whoItIsFor: 'Expectant mothers and partners preparing for 4th trimester recovery, maternal confinement rituals, and healing nutrition.',
-    image: '/images/preparing-postpartum.jpg',
-    duration: '2.5 Hours',
-    mode: 'Live Interactive Online & Studio',
-    modeShort: 'Studio & Online',
-    pricing: 1800,
-    priceNote: 'Couple Pass • Partner Admitted Free',
-    rating: '4.97/5 Rating',
-    graduatesCount: '2,100+ Mothers Supported',
-    highlights: [
-      'Sacred 40-day postpartum healing roadmap and fourth trimester expectations',
-      'Traditional South Indian belly binding (Bengkung/cotton wrap) technique',
-      'Herbal water preparation, sitz baths, and pelvic floor restoration',
-      'Emotional recovery, postpartum mood wellness & confinement meal planning'
-    ]
-  }
 ];
 
 export const PopularClassesShowcase: React.FC = () => {
-  const { openEnquiry } = useQuickEnquiry();
   const { classesPopularData } = useCmsContent();
-  const title = classesPopularData?.sectionTitle || 'Popular Classes Parents Start With';
-  const subtitle = classesPopularData?.sectionSubtitle || 'These four core masterclasses provide the physical techniques, physiological clarity, and daily routines that empower new parents from day one.';
-  const classList = classesPopularData?.classes ?? POPULAR_CLASSES;
+  const title = classesPopularData?.sectionTitle || defaultClassesPopularData.sectionTitle;
+  const subtitle =
+    classesPopularData?.sectionSubtitle ||
+    'Explore our most popular classes, frequently chosen by expectant and new parents to prepare for their parenthood journey.';
+
+  const cmsList = classesPopularData?.classes || [];
+
+  const cards = DEFAULT_START_WITH_CARDS.map((card, idx) => {
+    const matched = cmsList.find((c) => c.slug === card.slug || c.id === card.id) || cmsList[idx];
+    return {
+      ...card,
+      title: matched?.title || card.title,
+      description: matched?.tagline || card.description,
+      categoryLabel: matched?.priceNote || card.categoryLabel,
+      image: matched?.image && !matched.image.includes('training-infant-massage')
+        ? matched.image
+        : card.image,
+      slug: matched?.slug || card.slug,
+    };
+  });
 
   return (
-    <div className="w-full space-y-10 sm:space-y-12 font-sans">
-      
-      {/* ── Section Heading with 'Start With' in Times New Roman italics ── */}
+    <div className="w-full max-w-6xl xl:max-w-[1280px] mx-auto space-y-10 sm:space-y-12 font-sans">
+      {/* ── Section Heading with 'Start With' bold and italic ── */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#2D2422] tracking-tight leading-[1.18]">
           {title.includes('Start With') ? (
             <>
               {title.replace('Start With', '')}
-              <span className="font-serif italic font-normal text-[#7B1131]" style={{ fontFamily: '"Times New Roman", Times, serif' }}>
+              <span
+                className="font-serif italic font-bold text-[#7B1131]"
+                style={{ fontFamily: '"Times New Roman", Times, serif', fontWeight: 700 }}
+              >
                 Start With
               </span>
             </>
           ) : (
-            title
+            <span
+              className="font-serif italic font-bold text-[#7B1131]"
+              style={{ fontFamily: '"Times New Roman", Times, serif', fontWeight: 700 }}
+            >
+              {title}
+            </span>
           )}
         </h2>
         <p className="font-sans text-xs sm:text-sm md:text-base text-[#5C504D] max-w-2xl mx-auto leading-relaxed">
@@ -149,142 +109,45 @@ export const PopularClassesShowcase: React.FC = () => {
         </p>
       </div>
 
-      {/* ── 2-Column Grid of Extra-Large High-Impact Cards ── */}
-      {classList.length === 0 ? (
-        <div className="text-center py-12 px-6 bg-white rounded-3xl border border-[#EAE1D5] max-w-2xl mx-auto text-sm text-[#5C504D]">
-          No popular classes are currently featured. Please check back soon or reach out for cohort recommendations.
-        </div>
-      ) : (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
-        {classList.map((cls) => {
-          const detailHref = `/classes/${cls.slug || cls.id}`;
-          const imageSrc = cls.image || '/images/training-maternity-support.jpg';
-          const highlights = (cls.highlights || []).filter((h) => h.trim().length > 0);
-          const numericPrice = Number(cls.pricing) || 0;
+      {/* ── Asymmetric 4-Card Bento Mosaic (No buttons, clicking opens specific class page) ── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2 gap-4 sm:gap-5 lg:gap-6 items-stretch">
+        {cards.map((card, idx) => {
+          const layoutClasses =
+            idx === 0
+              ? 'lg:row-span-2 min-h-[340px] sm:min-h-[390px] lg:min-h-[540px]'
+              : idx === 3
+                ? 'md:col-span-2 lg:col-span-2 min-h-[260px] sm:min-h-[270px] lg:min-h-[258px]'
+                : 'lg:col-span-1 min-h-[250px] sm:min-h-[260px] lg:min-h-[258px]';
 
           return (
-            <div
-              key={cls.id}
-              className="bg-white rounded-3xl sm:rounded-[32px] border border-[#EAE1D5] shadow-[0_8px_30px_rgba(58,29,29,0.08)] hover:shadow-[0_20px_48px_rgba(58,29,29,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group"
+            <Link
+              key={card.id}
+              href={`/classes/${card.slug}`}
+              className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-warm-md border border-[#EAE1D5] block hover:-translate-y-1 hover:shadow-warm-xl transition-all duration-300 ${layoutClasses}`}
             >
-              {/* ── Large Feature Photo Header ── */}
-              <div className="relative w-full aspect-[16/9] sm:h-[280px] overflow-hidden bg-[#FAF6EE] shrink-0">
-                <Image
-                  src={imageSrc}
-                  alt={cls.title || 'SEYOL Popular Class'}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
+              <img
+                src={card.image}
+                alt={card.title}
+                style={{ objectPosition: card.imagePosition || 'center center' }}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0308]/95 via-[#1A0308]/55 to-[#1A0308]/20" />
 
-                {/* Subtle vignette gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 pointer-events-none" />
-
-                {/* Top-Right Price & Couple Pass Pill */}
-                <div className="absolute top-4 right-4 z-10 flex items-center space-x-1.5">
-                  <span className="inline-flex items-center text-xs sm:text-sm font-extrabold text-[#2D2422] bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-[#EAE1D5] shadow-xs">
-                    ₹{numericPrice.toLocaleString()}
-                  </span>
-                </div>
-
-                {/* Bottom Left Student Social Proof */}
-                {(cls.rating || cls.graduatesCount) && (
-                  <div className="absolute bottom-3 left-4 z-10 flex items-center gap-2">
-                    {cls.rating && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/55 backdrop-blur-xs px-2.5 py-1 rounded-md">
-                        <Star className="w-3 h-3 fill-[#F9DF88] text-[#F9DF88]" />
-                        <span>{cls.rating}</span>
-                      </span>
-                    )}
-                    {cls.graduatesCount && (
-                      <span className="hidden sm:inline-flex text-[11px] font-semibold text-white/90 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-md">
-                        {cls.graduatesCount}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* ── Extra-Spacious Card Body ── */}
-              <div className="p-6 sm:p-8 lg:p-9 flex flex-col flex-1">
-                
-                {/* Title */}
-                <Link href={detailHref} className="block group/title mb-2">
-                  <h3 className="font-heading font-extrabold text-xl sm:text-2xl lg:text-[25px] text-[#2D2422] group-hover/title:text-[#7B1131] transition-colors leading-tight">
-                    {cls.title}
-                  </h3>
-                </Link>
-
-                {/* Tagline */}
-                <p className="font-sans text-xs sm:text-sm text-[#5C504D] leading-relaxed mb-4">
-                  {cls.tagline}
+              <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end text-left space-y-2">
+                <span className="inline-block text-[10px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#E8C574]">
+                  {card.categoryLabel}
+                </span>
+                <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white tracking-tight leading-snug group-hover:text-[#F5D793] transition-colors">
+                  {card.title}
+                </h3>
+                <p className="font-sans text-xs sm:text-[13px] text-white/90 leading-relaxed max-w-md">
+                  {card.description}
                 </p>
-
-                {/* Who it is for Box */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF6EE] border border-[#EAE1D5] mb-5 text-xs sm:text-[13px] text-[#4A3E3D] leading-relaxed">
-                  <strong className="font-bold text-[#7B1131]">Who it&apos;s for: </strong>
-                  {cls.whoItIsFor}
-                </div>
-
-                {/* Practical Takeaways */}
-                <div className="space-y-2 mb-6 flex-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A7B78]">
-                    Key Practical Takeaways:
-                  </div>
-                  <ul className="space-y-2">
-                    {highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start text-xs sm:text-[13px] text-[#4A3E3D] leading-snug">
-                        <span className="text-[#B7791F] font-bold mr-2 text-sm leading-none shrink-0 mt-0.5">✓</span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* ── Metadata Strip (Tuition, Duration, Partner Free) ── */}
-                <div className="pt-4 border-t border-[#F0E8DE] flex items-center justify-between gap-4 mb-6">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-[#8A7B78] block tracking-wider">
-                      Couple Tuition
-                    </span>
-                    <span className="font-serif font-bold text-xl sm:text-2xl text-[#7B1131]">
-                      ₹{numericPrice.toLocaleString()}
-                    </span>
-                  </div>
-                  
-                  <div className="text-right">
-                    <span className="text-xs font-semibold text-[#4A3E3D] block">
-                      {cls.duration} • <span className="text-[#7B1131]">{cls.modeShort}</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* ── Action Buttons ── */}
-                <div className="flex flex-col sm:flex-row items-center gap-3">
-                  <button
-                    onClick={() => openEnquiry({ classTitle: cls.title })}
-                    className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-[#7B1131] hover:bg-[#600D26] text-white font-bold text-xs sm:text-sm shadow-warm-sm transition-all flex items-center justify-center space-x-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    <span>Reserve Couple Pass</span>
-                    <ArrowRight className="w-4 h-4 text-[#F9DF88]" />
-                  </button>
-
-                  <Link
-                    href={detailHref}
-                    className="w-full sm:w-auto py-3 px-5 rounded-xl bg-[#FAF6EE] hover:bg-[#F2ECE1] text-[#2D2422] text-xs sm:text-sm font-bold border border-[#EAE1D5] text-center transition-all cursor-pointer whitespace-nowrap"
-                  >
-                    View Syllabus
-                  </Link>
-                </div>
-
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
-      )}
-
     </div>
   );
 };

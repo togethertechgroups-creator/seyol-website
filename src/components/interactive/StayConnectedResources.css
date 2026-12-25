@@ -1,12 +1,12 @@
 .seyol-connect {
-  --sc-maroon: #651F32;
-  --sc-cream: #FAF5ED;
+  --sc-maroon: #7B1131;
+  --sc-cream: #FAF6EE;
   --sc-ink: #382B2E;
   --sc-muted: #76696B;
   --sc-border: #E8DCD3;
   padding: 78px 0;
-  background: var(--sc-cream);
-  color: var(--sc-ink);
+  background: var(--sc-maroon);
+  color: var(--sc-cream);
   font-family: 'Lato', var(--font-lato), sans-serif;
 }
 

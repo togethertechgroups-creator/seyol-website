@@ -33,6 +33,7 @@ export function AdminPricingRequestsManager({
     cloudApiConfigured,
     isLoading,
     acceptPricingRequest,
+    markPricingRequestSent,
     deletePricingRequest,
     savePricingSettings,
     refreshData,
@@ -51,7 +52,7 @@ export function AdminPricingRequestsManager({
   const [showApiConfig, setShowApiConfig] = useState(false);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
   const [acceptingId, setAcceptingId] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<'all' | 'Pending' | 'Accepted'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'Pending' | 'Accepted' | 'Sent'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [lastDispatchInfo, setLastDispatchInfo] = useState<{
     name: string;
@@ -193,6 +194,7 @@ export function AdminPricingRequestsManager({
 
   const pendingCount = requests.filter((r) => r.status === 'Pending').length;
   const acceptedCount = requests.filter((r) => r.status === 'Accepted').length;
+  const sentCount = requests.filter((r) => r.status === 'Sent').length;
   const hasPdf = Boolean(settings.pdfDataUrl || settings.pdfFileName);
 
   return (
@@ -432,7 +434,7 @@ export function AdminPricingRequestsManager({
               Customer Pricing Requests
             </h2>
             <p className="text-xs text-stone-500 mt-0.5">
-              {pendingCount} Pending · {acceptedCount} Accepted · Click Accept to send your PDF Price List via WhatsApp.
+              {pendingCount} Pending · {acceptedCount} Accepted · {sentCount} Sent · Click Accept to send your PDF Price List via WhatsApp.
             </p>
           </div>
 
@@ -449,7 +451,7 @@ export function AdminPricingRequestsManager({
             </div>
 
             <div className="inline-flex rounded-lg border border-stone-200 bg-[#FAF8F5] p-0.5 text-xs">
-              {(['all', 'Pending', 'Accepted'] as const).map((tab) => (
+              {(['all', 'Pending', 'Accepted', 'Sent'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -500,7 +502,8 @@ export function AdminPricingRequestsManager({
               </thead>
               <tbody className="divide-y divide-stone-100 text-xs sm:text-sm">
                 {filteredRequests.map((reqItem) => {
-                  const isAccepted = reqItem.status === 'Accepted';
+                  const isSent = reqItem.status === 'Sent';
+                  const isAccepted = reqItem.status === 'Accepted' || isSent;
                   const isBusy = acceptingId === reqItem.id;
                   return (
                     <tr key={reqItem.id} className="hover:bg-[#FAF8F5]/70 transition-colors">
@@ -526,7 +529,12 @@ export function AdminPricingRequestsManager({
                         {reqItem.serviceTitle}
                       </td>
                       <td className="py-4 px-5">
-                        {isAccepted ? (
+                        {isSent ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-bold">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>Sent</span>
+                          </span>
+                        ) : isAccepted ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
                             <Check className="w-3 h-3" />
                             <span>Accepted</span>
@@ -559,6 +567,18 @@ export function AdminPricingRequestsManager({
                                   : 'Accept'}
                             </span>
                           </button>
+                          {reqItem.status === 'Accepted' && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                void markPricingRequestSent(reqItem.id);
+                                onNotify?.(`Marked ${reqItem.fullName}'s request as Sent.`);
+                              }}
+                              className="px-2.5 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[11px] transition-colors cursor-pointer"
+                            >
+                              Mark Sent
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => void deletePricingRequest(reqItem.id)}

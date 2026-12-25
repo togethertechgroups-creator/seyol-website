@@ -49,6 +49,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             parsed.map((item) => ({
               ...item,
               price: parseSafePrice(item.price),
+              currency: item.currency === 'SGD' ? 'SGD' : item.currency === 'INR' ? 'INR' : undefined,
+              isDigital: Boolean(item.isDigital),
               quantity: Math.max(1, Number(item.quantity) || 1),
             }))
           );
@@ -77,8 +79,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       id: String(item.id || `item-${Date.now()}`),
       title: String(item.title || 'SEYOL Product'),
       price: parseSafePrice(item.price),
+      currency: item.currency,
       volumeOrType: String(item.volumeOrType || ''),
       image: String(item.image || '/images/soothing-baby-massage-oil.png'),
+      isDigital: Boolean(item.isDigital),
     };
 
     setCart((prev) => {
@@ -86,7 +90,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (existing) {
         return prev.map((i) =>
           i.id === safeItem.id
-            ? { ...i, price: safeItem.price || i.price, quantity: i.quantity + safeQty }
+            ? {
+                ...i,
+                price: safeItem.price,
+                currency: safeItem.currency || i.currency,
+                isDigital: safeItem.isDigital ?? i.isDigital,
+                quantity: i.quantity + safeQty,
+              }
             : i
         );
       }
@@ -131,23 +141,29 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAppliedCoupon(null);
   };
 
+  const roundCurrency = (val: number) => Math.round(val * 100) / 100;
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const paidItemsCount = cart
+    .filter((i) => i.price > 0)
+    .reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = roundCurrency(
+    cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+  );
 
-  // Calculate discounts (bundle discount if 2+ physical items, plus coupon)
+  // Calculate discounts (bundle discount if 2+ paid items, plus coupon)
   let discount = 0;
-  if (totalItems >= 3) {
-    discount += Math.round(subtotal * 0.15); // 15% off for 3+ items
-  } else if (totalItems >= 2) {
-    discount += Math.round(subtotal * 0.10); // 10% off for 2 items
+  if (paidItemsCount >= 3) {
+    discount += roundCurrency(subtotal * 0.15);
+  } else if (paidItemsCount >= 2) {
+    discount += roundCurrency(subtotal * 0.1);
   }
 
   if (appliedCoupon) {
-    const couponDiscount = Math.round((subtotal - discount) * 0.10);
+    const couponDiscount = roundCurrency((subtotal - discount) * 0.1);
     discount += couponDiscount;
   }
 
-  const total = Math.max(0, subtotal - discount);
+  const total = roundCurrency(Math.max(0, subtotal - discount));
 
   return (
     <CartContext.Provider

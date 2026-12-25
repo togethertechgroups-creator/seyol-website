@@ -165,7 +165,7 @@ export const ClassMethodDifference: React.FC = () => {
 
             {/* Description */}
             <p className="font-sans text-xs sm:text-[13px] text-[#4A202D] leading-relaxed text-left">
-              Real demonstrations help you understand techniques, positioning and care routines far more clearly than written instructions alone.
+              Real demonstrations help you understand techniques, positioning and care routines more clearly than written instructions alone.
             </p>
           </div>
 
@@ -182,7 +182,7 @@ export const ClassMethodDifference: React.FC = () => {
               The SEYOL Method
             </h3>
             <p className="font-sans text-xs sm:text-[13.5px] text-[#420D1B] leading-relaxed">
-              Our signature 3-phase pedagogical sequence ensures parents don&apos;t just listen—they master each technique with hands-on confidence.
+              Every SEYOL class follows three clear steps—Explain, Demonstrate, Guide—so you build lasting confidence.
             </p>
           </div>
 
@@ -287,10 +287,10 @@ export const ClassMethodDifference: React.FC = () => {
           {/* Bottom Content */}
           <div className="space-y-1 relative z-10 pt-2">
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
-              Practical Skills, Not Just Theory
+              Practical Skills, Not Just Information
             </h3>
             <p className="font-sans text-xs sm:text-[13px] text-white/85 leading-relaxed">
-              Classes are built around skills parents actually use—from newborn handling and feeding to massage, bathing and physiological birth preparation.
+              Classes are built around skills parents can actually use, from newborn handling and feeding to massage, bathing and birth preparation.
             </p>
           </div>
 
@@ -307,7 +307,7 @@ export const ClassMethodDifference: React.FC = () => {
               Ask Questions as You Learn
             </h3>
             <p className="font-sans text-xs sm:text-[13px] text-[#552734] leading-relaxed">
-              Interactive sessions with real-time reassurance tailored to your family&apos;s unique circumstances.
+              Learning is interactive, with opportunities to ask questions and understand how the topic applies to your own situation.
             </p>
           </div>
 
@@ -351,7 +351,7 @@ export const ClassMethodDifference: React.FC = () => {
               Traditional Knowledge, Made Practical
             </h3>
             <p className="font-sans text-xs sm:text-[13.5px] text-white/90 leading-relaxed">
-              Traditional South Indian mother and baby care practices taught clearly and adapted so modern families feel confident using them in everyday life.
+              Traditional mother and baby care practices are taught clearly and adapted so families can understand how to use them in modern everyday life.
             </p>
           </div>
 
@@ -406,10 +406,10 @@ export const ClassMethodDifference: React.FC = () => {
           {/* Top Content */}
           <div className="space-y-1 relative z-10">
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
-              Learning That Continues
+              Learning That Continues After Class
             </h3>
             <p className="font-sans text-xs sm:text-[13px] text-white/85 leading-relaxed">
-              Supporting resources, class replays and your Care Portal help you revisit every lesson anytime you need reassurance.
+              Supporting resources, class materials and your Care Portal help you revisit what you learned after the lesson.
             </p>
           </div>
 

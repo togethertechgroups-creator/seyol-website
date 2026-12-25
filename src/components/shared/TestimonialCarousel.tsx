@@ -21,13 +21,15 @@ interface TestimonialCarouselProps {
   filterStage?: string;
   heading?: React.ReactNode;
   subtitle?: string;
+  bgClassName?: string;
 }
 
 export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
   id = 'trusted-by-families',
   filterStage = 'all',
   heading,
-  subtitle = 'Hear from families who chose SEYOL in different stages of their parenthood journey.'
+  subtitle = 'Hear from families who chose SEYOL in different stages of their parenthood journey.',
+  bgClassName = '',
 }) => {
   const { testimonials } = useAdminData();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -123,10 +125,11 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
   return (
     <section
       id={id}
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full font-sans relative overflow-hidden border-b border-cream-border/60"
+      className={`py-16 sm:py-24 px-4 sm:px-6 lg:px-8 w-full font-sans relative overflow-hidden border-b border-cream-border/60 ${bgClassName}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      <div className="site-container mx-auto">
       {/* Centered Heading and Subtitle */}
       <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
         {heading ? (
@@ -381,6 +384,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
             );
           })}
         </div>
+      </div>
       </div>
 
       {/* Video Modal Player */}

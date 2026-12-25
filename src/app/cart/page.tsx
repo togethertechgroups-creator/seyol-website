@@ -150,10 +150,18 @@ export default function CartPage() {
                             {item.title}
                           </h3>
                           <p className="text-xs text-neutral-500 mt-0.5">
-                            ₹{item.price.toLocaleString('en-IN')} per unit
+                            {item.price <= 0
+                              ? 'FREE'
+                              : item.currency === 'SGD'
+                                ? `S$${item.price.toFixed(2)} per unit`
+                                : `₹${item.price.toLocaleString('en-IN')} per unit`}
                           </p>
                           <div className="sm:hidden font-bold text-[#7B1131] text-sm mt-1">
-                            ₹{(item.price * item.quantity).toLocaleString('en-IN')}
+                            {item.price <= 0
+                              ? 'FREE'
+                              : item.currency === 'SGD'
+                                ? `S$${(item.price * item.quantity).toFixed(2)}`
+                                : `₹${(item.price * item.quantity).toLocaleString('en-IN')}`}
                           </div>
                         </div>
                       </div>
@@ -182,7 +190,11 @@ export default function CartPage() {
 
                         <div className="hidden sm:block text-right w-24">
                           <span className="font-heading font-bold text-base text-[#7B1131]">
-                            ₹{(item.price * item.quantity).toLocaleString('en-IN')}
+                            {item.price <= 0
+                              ? 'FREE'
+                              : item.currency === 'SGD'
+                                ? `S$${(item.price * item.quantity).toFixed(2)}`
+                                : `₹${(item.price * item.quantity).toLocaleString('en-IN')}`}
                           </span>
                         </div>
 
@@ -236,34 +248,47 @@ export default function CartPage() {
                 </h2>
 
                 {/* Subtotal, discount, shipping, total */}
-                <div className="space-y-2.5 text-xs sm:text-sm">
-                  <div className="flex justify-between items-center text-neutral-600">
-                    <span>Subtotal</span>
-                    <span className="font-semibold text-neutral-900">₹{subtotal.toLocaleString('en-IN')}</span>
-                  </div>
+                {(() => {
+                  const hasSgd = cart.some((i) => i.currency === 'SGD');
+                  const fmt = (val: number, zeroFree = false) =>
+                    zeroFree && val <= 0
+                      ? 'FREE'
+                      : hasSgd
+                        ? `S$${val.toFixed(2)}`
+                        : `₹${val.toLocaleString('en-IN')}`;
+                  return (
+                    <div className="space-y-2.5 text-xs sm:text-sm">
+                      <div className="flex justify-between items-center text-neutral-600">
+                        <span>Subtotal</span>
+                        <span className="font-semibold text-neutral-900">{fmt(subtotal)}</span>
+                      </div>
 
-                  {discount > 0 && (
-                    <div className="flex justify-between items-center text-green-700">
-                      <span>Discount ({appliedCoupon})</span>
-                      <span className="font-semibold">-₹{discount.toLocaleString('en-IN')}</span>
+                      {discount > 0 && (
+                        <div className="flex justify-between items-center text-green-700">
+                          <span>Discount ({appliedCoupon || 'Bundle'})</span>
+                          <span className="font-semibold">-{fmt(discount)}</span>
+                        </div>
+                      )}
+
+                      <div className="flex justify-between items-center text-neutral-600">
+                        <span>Estimated Shipping</span>
+                        <span className="font-semibold text-green-700">
+                          {cart.every((i) => i.isDigital) ? 'Instant Digital Delivery' : 'Calculated at Checkout'}
+                        </span>
+                      </div>
+
+                      <div className="pt-3 border-t border-neutral-200 flex justify-between items-baseline">
+                        <span className="font-heading font-bold text-base text-neutral-900">Total</span>
+                        <div className="text-right">
+                          <span className="font-heading font-extrabold text-2xl text-[#7B1131]">
+                            {fmt(total, true)}
+                          </span>
+                          <div className="text-[10px] text-neutral-500">Includes all applicable taxes</div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-
-                  <div className="flex justify-between items-center text-neutral-600">
-                    <span>Estimated Shipping</span>
-                    <span className="font-semibold text-green-700">Calculated at Checkout</span>
-                  </div>
-
-                  <div className="pt-3 border-t border-neutral-200 flex justify-between items-baseline">
-                    <span className="font-heading font-bold text-base text-neutral-900">Total</span>
-                    <div className="text-right">
-                      <span className="font-heading font-extrabold text-2xl text-[#7B1131]">
-                        ₹{total.toLocaleString('en-IN')}
-                      </span>
-                      <div className="text-[10px] text-neutral-500">Includes all applicable taxes</div>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })()}
 
                 {/* Coupon Code Section */}
                 <div className="pt-2 border-t border-neutral-100">

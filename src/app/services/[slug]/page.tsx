@@ -76,6 +76,33 @@ import {
   ComboPackagesSection,
   ComboRelatedSection,
 } from '../../../components/services/MotherBabyComboSections';
+import {
+  NannyHighlightsSection,
+  NannyTakesCareSection,
+  NannyRightForYouSection,
+  NannyPackagesSection,
+  NannyBookingJourneySection,
+  NannyRelatedSection,
+} from '../../../components/services/StayInConfinementNannySections';
+import {
+  HourlyHighlightsSection,
+  HourlyCareSection,
+  HourlyRightForYouSection,
+  HourlyRelatedSection,
+} from '../../../components/services/HourlyNewbornSections';
+import {
+  LactationHighlightsSection,
+  LactationExploreSection,
+  LactationPositiveExperienceSection,
+  LactationRightForYouSection,
+  LactationRelatedSection,
+} from '../../../components/services/LactationSupportSections';
+import {
+  ConsultationHighlightsSection,
+  ConsultationHelpSection,
+  ConsultationRightForYouSection,
+  ConsultationRelatedSection,
+} from '../../../components/services/GeneralConsultationSections';
 import benefitImg1 from '../../../assets4/ChatGPT Image Aug 19, 2026, 07_28_27 PM.png';
 import benefitImg2 from '../../../assets4/ChatGPT Image Aug 19, 2026, 07_42_32 PM.png';
 import lactationCareImg from '../../../assets4/lactation-care.jpg';
@@ -209,6 +236,21 @@ const lactationPillars = [
   },
 ];
 
+const hourlyFaqs = [
+  {
+    q: 'What age group is this service suitable for?',
+    a: 'Our service is available for babies from birth up to 12 months of age. If you require care for a child above 12 months, please contact our team to check the availability of suitable caregivers.',
+  },
+  {
+    q: 'Can I choose my preferred days and timings?',
+    a: 'Yes, you can indicate your preferred dates, timings and duration of care when submitting your request. Arrangements are subject to caregiver availability.',
+  },
+  {
+    q: "Will the caregiver follow my baby's existing routine?",
+    a: "Yes, once communicated, our caregivers will follow your baby's established feeding, sleeping and bathing routines.",
+  },
+];
+
 const lactationFaqs = [
   {
     q: 'Is lactation support necessary?',
@@ -234,7 +276,7 @@ const lactationFaqs = [
 
 export default function ServiceDetailPage() {
   const { services, bookingConfigs, combinedPackages } = useAdminData();
-  const { prenatalFaqData, doulaFaqData, infantFaqData, comboFaqData } = useCmsContent();
+  const { prenatalFaqData, doulaFaqData, infantFaqData, comboFaqData, lactationFaqData, consultationFaqData, nannyPageData } = useCmsContent();
   const params = useParams();
   const rawSlug = (params?.slug as string) || '';
   const cleanSlug = decodeURIComponent(rawSlug).toLowerCase().replace(/\s+/g, '-').trim();
@@ -261,16 +303,21 @@ export default function ServiceDetailPage() {
     (cleanSlug.includes('postpartum') && !cleanSlug.includes('combo'));
   const isInfantBathPage = cleanSlug.includes('infant') || cleanSlug.includes('baby-massage');
   const isMotherBabyComboPage = cleanSlug.includes('combo');
+  const isNannyPage = cleanSlug.includes('nanny');
+  const isHourlyPage = cleanSlug.includes('hourly');
+  const isLactationPage = cleanSlug.includes('lactation') || cleanSlug.includes('feeding');
+  const isConsultationPage = cleanSlug.includes('consultation') || cleanSlug.includes('guidance');
   const useServicesStyleHero =
     isPreconceptionPage ||
     isPrenatalPage ||
     isDoulaPage ||
     isPostpartumMassagePage ||
     isInfantBathPage ||
-    isMotherBabyComboPage;
-  const isNannyPage = cleanSlug.includes('nanny');
-  const isLactationPage = cleanSlug.includes('lactation');
-  const isConsultationPage = cleanSlug.includes('consultation') || cleanSlug.includes('guidance');
+    isMotherBabyComboPage ||
+    isNannyPage ||
+    isHourlyPage ||
+    isLactationPage ||
+    isConsultationPage;
 
   const service = services.find(
     (s) =>
@@ -341,30 +388,40 @@ export default function ServiceDetailPage() {
               >
                 <img
                   src={
-                    isInfantBathPage
-                      ? '/assets4/sleeping-newborn-heritage.jpg'
-                      : isMotherBabyComboPage
-                        ? '/assets4/mother-and-baby.jpg'
-                        : isPreconceptionPage &&
-                          (!service.heroImage || service.heroImage.includes('preconception-consultation'))
-                          ? '/images/customer-review-4.jpg'
-                          : service.heroImage
+                    isNannyPage
+                      ? nannyPageData.hero.imageSrc || '/assets4/stay-in-confinement-nanny.jpg'
+                      : isInfantBathPage
+                        ? '/assets4/sleeping-newborn-heritage.jpg'
+                        : isMotherBabyComboPage
+                          ? '/assets4/mother-and-baby.jpg'
+                          : isPreconceptionPage &&
+                              (!service.heroImage || service.heroImage.includes('preconception-consultation'))
+                            ? '/images/customer-review-4.jpg'
+                            : service.heroImage
                   }
                   alt={service.title}
                   style={{
                     objectPosition: isDoulaPage
                       ? '35% top'
-                      : isPrenatalPage
-                        ? '72% 28%'
-                        : isPostpartumMassagePage
-                          ? 'center 35%'
-                          : isInfantBathPage
-                            ? 'center center'
-                            : isMotherBabyComboPage
-                              ? 'center 15%'
-                              : isPreconceptionPage
-                                ? '60% 28%'
-                                : service.imagePosition || 'center 35%',
+                      : isNannyPage
+                        ? 'center 25%'
+                        : isHourlyPage
+                          ? 'center 20%'
+                          : isLactationPage
+                            ? 'center 25%'
+                            : isConsultationPage
+                              ? 'center 25%'
+                              : isPrenatalPage
+                            ? '72% 28%'
+                            : isPostpartumMassagePage
+                              ? 'center 35%'
+                              : isInfantBathPage
+                                ? 'center center'
+                                : isMotherBabyComboPage
+                                  ? 'center 15%'
+                                  : isPreconceptionPage
+                                    ? '60% 28%'
+                                    : service.imagePosition || 'center 35%',
                   }}
                   className="w-full h-full object-cover"
                 />
@@ -376,7 +433,11 @@ export default function ServiceDetailPage() {
                       : isDoulaPage ||
                           isPostpartumMassagePage ||
                           isInfantBathPage ||
-                          isMotherBabyComboPage
+                          isMotherBabyComboPage ||
+                          isNannyPage ||
+                          isHourlyPage ||
+                          isLactationPage ||
+                          isConsultationPage
                         ? 'via-[#FAF6EE]/75 lg:via-[#FAF6EE]/22'
                         : 'via-[#FAF6EE]/88 lg:via-[#FAF6EE]/45'
                   }`}
@@ -391,7 +452,11 @@ export default function ServiceDetailPage() {
                   isDoulaPage ||
                   isPostpartumMassagePage ||
                   isInfantBathPage ||
-                  isMotherBabyComboPage
+                  isMotherBabyComboPage ||
+                  isNannyPage ||
+                  isHourlyPage ||
+                  isLactationPage ||
+                  isConsultationPage
                     ? 'max-w-xl lg:max-w-2xl'
                     : 'max-w-xl lg:max-w-[46%] xl:max-w-[48%]'
                 }`}
@@ -402,12 +467,60 @@ export default function ServiceDetailPage() {
                     isDoulaPage ||
                     isPostpartumMassagePage ||
                     isInfantBathPage ||
-                    isMotherBabyComboPage
+                    isMotherBabyComboPage ||
+                    isNannyPage ||
+                    isHourlyPage ||
+                    isLactationPage ||
+                    isConsultationPage
                       ? 'text-3xl sm:text-4xl md:text-5xl lg:text-[54px]'
                       : 'text-3xl sm:text-4xl md:text-5xl lg:text-[52px]'
                   }`}
                 >
-                  {isPreconceptionPage ? (
+                  {isConsultationPage ? (
+                    <>
+                      Making Sense of
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Motherhood &amp; Beyond
+                      </span>
+                    </>
+                  ) : isLactationPage ? (
+                    <>
+                      Understanding Your Baby,
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Find Your Flow
+                      </span>
+                    </>
+                  ) : isHourlyPage ? (
+                    <>
+                      A Helping Hand,
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        Whenever You Need It
+                      </span>
+                    </>
+                  ) : isNannyPage ? (
+                    <>
+                      {nannyPageData.hero.titlePrefix}
+                      <br />
+                      <span
+                        className="italic font-serif font-bold text-[#7B1131]"
+                        style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
+                      >
+                        {nannyPageData.hero.titleHighlight}
+                      </span>
+                    </>
+                  ) : isPreconceptionPage ? (
                     <>
                       Preparing for Pregnancy,{' '}
                       <span
@@ -475,17 +588,25 @@ export default function ServiceDetailPage() {
                 </h1>
 
                 <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed max-w-lg">
-                  {isPrenatalPage
-                    ? 'As your body changes throughout pregnancy, give it the care and attention it deserves. Our specialised prenatal massage combines traditional Indian massage techniques guided by modern safety standards to ease muscular tension, relieve everyday discomfort and promote relaxation.'
-                    : isDoulaPage
-                      ? 'Prepare for childbirth with personalised guidance and professional support from our certified birth doulas. From birth preparation to labour and the postpartum transition, we provide physical comfort, emotional reassurance and informed guidance for you and your partner.'
-                      : isPostpartumMassagePage
-                        ? 'Give your body the care and attention it deserves after childbirth. Rooted in traditional Indian postpartum practices, our personalised massage and wrapping services help relieve muscular tension, support physical recovery and promote relaxation during your confinement period.'
-                        : isInfantBathPage
-                          ? "Bring the warmth of traditional Indian baby care into your home with SEYOL's signature and most-booked service. From a soothing full-body oil massage to a traditional baby bath, we give your baby the nurturing care that generations of Indian families have cherished."
-                          : isMotherBabyComboPage
-                            ? 'Motherhood begins with two individuals who deserve equal care and attention. Combining our signature infant massage and bath with traditional Indian postpartum massage and wrapping, our Mother & Baby Combo Packages bring personalised care for both mother and baby together in the comfort of your home.'
-                            : service.summary}
+                  {isConsultationPage
+                    ? 'Whether you are planning for pregnancy, preparing for childbirth, navigating postpartum recovery or caring for your child, our general consultation offers a dedicated space to discuss your questions and concerns. Guided by certified childbirth educators and doulas, each session is tailored to your individual circumstances, helping you make informed decisions and confidently navigate your next steps.'
+                    : isLactationPage
+                    ? 'Every mother and baby has a unique feeding journey. Whether you are breastfeeding for the first time or looking to improve your existing feeding routine, our certified childbirth educators and doulas help you build confidence while equipping your partner with the knowledge to support you throughout your journey.'
+                    : isHourlyPage
+                    ? "Enjoy the flexibility of professional infant care in the comfort of your home. Whether you need time to rest, attend to personal commitments or manage your daily responsibilities, our hourly care service provides support for your baby's everyday needs, from birth up to one year of age."
+                    : isNannyPage
+                      ? nannyPageData.hero.description
+                      : isPrenatalPage
+                        ? 'As your body changes throughout pregnancy, give it the care and attention it deserves. Our specialised prenatal massage combines traditional Indian massage techniques guided by modern safety standards to ease muscular tension, relieve everyday discomfort and promote relaxation.'
+                        : isDoulaPage
+                          ? 'Prepare for childbirth with personalised guidance and professional support from our certified birth doulas. From birth preparation to labour and the postpartum transition, we provide physical comfort, emotional reassurance and informed guidance for you and your partner.'
+                          : isPostpartumMassagePage
+                            ? 'Give your body the care and attention it deserves after childbirth. Rooted in traditional Indian postpartum practices, our personalised massage and wrapping services help relieve muscular tension, support physical recovery and promote relaxation during your confinement period.'
+                            : isInfantBathPage
+                              ? "Bring the warmth of traditional Indian baby care into your home with SEYOL's signature and most-booked service. From a soothing full-body oil massage to a traditional baby bath, we give your baby the nurturing care that generations of Indian families have cherished."
+                              : isMotherBabyComboPage
+                                ? 'Motherhood begins with two individuals who deserve equal care and attention. Combining our signature infant massage and bath with traditional Indian postpartum massage and wrapping, our Mother & Baby Combo Packages bring personalised care for both mother and baby together in the comfort of your home.'
+                                : service.summary}
                 </p>
 
                 {/* Compact Meta Info Row (omitted on full Services-hero service pages) */}
@@ -493,7 +614,11 @@ export default function ServiceDetailPage() {
                   !isDoulaPage &&
                   !isPostpartumMassagePage &&
                   !isInfantBathPage &&
-                  !isMotherBabyComboPage && (
+                  !isMotherBabyComboPage &&
+                  !isNannyPage &&
+                  !isHourlyPage &&
+                  !isLactationPage &&
+                  !isConsultationPage && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg bg-white/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#EAE1D5] text-xs">
                     <div>
                       <div className="text-[10px] uppercase font-bold text-[#7B1131] tracking-wider">
@@ -516,7 +641,17 @@ export default function ServiceDetailPage() {
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <button
                     type="button"
-                    onClick={() => openPricingModal(service.title)}
+                    onClick={() =>
+                      openPricingModal(
+                        isConsultationPage
+                          ? 'General Consultation'
+                          : isLactationPage
+                            ? 'Lactation & Feeding Support'
+                            : isHourlyPage
+                              ? 'Hourly Newborn Support'
+                              : service.title,
+                      )
+                    }
                     className="px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#600D26] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
                   >
                     <span>Request Pricing</span>
@@ -772,6 +907,10 @@ export default function ServiceDetailPage() {
       {isPostpartumMassagePage && <PostpartumHighlightsSection />}
       {isInfantBathPage && <InfantHighlightsSection />}
       {isMotherBabyComboPage && <ComboHighlightsSection />}
+      {isNannyPage && <NannyHighlightsSection />}
+      {isHourlyPage && <HourlyHighlightsSection />}
+      {isLactationPage && <LactationHighlightsSection />}
+      {isConsultationPage && <ConsultationHighlightsSection />}
 
       {/* ========================================================================= */}
       {/* 2. BENEFITS / EXPLORE / ROUTINE SECTIONS (Section 3+)                     */}
@@ -810,6 +949,39 @@ export default function ServiceDetailPage() {
           <ComboPackagesSection
             onRequestPricing={(packageName) => openPricingModal(packageName)}
           />
+        </>
+      ) : isNannyPage ? (
+        <>
+          <NannyTakesCareSection />
+          <NannyRightForYouSection
+            onBookNanny={() => openBooking({ serviceId: 'confinement-nanny' })}
+          />
+          <NannyPackagesSection
+            onRequestPricing={(packageName) => openPricingModal(packageName)}
+          />
+          <NannyBookingJourneySection
+            onBookNanny={() => openBooking({ serviceId: 'confinement-nanny' })}
+          />
+        </>
+      ) : isHourlyPage ? (
+        <>
+          <HourlyCareSection />
+          <HourlyRightForYouSection
+            onBookHourly={() => openBooking({ serviceId: 'hourly-newborn-support' })}
+          />
+        </>
+      ) : isLactationPage ? (
+        <>
+          <LactationExploreSection />
+          <LactationPositiveExperienceSection />
+          <LactationRightForYouSection
+            onBookLactation={() => openBooking({ serviceId: 'lactation-support' })}
+          />
+        </>
+      ) : isConsultationPage ? (
+        <>
+          <ConsultationHelpSection />
+          <ConsultationRightForYouSection />
         </>
       ) : (
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#872341] via-[#6d132c] to-[#4a0b1c] text-white relative overflow-hidden border-y border-maroon-dark/50">
@@ -958,7 +1130,11 @@ export default function ServiceDetailPage() {
         !isDoulaPage &&
         !isPostpartumMassagePage &&
         !isInfantBathPage &&
-        !isMotherBabyComboPage && (
+        !isMotherBabyComboPage &&
+        !isNannyPage &&
+        !isHourlyPage &&
+        !isLactationPage &&
+        !isConsultationPage && (
         <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-cream-border">
           <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
@@ -1144,7 +1320,13 @@ export default function ServiceDetailPage() {
         <PreconceptionRightForYouSection
           onBookConsultation={() => openBooking({ serviceId: 'preconception-support' })}
         />
-      ) : !isPostpartumMassagePage && !isInfantBathPage && !isMotherBabyComboPage ? (
+      ) : !isPostpartumMassagePage &&
+        !isInfantBathPage &&
+        !isMotherBabyComboPage &&
+        !isNannyPage &&
+        !isHourlyPage &&
+        !isLactationPage &&
+        !isConsultationPage ? (
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cream/40 border-b border-cream-border relative overflow-hidden">
         <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto space-y-12 relative z-10">
           
@@ -1253,7 +1435,14 @@ export default function ServiceDetailPage() {
       {/* ========================================================================= */}
       {/* 6. WHAT OUR CLIENTS HAVE TO SAY ABOUT SEYOL? (Omitted on full pages)     */}
       {/* ========================================================================= */}
-      {!isPrenatalPage && !isDoulaPage && !isInfantBathPage && !isMotherBabyComboPage && (
+      {!isPrenatalPage &&
+        !isDoulaPage &&
+        !isInfantBathPage &&
+        !isMotherBabyComboPage &&
+        !isNannyPage &&
+        !isHourlyPage &&
+        !isLactationPage &&
+        !isConsultationPage && (
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
         <div className="bg-[#f5e3df] text-brown rounded-3xl p-8 sm:p-12 shadow-warm-lg border border-cream-border relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
           {/* Left Text and CTA */}
@@ -1312,23 +1501,77 @@ export default function ServiceDetailPage() {
           
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-4xl lg:text-[44px] font-extrabold text-[#7B1131] tracking-tight">
-              {isDoulaPage
-                ? doulaFaqData.sectionTitle || 'Quick Answers Before You Book'
-                : isPrenatalPage
-                  ? prenatalFaqData.sectionTitle || 'Quick Answers Before You Book'
-                  : isInfantBathPage
-                    ? infantFaqData.sectionTitle || 'Quick Answers Before You Book'
-                    : isMotherBabyComboPage
-                      ? comboFaqData.sectionTitle || 'Quick Answers Before You Book'
-                      : isPreconceptionPage
-                        ? 'Quick Answers Before You Book'
-                        : 'Frequently Asked Questions'}
+              {isConsultationPage ? (
+                !consultationFaqData.sectionTitle ||
+                consultationFaqData.sectionTitle === 'Quick Answers Before You Book' ? (
+                  <>
+                    Quick Answers{' '}
+                    <span
+                      className="italic font-serif font-bold text-[#7B1131]"
+                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                    >
+                      Before You Book
+                    </span>
+                  </>
+                ) : (
+                  consultationFaqData.sectionTitle
+                )
+              ) : isLactationPage ? (
+                lactationFaqData.sectionTitle || 'Frequently Asked Questions'
+              ) : isHourlyPage ? (
+                <>
+                  Quick Answers{' '}
+                  <span
+                    className="italic font-serif font-bold text-[#7B1131]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    Before You Book
+                  </span>
+                </>
+              ) : isNannyPage ? (
+                <>
+                  {nannyPageData.faqSection.titlePrefix}{' '}
+                  <span
+                    className="italic font-serif font-bold text-[#7B1131]"
+                    style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                  >
+                    {nannyPageData.faqSection.titleHighlight}
+                  </span>
+                </>
+              ) : isDoulaPage ? (
+                doulaFaqData.sectionTitle || 'Quick Answers Before You Book'
+              ) : isPrenatalPage ? (
+                prenatalFaqData.sectionTitle || 'Quick Answers Before You Book'
+              ) : isInfantBathPage ? (
+                infantFaqData.sectionTitle || 'Quick Answers Before You Book'
+              ) : isMotherBabyComboPage ? (
+                comboFaqData.sectionTitle || 'Quick Answers Before You Book'
+              ) : isPreconceptionPage ? (
+                'Quick Answers Before You Book'
+              ) : (
+                'Frequently Asked Questions'
+              )}
             </h2>
+            {isLactationPage && (
+              <p className="font-heading text-base sm:text-lg font-bold text-[#3A1D1D]">
+                Quick Answers{' '}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  Before You Book
+                </span>
+              </p>
+            )}
             {!isPreconceptionPage &&
               !isPrenatalPage &&
               !isDoulaPage &&
               !isInfantBathPage &&
-              !isMotherBabyComboPage && (
+              !isMotherBabyComboPage &&
+              !isNannyPage &&
+              !isHourlyPage &&
+              !isLactationPage &&
+              !isConsultationPage && (
               <p className="text-xs sm:text-sm text-brown-muted">
                 Clear answers regarding postpartum scheduling, packages, and recovery guidelines.
               </p>
@@ -1336,17 +1579,25 @@ export default function ServiceDetailPage() {
           </div>
 
           <div className="space-y-3">
-            {(isDoulaPage
-              ? doulaFaqData.faqs
-              : isPrenatalPage
-                ? prenatalFaqData.faqs
-                : isInfantBathPage
-                  ? infantFaqData.faqs
-                  : isMotherBabyComboPage
-                    ? comboFaqData.faqs
-                    : isPreconceptionPage
-                      ? preconceptionFaqs
-                      : postpartumFaqs
+            {(isConsultationPage
+              ? consultationFaqData.faqs
+              : isLactationPage
+                ? lactationFaqData.faqs
+                : isHourlyPage
+                  ? hourlyFaqs
+                  : isNannyPage
+                    ? nannyPageData.faqSection.faqs
+                    : isDoulaPage
+                      ? doulaFaqData.faqs
+                      : isPrenatalPage
+                        ? prenatalFaqData.faqs
+                        : isInfantBathPage
+                          ? infantFaqData.faqs
+                          : isMotherBabyComboPage
+                            ? comboFaqData.faqs
+                            : isPreconceptionPage
+                              ? preconceptionFaqs
+                              : postpartumFaqs
             ).map((faq, idx) => {
               const isOpen = openPostpartumFaq === idx;
               return (
@@ -1386,11 +1637,33 @@ export default function ServiceDetailPage() {
       {isDoulaPage && <DoulaRelatedSection />}
       {isInfantBathPage && <InfantRelatedSection />}
       {isMotherBabyComboPage && <ComboRelatedSection />}
+      {isNannyPage && <NannyRelatedSection />}
+      {isHourlyPage && <HourlyRelatedSection />}
+      {isConsultationPage && <ConsultationRelatedSection />}
+
+      {isLactationPage && (
+        <>
+          {/* SECTION 7: TESTIMONIALS (Trusted by Families at Every Stage) */}
+          <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
+            <TestimonialCarousel filterStage="all" />
+          </section>
+
+          {/* SECTION 8: EXPLORE RELATED SERVICES & CLASSES */}
+          <LactationRelatedSection />
+        </>
+      )}
 
       {/* ========================================================================= */}
       {/* 8. LACTATION SUPPORT SECTION (Omitted on full pages)                      */}
       {/* ========================================================================= */}
-      {!isPrenatalPage && !isDoulaPage && !isInfantBathPage && !isMotherBabyComboPage && (
+      {!isPrenatalPage &&
+        !isDoulaPage &&
+        !isInfantBathPage &&
+        !isMotherBabyComboPage &&
+        !isNannyPage &&
+        !isHourlyPage &&
+        !isLactationPage &&
+        !isConsultationPage && (
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFFDF9] via-cream to-[#FBF8F2] border-b border-cream-border relative overflow-hidden">
         <div className="max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto space-y-16 relative z-10">
           
@@ -1496,38 +1769,81 @@ export default function ServiceDetailPage() {
       {/* ========================================================================= */}
       {/* TESTIMONIALS (Trusted by Families at Every Stage)                         */}
       {/* ========================================================================= */}
+      {!isLactationPage && (
       <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[96%] xl:max-w-[95%] 2xl:max-w-[1720px] mx-auto w-full">
         <TestimonialCarousel
           filterStage={
-            isPrenatalPage || isDoulaPage || isInfantBathPage || isMotherBabyComboPage
+            isPrenatalPage ||
+            isDoulaPage ||
+            isPostpartumMassagePage ||
+            isInfantBathPage ||
+            isMotherBabyComboPage ||
+            isNannyPage ||
+            isHourlyPage ||
+            isConsultationPage
               ? 'all'
               : service.stages[0] || 'all'
           }
-        />
-      </section>
-
-      {/* ========================================================================= */}
-      {/* EXISTING RESOURCE SECTION (Your First SEYOL Resource)                     */}
-      {/* ========================================================================= */}
-      {(isPrenatalPage || isDoulaPage || isInfantBathPage || isMotherBabyComboPage) && (
-        <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="text-center space-y-2.5">
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-                Your First SEYOL{' '}
+          heading={
+            isNannyPage ? (
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+                {nannyPageData.testimonialsSection.titlePrefix}{' '}
                 <span
                   className="italic font-serif text-[#7B1131]"
                   style={{ fontFamily: "'Times New Roman', Times, serif" }}
                 >
-                  Resource
+                  {nannyPageData.testimonialsSection.titleHighlight}
+                </span>
+              </h2>
+            ) : undefined
+          }
+          subtitle={
+            isNannyPage
+              ? nannyPageData.testimonialsSection.subtitle
+              : undefined
+          }
+        />
+      </section>
+      )}
+
+      {/* ========================================================================= */}
+      {/* EXISTING RESOURCE SECTION (Your First SEYOL Resource)                     */}
+      {/* ========================================================================= */}
+      {(isPrenatalPage ||
+        isDoulaPage ||
+        isPostpartumMassagePage ||
+        isInfantBathPage ||
+        isMotherBabyComboPage ||
+        isNannyPage ||
+        isHourlyPage ||
+        isLactationPage ||
+        isConsultationPage) && (
+        <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
+          <div className="max-w-6xl mx-auto space-y-8">
+            <div className="text-center space-y-2.5">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
+                {isNannyPage ? nannyPageData.resourceSection.titlePrefix : 'Your First SEYOL'}{' '}
+                <span
+                  className="italic font-serif text-[#7B1131]"
+                  style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                >
+                  {isNannyPage ? nannyPageData.resourceSection.titleHighlight : 'Resource'}
                 </span>
               </h2>
               <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
-                Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
+                {isNannyPage
+                  ? nannyPageData.resourceSection.subtitle
+                  : 'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.'}
               </p>
             </div>
 
-            <EmailCapture />
+            <EmailCapture
+              bundleTitle={isNannyPage ? nannyPageData.resourceSection.bundleTitle : undefined}
+              bundleDescription={
+                isNannyPage ? nannyPageData.resourceSection.bundleDescription : undefined
+              }
+              formTitle={isNannyPage ? nannyPageData.resourceSection.formTitle : undefined}
+            />
           </div>
         </section>
       )}

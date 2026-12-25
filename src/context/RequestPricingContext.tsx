@@ -82,8 +82,10 @@ function mergeRequests(serverList: PricingRequest[], localList: PricingRequest[]
     if (!existing) {
       map.set(item.id, item);
     } else {
-      // Preserve Accepted state if either side recorded acceptance
-      map.set(item.id, item.status === 'Accepted' ? item : existing.status === 'Accepted' ? existing : item);
+      // Preserve Sent > Accepted state if either side recorded progress
+      const rank = (s: PricingRequest['status']) =>
+        s === 'Sent' ? 2 : s === 'Accepted' ? 1 : 0;
+      map.set(item.id, rank(item.status) >= rank(existing.status) ? item : existing);
     }
   }
   return Array.from(map.values()).sort(
@@ -117,6 +119,7 @@ interface RequestPricingContextValue {
     serviceTitle: string;
   }) => Promise<PricingRequest>;
   acceptPricingRequest: (id: string) => Promise<AcceptResult>;
+  markPricingRequestSent: (id: string) => Promise<void>;
   deletePricingRequest: (id: string) => Promise<void>;
   savePricingSettings: (partial: Partial<PricingSettings>) => Promise<PricingSettings>;
   refreshData: () => Promise<void>;
@@ -386,6 +389,47 @@ export function RequestPricingProvider({ children }: { children: React.ReactNode
     [broadcastSync, persistLocalRequests, requests, settings],
   );
 
+  const markPricingRequestSent = useCallback(
+    async (id: string) => {
+      const target = requests.find((item) => item.id === id);
+      if (!target) return;
+      const nextLocal: PricingRequest = {
+        ...target,
+        status: 'Sent',
+        acceptedAt: target.acceptedAt || new Date().toISOString(),
+      };
+      const optimistic = requests.map((item) => (item.id === id ? nextLocal : item));
+      setRequests(optimistic);
+      persistLocalRequests(optimistic);
+
+      try {
+        const res = await fetch('/api/pricing-requests', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id,
+            status: 'Sent',
+            requestSnapshot: nextLocal,
+          }),
+        });
+        if (res.ok) {
+          const json = (await res.json()) as { data?: PricingRequest };
+          if (json.data) {
+            const synced = optimistic.map((item) =>
+              item.id === id ? json.data! : item,
+            );
+            setRequests(synced);
+            persistLocalRequests(synced);
+          }
+        }
+      } catch {
+        // Already updated locally
+      }
+      broadcastSync();
+    },
+    [broadcastSync, persistLocalRequests, requests],
+  );
+
   const deletePricingRequest = useCallback(
     async (id: string) => {
       const filtered = requests.filter((item) => item.id !== id);
@@ -458,6 +502,7 @@ export function RequestPricingProvider({ children }: { children: React.ReactNode
         isLoading,
         submitPricingRequest,
         acceptPricingRequest,
+        markPricingRequestSent,
         deletePricingRequest,
         savePricingSettings,
         refreshData,

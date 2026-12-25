@@ -181,7 +181,7 @@ export const ShareSeyolPartnerSection: React.FC = () => {
       {/* ========================================================================= */}
       {/* SHARE SEY BY SEYOL (Affiliate, Creators & Brand Ambassadors)               */}
       {/* ========================================================================= */}
-      <section id="share-sey-section" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] font-sans border-b border-[#EAE1D5]/60">
+      <section id="share-sey-section" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] font-sans border-b border-[#EAE1D5]/60 scroll-mt-20">
         <div className="max-w-[1360px] mx-auto space-y-12 sm:space-y-16">
           
           {/* Section Header */}

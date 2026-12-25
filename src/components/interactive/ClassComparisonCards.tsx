@@ -3,7 +3,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
 
 interface ClassComparisonRow {
   criterion: string;
@@ -60,8 +59,6 @@ const CLASS_COMPARISON_DATA: ClassComparisonRow[] = [
 ];
 
 export const ClassComparisonCards: React.FC = () => {
-  const { openEnquiry } = useQuickEnquiry();
-
   return (
     <div className="w-full font-sans">
       {/* Mobile Swipe Hint */}
@@ -261,20 +258,6 @@ export const ClassComparisonCards: React.FC = () => {
             </tbody>
 
           </table>
-        </div>
-
-        {/* ── Bottom Guided Advisory Strip ── */}
-        <div className="px-6 py-4 bg-[#F3E9DC] border-t border-[#E5D7C6] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#4A3531]">
-          <div className="flex items-center gap-2 text-center sm:text-left">
-            <span className="w-2 h-2 rounded-full bg-[#7B1131] shrink-0" />
-            <span>Still debating which class or package fits your EDD or baby stage?</span>
-          </div>
-          <button
-            onClick={() => openEnquiry({ serviceTitle: 'Class Comparison & Selection Guidance' })}
-            className="text-[#7B1131] hover:text-[#5A0C24] font-bold underline transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Speak with our Care Team
-          </button>
         </div>
 
       </div>

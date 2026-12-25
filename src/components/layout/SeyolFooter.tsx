@@ -3,47 +3,56 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useFifteenMinuteCall } from "../../context/FifteenMinuteCallContext";
 import "./SeyolFooter.css";
 
-const footerColumns = [
+interface FooterLinkItem {
+  label: string;
+  url?: string;
+  action?: "book-call";
+  badge?: string;
+}
+
+interface FooterColumn {
+  title: string;
+  links: FooterLinkItem[];
+}
+
+const footerColumns: FooterColumn[] = [
   {
     title: "Explore SEYOL",
     links: [
       { label: "About Us", url: "/our-story" },
-      { label: "Our Story", url: "/our-story" },
+      { label: "Our Story", url: "/our-story#meet-jemma" },
       { label: "Our Approach", url: "/our-story#method" },
-      { label: "Contact Us", url: "/book" },
-      { label: "Careers", url: "/careers", badge: "HIRING" },
+      { label: "Contact Us", action: "book-call" },
     ],
   },
   {
-    title: "Our Services",
+    title: "Services",
     links: [
-      { label: "Pregnancy Care", url: "/services/pregnancy-care" },
-      { label: "Newborn Care", url: "/services/newborn-care" },
-      { label: "Postpartum Care", url: "/services/postpartum-care" },
-      { label: "Parenting Support", url: "/services" },
-      { label: "Classes & Workshops", url: "/classes" },
+      { label: "Pregnancy Care", url: "/services/prenatal-massage-therapy" },
+      { label: "Birth Support", url: "/services/birth-doula-support" },
+      { label: "Postpartum Care", url: "/services/postpartum-massage-and-wrap" },
+      { label: "Newborn & Baby Care", url: "/services/infant-massage-and-bath" },
     ],
   },
   {
     title: "Shop & Learn",
     links: [
+      { label: "Classes", url: "/classes" },
       { label: "SEY Products", url: "/products" },
-      { label: "Resource Bundles", url: "/resources#seyol-bundles" },
-      { label: "Guides & Checklists", url: "/resources" },
+      { label: "Digital Resources", url: "/resources#shop-digital-resources" },
       { label: "Video Library", url: "/resources#video-library" },
-      { label: "Free Resources", url: "/resources" },
     ],
   },
   {
-    title: "Training & Support",
+    title: "Careers & Training",
     links: [
-      { label: "Training Pathway", url: "/careers" },
-      { label: "Join SEYOL", url: "/careers/apply" },
-      { label: "Teacher Resources", url: "/resources" },
-      { label: "FAQs", url: "/services#packages" },
-      { label: "Need Guidance?", url: "/book" },
+      { label: "Caregiver Training", url: "/careers#training-courses" },
+      { label: "Join SEYOL", url: "/careers#apply-to-join", badge: "HIRING" },
+      { label: "Affiliate Programme", url: "/products#share-sey-section" },
+      { label: "FAQs", url: "/careers#caregiver-faq" },
     ],
   },
 ];
@@ -62,6 +71,7 @@ const legalLinks = [
 
 const SeyolFooter: React.FC = () => {
   const pathname = usePathname();
+  const { openCallBooking } = useFifteenMinuteCall();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
@@ -111,12 +121,25 @@ const SeyolFooter: React.FC = () => {
                 <ul className="seyol-col-list">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.url} className="seyol-col-link">
-                        <span>{link.label}</span>
-                        {link.badge && (
-                          <span className="seyol-badge-hiring">{link.badge}</span>
-                        )}
-                      </Link>
+                      {link.action === "book-call" ? (
+                        <button
+                          type="button"
+                          onClick={() => openCallBooking()}
+                          className="seyol-col-link seyol-col-btn"
+                        >
+                          <span>{link.label}</span>
+                          {link.badge && (
+                            <span className="seyol-badge-hiring">{link.badge}</span>
+                          )}
+                        </button>
+                      ) : (
+                        <Link href={link.url || "/"} className="seyol-col-link">
+                          <span>{link.label}</span>
+                          {link.badge && (
+                            <span className="seyol-badge-hiring">{link.badge}</span>
+                          )}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

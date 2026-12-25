@@ -13,12 +13,7 @@ export const caregiverPathwaysList: CaregiverPathwayItem[] = [
     courseId: 'course-foundation',
     icon: '🌱',
     summary: 'A supportive, foundational curriculum that introduces you to neonatal handling, gentle hygiene, traditional maternal nourishment, and the emotional transitions of fourth-trimester families.',
-    keyBenefits: [
-      'Learn core newborn handling & safe sleep routines',
-      'Understand postpartum warmth & healing nutrition basics',
-      'Mentorship from senior matrons with over 20 years experience',
-      'Pathway to guaranteed SEYOL trainee placements upon course completion'
-    ]
+    keyBenefits: []
   },
   {
     id: 'pathway-2-practical',
@@ -32,12 +27,7 @@ export const caregiverPathwaysList: CaregiverPathwayItem[] = [
     courseId: 'course-practical',
     icon: '🩺',
     summary: 'Designed for certified nurses, mid-career graduates, and course-certified nannies who need supervised family practicum hours, traditional herbal bath practice, and client dynamic coaching.',
-    keyBenefits: [
-      'Supervised clinical dummy & real-home observation hours',
-      'Advanced baby massage (Thokkanam) & belly binding (Kattu) mastery',
-      'Lactation trouble-shooting & night support routine management',
-      'Priority onboarding to active SEYOL client assignments in Singapore & Malaysia'
-    ]
+    keyBenefits: []
   },
   {
     id: 'pathway-3-experienced',
@@ -50,12 +40,7 @@ export const caregiverPathwaysList: CaregiverPathwayItem[] = [
     hasExperience: true,
     icon: '👩‍👧',
     summary: 'Tailored for experienced home confinement nannies, family matrons, and self-taught postnatal caregivers. We recognize your practical wisdom and provide fast-track assessment to certify your credentials.',
-    keyBenefits: [
-      'Fast-track skills verification and competency assessment',
-      'Standardized modern hygiene & neonatal emergency updates',
-      'Official SEYOL Care Provider credential recognized in Singapore & Malaysia',
-      'Higher client matching rates and verified professional insurance'
-    ]
+    keyBenefits: []
   },
   {
     id: 'pathway-4-professional',
@@ -67,13 +52,8 @@ export const caregiverPathwaysList: CaregiverPathwayItem[] = [
     hasCertification: true,
     hasExperience: true,
     icon: '🏆',
-    summary: 'Direct onboarding for seasoned postnatal professionals, doulas, and certified confinement matrons ready to take on premium stay-in and daytime care assignments across Singapore, Malaysia, and India.',
-    keyBenefits: [
-      'Expedited 48-hour interview screening and background onboarding',
-      'Top-tier remuneration packages (SGD $3,200 – $4,800+ / MYR RM8,500 – RM14,000+ / INR ₹60,000 – ₹1,00,000+)',
-      'Dedicated concierge support, travel clearance, and respectful household matching',
-      'Full coverage under SEYOL caregiver welfare & insurance protection'
-    ]
+    summary: 'Direct onboarding for seasoned postnatal professionals, doulas, and certified confinement matrons ready to take on care assignments across Singapore, Malaysia, and India.',
+    keyBenefits: []
   }
 ];
 

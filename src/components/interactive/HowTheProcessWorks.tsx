@@ -1,95 +1,40 @@
 'use client';
 
 import React from 'react';
-import { 
-  FileText, 
-  Search, 
-  UserCheck, 
-  Award, 
-  CheckCircle2, 
-  Briefcase, 
-  Users, 
-  ThumbsUp, 
-  ClipboardCheck, 
-  GraduationCap, 
+import {
+  FileText,
+  Search,
+  UserCheck,
+  Award,
+  CheckCircle2,
+  Briefcase,
+  Users,
+  ThumbsUp,
+  ClipboardCheck,
+  GraduationCap,
   HeartHandshake,
-  ArrowRight,
-  ChevronRight
 } from 'lucide-react';
 
 const PROCESS_STEPS = [
-  {
-    stepNum: '01',
-    title: 'Submit Your SCN Application',
-    desc: 'Complete the online application form with your details, category interest and care experience.',
-    icon: FileText,
-  },
-  {
-    stepNum: '02',
-    title: 'Pass Application Review',
-    desc: 'Our admissions and recruitment matrons verify your background, suitability and prerequisites.',
-    icon: Search,
-  },
-  {
-    stepNum: '03',
-    title: 'Complete Your First Interview',
-    desc: 'Attend a preliminary discussion to assess communication, values and understanding of family care.',
-    icon: UserCheck,
-  },
-  {
-    stepNum: '04',
-    title: 'Complete Founder Interview & Assessment',
-    desc: 'Meet with SEYOL leadership for a practical assessment and alignment on care philosophy.',
-    icon: Award,
-  },
-  {
-    stepNum: '05',
-    title: 'Receive Your Selection Outcome',
-    desc: 'Receive confirmation of your acceptance into SEYOL’s active caregiver talent roster.',
-    icon: CheckCircle2,
-  },
-  {
-    stepNum: '06',
-    title: 'Receive Assignment Opportunities',
-    desc: 'Receive tailored client opportunities matching your schedule, skills and preferred locations.',
-    icon: Briefcase,
-  },
-  {
-    stepNum: '07',
-    title: 'Attend Client Interview',
-    desc: 'Meet the prospective family virtually or in person to confirm expectations and fit.',
-    icon: Users,
-  },
-  {
-    stepNum: '08',
-    title: 'Receive Client Selection Outcome',
-    desc: 'Receive family confirmation and mutual agreement for the confinement period.',
-    icon: ThumbsUp,
-  },
-  {
-    stepNum: '09',
-    title: 'Confirm Your Assignment',
-    desc: 'Lock in assignment dates, client household terms, insurance and travel arrangements.',
-    icon: ClipboardCheck,
-  },
-  {
-    stepNum: '10',
-    title: 'Complete Required SEYOL Training',
-    desc: 'Undergo assigned module refreshers and specific household briefing before placement.',
-    icon: GraduationCap,
-  },
-  {
-    stepNum: '11',
-    title: 'Begin Your Assignment',
-    desc: 'Arrive at the client’s home with full 24/7 senior matron clinical backup and support.',
-    icon: HeartHandshake,
-  },
+  { title: 'Submit Your SCN Application', icon: FileText },
+  { title: 'Pass Application Review', icon: Search },
+  { title: 'Complete Your First Interview', icon: UserCheck },
+  { title: 'Complete Founder Interview & Assessment', icon: Award },
+  { title: 'Receive Your Selection Outcome', icon: CheckCircle2 },
+  { title: 'Receive Assignment Opportunities', icon: Briefcase },
+  { title: 'Attend Client Interview', icon: Users },
+  { title: 'Receive Client Selection Outcome', icon: ThumbsUp },
+  { title: 'Confirm Your Assignment', icon: ClipboardCheck },
+  { title: 'Complete Required SEYOL Training', icon: GraduationCap },
+  { title: 'Begin Your Assignment', icon: HeartHandshake },
 ];
 
 export default function HowTheProcessWorks() {
   const handleGetStarted = (e: React.MouseEvent) => {
     e.preventDefault();
-    const formEl = document.getElementById('apply-to-join') || document.getElementById('apply-wizard');
+    const formEl =
+      document.getElementById('apply-to-join') ||
+      document.getElementById('apply-wizard');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => {
@@ -97,86 +42,61 @@ export default function HowTheProcessWorks() {
         if (input) input.focus();
       }, 400);
     } else {
-      window.location.hash = '#apply-to-join';
+      window.location.href = '/careers#apply-to-join';
     }
   };
 
   return (
-    <section id="how-process-works" className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream text-[#3A1D1D] border-t border-[#EAE1D5]">
-      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-14 font-sans">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
-            How the Process{' '}
-            <span
-              className="italic font-serif text-[#7B1131]"
-              style={{ fontFamily: "'Times New Roman', Times, serif" }}
-            >
-              Works
-            </span>
-          </h2>
-          <p className="font-sans text-xs sm:text-sm md:text-base text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-            From initial application to active home placement — a clear, step-by-step journey designed for professional success.
-          </p>
-        </div>
+    <section
+      id="how-process-works"
+      className="w-full py-20 sm:py-24 lg:py-28 bg-[#FAF6EE] text-[#651F32] border-t border-[#EAE1D5]"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Heading matching HowToStartWithSeyol */}
+        <h2
+          className="text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight leading-[1.25] text-center mb-14 sm:mb-16"
+          style={{ color: '#651F32', fontFamily: 'Georgia, serif' }}
+        >
+          How to Start{' '}
+          <span
+            className="italic font-serif font-bold"
+            style={{ fontFamily: "'Times New Roman', Times, serif" }}
+          >
+            with SEYOL
+          </span>
+        </h2>
 
-        {/* 11 Steps Grid Following Service/Class Page Style */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-          {PROCESS_STEPS.map((st, idx) => {
-            const isLast = idx === PROCESS_STEPS.length - 1;
-
+        {/* Minimal Icon + Label Cards */}
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
+          {PROCESS_STEPS.map((st) => {
+            const Icon = st.icon;
             return (
               <div
-                key={st.stepNum}
-                className={`bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE1D5] shadow-warm-sm hover:shadow-warm-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4 group relative ${
-                  isLast ? 'border-2 border-[#7B1131] bg-gradient-to-br from-[#FFFDF9] to-[#FAF2EE]' : ''
-                }`}
+                key={st.title}
+                className="flex flex-col items-center justify-center text-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.85rem)] lg:w-[220px] min-h-[152px] bg-white rounded-2xl border border-[#EAE1D5] px-4 py-6 shadow-warm-sm hover:shadow-warm-md hover:border-[#7B1131]/30 transition-all space-y-3.5"
               >
-                {/* Top Row: Step Number */}
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-2xl bg-[#7B1131] text-white font-serif font-black text-base flex items-center justify-center shadow-xs group-hover:bg-[#5A0C24] transition-colors">
-                    {st.stepNum}
-                  </div>
+                <div className="w-11 h-11 flex items-center justify-center text-[#651F32]">
+                  <Icon className="w-9 h-9 stroke-[1.5]" />
                 </div>
-
-                {/* Step Title & Details */}
-                <div className="space-y-1.5 pt-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8A45D]">
-                    Step {st.stepNum}
-                  </span>
-                  <h3 className="font-heading font-bold text-sm sm:text-base text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-xs text-[#6E5652] leading-relaxed pt-0.5">
-                    {st.desc}
-                  </p>
-                </div>
-
-                {/* Sub-divider */}
-                <div className="pt-2 border-t border-[#EAE1D5]/60 flex items-center justify-between text-[11px] font-bold text-[#7B1131]">
-                  <span>{isLast ? 'Care Assignment Live' : `Stage ${idx + 1} of 11`}</span>
-                  {!isLast && <ChevronRight className="w-3.5 h-3.5 text-[#C8A45D]" />}
-                </div>
+                <p className="font-sans text-[14px] sm:text-[15px] font-medium text-[#4A2626] leading-snug">
+                  {st.title}
+                </p>
               </div>
             );
           })}
         </div>
 
-        {/* 'Get started' Button (leads to application form) */}
-        <div className="text-center pt-4">
+        {/* Centered Pill Button leading to Application Form */}
+        <div className="mt-14 sm:mt-16 flex justify-center">
           <a
             href="#apply-to-join"
             onClick={handleGetStarted}
-            className="inline-flex items-center space-x-2 px-9 sm:px-11 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-bold text-xs sm:text-sm shadow-warm-md hover:scale-[1.02] transition-all cursor-pointer"
+            className="px-10 py-3.5 sm:px-12 sm:py-4 rounded-full bg-[#651F32] hover:bg-[#481323] text-white text-sm sm:text-[15px] font-semibold tracking-wide transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] inline-block text-center cursor-pointer"
           >
-            <span>Get started</span>
-            <ArrowRight className="w-4 h-4 text-white" />
+            Get started
           </a>
         </div>
-
       </div>
     </section>
   );
 }
-

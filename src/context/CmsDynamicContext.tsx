@@ -1,6 +1,13 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import {
+  CANONICAL_RESOURCE_BUNDLES,
+  INDIVIDUAL_DIGITAL_RESOURCES,
+  INDIVIDUAL_RESOURCE_BY_ID,
+  PARENTHOOD_STAGE_DEFINITIONS,
+  formatSgdPrice,
+} from '../data/resourcesCatalog';
 
 // =============================================================================
 // STORAGE KEYS
@@ -10,24 +17,30 @@ const CMS_KEYS = {
   SERVICES_CHOOSE_STAGE: 'seyol_cms_services_choose_stage_v3',
   SERVICES_EXPLORE: 'seyol_cms_services_explore_v3',
   SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v5',
-  CLASSES_EXPLORE: 'seyol_cms_classes_explore_v2',
-  CLASSES_POPULAR: 'seyol_cms_classes_popular_v2',
+  CLASSES_EXPLORE: 'seyol_cms_classes_explore_v3',
+  CLASSES_POPULAR: 'seyol_cms_classes_popular_v3',
+  CLASSES_FAQ: 'seyol_cms_classes_faq_v1',
   PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v2',
   PRODUCTS_FAVOURITES: 'seyol_cms_products_favourites_v2',
   CAREERS_LEARN_GROW: 'seyol_cms_careers_learn_grow_v2',
-  RESOURCES_CHOOSE_STAGE: 'seyol_cms_resources_choose_stage_v2',
-  RESOURCES_MOST_POPULAR: 'seyol_cms_resources_most_popular_v2',
-  RESOURCES_DIGITAL: 'seyol_cms_resources_digital_v2',
-  RESOURCES_BUNDLES: 'seyol_cms_resources_bundles_v2',
-  RESOURCES_VIDEO_LIBRARY: 'seyol_cms_resources_video_library_v2',
-  RESOURCES_FREE_LEARNING: 'seyol_cms_resources_free_learning_v2',
-  HER_STORY_FOUNDER: 'seyol_cms_her_story_founder_v2',
-  HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v2',
+  RESOURCES_CHOOSE_STAGE: 'seyol_cms_resources_choose_stage_v4',
+  RESOURCES_MOST_POPULAR: 'seyol_cms_resources_most_popular_v4',
+  RESOURCES_DIGITAL: 'seyol_cms_resources_digital_v4',
+  RESOURCES_BUNDLES: 'seyol_cms_resources_bundles_v4',
+  RESOURCES_VIDEO_LIBRARY: 'seyol_cms_resources_video_library_v4',
+  RESOURCES_FREE_LEARNING: 'seyol_cms_resources_free_learning_v4',
+  RESOURCES_FAQ: 'seyol_cms_resources_faq_v1',
+  HER_STORY_FOUNDER: 'seyol_cms_her_story_founder_v3',
+  HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v3',
   PRENATAL_FAQ: 'seyol_cms_prenatal_faq_v1',
   DOULA_FAQ: 'seyol_cms_doula_faq_v1',
   INFANT_FAQ: 'seyol_cms_infant_faq_v1',
   COMBO_PACKAGES: 'seyol_cms_combo_packages_v2',
   COMBO_FAQ: 'seyol_cms_combo_faq_v1',
+  LACTATION_FAQ: 'seyol_cms_lactation_faq_v1',
+  CONSULTATION_FAQ: 'seyol_cms_consultation_faq_v1',
+  CAREER_FAQ: 'seyol_cms_career_faq_v1',
+  NANNY_PAGE: 'seyol_cms_nanny_page_v1',
 };
 
 // =============================================================================
@@ -134,6 +147,7 @@ export interface ExploreClassItem {
   highlights: string[];
   image: string;
   pricing: number;
+  priceDisplay?: string;
   currency: string;
   priceNote: string;
   stages: string[];
@@ -439,6 +453,167 @@ export interface ComboFaqItem {
 export interface CmsComboFaqData {
   sectionTitle: string;
   faqs: ComboFaqItem[];
+}
+
+export interface LactationFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsLactationFaqData {
+  sectionTitle: string;
+  faqs: LactationFaqItem[];
+}
+
+export interface ConsultationFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsConsultationFaqData {
+  sectionTitle: string;
+  faqs: ConsultationFaqItem[];
+}
+
+export interface CareerFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsCareerFaqData {
+  sectionTitle: string;
+  faqs: CareerFaqItem[];
+}
+
+export interface ResourcesFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsResourcesFaqData {
+  sectionTitle: string;
+  faqs: ResourcesFaqItem[];
+}
+
+export interface ClassesFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsClassesFaqData {
+  sectionTitle: string;
+  faqs: ClassesFaqItem[];
+}
+
+export interface NannyFeatureCardItem {
+  id: string;
+  title: string;
+  description: string;
+  iconKey: 'nanny' | 'license' | 'choice' | 'support';
+}
+
+export interface NannyCareItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface NannyPackageItem {
+  id: string;
+  name: string;
+  included: string[];
+  priceDisplay?: string;
+  isPopular?: boolean;
+}
+
+export interface NannyJourneyStepItem {
+  id: string;
+  stepNumber: string;
+  title: string;
+  description: string;
+}
+
+export interface NannyFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface NannyRelatedCardItem {
+  id: string;
+  title: string;
+  description: string;
+  actionText: string;
+  linkHref: string;
+  imgSrc: string;
+  imagePos?: string;
+}
+
+export interface CmsNannyPageData {
+  hero: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    imageSrc: string;
+  };
+  featureCards: NannyFeatureCardItem[];
+  careSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    items: NannyCareItem[];
+  };
+  rightForYou: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    introLabel: string;
+    bullets: string[];
+    ctaText: string;
+    imageSrc: string;
+  };
+  packagesSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    packages: NannyPackageItem[];
+  };
+  journeySection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    ctaText: string;
+    steps: NannyJourneyStepItem[];
+  };
+  faqSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    faqs: NannyFaqItem[];
+  };
+  relatedSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    description: string;
+    cards: NannyRelatedCardItem[];
+  };
+  testimonialsSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    subtitle: string;
+  };
+  resourceSection: {
+    titlePrefix: string;
+    titleHighlight: string;
+    subtitle: string;
+    bundleTitle: string;
+    bundleDescription: string;
+    formTitle: string;
+  };
 }
 
 // =============================================================================
@@ -796,27 +971,30 @@ export const defaultServicesPopularWaysData: CmsServicesPopularWaysData = {
 
 export const defaultClassesExploreData: CmsClassesExploreData = {
   sectionTitle: 'Explore SEYOL Classes',
-  sectionSubtitle: 'Hands-on parent workshops and evidence-based courses to prepare you with confidence.',
+  sectionSubtitle:
+    'Explore our range of classes designed to equip parents, families and caregivers with knowledge and skills for every stage of pregnancy and parenthood.',
   classes: [
     {
       id: 'class-baby-massage',
       slug: 'traditional-baby-massage-and-bath-workshop',
       title: 'Traditional Baby Massage & Bath Class',
       type: 'class',
-      badge: 'Hands-On Workshop',
-      whoItIsFor: 'Expectant parents in 3rd trimester and parents with newborns aged 0–6 months. Both parents are welcomed together.',
-      duration: '2.5 Hours',
-      mode: 'In-Person Studio (Chennai) & Live Interactive Online',
-      modeShort: 'Studio & Online',
+      badge: 'TRADITIONAL CARE',
+      whoItIsFor:
+        'Expectant and new parents, family members and caregivers looking to learn traditional Indian baby massage and bathing techniques.',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
       highlights: [
-        'Traditional Indian infant massage strokes & neuro-developmental bonding',
-        'Specialized colic, gas, and reflux soothing routines (I Love U & bicycle strokes)',
-        'Safe warm bath hold, water temperature check & herbal wash powders',
-        'Hands-on practice with weighted anatomical simulation dolls',
+        'Massage essentials, preparation and selection of oils',
+        'Massage positioning and setup',
+        'Step-by-step traditional full-body baby massage',
+        'Different baby bathing methods and bath setups',
       ],
       image: '/images/training-infant-massage.jpg',
-      pricing: 1800,
-      currency: 'INR',
+      pricing: 110,
+      priceDisplay: 'From $110 Onwards',
+      currency: 'SGD',
       priceNote: 'Couple Pass',
       stages: ['newborn', 'postpartum', 'pregnancy'],
     },
@@ -825,135 +1003,339 @@ export const defaultClassesExploreData: CmsClassesExploreData = {
       slug: 'newborn-care-essentials-for-modern-parents',
       title: 'Newborn Care Class for New Parents',
       type: 'class',
-      badge: 'Essential Masterclass',
-      whoItIsFor: 'First-time and expectant parents preparing for day-to-day newborn routines, soothing, sleep, and hygiene.',
-      duration: '2.0 Hours',
-      mode: 'Live Interactive Online (Zoom HD)',
-      modeShort: 'Live Online',
+      badge: 'PARENTING ESSENTIALS',
+      whoItIsFor:
+        "Expectant and new parents looking to develop hands-on skills and confidence in managing their newborn's everyday care.",
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
       highlights: [
-        'Safe sleep guidelines, SIDS prevention & nursery temperature control',
-        'Soothing 5-S methodology tailored for high-needs babies',
-        'Umbilical cord hygiene, sponge bath transitions & diaper rash prevention',
-        'Burping techniques, pacing feeds & reading hunger vs overtired cues',
+        'Preparing for the first days at home and establishing daily routines',
+        'Newborn handling, umbilical cord care, hygiene, diapering and swaddling',
+        'Feeding essentials, understanding cries and soothing techniques',
+        'Common newborn concerns and traditional Indian baby care practices',
       ],
       image: '/images/training-newborn-care.jpg',
-      pricing: 1400,
-      currency: 'INR',
-      priceNote: 'Per Household',
+      pricing: 110,
+      priceDisplay: 'From $110 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
       stages: ['pregnancy', 'newborn'],
     },
     {
       id: 'class-birth-prep',
       slug: 'preparing-for-birth-with-seyol',
-      title: 'Birth Preparation Class for Couples',
+      title: 'Birth Preparation Class',
       type: 'class',
-      badge: 'Bestseller Cohort',
-      whoItIsFor: 'Pregnant women in 2nd or 3rd trimester and their birth partners wanting physiological birth mechanics and labour comfort.',
-      duration: '3.0 Hours',
-      mode: 'In-Person Studio (Chennai) & Virtual Live Cohort',
-      modeShort: 'Studio & Online',
+      badge: 'LABOUR & CHILDBIRTH',
+      whoItIsFor:
+        'Expectant mothers and their birth partners looking to prepare physically, mentally and practically for labour and childbirth.',
+      duration: '4 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
       highlights: [
-        'Physiological labour stages, hormonal cascade & optimal fetal positioning',
-        'Active labour breathing techniques, vocalisation & movement positions',
-        'Partner hands-on counter-pressure, hip squeezes, massage & Rebozo wrapping',
-        'Hospital bag essentials, writing your birth preferences & informed decision making',
+        'Understanding labour, childbirth and the stages of birth',
+        'Birth options, medical procedures and informed decision-making',
+        'Labour pain management and birth partner preparation',
+        'Placenta delivery, delayed cord clamping, the Golden Hour and immediate mother and newborn care',
       ],
       image: '/images/training-maternity-support.jpg',
-      pricing: 2200,
-      currency: 'INR',
+      pricing: 180,
+      priceDisplay: 'From $180 Onwards',
+      currency: 'SGD',
       priceNote: 'Couple Pass',
-      stages: ['pregnancy'],
+      stages: ['pregnancy', 'birth'],
     },
     {
       id: 'class-postpartum-prep',
-      slug: 'planning-your-postpartum-confinement-recovery',
-      title: 'Postpartum Recovery & Confinement Planning',
+      slug: 'postpartum-and-confinement-preparation',
+      title: 'Postpartum & Confinement Preparation Class',
       type: 'class',
-      badge: 'Wisdom Masterclass',
-      whoItIsFor: 'Pregnant couples, grandmothers, and family members preparing for the sacred fourth trimester at home.',
-      duration: '2.0 Hours',
-      mode: 'Live Interactive Online (Zoom HD)',
-      modeShort: 'Live Online',
+      badge: 'POSTPARTUM CARE',
+      whoItIsFor:
+        'Expectant and new mothers looking to understand postpartum recovery, traditional Indian confinement practices and maternal care routines.',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
       highlights: [
-        'Sacred 40-day postpartum principles: warmth, restorative rest & quiet sanctuary',
-        'Postpartum nutrition, healing teas, digestion tonics & foods to embrace or avoid',
-        'Traditional belly binding (Kattu), herbal baths (Vethu Kuli) & uterine involution',
-        'Setting realistic helper boundaries, partner division of duties & maternal mental wellness',
+        'Traditional Ayurvedic postpartum massage and herbal bathing practices',
+        'Abdominal binding techniques for back support and comfort',
+        'Postpartum clothing, sanitary pad selection and personal hygiene',
+        'Maternal well-being and prevention of common illnesses during confinement',
       ],
-      image: '/images/training-mother-care.jpg',
-      pricing: 1400,
-      currency: 'INR',
+      image: '/images/preparing-postpartum.jpg',
+      pricing: 110,
+      priceDisplay: 'From $110 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'postpartum'],
+    },
+    {
+      id: 'class-breastfeeding',
+      slug: 'breastfeeding-and-bottle-feeding-basics',
+      title: 'Breastfeeding & Bottle Feeding Class',
+      type: 'class',
+      badge: 'FEEDING',
+      whoItIsFor:
+        'Expectant and new parents looking to understand different feeding methods and establish a feeding routine that works for their family.',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        'Understanding lactation and breastfeeding techniques',
+        'Bottle feeding techniques and formula feeding essentials',
+        'Breastmilk expression, pumping, storage and handling',
+        "Monitoring your baby's feeding intake and diaper output",
+      ],
+      image: '/images/preparing-for-baby.jpg',
+      pricing: 110,
+      priceDisplay: 'From $110 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'newborn', 'postpartum'],
+    },
+    {
+      id: 'class-prenatal-movement',
+      slug: 'prenatal-movement-and-pelvic-comfort',
+      title: 'Prenatal Movement & Comfort Class',
+      type: 'class',
+      badge: 'MOVEMENT & COMFORT',
+      whoItIsFor:
+        'Expectant mothers looking to stay active, manage pregnancy discomforts and improve their physical well-being through movement.',
+      duration: '1 Hour',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        'Prenatal exercises, gentle stretching and birth ball techniques',
+        'Breathing, relaxation and everyday movement routines',
+        'Managing pregnancy discomforts, improving circulation and reducing swelling',
+        'Prenatal massage, self-massage and movement precautions',
+      ],
+      image: '/images/during-pregnancy.jpg',
+      pricing: 80,
+      priceDisplay: 'From $80 Onwards',
+      currency: 'SGD',
+      priceNote: 'Per Participant',
+      stages: ['pregnancy'],
+    },
+    {
+      id: 'class-nutrition',
+      slug: 'pregnancy-to-postpartum-traditional-nourishment',
+      title: 'Pregnancy & Postpartum Nutrition Class',
+      type: 'class',
+      badge: 'NUTRITION',
+      whoItIsFor:
+        'Expectant mothers, new mothers and family members looking to understand nutritional needs during pregnancy and postpartum recovery.',
+      duration: '2 Hours',
+      mode: 'Online',
+      modeShort: 'Online',
+      highlights: [
+        'Pregnancy nutrition, essential nutrients and dietary requirements',
+        'Nutrition for postpartum recovery and breastfeeding',
+        'Traditional Indian confinement foods, herbs and spices',
+        'Meal planning, hydration and confinement food preparation',
+      ],
+      image: '/images/sey-ingredients.jpg',
+      pricing: 110,
+      priceDisplay: '$110',
+      currency: 'SGD',
       priceNote: 'Per Household',
       stages: ['pregnancy', 'postpartum'],
+    },
+    {
+      id: 'class-family-helper',
+      slug: 'partner-and-family-preparation-for-baby',
+      title: 'Family & Helper Newborn Care Class',
+      type: 'class',
+      badge: 'CAREGIVER TRAINING',
+      whoItIsFor:
+        'Family members, grandparents and domestic helpers preparing to support or currently supporting a mother and her baby.',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        "Supporting the mother's physical and emotional well-being during the first 40 days",
+        'Sharing newborn care, household and night-time responsibilities',
+        'Organising baby essentials, maintaining hygiene and daily care reporting',
+        'Respecting parental preferences, personal boundaries and caregiver well-being',
+      ],
+      image: '/images/learning-family.jpg',
+      pricing: 110,
+      priceDisplay: 'From $110 Onwards',
+      currency: 'SGD',
+      priceNote: 'Up to 3 Learners',
+      stages: ['pregnancy', 'birth', 'postpartum', 'newborn'],
+    },
+    {
+      id: 'package-birth-newborn-postpartum',
+      slug: 'birth-newborn-care-and-postpartum-preparation-package',
+      title: 'Birth, Newborn Care & Postpartum Preparation Package',
+      type: 'package',
+      badge: 'Foundation Bundle',
+      whoItIsFor:
+        'Expectant couples seeking end-to-end guidance from labour preparation through early postpartum recovery and newborn care.',
+      duration: '8 Hours (3 Classes)',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        'Includes 3 Core Classes: Birth Preparation, Newborn Care & Postpartum Prep',
+        'Understanding labour, birth options and partner preparation',
+        'Newborn handling, soothing, swaddling and everyday routines',
+        'Postpartum recovery roadmap, abdominal binding and confinement care',
+      ],
+      image: '/images/sleeping-newborn-heritage.jpg',
+      pricing: 340,
+      priceDisplay: 'From $340 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'birth', 'postpartum', 'newborn'],
+    },
+    {
+      id: 'package-premium-holistic',
+      slug: 'premium-birth-newborn-care-and-postpartum-nutrition-package',
+      title: 'Premium Birth, Newborn Care & Postpartum Nutrition Package',
+      type: 'package',
+      badge: 'All-Inclusive Pass',
+      whoItIsFor:
+        'Families desiring complete holistic preparation covering birth readiness, newborn care, maternal confinement, and restorative nutrition.',
+      duration: '10 Hours (4 Classes)',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        'All-inclusive 4 Classes: Birth, Newborn, Postpartum & Nutrition',
+        'Full birth preparation & practical newborn care training',
+        'Postpartum recovery & confinement meal planning guide',
+        'Comprehensive preparation across pregnancy to early motherhood',
+      ],
+      image: '/images/mum-wellness-bundle.jpg',
+      pricing: 420,
+      priceDisplay: 'From $420 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'birth', 'postpartum', 'newborn'],
+    },
+    {
+      id: 'package-newborn-massage-bath-feeding',
+      slug: 'newborn-care-massage-bath-and-feeding-class-package',
+      title: 'Newborn Care, Massage, Bath & Feeding Class Package',
+      type: 'package',
+      badge: 'Newborn Suite',
+      whoItIsFor:
+        'New parents focused entirely on practical, hands-on day-to-day newborn care, bathing routines, soothing massage, and feeding.',
+      duration: '6 Hours (3 Classes)',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      highlights: [
+        '3 Practical Classes: Infant Massage & Bath, Newborn Care, and Feeding',
+        'Traditional full-body baby massage & safe bathing setups',
+        'Lactation, breastfeeding, pumping and bottle feeding routines',
+        'Confidence in daily newborn handling and calming techniques',
+      ],
+      image: '/images/baby-massage-bundle.jpg',
+      pricing: 290,
+      priceDisplay: 'From $290 Onwards',
+      currency: 'SGD',
+      priceNote: 'Couple Pass',
+      stages: ['pregnancy', 'newborn', 'postpartum'],
     },
   ],
 };
 
 export const defaultClassesPopularData: CmsClassesPopularData = {
-  sectionTitle: 'Popular Classes Parents Start With',
-  sectionSubtitle: 'Our top-enrolled interactive cohorts loved by thousands of couples.',
+  sectionTitle: 'Start With',
+  sectionSubtitle:
+    'Explore our most popular classes, frequently chosen by expectant and new parents to prepare for their parenthood journey.',
   classes: [
+    {
+      id: 'baby-massage',
+      slug: 'traditional-baby-massage-and-bath-workshop',
+      title: 'Traditional Baby Massage & Bath Class',
+      tagline:
+        "There's something special about being able to massage and bathe your own baby. Learn the traditional techniques passed down through generations and make them part of your baby's daily routine.",
+      whoItIsFor:
+        'Expectant and new parents, family members and caregivers looking to learn traditional Indian baby massage and bathing techniques.',
+      image: '/images/training-infant-massage.jpg',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      pricing: 110,
+      priceNote: 'TRADITIONAL CARE',
+      rating: '',
+      graduatesCount: '',
+      highlights: [
+        'Massage essentials, preparation and selection of oils',
+        'Massage positioning and setup',
+        'Step-by-step traditional full-body baby massage',
+        'Different baby bathing methods and bath setups',
+      ],
+    },
     {
       id: 'birth-prep',
       slug: 'preparing-for-birth-with-seyol',
       title: 'Birth Preparation Class',
-      tagline: 'Master physiological birth mechanics, active breathing techniques, and hands-on partner labour support.',
-      whoItIsFor: 'Pregnant women in 2nd or 3rd trimester and their birth partners wanting physiological birth mechanics and labour comfort.',
+      tagline:
+        'You may not be able to predict how your birth will unfold, but you and your partner can walk into the experience feeling informed, prepared and empowered.',
+      whoItIsFor:
+        'Expectant mothers and their birth partners looking to prepare physically, mentally and practically for labour and childbirth.',
       image: '/images/training-maternity-support.jpg',
-      duration: '3.0 Hours',
-      mode: 'Live Interactive Online & Studio (Chennai)',
-      modeShort: 'Studio & Online',
-      pricing: 2200,
-      priceNote: 'Couple Pass • Partner Admitted Free',
-      rating: '4.98/5 Rating',
-      graduatesCount: '2,800+ Couples Graduated',
+      duration: '4 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      pricing: 180,
+      priceNote: 'LABOUR & CHILDBIRTH',
+      rating: '',
+      graduatesCount: '',
       highlights: [
-        'Physiological birth mechanics, hormonal cascade & labour stages',
-        'Active pain-coping: rhythmic breathing, vocal toning & movement',
-        'Hands-on partner counter-pressure, hip squeezes & birth positions',
-        'Hospital bag sanctuary packing, birth preferences & informed consent',
+        'Understanding labour, childbirth and the stages of birth',
+        'Birth options, medical procedures and informed decision-making',
+        'Labour pain management and birth partner preparation',
+        'Placenta delivery, delayed cord clamping, the Golden Hour and immediate mother and newborn care',
       ],
     },
     {
       id: 'newborn-care',
       slug: 'newborn-care-essentials-for-modern-parents',
       title: 'Newborn Care Class for New Parents',
-      tagline: 'Step-by-step masterclass on diapering, umbilical cord care, safe sleep, calming crying, and feeding essentials.',
-      whoItIsFor: 'First-time and expectant parents preparing for day-to-day infant routines, soothing, sleep, and hygiene.',
+      tagline:
+        "Your baby doesn't come with an instruction manual. Get a head start on parenthood by learning the skills you'll need from day one.",
+      whoItIsFor:
+        "Expectant and new parents looking to develop hands-on skills and confidence in managing their newborn's everyday care.",
       image: '/images/training-newborn-care.jpg',
-      duration: '2.0 Hours',
-      mode: 'Live Interactive Online (Zoom HD)',
-      modeShort: 'Live Online',
-      pricing: 1400,
-      priceNote: 'Per Household • Family Members Welcome',
-      rating: '4.95/5 Rating',
-      graduatesCount: '3,400+ Parents Graduated',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      pricing: 110,
+      priceNote: 'PARENTING ESSENTIALS',
+      rating: '',
+      graduatesCount: '',
       highlights: [
-        'Safe sleep setup, room temperature & nursery ergonomics',
-        'Soothing 5-S methodology for fussy or high-needs infants',
-        'Umbilical cord hygiene, sponge bath transitions & skin barrier care',
-        'Burping techniques, paced feeding & infant hunger vs tired cues',
+        'Preparing for the first days at home and establishing daily routines',
+        'Newborn handling, umbilical cord care, hygiene, diapering and swaddling',
+        'Feeding essentials, understanding cries and soothing techniques',
+        'Common newborn concerns and traditional Indian baby care practices',
       ],
     },
     {
-      id: 'infant-massage',
-      slug: 'traditional-baby-massage-and-bath-workshop',
-      title: 'Traditional Baby Massage & Bath Workshop',
-      tagline: 'Hands-on masterclass in traditional Indian infant touch, soothing colic strokes, and safe warm bath techniques.',
-      whoItIsFor: 'Expectant parents in 3rd trimester and parents with newborns aged 0–6 months. Both parents are welcomed together.',
-      image: '/images/training-infant-massage.jpg',
-      duration: '2.5 Hours',
-      mode: 'In-Person Studio (Chennai) & Live Online',
-      modeShort: 'Studio & Online',
-      pricing: 1800,
-      priceNote: 'Couple Pass • Both Parents Welcomed',
-      rating: '4.99/5 Rating',
-      graduatesCount: '4,100+ Parents Graduated',
+      id: 'feeding-class',
+      slug: 'breastfeeding-and-bottle-feeding-basics',
+      title: 'Breastfeeding & Bottle Feeding Class',
+      tagline:
+        'Breastfeeding, pumping or bottle feeding? Take the guesswork out of feeding by understanding your options and discovering what works best for you and your baby.',
+      whoItIsFor:
+        'Expectant and new parents looking to understand different feeding methods and establish a feeding routine that works for their family.',
+      image: '/images/preparing-for-baby.jpg',
+      duration: '2 Hours',
+      mode: 'In-Person & Online',
+      modeShort: 'In-Person & Online',
+      pricing: 110,
+      priceNote: 'FEEDING',
+      rating: '',
+      graduatesCount: '',
       highlights: [
-        'Traditional Indian infant massage strokes & neuro-developmental bonding',
-        'Colic, gas, and reflux soothing routines (I Love U & bicycle holds)',
-        'Safe warm bath hold, water temperature test & herbal wash powders',
-        'Hands-on practice with weighted anatomical simulation dolls',
+        'Understanding lactation and breastfeeding techniques',
+        'Bottle feeding techniques and formula feeding essentials',
+        'Breastmilk expression, pumping, storage and handling',
+        "Monitoring your baby's feeding intake and diaper output",
       ],
     },
   ],
@@ -1029,7 +1411,7 @@ export const defaultProductsFavouritesData: CmsProductsFavouritesData = {
 
 export const defaultCareersLearnGrowData: CmsCareersLearnGrowData = {
   heroTitle: 'Learn with SEYOL. Grow with SEYOL.',
-  heroSubtitle: 'Build your career with confinement nanny opportunities with SEYOL through practical in-house training and assessment.',
+  heroSubtitle: 'Build practical skills in traditional Indian mother and baby care through SEYOL’s in-house training and assessment pathways, with opportunities to develop your experience and explore future care roles with SEYOL.',
   primaryCtaText: 'Apply to SEYOL Care',
   secondaryCtaText: 'Train with SEYOL',
   pillars: [
@@ -1103,318 +1485,149 @@ export const defaultCareersLearnGrowData: CmsCareersLearnGrowData = {
 
 export const defaultResourcesChooseStageData: CmsResourcesChooseStageData = {
   sectionTitle: 'Choose by Stage',
-  sectionSubtitle: 'Select your stage to explore relevant guides, tools, and downloads.',
-  stages: [
-    {
-      id: 'during-pregnancy',
-      title: 'During Pregnancy',
-      subtitle: 'Nurture comfort, movement and trimester wellness',
-      image: '/images/during-pregnancy.jpg',
-      resources: [
-        { title: 'Prenatal Massage Safety Guide', type: 'Guide' },
-        { title: 'Pregnancy-Safe Exercise Guide by Trimester', type: 'Guide' },
-        { title: 'Birth Ball Exercises Guide', type: 'Guide' },
-        { title: 'Pelvic Floor Exercise Routine', type: 'Guide' },
-        { title: 'Partner Massage Techniques', type: 'Guide' },
-        { title: 'Breathing & Relaxation Techniques', type: 'Guide' },
-      ],
-    },
-    {
-      id: 'preparing-for-birth',
-      title: 'Preparing for Birth',
-      subtitle: 'Labour support, birthing plans and birth pack checklists',
-      image: '/images/preparing-for-baby.jpg',
-      resources: [
-        { title: 'Hospital Bag Checklist', type: 'Checklist' },
-        { title: 'Birth Plan Template', type: 'Template' },
-        { title: 'Stages of Labour Explained Guide', type: 'Guide' },
-        { title: 'Birthing Positions Illustrated Sheet', type: 'Sheet' },
-        { title: 'Partner’s Guide to Labour Support', type: 'Guide' },
-        { title: 'Acupressure Points for Labour Comfort Chart', type: 'Chart' },
-      ],
-    },
-    {
-      id: 'first-days-after-birth',
-      title: 'The First Days After Birth',
-      subtitle: 'Immediate neonatal handling, latching and feeding routines',
-      image: '/images/baby-arrived.jpg',
-      resources: [
-        { title: 'First 24 Hours with Baby Guide', type: 'Guide' },
-        { title: 'Breastfeeding Latch Checklist', type: 'Checklist' },
-        { title: 'Newborn Feeding Log Template', type: 'Template' },
-        { title: 'Safe Sleeping Guidelines Sheet', type: 'Sheet' },
-        { title: 'Normal Newborn Behaviour Guide', type: 'Guide' },
-        { title: 'When to Call the Doctor Checklist', type: 'Checklist' },
-      ],
-    },
-    {
-      id: 'postpartum-recovery',
-      title: 'Postpartum Recovery',
-      subtitle: 'Uterine healing, herbal nourishment and belly binding',
-      image: '/images/postpartum-healing.jpg',
-      resources: [
-        { title: 'Postpartum Healing Timeline Guide', type: 'Guide' },
-        { title: 'Traditional Confinement Food Guide', type: 'Guide' },
-        { title: 'Abdominal Binding (Kattu) Guide', type: 'Guide' },
-        { title: 'Postpartum Emotional Wellness Guide', type: 'Guide' },
-        { title: 'Herbal Bath Preparation Guide', type: 'Guide' },
-        { title: 'Pelvic Floor Recovery Timeline', type: 'Guide' },
-      ],
-    },
-    {
-      id: 'caring-for-your-baby',
-      title: 'Caring for Your Baby',
-      subtitle: 'Bathing, burping, massage and calming colicky tummies',
-      image: '/images/training-infant-massage.jpg',
-      resources: [
-        { title: 'Traditional Baby Massage Guide', type: 'Guide' },
-        { title: 'Step-by-Step Baby Bath Guide', type: 'Guide' },
-        { title: 'Colic & Gas Relief Routine Sheet', type: 'Sheet' },
-        { title: 'Umbilical Cord Care Checklist', type: 'Checklist' },
-        { title: 'Burping Techniques Illustrated', type: 'Guide' },
-        { title: 'Baby Sleep Cues & Routines Guide', type: 'Guide' },
-      ],
-    },
-  ],
+  sectionSubtitle:
+    'From preparing for pregnancy to caring for your little one, discover helpful resources to guide you through every stage of your parenthood journey.',
+  stages: PARENTHOOD_STAGE_DEFINITIONS.map((stage) => ({
+    id: stage.id,
+    title: stage.title,
+    subtitle: stage.subtitle,
+    image: stage.image,
+    resources: stage.resourceIds.map((rid) => {
+      const rec = INDIVIDUAL_RESOURCE_BY_ID[rid];
+      return {
+        title: rec?.title || rid,
+        type: 'Guide',
+      };
+    }),
+  })),
 };
 
 export const defaultResourcesMostPopularData: CmsResourcesMostPopularData = {
   sectionTitle: 'Most Popular Resources',
-  sectionSubtitle: 'Trusted by thousands of new and expecting parents for calm, confident parenting.',
+  sectionSubtitle:
+    'Discover our most popular guides, checklists and toolkits, created to make pregnancy and early parenthood a little easier.',
   resources: [
     {
-      id: 'free-new-parent-starter-pack',
-      title: 'Free New Parent Starter Pack',
+      id: CANONICAL_RESOURCE_BUNDLES[0].id,
+      title: CANONICAL_RESOURCE_BUNDLES[0].title,
       badge: 'Most Downloaded',
       badgeType: 'maroon',
-      category: 'Essential Free Toolkit',
-      description: 'Essential printable checklists, logs, and meal guides to bring immediate clarity and calm to the early days with your baby.',
-      price: 'FREE',
-      originalPrice: '₹499',
-      image: '/images/newborn-checklist.jpg',
-      actionText: 'Download Free Pack',
-      link: '#download-starter-pack',
+      category: 'Bundle',
+      description: CANONICAL_RESOURCE_BUNDLES[0].description,
+      price: formatSgdPrice(CANONICAL_RESOURCE_BUNDLES[0].price),
+      image: CANONICAL_RESOURCE_BUNDLES[0].image,
+      actionText: 'Add to Cart',
+      link: '#resource-bundles',
       filterCategory: 'most-downloaded',
-      inclusions: [
-        'Hospital Bag & Ward Packing Checklist',
-        'Newborn Feeding & Sleep Routine Log',
-        'Bath Time Essentials Safety Checklist',
-        'Confinement Meal Planner Template',
-      ],
+      inclusions: CANONICAL_RESOURCE_BUNDLES[0].includedTitles,
     },
     {
-      id: 'newborn-care-starter-bundle',
-      title: 'Newborn Care Starter Bundle',
+      id: CANONICAL_RESOURCE_BUNDLES[1].id,
+      title: CANONICAL_RESOURCE_BUNDLES[1].title,
       badge: 'Parent Favourite',
       badgeType: 'gold',
-      category: 'Complete Care Handbook',
-      description: 'A complete handbook and illustrated sheets covering gentle swaddling, cord care, diaper hygiene, and soothing techniques.',
-      price: '₹399',
-      originalPrice: '₹999',
-      image: '/images/newborn-bundle.jpg',
-      actionText: 'Get This Bundle',
-      link: '#buy-newborn-bundle',
-      filterCategory: 'bundles',
-      inclusions: [
-        'Newborn Care Guide: The First 30 Days',
-        'Umbilical Cord Hygiene Protocol',
-        'Gentle Swaddling & Soothing Quick Sheets',
-        'Paced Bottle Feeding & Burping Guide',
-      ],
-    },
-    {
-      id: 'postpartum-recovery-bundle',
-      title: 'Postpartum Recovery Bundle',
-      badge: 'Most Popular',
-      badgeType: 'maroon',
-      category: 'Confinement Wisdom Pack',
-      description: 'Traditional 40-day postpartum roadmap with herbal food recipes, belly binding instructions, and pelvic recovery steps.',
-      price: '₹499',
-      originalPrice: '₹1,299',
-      image: '/images/postpartum-bundle.jpg',
-      actionText: 'Get This Bundle',
-      link: '#buy-postpartum-bundle',
-      filterCategory: 'bundles',
-      inclusions: [
-        'Sacred 40-Day Confinement Handbook',
-        'Traditional Confinement Recipe e-Booklet',
-        'Belly Binding (Kattu) Step-by-Step Guide',
-        'Herbal Fomentation & Bathing Guide',
-      ],
-    },
-    {
-      id: 'traditional-baby-massage-guide',
-      title: 'Traditional Baby Massage Guide',
-      badge: 'Signature Method',
-      badgeType: 'dark',
-      category: 'Massage Mastery Toolkit',
-      description: 'Photo-illustrated manual teaching the authentic SEYOL Ayurvedic infant touch technique, stroke sequences, and colic relief holds.',
-      price: '₹299',
-      originalPrice: '₹699',
-      image: '/images/baby-massage-guide.jpg',
-      actionText: 'Get This Guide',
-      link: '#buy-massage-guide',
+      category: 'Bundle',
+      description: CANONICAL_RESOURCE_BUNDLES[1].description,
+      price: formatSgdPrice(CANONICAL_RESOURCE_BUNDLES[1].price),
+      image: CANONICAL_RESOURCE_BUNDLES[1].image,
+      actionText: 'Add to Cart',
+      link: '#resource-bundles',
       filterCategory: 'parent-favourite',
-      inclusions: [
-        'Illustrated Infant Massage Strokes Map',
-        'Colic & Gas Relief Protocol (I Love U hold)',
-        'Herbal Oil Selection & Allergy Test Chart',
-        'Step-by-Step Warm Water Bath Routine',
-      ],
+      inclusions: CANONICAL_RESOURCE_BUNDLES[1].includedTitles,
+    },
+    {
+      id: CANONICAL_RESOURCE_BUNDLES[2].id,
+      title: CANONICAL_RESOURCE_BUNDLES[2].title,
+      badgeType: 'maroon',
+      category: 'Bundle',
+      description: CANONICAL_RESOURCE_BUNDLES[2].description,
+      price: formatSgdPrice(CANONICAL_RESOURCE_BUNDLES[2].price),
+      image: CANONICAL_RESOURCE_BUNDLES[2].image,
+      actionText: 'Add to Cart',
+      link: '#resource-bundles',
+      filterCategory: 'bundles',
+      inclusions: CANONICAL_RESOURCE_BUNDLES[2].includedTitles,
+    },
+    {
+      id: CANONICAL_RESOURCE_BUNDLES[3].id,
+      title: CANONICAL_RESOURCE_BUNDLES[3].title,
+      badgeType: 'dark',
+      category: 'Bundle',
+      description: CANONICAL_RESOURCE_BUNDLES[3].description,
+      price: formatSgdPrice(CANONICAL_RESOURCE_BUNDLES[3].price),
+      image: CANONICAL_RESOURCE_BUNDLES[3].image,
+      actionText: 'Add to Cart',
+      link: '#resource-bundles',
+      filterCategory: 'bundles',
+      inclusions: CANONICAL_RESOURCE_BUNDLES[3].includedTitles,
+    },
+    {
+      id: CANONICAL_RESOURCE_BUNDLES[4].id,
+      title: CANONICAL_RESOURCE_BUNDLES[4].title,
+      badgeType: 'maroon',
+      category: 'Bundle',
+      description: CANONICAL_RESOURCE_BUNDLES[4].description,
+      price: formatSgdPrice(CANONICAL_RESOURCE_BUNDLES[4].price),
+      image: CANONICAL_RESOURCE_BUNDLES[4].image,
+      actionText: 'Add to Cart',
+      link: '#resource-bundles',
+      filterCategory: 'bundles',
+      inclusions: CANONICAL_RESOURCE_BUNDLES[4].includedTitles,
+    },
+    {
+      id: 'res-baby-cry-soothing-techniques',
+      title: 'Baby Cry & Soothing Techniques Chart',
+      badgeType: 'gold',
+      category: 'Individual Guide',
+      description: "Understand your baby's different cries and ways to soothe them.",
+      price: formatSgdPrice(
+        INDIVIDUAL_RESOURCE_BY_ID['res-baby-cry-soothing-techniques']?.price ?? 3.9,
+      ),
+      image:
+        INDIVIDUAL_RESOURCE_BY_ID['res-baby-cry-soothing-techniques']?.image ||
+        '/images/newborn-handling.jpg',
+      actionText: 'Add to Cart',
+      link: '#shop-digital-resources',
+      filterCategory: 'all',
+      inclusions: [],
     },
   ],
 };
 
 export const defaultResourcesDigitalData: CmsResourcesDigitalData = {
   sectionTitle: 'Shop SEYOL Digital Resources',
-  sectionSubtitle: 'Instant downloadable PDF handbooks, print-ready checklists, and visual cheat sheets.',
-  resources: [
-    {
-      id: 'res-free-starter-pack',
-      title: 'Free New Parent Starter Pack',
-      category: 'Newborn & Confinement',
-      whoItIsFor: 'Expecting parents in the final trimester or first 40 days seeking essential checklists and daily routines to stay organised.',
-      image: '/images/newborn-checklist.jpg',
-      price: 0,
-      priceFormatted: 'FREE',
-      originalPrice: '₹499',
-      isFree: true,
-      items: [
-        'Hospital Bag Checklist',
-        'Newborn Feeding & Sleep Log',
-        'Bath Time Essentials Checklist',
-        'Confinement Meal Planner Template',
-        'Baby Cry & Soothing Quick Chart',
-      ],
-    },
-    {
-      id: 'res-newborn-care-starter',
-      title: 'Newborn Care Starter Bundle',
-      category: 'Newborn Care',
-      whoItIsFor: 'First-time parents, grandparents and helpers preparing for day-to-day infant handling, umbilical hygiene, swaddling and peaceful sleep.',
-      image: '/images/newborn-bundle.jpg',
-      price: 399,
-      priceFormatted: '₹399',
-      originalPrice: '₹999',
-      items: [
-        'Newborn Care Guide: The First 30 Days',
-        'Infant Feeding Tracker & Nappy Log',
-        'Safe Sleeping Nursery Checklist',
-        'Calming Colic & Gas Relief Sheet',
-      ],
-    },
-    {
-      id: 'res-postpartum-recovery-bundle',
-      title: 'Postpartum Recovery Bundle',
-      category: 'Postpartum Recovery',
-      whoItIsFor: 'Postnatal mothers and caregivers looking for structured traditional healing, herbal recipes, and physical recovery guidance.',
-      image: '/images/postpartum-bundle.jpg',
-      price: 499,
-      priceFormatted: '₹499',
-      originalPrice: '₹1,299',
-      items: [
-        'Sacred 40-Day Postpartum Handbook',
-        'Postpartum Healing Meal Planner & Recipes',
-        'Abdominal Binding (Kattu) Tutorial',
-        'Emotional Wellbeing & Rest Plan',
-      ],
-    },
-    {
-      id: 'res-baby-massage-guide',
-      title: 'Traditional Baby Massage Guide',
-      category: 'Infant Touch & Bath',
-      whoItIsFor: 'Parents wishing to learn traditional Indian baby massage safely at home to relieve gas, improve sleep, and nurture strong bones.',
-      image: '/images/baby-massage-guide.jpg',
-      price: 299,
-      priceFormatted: '₹299',
-      originalPrice: '₹699',
-      items: [
-        'Full-Body Massage Stroke Sequence Chart',
-        'Gas & Colic Relief Holds',
-        'Traditional Leg Bath Technique Guide',
-        'Choosing Safe Infant Botanical Oils',
-      ],
-    },
-  ],
+  sectionSubtitle:
+    'Explore our collection of downloadable guides, illustrated charts, checklists and resource bundles for every stage of pregnancy and parenthood.',
+  resources: INDIVIDUAL_DIGITAL_RESOURCES.map((item) => ({
+    id: item.id,
+    title: item.title,
+    category: item.stageIds[0] || 'Digital Resource',
+    whoItIsFor: item.description,
+    image: item.image,
+    price: item.price,
+    priceFormatted: formatSgdPrice(item.price),
+    isFree: item.price <= 0,
+    items: [],
+  })),
 };
 
 export const defaultResourcesBundlesData: CmsResourcesBundlesData = {
   sectionTitle: 'Resource Bundles',
-  sectionSubtitle: 'Carefully curated collections of guides and tools designed for each stage of motherhood.',
-  bundles: [
-    {
-      id: 1,
-      category: 'Pregnancy',
-      categoryKicker: 'PREGNANCY',
-      title: 'Pregnancy Essentials Bundle',
-      description: 'Helpful resources to support your pregnancy journey and preparation for your little one.',
-      price: '₹ 1,499',
-      numericPrice: 1499,
-      oldPrice: '₹ 2,499',
-      image: '/images/pregnancy-bundle.jpg',
-      tag: 'POPULAR BUNDLE',
-      resources: [
-        'Pregnancy Preparation Guide',
-        'Hospital Bag Checklist',
-        'Birth Planning Worksheet',
-        'Pregnancy Self-Care Guide',
-      ],
-    },
-    {
-      id: 2,
-      category: 'Newborn Care',
-      categoryKicker: 'NEWBORN CARE',
-      title: 'Newborn Care Bundle',
-      description: 'Explore practical guides and checklists for preparing to care for your newborn.',
-      price: '₹ 1,299',
-      numericPrice: 1299,
-      oldPrice: '₹ 1,999',
-      image: '/images/newborn-bundle.jpg',
-      tag: 'NEW PARENT FAVOURITE',
-      resources: [
-        'Newborn Care Guide',
-        'Baby Essentials Checklist',
-        'Newborn Daily Routine Planner',
-        'New Parent Checklist',
-      ],
-    },
-    {
-      id: 3,
-      category: 'Postpartum Recovery',
-      categoryKicker: 'POSTPARTUM RECOVERY',
-      title: 'Postpartum Recovery Bundle',
-      description: 'Guides and planners to help you navigate postpartum healing and maternal wellness.',
-      price: '₹ 1,699',
-      numericPrice: 1699,
-      oldPrice: '₹ 2,799',
-      image: '/images/postpartum-bundle.jpg',
-      tag: 'ESSENTIAL CARE',
-      resources: [
-        'Postpartum Healing Guide',
-        'Confinement Meal Planner',
-        'Mother Care Checklist',
-        'Emotional Wellness Guide',
-      ],
-    },
-    {
-      id: 4,
-      category: 'Complete Care',
-      categoryKicker: 'COMPLETE CARE',
-      title: 'Complete Mother & Baby Bundle',
-      description: 'A comprehensive collection covering pregnancy through early parenthood.',
-      price: '₹ 2,999',
-      numericPrice: 2999,
-      oldPrice: '₹ 4,999',
-      image: '/images/complete-bundle.jpg',
-      tag: 'BEST VALUE',
-      resources: [
-        'All Pregnancy Resources',
-        'All Newborn Care Guides',
-        'All Postpartum Planners',
-        'Bonus Checklist Pack',
-      ],
-    },
-  ],
+  sectionSubtitle:
+    'Learn more for less with our specially curated collections of guides, checklists and practical tools for every stage of parenthood.',
+  bundles: CANONICAL_RESOURCE_BUNDLES.map((bdl, idx) => ({
+    id: idx + 1,
+    category: 'Bundle',
+    categoryKicker: 'RESOURCE BUNDLE',
+    title: bdl.title,
+    description: bdl.description,
+    price: formatSgdPrice(bdl.price),
+    numericPrice: bdl.price,
+    oldPrice: '',
+    image: bdl.image,
+    tag: bdl.badge || '',
+    resources: bdl.includedTitles,
+  })),
 };
 
 export const defaultResourcesVideoLibraryData: CmsResourcesVideoLibraryData = {
@@ -1537,21 +1750,21 @@ export const defaultHerStoryFounderData: CmsHerStoryFounderData = {
     {
       id: 'founder-jemma',
       title: 'Meet Ms Jemma Francis',
-      subtitle: 'Founder & Visionary',
+      subtitle:
+        'Founder of SEYOL | Mother of Four | Certified Birth & Postpartum Doula | Certified Childbirth Educator',
       description:
-        'Ms Jemma Francis began SEYOL with a deep desire to support mothers and families during one of the most important phases of their lives. Having seen the gaps in traditional care and the challenges modern families face, she envisioned a platform that brings together trusted care, cultural wisdom and practical support.',
-      quote:
-        'I started SEYOL because every mother deserves to feel supported, and every child deserves the best possible start.',
-      author: 'Ms Jemma Francis',
+        "Before SEYOL, I was a mother of four working in scientific research. Like many mothers, much of what I knew about caring for my children came from personal experience, learning through trial and error.\n\nMy journey into mother and baby care began when a close friend asked me to teach her daughter how to bathe her newborn. It made me realise how many new mothers needed someone to guide them through the early days of motherhood.\n\nOne family led to another, and through word-of-mouth recommendations, I found myself caring for more and more mothers and babies. I wanted to understand not only the traditional practices I had learnt over the years, but also the science behind them. With the encouragement of my family, particularly my husband, I pursued professional training and eventually founded SEYOL.\n\nSEYOL is more than a business to me. It is a part of who I am, where I come from and what I hope to leave behind.",
+      quote: '',
+      author: '',
       media: '/images/our-story/founder.png',
       mediaClassName: 'object-cover object-top',
     },
     {
       id: 'founder-janet',
-      title: 'Ms Janet Francis',
-      subtitle: 'Mother & Daughter Care Team',
+      title: 'A Mother-Daughter Care Team',
+      subtitle: 'Ms Janet Francis | Certified Birth & Postpartum Doula',
       description:
-        'Ms Janet Francis, with her lived experience and deep understanding of traditional care, brings warmth, wisdom and hands-on guidance to SEYOL. Together with Ms Jemma, they form a dedicated mother-daughter team, united by a shared purpose — to care for families with heart and integrity.',
+        'Growing up watching her mother care for mothers and babies, Janet developed an appreciation for maternal and newborn care from a young age. At just 16, she began learning alongside her mother, eventually pursuing professional training as a birth and postpartum doula.\n\nToday, Jemma and Janet bring together two generations of knowledge, experience and fresh perspectives. Their shared passion allows SEYOL to preserve its cultural roots while adapting to the needs of modern families.\n\nMore than a mother-daughter team, they share a purpose: to carry forward a family legacy of care.',
       quote: '',
       author: '',
       media: '/images/our-story/co-founder.png',
@@ -1928,6 +2141,433 @@ export const defaultComboFaqData: CmsComboFaqData = {
   ],
 };
 
+export const defaultLactationFaqData: CmsLactationFaqData = {
+  sectionTitle: 'Frequently Asked Questions',
+  faqs: [
+    {
+      id: 'lactation-faq-1',
+      q: 'When should I book a feeding and lactation support session?',
+      a: "You can book a session when you need guidance with breastfeeding, experience feeding difficulties or wish to improve your baby's existing feeding routine.",
+    },
+    {
+      id: 'lactation-faq-2',
+      q: 'Who conducts the feeding and lactation support sessions?',
+      a: 'Our sessions are conducted by certified childbirth educators and doulas with extensive experience in after-birth care.',
+    },
+    {
+      id: 'lactation-faq-3',
+      q: 'Can my partner or family members participate in the session?',
+      a: 'Yes, we encourage partners and family members involved in caregiving to participate and learn ways to support you and your feeding journey.',
+    },
+  ],
+};
+
+export const defaultConsultationFaqData: CmsConsultationFaqData = {
+  sectionTitle: 'Quick Answers Before You Book',
+  faqs: [
+    {
+      id: 'consultation-faq-1',
+      q: 'Can I discuss more than one topic during my consultation?',
+      a: 'Yes, you may discuss multiple topics within the allocated session time. We recommend prioritising your main concerns to make the most of your consultation.',
+    },
+    {
+      id: 'consultation-faq-2',
+      q: 'Can my partner or family members join the consultation?',
+      a: 'Yes, partners and family members are welcome to participate in the discussion.',
+    },
+    {
+      id: 'consultation-faq-3',
+      q: 'Is this a medical consultation?',
+      a: 'No, our general consultation focuses on education, practical guidance and personalised care recommendations. It does not replace medical advice, diagnosis or treatment.',
+    },
+  ],
+};
+
+export const defaultCareerFaqData: CmsCareerFaqData = {
+  sectionTitle: 'Quick Answers Before You Apply',
+  faqs: [
+    {
+      id: 'career-faq-1',
+      q: 'Do I need prior experience to apply?',
+      a: 'No. We welcome both individuals who are new to the mother and baby care industry and experienced caregivers looking to further develop their skills.',
+    },
+    {
+      id: 'career-faq-2',
+      q: 'How do I know which training pathway is right for me?',
+      a: 'Your recommended pathway will depend on your previous experience, qualifications and practical skills. Our team will assess your background and guide you towards a suitable pathway.',
+    },
+    {
+      id: 'career-faq-3',
+      q: 'I already have experience as a confinement nanny. Do I still need training?',
+      a: 'Depending on your experience and assessment results, you may be recommended to complete a refresher course instead of the full training programme.',
+    },
+  ],
+};
+
+export const defaultClassesFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'cls-faq-1',
+      q: 'Can my partner attend the classes with me?',
+      a: 'Yes. SEYOL classes welcome expectant mothers alongside their spouse, partner, or family support person so everyone feels prepared together.',
+    },
+    {
+      id: 'cls-faq-2',
+      q: 'When is the best time during pregnancy to attend classes?',
+      a: 'Most parents begin classes during their second or third trimester, though prenatal movement and nutrition sessions can be joined earlier, and newborn care or baby massage classes can also be taken after baby arrives.',
+    },
+    {
+      id: 'cls-faq-3',
+      q: 'Are classes available both online and in person?',
+      a: 'Yes. Depending on the class you select, SEYOL offers live interactive online sessions as well as in-person workshops in Singapore.',
+    },
+    {
+      id: 'cls-faq-4',
+      q: 'What if my delivery date changes after I register?',
+      a: 'We understand that babies arrive on their own schedule. Simply contact our care coordinator if you need to reschedule your session to another available date.',
+    },
+  ],
+};
+
+export const defaultResourcesFaqData: CmsResourcesFaqData = {
+  sectionTitle: 'Questions Before You Purchase or Sign Up?',
+  faqs: [
+    {
+      id: 'res-faq-1',
+      q: 'How do digital downloads and bundle access work after purchasing?',
+      a: 'Instant access is granted immediately after completing your order. You will receive an instant confirmation email and WhatsApp message with direct download links to high-resolution printable PDFs, checklists, templates, and companion guides. You also retain lifetime access to re-download anytime from your parent portal.',
+    },
+    {
+      id: 'res-faq-2',
+      q: 'Can I print the checklists, logs, and wall charts at home?',
+      a: 'Yes. All SEYOL checklists, daily feeding logs, routine wall posters, and confinement meal templates are formatted in high-resolution standard A4 and US Letter sizes. They are optimized with crisp typography and ink-efficient layouts for easy home printing or professional laminated printouts.',
+    },
+    {
+      id: 'res-faq-3',
+      q: 'How does access to the SEYOL Video Library work?',
+      a: 'The SEYOL Video Library is accessible for free simply by creating a parent account or logging in. Once logged in, all guided demonstration videos, setting-up hacks, and educator tutorials unlock instantly across all your desktop, tablet, and mobile devices without any recurring subscription fees.',
+    },
+    {
+      id: 'res-faq-4',
+      q: 'Are the digital resources compatible with mobile phones and tablets?',
+      a: 'Absolutely. All guides and e-books are delivered in universal PDF and digital formats compatible with smartphones (iPhone & Android), iPads, tablets, Kindle readers, and desktop computers without requiring special software.',
+    },
+    {
+      id: 'res-faq-5',
+      q: 'What if I need personal guidance or hands-on support in addition to the guides?',
+      a: 'Our digital resources are designed to seamlessly complement hands-on care. You can easily transition into one-on-one virtual consultations, book in-home services (such as postpartum massage, infant bath, or confinement nanny care), or enroll in our live interactive parent cohorts.',
+    },
+    {
+      id: 'res-faq-6',
+      q: 'What is your refund policy for digital resources?',
+      a: 'Because digital products and downloadable files are delivered instantly upon purchase, digital bundle purchases are generally non-refundable. However, if you experience any technical difficulties or download issues, our support team will assist you immediately to ensure you receive your complete materials.',
+    },
+  ],
+};
+
+export const defaultNannyPageData: CmsNannyPageData = {
+  hero: {
+    titlePrefix: 'Professional Live-In Care,',
+    titleHighlight: 'Under Your Own Roof',
+    description:
+      'Experience the comfort and convenience of having a trained Indian confinement nanny living with you during your confinement period. From day and night newborn care to nourishing confinement meals and personalised maternal support, our nannies help you establish a comfortable daily routine while you recover, rest and bond with your baby.',
+    imageSrc: '/assets4/stay-in-confinement-nanny.jpg',
+  },
+  featureCards: [
+    {
+      id: 'nanny-feat-1',
+      title: 'Trained Confinement Nannies',
+      description:
+        'Professionally trained in newborn care, maternal support, traditional Indian confinement practices and meal preparation.',
+      iconKey: 'nanny',
+    },
+    {
+      id: 'nanny-feat-2',
+      title: 'Licensed Employment Agency',
+      description:
+        'Professional confinement nanny placement through a MOM-licensed employment agency in Singapore.',
+      iconKey: 'license',
+    },
+    {
+      id: 'nanny-feat-3',
+      title: 'Choose Your Preferred Nanny',
+      description:
+        'Meet and interview available confinement nannies before selecting the right fit for your family at no extra cost.',
+      iconKey: 'choice',
+    },
+    {
+      id: 'nanny-feat-4',
+      title: 'Ongoing Agency Support',
+      description:
+        'Receive support from SEYOL before and throughout your package, with regular check-ins to ensure a smooth experience.',
+      iconKey: 'support',
+    },
+  ],
+  careSection: {
+    titlePrefix: 'What Your SCN',
+    titleHighlight: 'Takes Care Of',
+    description:
+      'While your body recovers from childbirth, your baby is adapting to life outside the womb. Our combined packages bring together two care routines, giving both mother and baby the attention they deserve.',
+    items: [
+      {
+        id: 'care-1',
+        title: 'Daily Baby Care',
+        description:
+          'A complete daily care routine, including massage and bath, diaper and clothing changes, bottle preparation, feeding, dressing and settling your baby.',
+      },
+      {
+        id: 'care-2',
+        title: 'Maternal Care & Support',
+        description:
+          'Receive assistance throughout your confinement period, including bringing your baby to you for feeding, assisting during breastfeeding and providing physical support when sitting or standing.',
+      },
+      {
+        id: 'care-3',
+        title: 'Night-Time Support',
+        description:
+          'Receive night-time assistance with feeding, diaper changes and settling your baby, giving you more time to rest and recover. For assignments longer than 28 days, night duties are shared with a designated family member from the third week onwards.',
+      },
+      {
+        id: 'care-4',
+        title: 'Baby-Related Household Duties',
+        description:
+          "Keep your baby's essentials clean and organised with washing, drying and folding of baby-related laundry, cleaning and sterilising feeding equipment twice daily, and maintaining cleanliness in your baby's room.",
+      },
+      {
+        id: 'care-5',
+        title: 'Personalised Confinement Meals',
+        description:
+          'Enjoy freshly prepared meals tailored to your dietary needs and preferences. Most of our confinement nannies can prepare South-Indian, North-Indian, Chinese and Western dishes, and you are welcome to share your preferred recipes.',
+      },
+      {
+        id: 'care-6',
+        title: 'Postpartum Massage',
+        description:
+          'Complement your confinement experience with 15 sessions of traditional Ayurvedic oil massage and abdominal wrapping using a cloth or binder, with Sambirani Smoke Therapy upon request.',
+      },
+    ],
+  },
+  rightForYou: {
+    titlePrefix: 'Is Stay-In Confinement Care',
+    titleHighlight: 'Right for Your Baby?',
+    description:
+      'The first few weeks after childbirth involve significant adjustments for the entire family. Having a confinement nanny in your home provides an extra pair of hands, practical guidance and personalised care as you settle into life with your newborn.',
+    introLabel: 'Our stay-in confinement nanny service is ideal for families who are:',
+    bullets: [
+      'Welcoming their first baby and seeking experienced guidance.',
+      'Looking for dedicated day and night newborn care.',
+      'Recovering from childbirth and needing additional time to rest.',
+      'Managing the responsibilities of a newborn alongside older children.',
+      'Have limited family support during the confinement period.',
+      'Looking for freshly prepared, nourishing confinement meals.',
+      'Looking to incorporate traditional Indian confinement practices into their daily routine.',
+    ],
+    ctaText: 'Request a SCN',
+    imageSrc: '/assets4/stay-in-confinement-nanny.jpg',
+  },
+  packagesSection: {
+    titlePrefix: 'Explore Our',
+    titleHighlight: 'Packages',
+    description:
+      'Every family has different needs during the confinement period. Our flexible packages allow you to choose the combination of newborn care, maternal support, meal preparation and postpartum treatments that best suits your household.',
+    packages: [
+      {
+        id: 'scn-pkg-1',
+        name: 'SCN Package 1',
+        included: [
+          'Daily Baby Care',
+          'Maternal Care & Support',
+          'Night-Time Support',
+          'Baby-Related Household Duties',
+        ],
+        priceDisplay: '₹32,000',
+        isPopular: false,
+      },
+      {
+        id: 'scn-pkg-2',
+        name: 'SCN Package 2',
+        included: [
+          'Daily Baby Care',
+          'Maternal Care & Support',
+          'Night-Time Support',
+          'Baby-Related Household Duties',
+          'Personalised Confinement Meals (1 Meal Per Day)',
+        ],
+        priceDisplay: '',
+        isPopular: false,
+      },
+      {
+        id: 'scn-pkg-3',
+        name: 'SCN Package 3',
+        included: [
+          'Daily Baby Care',
+          'Maternal Care & Support',
+          'Night-Time Support',
+          'Baby-Related Household Duties',
+          'Personalised Confinement Meals (2 Meals Per Day)',
+        ],
+        priceDisplay: '',
+        isPopular: true,
+      },
+      {
+        id: 'scn-pkg-4',
+        name: 'SCN Package 4',
+        included: [
+          'Daily Baby Care',
+          'Maternal Care & Support',
+          'Night-Time Support',
+          'Baby-Related Household Duties',
+          '15 Sessions of Postpartum Massage',
+        ],
+        priceDisplay: '',
+        isPopular: false,
+      },
+      {
+        id: 'scn-pkg-5',
+        name: 'SCN Package 5 (Twins)',
+        included: [
+          'Daily Baby Care',
+          'Maternal Care & Support',
+          'Night-Time Support',
+          'Baby-Related Household Duties',
+        ],
+        priceDisplay: '',
+        isPopular: false,
+      },
+    ],
+  },
+  journeySection: {
+    titlePrefix: 'Your SCN',
+    titleHighlight: 'Booking Journey',
+    description:
+      'From understanding your requirements to meeting your preferred confinement nanny, our team guides you through every step of the selection and booking process.',
+    ctaText: 'Submit Your Request Now',
+    steps: [
+      {
+        id: 'step-1',
+        stepNumber: 'Step 1',
+        title: 'Submit Your Request',
+        description:
+          'Share your estimated delivery date, preferred assignment duration, care requirements and household preferences.',
+      },
+      {
+        id: 'step-2',
+        stepNumber: 'Step 2',
+        title: 'SCN Matching',
+        description:
+          'Our team identifies available confinement nannies based on your requirements and preferred dates.',
+      },
+      {
+        id: 'step-3',
+        stepNumber: 'Step 3',
+        title: 'Meet & Interview',
+        description:
+          'Attend a virtual interview with your preferred nanny, discuss your expectations and ask questions before making your decision.',
+      },
+      {
+        id: 'step-4',
+        stepNumber: 'Step 4',
+        title: 'Confirm Your SCN',
+        description:
+          'Once you have selected your confinement nanny, proceed with contract signing and deposit payment.',
+      },
+      {
+        id: 'step-5',
+        stepNumber: 'Step 5',
+        title: 'Begin Your Confinement Journey',
+        description:
+          'Welcome your SCN into your home with ongoing assistance and regular check-ins from SEYOL.',
+      },
+    ],
+  },
+  faqSection: {
+    titlePrefix: 'Quick Answers',
+    titleHighlight: 'Before You Book',
+    faqs: [
+      {
+        id: 'nanny-faq-1',
+        q: 'When should I start looking for a confinement nanny?',
+        a: 'We recommend submitting your request 6–7 months before your estimated due date to allow sufficient time for SCN matching, interviews and booking arrangements.',
+      },
+      {
+        id: 'nanny-faq-2',
+        q: 'Can I choose my own confinement nanny?',
+        a: 'Yes, we will share shortlisted profiles based on your requirements and arrange a virtual interview with your preferred nanny before confirming your booking at no extra cost.',
+      },
+      {
+        id: 'nanny-faq-3',
+        q: 'Can I hire a confinement nanny for longer than 28 days?',
+        a: 'Yes, longer assignments can be arranged based on your preferred duration and nanny availability.',
+      },
+    ],
+  },
+  relatedSection: {
+    titlePrefix: 'Explore Related',
+    titleHighlight: 'Services & Classes',
+    description:
+      'Discover other services and classes we recommend to complement your care and support your journey.',
+    cards: [
+      {
+        id: 'nanny-rel-1',
+        title: 'Lactation & Feeding Support',
+        description:
+          'Personalised breastfeeding support covering latch, feeding positions, pumping, milk storage and common feeding concerns.',
+        actionText: 'Explore Service',
+        linkHref: '/services/lactation-and-breastfeeding-support',
+        imgSrc: '/assets4/lactation-care.jpg',
+        imagePos: 'center center',
+      },
+      {
+        id: 'nanny-rel-2',
+        title: 'Postpartum & Confinement Preparation Class',
+        description:
+          'Learn how to prepare for postpartum recovery, traditional mother care, confinement routines, nutrition, rest and everyday recovery support.',
+        actionText: 'Explore Class',
+        linkHref: '/classes/postpartum-and-confinement-preparation',
+        imgSrc: '/images/preparing-postpartum.jpg',
+        imagePos: 'center center',
+      },
+      {
+        id: 'nanny-rel-3',
+        title: 'Family & Helper Newborn Care Class',
+        description:
+          'Newborn care training for family members and helpers, covering safe handling, swaddling, burping, soothing and everyday baby-care routines.',
+        actionText: 'Explore Class',
+        linkHref: '/classes/partner-and-family-preparation-for-baby',
+        imgSrc: '/images/newborn-handling.jpg',
+        imagePos: 'center center',
+      },
+      {
+        id: 'nanny-rel-4',
+        title: 'Postpartum Massage & Wrap',
+        description:
+          'Traditional postpartum massage and tummy wrapping adapted for modern mothers to support recovery and comfort.',
+        actionText: 'Explore Service',
+        linkHref: '/services/postpartum-massage-and-wrap',
+        imgSrc: '/assets4/postpartum-massage-wrap.jpg',
+        imagePos: 'center center',
+      },
+    ],
+  },
+  testimonialsSection: {
+    titlePrefix: 'Trusted by Families',
+    titleHighlight: 'at Every Stage',
+    subtitle:
+      'Hear from families who chose SEYOL in different stages of their parenthood journey.',
+  },
+  resourceSection: {
+    titlePrefix: 'Your First SEYOL',
+    titleHighlight: 'Resource',
+    subtitle:
+      'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+    bundleTitle: 'Free New Parent Starter Pack',
+    bundleDescription:
+      'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+    formTitle: 'Get Your Free Starter Pack',
+  },
+};
+
 // =============================================================================
 // CONTEXT INTERFACE
 // =============================================================================
@@ -2050,6 +2690,36 @@ interface CmsDynamicContextType {
   updateComboFaq: (data: Partial<CmsComboFaqData>) => void;
   resetComboFaq: () => void;
 
+  // Lactation & Feeding Support FAQs
+  lactationFaqData: CmsLactationFaqData;
+  updateLactationFaq: (data: Partial<CmsLactationFaqData>) => void;
+  resetLactationFaq: () => void;
+
+  // General Consultation FAQs
+  consultationFaqData: CmsConsultationFaqData;
+  updateConsultationFaq: (data: Partial<CmsConsultationFaqData>) => void;
+  resetConsultationFaq: () => void;
+
+  // Career & Apply FAQs
+  careerFaqData: CmsCareerFaqData;
+  updateCareerFaq: (data: Partial<CmsCareerFaqData>) => void;
+  resetCareerFaq: () => void;
+
+  // Resources Page FAQs
+  resourcesFaqData: CmsResourcesFaqData;
+  updateResourcesFaq: (data: Partial<CmsResourcesFaqData>) => void;
+  resetResourcesFaq: () => void;
+
+  // Classes Page FAQs
+  classesFaqData: CmsClassesFaqData;
+  updateClassesFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetClassesFaq: () => void;
+
+  // Stay-In Confinement Nanny Support Page CMS
+  nannyPageData: CmsNannyPageData;
+  updateNannyPage: (data: Partial<CmsNannyPageData>) => void;
+  resetNannyPage: () => void;
+
   // Global reset
   resetAllCmsToDefault: () => void;
 }
@@ -2150,6 +2820,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [infantFaqData, setInfantFaqData] = useState<CmsInfantFaqData>(defaultInfantFaqData);
   const [comboPackagesData, setComboPackagesData] = useState<CmsComboPackagesData>(defaultComboPackagesData);
   const [comboFaqData, setComboFaqData] = useState<CmsComboFaqData>(defaultComboFaqData);
+  const [lactationFaqData, setLactationFaqData] = useState<CmsLactationFaqData>(defaultLactationFaqData);
+  const [consultationFaqData, setConsultationFaqData] = useState<CmsConsultationFaqData>(defaultConsultationFaqData);
+  const [careerFaqData, setCareerFaqData] = useState<CmsCareerFaqData>(defaultCareerFaqData);
+  const [resourcesFaqData, setResourcesFaqData] = useState<CmsResourcesFaqData>(defaultResourcesFaqData);
+  const [classesFaqData, setClassesFaqData] = useState<CmsClassesFaqData>(defaultClassesFaqData);
+  const [nannyPageData, setNannyPageData] = useState<CmsNannyPageData>(defaultNannyPageData);
 
   // Load from localStorage & IndexedDB on mount & sync updates live across tabs
   useEffect(() => {
@@ -2224,6 +2900,24 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.COMBO_FAQ:
           setComboFaqData({ ...defaultComboFaqData, ...(val as any) });
           break;
+        case CMS_KEYS.LACTATION_FAQ:
+          setLactationFaqData({ ...defaultLactationFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.CONSULTATION_FAQ:
+          setConsultationFaqData({ ...defaultConsultationFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.CAREER_FAQ:
+          setCareerFaqData({ ...defaultCareerFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.RESOURCES_FAQ:
+          setResourcesFaqData({ ...defaultResourcesFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.CLASSES_FAQ:
+          setClassesFaqData({ ...defaultClassesFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.NANNY_PAGE:
+          setNannyPageData({ ...defaultNannyPageData, ...(val as any) });
+          break;
         default:
           break;
       }
@@ -2263,6 +2957,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setInfantFaqData(load(CMS_KEYS.INFANT_FAQ, defaultInfantFaqData));
         setComboPackagesData(load(CMS_KEYS.COMBO_PACKAGES, defaultComboPackagesData));
         setComboFaqData(load(CMS_KEYS.COMBO_FAQ, defaultComboFaqData));
+        setLactationFaqData(load(CMS_KEYS.LACTATION_FAQ, defaultLactationFaqData));
+        setConsultationFaqData(load(CMS_KEYS.CONSULTATION_FAQ, defaultConsultationFaqData));
+        setCareerFaqData(load(CMS_KEYS.CAREER_FAQ, defaultCareerFaqData));
+        setResourcesFaqData(load(CMS_KEYS.RESOURCES_FAQ, defaultResourcesFaqData));
+        setClassesFaqData(load(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData));
+        setNannyPageData(load(CMS_KEYS.NANNY_PAGE, defaultNannyPageData));
 
         // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
         const idbEntries = await idbGetAll();
@@ -2545,6 +3245,54 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.COMBO_FAQ, defaultComboFaqData, setComboFaqData);
   };
 
+  const updateLactationFaq = (data: Partial<CmsLactationFaqData>) => {
+    const next = { ...lactationFaqData, ...data };
+    persist(CMS_KEYS.LACTATION_FAQ, next, setLactationFaqData);
+  };
+  const resetLactationFaq = () => {
+    persist(CMS_KEYS.LACTATION_FAQ, defaultLactationFaqData, setLactationFaqData);
+  };
+
+  const updateConsultationFaq = (data: Partial<CmsConsultationFaqData>) => {
+    const next = { ...consultationFaqData, ...data };
+    persist(CMS_KEYS.CONSULTATION_FAQ, next, setConsultationFaqData);
+  };
+  const resetConsultationFaq = () => {
+    persist(CMS_KEYS.CONSULTATION_FAQ, defaultConsultationFaqData, setConsultationFaqData);
+  };
+
+  const updateCareerFaq = (data: Partial<CmsCareerFaqData>) => {
+    const next = { ...careerFaqData, ...data };
+    persist(CMS_KEYS.CAREER_FAQ, next, setCareerFaqData);
+  };
+  const resetCareerFaq = () => {
+    persist(CMS_KEYS.CAREER_FAQ, defaultCareerFaqData, setCareerFaqData);
+  };
+
+  const updateResourcesFaq = (data: Partial<CmsResourcesFaqData>) => {
+    const next = { ...resourcesFaqData, ...data };
+    persist(CMS_KEYS.RESOURCES_FAQ, next, setResourcesFaqData);
+  };
+  const resetResourcesFaq = () => {
+    persist(CMS_KEYS.RESOURCES_FAQ, defaultResourcesFaqData, setResourcesFaqData);
+  };
+
+  const updateClassesFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...classesFaqData, ...data };
+    persist(CMS_KEYS.CLASSES_FAQ, next, setClassesFaqData);
+  };
+  const resetClassesFaq = () => {
+    persist(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData, setClassesFaqData);
+  };
+
+  const updateNannyPage = (data: Partial<CmsNannyPageData>) => {
+    const next = { ...nannyPageData, ...data };
+    persist(CMS_KEYS.NANNY_PAGE, next, setNannyPageData);
+  };
+  const resetNannyPage = () => {
+    persist(CMS_KEYS.NANNY_PAGE, defaultNannyPageData, setNannyPageData);
+  };
+
   const resetAllCmsToDefault = () => {
     resetShopByRoutine();
     resetServicesChooseStage();
@@ -2568,6 +3316,12 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetInfantFaq();
     resetComboPackages();
     resetComboFaq();
+    resetLactationFaq();
+    resetConsultationFaq();
+    resetCareerFaq();
+    resetResourcesFaq();
+    resetClassesFaq();
+    resetNannyPage();
   };
 
   return (
@@ -2640,6 +3394,24 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         comboFaqData,
         updateComboFaq,
         resetComboFaq,
+        lactationFaqData,
+        updateLactationFaq,
+        resetLactationFaq,
+        consultationFaqData,
+        updateConsultationFaq,
+        resetConsultationFaq,
+        careerFaqData,
+        updateCareerFaq,
+        resetCareerFaq,
+        resourcesFaqData,
+        updateResourcesFaq,
+        resetResourcesFaq,
+        classesFaqData,
+        updateClassesFaq,
+        resetClassesFaq,
+        nannyPageData,
+        updateNannyPage,
+        resetNannyPage,
         resetAllCmsToDefault,
       }}
     >

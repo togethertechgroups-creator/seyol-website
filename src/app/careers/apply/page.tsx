@@ -22,7 +22,13 @@ function ApplyRedirectContent() {
       targetPathway = pathway;
     }
 
-    window.location.replace(`/careers?pathway=${targetPathway}#apply-wizard`);
+    const certParam = searchParams.get('cert');
+    const expParam = searchParams.get('exp');
+    const qs = new URLSearchParams({ pathway: targetPathway });
+    if (certParam) qs.set('cert', certParam);
+    if (expParam) qs.set('exp', expParam);
+
+    window.location.replace(`/careers?${qs.toString()}#apply-to-join`);
   }, [searchParams]);
 
   return (
