@@ -25,6 +25,11 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
   const babies = parseStat(homeSettings?.mothersSupported, 2400);
   const families = parseStat(homeSettings?.familiesSupported, 1800);
 
+  const rawFounderName = homeSettings?.founderName?.trim() || '';
+  const displayFounderName =
+    !rawFounderName || rawFounderName.toLowerCase() === 'founder, seyol'
+      ? 'Ms Jemma Francis'
+      : rawFounderName;
   const rawFounderTitle = homeSettings?.founderTitle?.trim() || '';
   const displayFounderTitle =
     !rawFounderTitle ||
@@ -108,7 +113,10 @@ export const WhyFamiliesBeginWithSeyol: React.FC = () => {
               </p>
 
               <div className="flex items-center gap-3 pt-2">
-                <div>
+                <div className="space-y-0.5">
+                  <div className="font-heading font-bold text-sm sm:text-base text-[#3A1D1D]">
+                    {displayFounderName}
+                  </div>
                   <div className="font-heading font-bold text-xs sm:text-sm text-[#3A1D1D]">
                     {displayFounderTitle}
                   </div>

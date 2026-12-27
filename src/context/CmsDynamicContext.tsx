@@ -3214,11 +3214,9 @@ export const defaultNannyPageData: CmsNannyPageData = {
   resourceSection: {
     titlePrefix: 'Your First SEYOL',
     titleHighlight: 'Resource',
-    subtitle:
-      'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+    subtitle: '',
     bundleTitle: 'Free New Parent Starter Pack',
-    bundleDescription:
-      'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+    bundleDescription: '',
     formTitle: 'Get Your Free Starter Pack',
   },
 };

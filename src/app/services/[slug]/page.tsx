@@ -1830,17 +1830,24 @@ export default function ServiceDetailPage() {
                   {isNannyPage ? nannyPageData.resourceSection.titleHighlight : 'Resource'}
                 </span>
               </h2>
-              <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
-                {isNannyPage
-                  ? nannyPageData.resourceSection.subtitle
-                  : 'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.'}
-              </p>
+              {isNannyPage &&
+                nannyPageData.resourceSection.subtitle?.trim() &&
+                nannyPageData.resourceSection.subtitle.trim() !==
+                  'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.' && (
+                  <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
+                    {nannyPageData.resourceSection.subtitle}
+                  </p>
+                )}
             </div>
 
             <EmailCapture
               bundleTitle={isNannyPage ? nannyPageData.resourceSection.bundleTitle : undefined}
               bundleDescription={
-                isNannyPage ? nannyPageData.resourceSection.bundleDescription : undefined
+                isNannyPage &&
+                nannyPageData.resourceSection.bundleDescription?.trim() !==
+                  'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.'
+                  ? nannyPageData.resourceSection.bundleDescription
+                  : undefined
               }
               formTitle={isNannyPage ? nannyPageData.resourceSection.formTitle : undefined}
             />

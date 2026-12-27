@@ -278,6 +278,21 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 aria-label={hasVideo ? `Play testimonial video from ${testimonial.author}` : undefined}
                 className={`snap-start w-[275px] sm:w-[295px] md:w-[305px] h-[450px] sm:h-[470px] rounded-[24px] p-4 pb-3.5 flex flex-col flex-shrink-0 transition-all duration-300 group hover:-translate-y-2 relative overflow-hidden shadow-warm-lg hover:shadow-warm-2xl cursor-pointer select-none ${theme.cardBg}`}
               >
+                {/* Full-Card Background Image (Covers Entire Card) */}
+                <img
+                  src={imageSrc}
+                  alt={testimonial.author}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.src !== window.location.origin + placeholderThumb) {
+                      img.src = placeholderThumb;
+                    }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_15%] block group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                {/* Top & Bottom Scrim for Legibility Over Full-Card Photo */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75 pointer-events-none" />
+
                 {/* Background Subtle Heart Watermark */}
                 <svg
                   className="absolute -bottom-6 -right-8 w-52 h-52 opacity-15 pointer-events-none select-none"
@@ -287,7 +302,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                 >
                   <path
                     d="M50 86C50 86 12 60 12 34C12 20 23 11 35 11C42.5 11 47.8 15.2 50 19.5C52.2 15.2 57.5 11 65 11C77 11 88 20 88 34C88 60 50 86 50 86Z"
-                    stroke={theme.heartStroke}
+                    stroke="#FFFFFF"
                     strokeWidth="6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -296,25 +311,25 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
 
                 {/* ── 1. Top Bar: SEYOL Brand + Hand-Drawn Heart ── */}
                 <div className="relative z-10 flex items-center justify-between pb-2.5 px-0.5 shrink-0">
-                  <span className={`font-heading font-extrabold text-sm tracking-tight ${theme.logoClass}`}>
+                  <span className="font-heading font-extrabold text-sm tracking-tight text-white drop-shadow-xs">
                     SEYOL
                   </span>
                   <svg
-                    className="w-6 h-6 opacity-90"
+                    className="w-6 h-6 opacity-95 drop-shadow-xs"
                     viewBox="0 0 28 28"
                     fill="none"
                     aria-hidden="true"
                   >
                     <path
                       d="M14 23.5C14 23.5 4 16.5 4 9.5C4 6 6.8 3.5 10 3.5C12 3.5 13.4 4.6 14 5.8C14.6 4.6 16 3.5 18 3.5C21.2 3.5 24 6 24 9.5C24 16.5 14 23.5 14 23.5Z"
-                      stroke={theme.heartStroke}
+                      stroke="#FFFFFF"
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                     <path
                       d="M14 20.5C14 20.5 6.8 15 6.8 9.8C6.8 7.5 8.5 5.8 10.6 5.8C12.2 5.8 13.5 6.7 14 7.7C14.5 6.7 15.8 5.8 17.4 5.8C19.5 5.8 21.2 7.5 21.2 9.8C21.2 15 14 20.5 14 20.5Z"
-                      stroke={theme.heartStroke}
+                      stroke="#FFFFFF"
                       strokeWidth="1.1"
                       strokeOpacity="0.6"
                       strokeLinecap="round"
@@ -323,53 +338,38 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   </svg>
                 </div>
 
-                {/* ── 2. Crisp White Quote Card + 5 Stars & Play Button ── */}
-                <div className="relative z-20 bg-white rounded-2xl p-4 pb-3.5 shadow-sm flex flex-col justify-between gap-2.5 shrink-0">
-                  <p className="font-heading font-bold text-[13px] sm:text-[14px] leading-snug text-[#2B171D] line-clamp-4">
-                    {testimonial.quote}
-                  </p>
+                {/* ── 2. Open Photo Showcase Area + Bottom Review Text Card & Author Pill ── */}
+                <div className="relative z-20 flex-1 flex flex-col justify-end gap-2.5 min-h-0">
+                  {/* Crisp White Quote Card + 5 Stars & Play Button (Bottom) */}
+                  <div className="bg-white/95 backdrop-blur-xs rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-col justify-between gap-2 shrink-0">
+                    <p className="font-heading font-bold text-[12.5px] sm:text-[13.5px] leading-snug text-[#2B171D] line-clamp-3">
+                      {testimonial.quote}
+                    </p>
 
-                  {/* Stars + Circular Play Trigger */}
-                  <div className="flex items-center justify-between pt-0.5">
-                    <div className="flex items-center gap-0.5">
-                      {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
-                        <Star key={i} className={`w-3.5 h-3.5 ${theme.starClass}`} />
-                      ))}
+                    {/* Stars + Circular Play Trigger */}
+                    <div className="flex items-center justify-between pt-0.5">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: testimonial.rating || 5 }).map((_, i) => (
+                          <Star key={i} className={`w-3.5 h-3.5 ${theme.starClass}`} />
+                        ))}
+                      </div>
+
+                      {hasVideo ? (
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md transition-all duration-200 group-hover:scale-110 shrink-0 ${theme.playClass}`}
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                        </div>
+                      ) : (
+                        <div className="w-8 h-8 rounded-full bg-[#FAF6EE] flex items-center justify-center shrink-0">
+                          <Quote className="w-3.5 h-3.5 text-[#7B1131]" />
+                        </div>
+                      )}
                     </div>
-
-                    {hasVideo ? (
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-all duration-200 group-hover:scale-110 shrink-0 ${theme.playClass}`}
-                      >
-                        <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                      </div>
-                    ) : (
-                      <div className="w-8 h-8 rounded-full bg-[#FAF6EE] flex items-center justify-center shrink-0">
-                        <Quote className="w-3.5 h-3.5 text-[#7B1131]" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* ── 3. Lower Section: Clickable Parent Thumbnail + Floating Name Pill ── */}
-                <div className="relative z-10 flex-1 mt-2.5 flex flex-col justify-end min-h-0">
-                  <div className={`relative w-full h-full rounded-2xl overflow-hidden border shadow-sm bg-black/10 ${theme.photoBorder}`}>
-                    <img
-                      src={imageSrc}
-                      alt={testimonial.author}
-                      onError={(e) => {
-                        const img = e.currentTarget;
-                        if (img.src !== window.location.origin + placeholderThumb) {
-                          img.src = placeholderThumb;
-                        }
-                      }}
-                      className="w-full h-full object-cover object-[50%_18%] block group-hover:scale-105 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none" />
                   </div>
 
                   {/* Floating Colored Parent Label Pill at Bottom */}
-                  <div className={`relative z-20 -mt-7 mx-auto w-[92%] rounded-xl px-3 py-2 text-center shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5 ${theme.pillBg}`}>
+                  <div className={`mx-auto w-full rounded-xl px-3 py-2 text-center shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5 shrink-0 ${theme.pillBg}`}>
                     <p className="font-heading font-extrabold text-[11.5px] sm:text-xs leading-tight truncate">
                       {testimonial.author}
                     </p>

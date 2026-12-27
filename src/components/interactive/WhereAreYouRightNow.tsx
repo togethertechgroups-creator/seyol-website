@@ -181,7 +181,7 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   delivered: {
     stageName: 'Already Delivered',
     headline: 'Already Delivered',
-    summary: 'Honour the sacred fourth trimester with traditional belly binding (Kattu), hot herbal bath fomentation, and expert infant bodywork.',
+    summary: '',
     items: [
       {
         title: 'Signature Infant Massage & Bath',

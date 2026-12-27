@@ -149,7 +149,7 @@ export interface HomeSettings {
 
 export const defaultHomeSettings: HomeSettings = {
   founderStoryImage: '/images/founder-jemma-francis.jpg',
-  founderName: 'Founder, SEYOL',
+  founderName: 'Ms Jemma Francis',
   founderTitle: 'Founder, SEYOL',
   founderSubtitle: 'Certified Birth & Postpartum Doula · Childbirth Educator',
   mothersSupported: '2,400+',

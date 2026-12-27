@@ -66,10 +66,13 @@ export const TrustBadges: React.FC<{
     return (
       <section
         aria-label={pressHeading}
-        className="w-full bg-[#FAF5EE] border-y border-[#E6DACB] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
+        className="w-full bg-[#7B1131] text-white border-y border-[#5A0C24] py-8 sm:py-10 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-5xl mx-auto space-y-5">
-          <h2 className="text-center text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.22em] text-[#7B1131]">
+          <h2
+            className="text-center text-xs sm:text-sm font-heading font-extrabold uppercase tracking-[0.22em] !text-[#F2D59B]"
+            style={{ color: '#F2D59B' }}
+          >
             {pressHeading}
           </h2>
 
@@ -80,7 +83,7 @@ export const TrustBadges: React.FC<{
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Watch SEYOL feature on mewatch"
-            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white/10"
           >
             <svg
               className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
@@ -98,8 +101,8 @@ export const TrustBadges: React.FC<{
               <rect width="36" height="36" rx="10" fill="url(#mewatchGrad)" />
               <path d="M14.5 11.5L25.5 18L14.5 24.5V11.5Z" fill="#FFFFFF" />
             </svg>
-            <span className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-[#2B171D] group-hover:text-[#7B1131] transition-colors">
-              me<span className="font-semibold text-[#8E1C5A]">watch</span>
+            <span className="font-heading text-xl sm:text-2xl font-extrabold tracking-tight text-white group-hover:text-[#F6DF9F] transition-colors">
+              me<span className="font-semibold text-[#F6DF9F]">watch</span>
             </span>
           </a>
 
@@ -109,7 +112,7 @@ export const TrustBadges: React.FC<{
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Watch SEYOL feature on Mediacorp"
-            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white/10"
           >
             <svg
               className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-105"
@@ -117,12 +120,12 @@ export const TrustBadges: React.FC<{
               fill="none"
               aria-hidden="true"
             >
-              <path d="M18 3L31 11V25L18 33L5 25V11L18 3Z" fill="#C8102E" />
-              <path d="M18 3L31 11L18 18V3Z" fill="#E11D48" />
-              <path d="M5 11L18 18L5 25V11Z" fill="#9F1239" />
+              <path d="M18 3L31 11V25L18 33L5 25V11L18 3Z" fill="#FB7185" />
+              <path d="M18 3L31 11L18 18V3Z" fill="#F43F5E" />
+              <path d="M5 11L18 18L5 25V11Z" fill="#E11D48" />
               <path d="M18 18L31 25L18 33V18Z" fill="#F59E0B" />
             </svg>
-            <span className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E1E24] group-hover:text-[#7B1131] transition-colors lowercase">
+            <span className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-[#F6DF9F] transition-colors lowercase">
               mediacorp
             </span>
           </a>
@@ -133,14 +136,14 @@ export const TrustBadges: React.FC<{
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Read SEYOL feature in Tamil Murasu"
-            className="group inline-flex items-center gap-3 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white hover:shadow-warm-xs"
+            className="group inline-flex items-center gap-3 px-4 py-2 rounded-2xl transition-all duration-200 hover:bg-white/10"
           >
-            <span className="w-1.5 h-8 rounded-full bg-[#B91C1C] shrink-0 transition-transform duration-200 group-hover:scale-y-110" />
+            <span className="w-1.5 h-8 rounded-full bg-[#E8C574] shrink-0 transition-transform duration-200 group-hover:scale-y-110" />
             <div className="flex flex-col leading-none text-left">
-              <span className="text-xs sm:text-[13px] font-bold text-[#991B1B] tracking-wide">
+              <span className="text-xs sm:text-[13px] font-bold text-[#F6DF9F] tracking-wide">
                 தமிழ் முரசு
               </span>
-              <span className="font-serif text-lg sm:text-xl font-extrabold tracking-tight text-[#2B171D] group-hover:text-[#7B1131] transition-colors mt-0.5">
+              <span className="font-serif text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-[#F6DF9F] transition-colors mt-0.5">
                 Tamil Murasu
               </span>
             </div>

@@ -68,7 +68,7 @@ export interface EmailCaptureProps {
 
 export const EmailCapture: React.FC<EmailCaptureProps> = ({
   bundleTitle = 'Free New Parent Starter Pack',
-  bundleDescription = 'Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.',
+  bundleDescription = '',
   formTitle = 'Get Your Free Starter Pack',
 }) => {
   const { addGuideLead } = useAdminData();
@@ -276,9 +276,11 @@ export const EmailCapture: React.FC<EmailCaptureProps> = ({
               <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3A1D1D] tracking-tight leading-tight">
                 {bundleTitle}
               </h3>
-              <p className="font-sans text-sm sm:text-base text-[#55403D] leading-relaxed">
-                {bundleDescription}
-              </p>
+              {bundleDescription?.trim() && (
+                <p className="font-sans text-sm sm:text-base text-[#55403D] leading-relaxed">
+                  {bundleDescription}
+                </p>
+              )}
             </div>
 
             {/* Prominent Maroon Digital Bundle Box */}

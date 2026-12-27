@@ -191,9 +191,6 @@ export default function ServicesPage() {
                 Resource
               </span>
             </h2>
-            <p className="font-sans text-sm sm:text-base md:text-lg text-brown-muted max-w-2xl mx-auto leading-relaxed">
-              Start with a free pack of practical checklists and guides for pregnancy, postpartum and newborn care.
-            </p>
           </div>
 
           <EmailCapture />

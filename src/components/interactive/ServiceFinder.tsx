@@ -166,7 +166,7 @@ export const ServiceFinder: React.FC = () => {
 
               {/* Overlay Content Anchored at Bottom-Left (No buttons; whole card navigates) */}
               <div className="relative z-10 p-5 sm:p-6 lg:p-7 space-y-1.5 sm:space-y-2">
-                <span className="inline-block text-[10.5px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#E8C574] drop-shadow-xs">
+                <span className="inline-block w-fit px-3 py-1 rounded-full bg-[#7B1131]/95 backdrop-blur-xs border border-[#E8C574]/50 text-[10px] sm:text-[10.5px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#F6DF9F] shadow-sm">
                   {card.categoryLabel}
                 </span>
                 <h3 className="font-heading text-xl sm:text-2xl lg:text-[23px] font-extrabold text-white group-hover:text-[#F6DF9F] transition-colors leading-snug drop-shadow-sm">
