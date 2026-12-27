@@ -19,7 +19,7 @@ export const TrustBadges: React.FC<{
   mewatchUrl?: string;
 }> = ({
   variant = 'full',
-  pressHeading = 'IN THE PRESS AS SEEN IN',
+  pressHeading = 'AS SEEN IN',
   mewatchUrl = 'https://www.mewatch.sg/show/TheiThroli-30368',
 }) => {
   const { homeSettings } = useAdminData();

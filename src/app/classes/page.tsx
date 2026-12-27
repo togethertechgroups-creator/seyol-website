@@ -232,9 +232,7 @@ export default function ClassesPage() {
       {/* ========================================================================= */}
       {/* SECTION 12: HOW TO START WITH SEYOL                                       */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 site-container mx-auto w-full border-b border-cream-border/60">
-        <ClassRegistrationSteps />
-      </section>
+      <ClassRegistrationSteps />
 
       {/* ========================================================================= */}
       {/* SECTION 14: TESTIMONIALS (#EEDDE2 BG, Trusted by Parents and Learners)    */}

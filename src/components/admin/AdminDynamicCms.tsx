@@ -272,6 +272,39 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
     classesFaqData,
     updateClassesFaq,
     resetClassesFaq,
+    babyMassageClassFaqData,
+    updateBabyMassageClassFaq,
+    resetBabyMassageClassFaq,
+    newbornCareClassFaqData,
+    updateNewbornCareClassFaq,
+    resetNewbornCareClassFaq,
+    postpartumClassFaqData,
+    updatePostpartumClassFaq,
+    resetPostpartumClassFaq,
+    birthPrepClassFaqData,
+    updateBirthPrepClassFaq,
+    resetBirthPrepClassFaq,
+    breastfeedingClassFaqData,
+    updateBreastfeedingClassFaq,
+    resetBreastfeedingClassFaq,
+    prenatalMovementClassFaqData,
+    updatePrenatalMovementClassFaq,
+    resetPrenatalMovementClassFaq,
+    nutritionClassFaqData,
+    updateNutritionClassFaq,
+    resetNutritionClassFaq,
+    familyHelperClassFaqData,
+    updateFamilyHelperClassFaq,
+    resetFamilyHelperClassFaq,
+    newbornPackageFaqData,
+    updateNewbornPackageFaq,
+    resetNewbornPackageFaq,
+    birthPostpartumPackageFaqData,
+    updateBirthPostpartumPackageFaq,
+    resetBirthPostpartumPackageFaq,
+    premiumPackageFaqData,
+    updatePremiumPackageFaq,
+    resetPremiumPackageFaq,
     resetAllCmsToDefault,
   } = useCmsContent();
 
@@ -2256,6 +2289,1658 @@ export const AdminDynamicCms: React.FC<AdminDynamicCmsProps> = ({ onNotify }) =>
                           i === fIdx ? { ...item, a: e.target.value } : item,
                         );
                         updateClassesFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section D: Traditional Baby Massage & Bath Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Traditional Baby Massage &amp; Bath Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Traditional Baby Massage &amp; Bath Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetBabyMassageClassFaq();
+                    notify('Reset Traditional Baby Massage & Bath Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateBabyMassageClassFaq({
+                      faqs: [
+                        ...babyMassageClassFaqData.faqs,
+                        {
+                          id: `bm-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Baby Massage Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={babyMassageClassFaqData.sectionTitle}
+                onChange={(e) => updateBabyMassageClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {babyMassageClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...babyMassageClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateBabyMassageClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= babyMassageClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= babyMassageClassFaqData.faqs.length - 1) return;
+                          const next = [...babyMassageClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateBabyMassageClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateBabyMassageClassFaq({
+                            faqs: babyMassageClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = babyMassageClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateBabyMassageClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = babyMassageClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateBabyMassageClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section E: Newborn Care Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Newborn Care Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Newborn Care Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetNewbornCareClassFaq();
+                    notify('Reset Newborn Care Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateNewbornCareClassFaq({
+                      faqs: [
+                        ...newbornCareClassFaqData.faqs,
+                        {
+                          id: `nc-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Newborn Care Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={newbornCareClassFaqData.sectionTitle}
+                onChange={(e) => updateNewbornCareClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {newbornCareClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...newbornCareClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateNewbornCareClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= newbornCareClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= newbornCareClassFaqData.faqs.length - 1) return;
+                          const next = [...newbornCareClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateNewbornCareClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateNewbornCareClassFaq({
+                            faqs: newbornCareClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = newbornCareClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateNewbornCareClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = newbornCareClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateNewbornCareClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section F: Postpartum & Confinement Preparation Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Postpartum &amp; Confinement Preparation Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Postpartum &amp; Confinement Preparation Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetPostpartumClassFaq();
+                    notify('Reset Postpartum & Confinement Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updatePostpartumClassFaq({
+                      faqs: [
+                        ...postpartumClassFaqData.faqs,
+                        {
+                          id: `pp-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Postpartum Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={postpartumClassFaqData.sectionTitle}
+                onChange={(e) => updatePostpartumClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {postpartumClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...postpartumClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updatePostpartumClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= postpartumClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= postpartumClassFaqData.faqs.length - 1) return;
+                          const next = [...postpartumClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updatePostpartumClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updatePostpartumClassFaq({
+                            faqs: postpartumClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = postpartumClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updatePostpartumClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = postpartumClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updatePostpartumClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section G: Birth Preparation Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Birth Preparation Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Birth Preparation Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetBirthPrepClassFaq();
+                    notify('Reset Birth Preparation Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateBirthPrepClassFaq({
+                      faqs: [
+                        ...birthPrepClassFaqData.faqs,
+                        {
+                          id: `bp-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Birth Preparation Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={birthPrepClassFaqData.sectionTitle}
+                onChange={(e) => updateBirthPrepClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {birthPrepClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...birthPrepClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateBirthPrepClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= birthPrepClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= birthPrepClassFaqData.faqs.length - 1) return;
+                          const next = [...birthPrepClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateBirthPrepClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateBirthPrepClassFaq({
+                            faqs: birthPrepClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = birthPrepClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateBirthPrepClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = birthPrepClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateBirthPrepClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section H: Breastfeeding & Bottle Feeding Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Breastfeeding &amp; Bottle Feeding Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Breastfeeding &amp; Bottle Feeding Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetBreastfeedingClassFaq();
+                    notify('Reset Breastfeeding & Bottle Feeding Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateBreastfeedingClassFaq({
+                      faqs: [
+                        ...breastfeedingClassFaqData.faqs,
+                        {
+                          id: `bf-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Breastfeeding Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={breastfeedingClassFaqData.sectionTitle}
+                onChange={(e) => updateBreastfeedingClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {breastfeedingClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...breastfeedingClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateBreastfeedingClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= breastfeedingClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= breastfeedingClassFaqData.faqs.length - 1) return;
+                          const next = [...breastfeedingClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateBreastfeedingClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateBreastfeedingClassFaq({
+                            faqs: breastfeedingClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = breastfeedingClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateBreastfeedingClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = breastfeedingClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateBreastfeedingClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section I: Prenatal Movement & Comfort Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Prenatal Movement &amp; Comfort Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Prenatal Movement &amp; Comfort Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetPrenatalMovementClassFaq();
+                    notify('Reset Prenatal Movement & Comfort Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updatePrenatalMovementClassFaq({
+                      faqs: [
+                        ...prenatalMovementClassFaqData.faqs,
+                        {
+                          id: `pm-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Prenatal Movement Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={prenatalMovementClassFaqData.sectionTitle}
+                onChange={(e) => updatePrenatalMovementClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {prenatalMovementClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...prenatalMovementClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updatePrenatalMovementClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= prenatalMovementClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= prenatalMovementClassFaqData.faqs.length - 1) return;
+                          const next = [...prenatalMovementClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updatePrenatalMovementClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updatePrenatalMovementClassFaq({
+                            faqs: prenatalMovementClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = prenatalMovementClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updatePrenatalMovementClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = prenatalMovementClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updatePrenatalMovementClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section J: Pregnancy & Postpartum Nutrition Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Pregnancy &amp; Postpartum Nutrition Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Pregnancy &amp; Postpartum Nutrition Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetNutritionClassFaq();
+                    notify('Reset Pregnancy & Postpartum Nutrition Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateNutritionClassFaq({
+                      faqs: [
+                        ...nutritionClassFaqData.faqs,
+                        {
+                          id: `nut-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Nutrition Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={nutritionClassFaqData.sectionTitle}
+                onChange={(e) => updateNutritionClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {nutritionClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...nutritionClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateNutritionClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= nutritionClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= nutritionClassFaqData.faqs.length - 1) return;
+                          const next = [...nutritionClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateNutritionClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateNutritionClassFaq({
+                            faqs: nutritionClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = nutritionClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateNutritionClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = nutritionClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateNutritionClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section K: Family & Helper Newborn Care Class FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Family &amp; Helper Newborn Care Class — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Family &amp; Helper Newborn Care Class page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetFamilyHelperClassFaq();
+                    notify('Reset Family & Helper Newborn Care Class FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateFamilyHelperClassFaq({
+                      faqs: [
+                        ...familyHelperClassFaqData.faqs,
+                        {
+                          id: `fh-cls-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Family & Helper Class FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={familyHelperClassFaqData.sectionTitle}
+                onChange={(e) => updateFamilyHelperClassFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {familyHelperClassFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...familyHelperClassFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateFamilyHelperClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= familyHelperClassFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= familyHelperClassFaqData.faqs.length - 1) return;
+                          const next = [...familyHelperClassFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateFamilyHelperClassFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateFamilyHelperClassFaq({
+                            faqs: familyHelperClassFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = familyHelperClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateFamilyHelperClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = familyHelperClassFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateFamilyHelperClassFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section L: Newborn Care, Massage, Bath & Feeding Class Package FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Newborn Care, Massage, Bath &amp; Feeding Class Package — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Newborn Care, Massage, Bath &amp; Feeding Class Package page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetNewbornPackageFaq();
+                    notify('Reset Newborn Care, Massage, Bath & Feeding Package FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateNewbornPackageFaq({
+                      faqs: [
+                        ...newbornPackageFaqData.faqs,
+                        {
+                          id: `nb-pkg-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Newborn Package FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={newbornPackageFaqData.sectionTitle}
+                onChange={(e) => updateNewbornPackageFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {newbornPackageFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...newbornPackageFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateNewbornPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= newbornPackageFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= newbornPackageFaqData.faqs.length - 1) return;
+                          const next = [...newbornPackageFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateNewbornPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateNewbornPackageFaq({
+                            faqs: newbornPackageFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = newbornPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateNewbornPackageFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = newbornPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateNewbornPackageFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section M: Birth, Newborn Care & Postpartum Preparation Package FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Birth, Newborn Care &amp; Postpartum Preparation Package — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Birth, Newborn Care &amp; Postpartum Preparation Package page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetBirthPostpartumPackageFaq();
+                    notify('Reset Birth, Newborn Care & Postpartum Package FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateBirthPostpartumPackageFaq({
+                      faqs: [
+                        ...birthPostpartumPackageFaqData.faqs,
+                        {
+                          id: `bpp-pkg-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Birth & Postpartum Package FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={birthPostpartumPackageFaqData.sectionTitle}
+                onChange={(e) =>
+                  updateBirthPostpartumPackageFaq({ sectionTitle: e.target.value })
+                }
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {birthPostpartumPackageFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...birthPostpartumPackageFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updateBirthPostpartumPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= birthPostpartumPackageFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= birthPostpartumPackageFaqData.faqs.length - 1) return;
+                          const next = [...birthPostpartumPackageFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updateBirthPostpartumPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateBirthPostpartumPackageFaq({
+                            faqs: birthPostpartumPackageFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = birthPostpartumPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updateBirthPostpartumPackageFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = birthPostpartumPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updateBirthPostpartumPackageFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section N: Premium Birth, Newborn Care & Postpartum Nutrition Package FAQ Section */}
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-stone-100 gap-2">
+              <div>
+                <h3 className="font-heading text-lg font-bold text-stone-900">
+                  Premium Birth, Newborn Care &amp; Postpartum Nutrition Package — FAQ Section
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Add, edit, delete, and reorder FAQ questions shown on the Premium Birth, Newborn Care &amp; Postpartum Nutrition Package page.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetPremiumPackageFaq();
+                    notify('Reset Premium Package FAQs to default');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center space-x-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updatePremiumPackageFaq({
+                      faqs: [
+                        ...premiumPackageFaqData.faqs,
+                        {
+                          id: `prem-pkg-faq-${Date.now()}`,
+                          q: 'New Question',
+                          a: 'Enter the answer for parents here.',
+                        },
+                      ],
+                    });
+                    notify('Added new Premium Package FAQ item');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#7B1131] text-white text-xs font-bold flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
+                FAQ Section Heading
+              </label>
+              <input
+                type="text"
+                value={premiumPackageFaqData.sectionTitle}
+                onChange={(e) => updatePremiumPackageFaq({ sectionTitle: e.target.value })}
+                className="w-full px-3.5 py-2 text-xs rounded-xl bg-stone-50 border border-stone-200 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+              />
+            </div>
+
+            <div className="space-y-3">
+              {premiumPackageFaqData.faqs.map((faq, fIdx) => (
+                <div
+                  key={faq.id}
+                  className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-stone-800">
+                      Question {fIdx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={fIdx === 0}
+                        onClick={() => {
+                          if (fIdx === 0) return;
+                          const next = [...premiumPackageFaqData.faqs];
+                          [next[fIdx - 1], next[fIdx]] = [next[fIdx], next[fIdx - 1]];
+                          updatePremiumPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Up
+                      </button>
+                      <button
+                        type="button"
+                        disabled={fIdx >= premiumPackageFaqData.faqs.length - 1}
+                        onClick={() => {
+                          if (fIdx >= premiumPackageFaqData.faqs.length - 1) return;
+                          const next = [...premiumPackageFaqData.faqs];
+                          [next[fIdx], next[fIdx + 1]] = [next[fIdx + 1], next[fIdx]];
+                          updatePremiumPackageFaq({ faqs: next });
+                        }}
+                        className="px-2 py-1 text-[10px] font-bold rounded border border-stone-200 bg-white hover:bg-stone-100 disabled:opacity-40 cursor-pointer"
+                      >
+                        Down
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updatePremiumPackageFaq({
+                            faqs: premiumPackageFaqData.faqs.filter((_, i) => i !== fIdx),
+                          });
+                          notify('Deleted FAQ item');
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded cursor-pointer"
+                        title="Delete FAQ"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Question
+                    </label>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) => {
+                        const updated = premiumPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, q: e.target.value } : item,
+                        );
+                        updatePremiumPackageFaq({ faqs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-bold text-stone-600 mb-1">
+                      Answer
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) => {
+                        const updated = premiumPackageFaqData.faqs.map((item, i) =>
+                          i === fIdx ? { ...item, a: e.target.value } : item,
+                        );
+                        updatePremiumPackageFaq({ faqs: updated });
                       }}
                       className="w-full px-3 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
                     />

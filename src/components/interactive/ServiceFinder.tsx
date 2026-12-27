@@ -70,8 +70,11 @@ export const ServiceFinder: React.FC = () => {
         : rawCmsImage || base?.heroImage || item.fallbackImage;
     const imagePosition =
       item.slug === 'stay-in-confinement-nanny-support'
-        ? '55% 47%'
-        : base?.imagePosition || 'center center';
+        ? '60% 32%'
+        : item.slug === 'mother-and-baby-combo-packages' ||
+            item.slug === 'postpartum-massage-and-wrap'
+          ? 'center 18%'
+          : base?.imagePosition || 'center 25%';
     return {
       slug: item.slug,
       href: `/services/${item.slug}`,
@@ -154,26 +157,23 @@ export const ServiceFinder: React.FC = () => {
               {/* Rich SEYOL Maroon-Anchored Gradient Vignette for Readability */}
               {idx === 3 ? (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#21050D]/92 via-[#2B0712]/55 to-transparent pointer-events-none" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#21050D]/75 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#1A0308]/95 via-[#26060F]/82 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A0308]/90 via-[#26060F]/35 to-transparent pointer-events-none" />
                 </>
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-t from-[#21050D]/95 via-[#300814]/60 to-[#21050D]/15 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A0308]/95 via-[#2B0712]/65 to-[#1A0308]/20 pointer-events-none" />
               )}
 
-              {/* Overlay Content Anchored at Bottom-Left */}
+              {/* Overlay Content Anchored at Bottom-Left (No buttons; whole card navigates) */}
               <div className="relative z-10 p-5 sm:p-6 lg:p-7 space-y-1.5 sm:space-y-2">
-                <span className="block text-[10.5px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#E8C574]">
+                <span className="inline-block text-[10.5px] sm:text-[11px] font-heading font-extrabold uppercase tracking-[0.16em] text-[#E8C574] drop-shadow-xs">
                   {card.categoryLabel}
                 </span>
-                <h3
-                  className="text-xl sm:text-2xl lg:text-[23px] font-bold text-white group-hover:text-[#F6DF9F] transition-colors leading-snug drop-shadow-xs"
-                  style={{ fontFamily: 'Georgia, serif' }}
-                >
+                <h3 className="font-heading text-xl sm:text-2xl lg:text-[23px] font-extrabold text-white group-hover:text-[#F6DF9F] transition-colors leading-snug drop-shadow-sm">
                   {card.title}
                 </h3>
                 <p
-                  className={`font-sans text-xs sm:text-[13.5px] text-white/90 leading-relaxed drop-shadow-xs ${
+                  className={`font-sans text-xs sm:text-[13.5px] text-white/95 leading-relaxed drop-shadow-xs ${
                     idx === 3 ? 'max-w-lg' : 'max-w-md'
                   }`}
                 >

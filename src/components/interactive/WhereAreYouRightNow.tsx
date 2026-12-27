@@ -162,7 +162,7 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   birth: {
     stageName: 'Preparing for Birth',
     headline: 'Preparing for Birth',
-    summary: 'Enter your birthing room with calmness, physiological mastery, and continuous advocate support tailored to your birth sanctuary.',
+    summary: '',
     items: [
       {
         title: 'Birth Doula Support',

@@ -20,6 +20,17 @@ const CMS_KEYS = {
   CLASSES_EXPLORE: 'seyol_cms_classes_explore_v3',
   CLASSES_POPULAR: 'seyol_cms_classes_popular_v3',
   CLASSES_FAQ: 'seyol_cms_classes_faq_v1',
+  BABY_MASSAGE_CLASS_FAQ: 'seyol_cms_baby_massage_class_faq_v1',
+  NEWBORN_CARE_CLASS_FAQ: 'seyol_cms_newborn_care_class_faq_v1',
+  POSTPARTUM_CLASS_FAQ: 'seyol_cms_postpartum_class_faq_v1',
+  BIRTH_PREP_CLASS_FAQ: 'seyol_cms_birth_prep_class_faq_v1',
+  BREASTFEEDING_CLASS_FAQ: 'seyol_cms_breastfeeding_class_faq_v1',
+  PRENATAL_MOVEMENT_CLASS_FAQ: 'seyol_cms_prenatal_movement_class_faq_v1',
+  NUTRITION_CLASS_FAQ: 'seyol_cms_nutrition_class_faq_v1',
+  FAMILY_HELPER_CLASS_FAQ: 'seyol_cms_family_helper_class_faq_v1',
+  NEWBORN_PACKAGE_FAQ: 'seyol_cms_newborn_package_faq_v1',
+  BIRTH_POSTPARTUM_PACKAGE_FAQ: 'seyol_cms_birth_postpartum_package_faq_v1',
+  PREMIUM_PACKAGE_FAQ: 'seyol_cms_premium_package_faq_v1',
   PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v2',
   PRODUCTS_FAVOURITES: 'seyol_cms_products_favourites_v2',
   CAREERS_LEARN_GROW: 'seyol_cms_careers_learn_grow_v2',
@@ -2230,6 +2241,237 @@ export const defaultClassesFaqData: CmsClassesFaqData = {
   ],
 };
 
+export const defaultBabyMassageClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'bm-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: 'You can attend during pregnancy or after your baby is born, depending on when you would like to begin learning.',
+    },
+    {
+      id: 'bm-cls-faq-2',
+      q: 'Can my spouse or family member attend the class with me?',
+      a: "Yes, your spouse or family members involved in your baby's care can learn alongside you.",
+    },
+    {
+      id: 'bm-cls-faq-3',
+      q: 'Can I attend this class if I have no experience with baby massage or bathing?',
+      a: 'Absolutely. The class is designed for beginners, with easy-to-follow demonstrations and personalised guidance.',
+    },
+  ],
+};
+
+export const defaultNewbornCareClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'nc-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: "You can attend during pregnancy to prepare for your baby's arrival or after childbirth to improve your newborn care skills.",
+    },
+    {
+      id: 'nc-cls-faq-2',
+      q: 'Is this class suitable for first-time parents?',
+      a: 'Yes, this class is designed to equip parents with essential newborn care knowledge and practical skills, regardless of previous experience.',
+    },
+    {
+      id: 'nc-cls-faq-3',
+      q: 'Can my spouse or family members attend with me?',
+      a: "Yes, we encourage family members involved in your baby's daily care to learn alongside you.",
+    },
+  ],
+};
+
+export const defaultPostpartumClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'pp-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: 'We recommend attending during pregnancy so you have sufficient time to prepare for your postpartum recovery and confinement period.',
+    },
+    {
+      id: 'pp-cls-faq-2',
+      q: 'Can I attend this class after giving birth?',
+      a: 'Yes, the class is also suitable for new mothers seeking guidance on postpartum care and recovery.',
+    },
+    {
+      id: 'pp-cls-faq-3',
+      q: 'Is this class suitable for mothers planning a C-section?',
+      a: 'Yes. As this is a private class, guidance can be tailored to your individual circumstances and type of delivery.',
+    },
+  ],
+};
+
+export const defaultBirthPrepClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'bp-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: 'We recommend attending during your second or third trimester, allowing sufficient time to prepare before your expected delivery date.',
+    },
+    {
+      id: 'bp-cls-faq-2',
+      q: 'Is this class suitable for mothers planning a C-section?',
+      a: 'Yes. The class covers different birth options and medical procedures, with guidance tailored to your individual circumstances.',
+    },
+    {
+      id: 'bp-cls-faq-3',
+      q: 'Can my birth partner attend the class with me?',
+      a: 'Yes, we encourage your birth partner to participate and learn practical ways to support you throughout labour and childbirth.',
+    },
+  ],
+};
+
+export const defaultBreastfeedingClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'bf-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: 'You can attend during pregnancy to prepare for feeding your baby or after childbirth to improve your understanding and feeding techniques.',
+    },
+    {
+      id: 'bf-cls-faq-2',
+      q: 'Is this class suitable if I plan to exclusively breastfeed?',
+      a: 'Yes. The class covers lactation, breastfeeding positions, latching techniques, milk supply and common breastfeeding challenges.',
+    },
+    {
+      id: 'bf-cls-faq-3',
+      q: 'Will I learn about formula feeding?',
+      a: 'Yes. The class covers formula feeding essentials, preparation and bottle feeding techniques.',
+    },
+  ],
+};
+
+export const defaultPrenatalMovementClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'pm-cls-faq-1',
+      q: 'When is the best time to attend this class?',
+      a: 'The class can be attended at different stages of pregnancy, with movement and comfort techniques adapted to your individual circumstances.',
+    },
+    {
+      id: 'pm-cls-faq-2',
+      q: 'Do I need previous exercise or yoga experience?',
+      a: 'No. The class is beginner-friendly, with easy-to-follow exercises and personalised guidance.',
+    },
+    {
+      id: 'pm-cls-faq-3',
+      q: 'Can I attend if I am experiencing pregnancy discomforts?',
+      a: 'Yes. The class covers practical techniques to help manage common discomforts such as back tension, muscular stiffness and tiredness. Guidance is tailored to your individual needs.',
+    },
+  ],
+};
+
+export const defaultNutritionClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'nut-cls-faq-1',
+      q: 'Is this class suitable for vegetarians?',
+      a: 'Yes. Dietary guidance can be adapted to your individual food preferences and dietary requirements.',
+    },
+    {
+      id: 'nut-cls-faq-2',
+      q: 'Will I learn about traditional Indian confinement foods?',
+      a: 'Yes. The class explores traditional confinement foods, commonly used herbs and spices, meal preparation and foods to include or limit.',
+    },
+    {
+      id: 'nut-cls-faq-3',
+      q: 'Will I learn how to prepare confinement meals?',
+      a: 'Yes. The class covers confinement food preparation, cooking methods, meal planning and portion sizes.',
+    },
+  ],
+};
+
+export const defaultFamilyHelperClassFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'fh-cls-faq-1',
+      q: 'Is this class suitable for helpers without newborn care experience?',
+      a: 'Yes. The class is designed for caregivers with different levels of experience, including those caring for a newborn for the first time.',
+    },
+    {
+      id: 'fh-cls-faq-2',
+      q: 'How is this class different from the Newborn Care Class for New Parents?',
+      a: 'While the Newborn Care Class focuses on essential baby-care techniques, this class focuses on caregiving responsibilities, supporting the mother, household management, communication and teamwork.',
+    },
+    {
+      id: 'fh-cls-faq-3',
+      q: 'Can the class be tailored to our household routines and preferences?',
+      a: "Yes. As this is a private class, guidance can be tailored to your family's needs, caregiving arrangements and household routines.",
+    },
+  ],
+};
+
+export const defaultNewbornPackageFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'nb-pkg-faq-1',
+      q: 'Do I need to complete all three classes on the same day?',
+      a: 'No. Each class can be scheduled separately according to your availability and learning preferences.',
+    },
+    {
+      id: 'nb-pkg-faq-2',
+      q: 'Is there a recommended order for attending the classes?',
+      a: 'We recommend starting with the Newborn Care Class, followed by the Breastfeeding & Bottle Feeding Class and the Traditional Baby Massage & Bath Class.',
+    },
+    {
+      id: 'nb-pkg-faq-3',
+      q: 'Are the classes conducted privately or in a group?',
+      a: 'All three classes are conducted as private one-to-one sessions, allowing the instructor to focus on your individual learning needs.',
+    },
+  ],
+};
+
+export const defaultBirthPostpartumPackageFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'bpp-pkg-faq-1',
+      q: 'Can my birth partner attend the classes with me?',
+      a: 'Birth partners are encouraged to participate to better understand childbirth, maternal recovery and their responsibilities in caring for the newborn.',
+    },
+    {
+      id: 'bpp-pkg-faq-2',
+      q: 'How many sessions are included in this package?',
+      a: 'The package includes five classes conducted across six sessions, totalling 12 hours of learning. The Birth Preparation Class is divided into two sessions.',
+    },
+    {
+      id: 'bpp-pkg-faq-3',
+      q: 'Are the classes suitable for parents who have had children before?',
+      a: 'Yes. The package is suitable for both first-time and experienced parents looking to refresh their knowledge or prepare differently for their upcoming birth.',
+    },
+  ],
+};
+
+export const defaultPremiumPackageFaqData: CmsClassesFaqData = {
+  sectionTitle: 'Quick Answers Before You Register',
+  faqs: [
+    {
+      id: 'prem-pkg-faq-1',
+      q: 'When is the best time to register for this package?',
+      a: 'We recommend registering during early pregnancy, allowing you to benefit from prenatal movement and nutrition education while gradually preparing for childbirth and parenthood.',
+    },
+    {
+      id: 'prem-pkg-faq-2',
+      q: 'How many classes and sessions are included?',
+      a: 'The package includes seven classes conducted across eight sessions, totalling 15 hours of learning.',
+    },
+    {
+      id: 'prem-pkg-faq-3',
+      q: 'Do I need to complete all seven classes before childbirth?',
+      a: 'While we recommend completing the classes before your expected delivery date, selected classes can also be scheduled after childbirth according to your needs.',
+    },
+  ],
+};
+
 export const defaultResourcesFaqData: CmsResourcesFaqData = {
   sectionTitle: 'Questions Before You Purchase or Sign Up?',
   faqs: [
@@ -2715,6 +2957,61 @@ interface CmsDynamicContextType {
   updateClassesFaq: (data: Partial<CmsClassesFaqData>) => void;
   resetClassesFaq: () => void;
 
+  // Traditional Baby Massage & Bath Class Page FAQs
+  babyMassageClassFaqData: CmsClassesFaqData;
+  updateBabyMassageClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetBabyMassageClassFaq: () => void;
+
+  // Newborn Care Class Page FAQs
+  newbornCareClassFaqData: CmsClassesFaqData;
+  updateNewbornCareClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetNewbornCareClassFaq: () => void;
+
+  // Postpartum & Confinement Preparation Class Page FAQs
+  postpartumClassFaqData: CmsClassesFaqData;
+  updatePostpartumClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetPostpartumClassFaq: () => void;
+
+  // Birth Preparation Class Page FAQs
+  birthPrepClassFaqData: CmsClassesFaqData;
+  updateBirthPrepClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetBirthPrepClassFaq: () => void;
+
+  // Breastfeeding & Bottle Feeding Class Page FAQs
+  breastfeedingClassFaqData: CmsClassesFaqData;
+  updateBreastfeedingClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetBreastfeedingClassFaq: () => void;
+
+  // Prenatal Movement & Comfort Class Page FAQs
+  prenatalMovementClassFaqData: CmsClassesFaqData;
+  updatePrenatalMovementClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetPrenatalMovementClassFaq: () => void;
+
+  // Pregnancy & Postpartum Nutrition Class Page FAQs
+  nutritionClassFaqData: CmsClassesFaqData;
+  updateNutritionClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetNutritionClassFaq: () => void;
+
+  // Family & Helper Newborn Care Class Page FAQs
+  familyHelperClassFaqData: CmsClassesFaqData;
+  updateFamilyHelperClassFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetFamilyHelperClassFaq: () => void;
+
+  // Newborn Care, Massage, Bath & Feeding Class Package Page FAQs
+  newbornPackageFaqData: CmsClassesFaqData;
+  updateNewbornPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetNewbornPackageFaq: () => void;
+
+  // Birth, Newborn Care & Postpartum Preparation Package Page FAQs
+  birthPostpartumPackageFaqData: CmsClassesFaqData;
+  updateBirthPostpartumPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetBirthPostpartumPackageFaq: () => void;
+
+  // Premium Birth, Newborn Care & Postpartum Nutrition Package Page FAQs
+  premiumPackageFaqData: CmsClassesFaqData;
+  updatePremiumPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
+  resetPremiumPackageFaq: () => void;
+
   // Stay-In Confinement Nanny Support Page CMS
   nannyPageData: CmsNannyPageData;
   updateNannyPage: (data: Partial<CmsNannyPageData>) => void;
@@ -2825,6 +3122,37 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [careerFaqData, setCareerFaqData] = useState<CmsCareerFaqData>(defaultCareerFaqData);
   const [resourcesFaqData, setResourcesFaqData] = useState<CmsResourcesFaqData>(defaultResourcesFaqData);
   const [classesFaqData, setClassesFaqData] = useState<CmsClassesFaqData>(defaultClassesFaqData);
+  const [babyMassageClassFaqData, setBabyMassageClassFaqData] = useState<CmsClassesFaqData>(
+    defaultBabyMassageClassFaqData,
+  );
+  const [newbornCareClassFaqData, setNewbornCareClassFaqData] = useState<CmsClassesFaqData>(
+    defaultNewbornCareClassFaqData,
+  );
+  const [postpartumClassFaqData, setPostpartumClassFaqData] = useState<CmsClassesFaqData>(
+    defaultPostpartumClassFaqData,
+  );
+  const [birthPrepClassFaqData, setBirthPrepClassFaqData] = useState<CmsClassesFaqData>(
+    defaultBirthPrepClassFaqData,
+  );
+  const [breastfeedingClassFaqData, setBreastfeedingClassFaqData] = useState<CmsClassesFaqData>(
+    defaultBreastfeedingClassFaqData,
+  );
+  const [prenatalMovementClassFaqData, setPrenatalMovementClassFaqData] =
+    useState<CmsClassesFaqData>(defaultPrenatalMovementClassFaqData);
+  const [nutritionClassFaqData, setNutritionClassFaqData] = useState<CmsClassesFaqData>(
+    defaultNutritionClassFaqData,
+  );
+  const [familyHelperClassFaqData, setFamilyHelperClassFaqData] = useState<CmsClassesFaqData>(
+    defaultFamilyHelperClassFaqData,
+  );
+  const [newbornPackageFaqData, setNewbornPackageFaqData] = useState<CmsClassesFaqData>(
+    defaultNewbornPackageFaqData,
+  );
+  const [birthPostpartumPackageFaqData, setBirthPostpartumPackageFaqData] =
+    useState<CmsClassesFaqData>(defaultBirthPostpartumPackageFaqData);
+  const [premiumPackageFaqData, setPremiumPackageFaqData] = useState<CmsClassesFaqData>(
+    defaultPremiumPackageFaqData,
+  );
   const [nannyPageData, setNannyPageData] = useState<CmsNannyPageData>(defaultNannyPageData);
 
   // Load from localStorage & IndexedDB on mount & sync updates live across tabs
@@ -2915,6 +3243,57 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.CLASSES_FAQ:
           setClassesFaqData({ ...defaultClassesFaqData, ...(val as any) });
           break;
+        case CMS_KEYS.BABY_MASSAGE_CLASS_FAQ:
+          setBabyMassageClassFaqData({ ...defaultBabyMassageClassFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.NEWBORN_CARE_CLASS_FAQ:
+          setNewbornCareClassFaqData({ ...defaultNewbornCareClassFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.POSTPARTUM_CLASS_FAQ:
+          setPostpartumClassFaqData({ ...defaultPostpartumClassFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.BIRTH_PREP_CLASS_FAQ:
+          setBirthPrepClassFaqData({ ...defaultBirthPrepClassFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.BREASTFEEDING_CLASS_FAQ:
+          setBreastfeedingClassFaqData({ ...defaultBreastfeedingClassFaqData, ...(val as any) });
+          break;
+        case CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ:
+          setPrenatalMovementClassFaqData({
+            ...defaultPrenatalMovementClassFaqData,
+            ...(val as any),
+          });
+          break;
+        case CMS_KEYS.NUTRITION_CLASS_FAQ:
+          setNutritionClassFaqData({
+            ...defaultNutritionClassFaqData,
+            ...(val as any),
+          });
+          break;
+        case CMS_KEYS.FAMILY_HELPER_CLASS_FAQ:
+          setFamilyHelperClassFaqData({
+            ...defaultFamilyHelperClassFaqData,
+            ...(val as any),
+          });
+          break;
+        case CMS_KEYS.NEWBORN_PACKAGE_FAQ:
+          setNewbornPackageFaqData({
+            ...defaultNewbornPackageFaqData,
+            ...(val as any),
+          });
+          break;
+        case CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ:
+          setBirthPostpartumPackageFaqData({
+            ...defaultBirthPostpartumPackageFaqData,
+            ...(val as any),
+          });
+          break;
+        case CMS_KEYS.PREMIUM_PACKAGE_FAQ:
+          setPremiumPackageFaqData({
+            ...defaultPremiumPackageFaqData,
+            ...(val as any),
+          });
+          break;
         case CMS_KEYS.NANNY_PAGE:
           setNannyPageData({ ...defaultNannyPageData, ...(val as any) });
           break;
@@ -2962,6 +3341,39 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setCareerFaqData(load(CMS_KEYS.CAREER_FAQ, defaultCareerFaqData));
         setResourcesFaqData(load(CMS_KEYS.RESOURCES_FAQ, defaultResourcesFaqData));
         setClassesFaqData(load(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData));
+        setBabyMassageClassFaqData(
+          load(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, defaultBabyMassageClassFaqData),
+        );
+        setNewbornCareClassFaqData(
+          load(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, defaultNewbornCareClassFaqData),
+        );
+        setPostpartumClassFaqData(
+          load(CMS_KEYS.POSTPARTUM_CLASS_FAQ, defaultPostpartumClassFaqData),
+        );
+        setBirthPrepClassFaqData(
+          load(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, defaultBirthPrepClassFaqData),
+        );
+        setBreastfeedingClassFaqData(
+          load(CMS_KEYS.BREASTFEEDING_CLASS_FAQ, defaultBreastfeedingClassFaqData),
+        );
+        setPrenatalMovementClassFaqData(
+          load(CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ, defaultPrenatalMovementClassFaqData),
+        );
+        setNutritionClassFaqData(
+          load(CMS_KEYS.NUTRITION_CLASS_FAQ, defaultNutritionClassFaqData),
+        );
+        setFamilyHelperClassFaqData(
+          load(CMS_KEYS.FAMILY_HELPER_CLASS_FAQ, defaultFamilyHelperClassFaqData),
+        );
+        setNewbornPackageFaqData(
+          load(CMS_KEYS.NEWBORN_PACKAGE_FAQ, defaultNewbornPackageFaqData),
+        );
+        setBirthPostpartumPackageFaqData(
+          load(CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ, defaultBirthPostpartumPackageFaqData),
+        );
+        setPremiumPackageFaqData(
+          load(CMS_KEYS.PREMIUM_PACKAGE_FAQ, defaultPremiumPackageFaqData),
+        );
         setNannyPageData(load(CMS_KEYS.NANNY_PAGE, defaultNannyPageData));
 
         // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
@@ -3285,6 +3697,110 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData, setClassesFaqData);
   };
 
+  const updateBabyMassageClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...babyMassageClassFaqData, ...data };
+    persist(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, next, setBabyMassageClassFaqData);
+  };
+  const resetBabyMassageClassFaq = () => {
+    persist(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, defaultBabyMassageClassFaqData, setBabyMassageClassFaqData);
+  };
+
+  const updateNewbornCareClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...newbornCareClassFaqData, ...data };
+    persist(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, next, setNewbornCareClassFaqData);
+  };
+  const resetNewbornCareClassFaq = () => {
+    persist(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, defaultNewbornCareClassFaqData, setNewbornCareClassFaqData);
+  };
+
+  const updatePostpartumClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...postpartumClassFaqData, ...data };
+    persist(CMS_KEYS.POSTPARTUM_CLASS_FAQ, next, setPostpartumClassFaqData);
+  };
+  const resetPostpartumClassFaq = () => {
+    persist(CMS_KEYS.POSTPARTUM_CLASS_FAQ, defaultPostpartumClassFaqData, setPostpartumClassFaqData);
+  };
+
+  const updateBirthPrepClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...birthPrepClassFaqData, ...data };
+    persist(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, next, setBirthPrepClassFaqData);
+  };
+  const resetBirthPrepClassFaq = () => {
+    persist(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, defaultBirthPrepClassFaqData, setBirthPrepClassFaqData);
+  };
+
+  const updateBreastfeedingClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...breastfeedingClassFaqData, ...data };
+    persist(CMS_KEYS.BREASTFEEDING_CLASS_FAQ, next, setBreastfeedingClassFaqData);
+  };
+  const resetBreastfeedingClassFaq = () => {
+    persist(
+      CMS_KEYS.BREASTFEEDING_CLASS_FAQ,
+      defaultBreastfeedingClassFaqData,
+      setBreastfeedingClassFaqData,
+    );
+  };
+
+  const updatePrenatalMovementClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...prenatalMovementClassFaqData, ...data };
+    persist(CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ, next, setPrenatalMovementClassFaqData);
+  };
+  const resetPrenatalMovementClassFaq = () => {
+    persist(
+      CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ,
+      defaultPrenatalMovementClassFaqData,
+      setPrenatalMovementClassFaqData,
+    );
+  };
+
+  const updateNutritionClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...nutritionClassFaqData, ...data };
+    persist(CMS_KEYS.NUTRITION_CLASS_FAQ, next, setNutritionClassFaqData);
+  };
+  const resetNutritionClassFaq = () => {
+    persist(CMS_KEYS.NUTRITION_CLASS_FAQ, defaultNutritionClassFaqData, setNutritionClassFaqData);
+  };
+
+  const updateFamilyHelperClassFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...familyHelperClassFaqData, ...data };
+    persist(CMS_KEYS.FAMILY_HELPER_CLASS_FAQ, next, setFamilyHelperClassFaqData);
+  };
+  const resetFamilyHelperClassFaq = () => {
+    persist(
+      CMS_KEYS.FAMILY_HELPER_CLASS_FAQ,
+      defaultFamilyHelperClassFaqData,
+      setFamilyHelperClassFaqData,
+    );
+  };
+
+  const updateNewbornPackageFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...newbornPackageFaqData, ...data };
+    persist(CMS_KEYS.NEWBORN_PACKAGE_FAQ, next, setNewbornPackageFaqData);
+  };
+  const resetNewbornPackageFaq = () => {
+    persist(CMS_KEYS.NEWBORN_PACKAGE_FAQ, defaultNewbornPackageFaqData, setNewbornPackageFaqData);
+  };
+
+  const updateBirthPostpartumPackageFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...birthPostpartumPackageFaqData, ...data };
+    persist(CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ, next, setBirthPostpartumPackageFaqData);
+  };
+  const resetBirthPostpartumPackageFaq = () => {
+    persist(
+      CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ,
+      defaultBirthPostpartumPackageFaqData,
+      setBirthPostpartumPackageFaqData,
+    );
+  };
+
+  const updatePremiumPackageFaq = (data: Partial<CmsClassesFaqData>) => {
+    const next = { ...premiumPackageFaqData, ...data };
+    persist(CMS_KEYS.PREMIUM_PACKAGE_FAQ, next, setPremiumPackageFaqData);
+  };
+  const resetPremiumPackageFaq = () => {
+    persist(CMS_KEYS.PREMIUM_PACKAGE_FAQ, defaultPremiumPackageFaqData, setPremiumPackageFaqData);
+  };
+
   const updateNannyPage = (data: Partial<CmsNannyPageData>) => {
     const next = { ...nannyPageData, ...data };
     persist(CMS_KEYS.NANNY_PAGE, next, setNannyPageData);
@@ -3321,6 +3837,17 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetCareerFaq();
     resetResourcesFaq();
     resetClassesFaq();
+    resetBabyMassageClassFaq();
+    resetNewbornCareClassFaq();
+    resetPostpartumClassFaq();
+    resetBirthPrepClassFaq();
+    resetBreastfeedingClassFaq();
+    resetPrenatalMovementClassFaq();
+    resetNutritionClassFaq();
+    resetFamilyHelperClassFaq();
+    resetNewbornPackageFaq();
+    resetBirthPostpartumPackageFaq();
+    resetPremiumPackageFaq();
     resetNannyPage();
   };
 
@@ -3409,6 +3936,39 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         classesFaqData,
         updateClassesFaq,
         resetClassesFaq,
+        babyMassageClassFaqData,
+        updateBabyMassageClassFaq,
+        resetBabyMassageClassFaq,
+        newbornCareClassFaqData,
+        updateNewbornCareClassFaq,
+        resetNewbornCareClassFaq,
+        postpartumClassFaqData,
+        updatePostpartumClassFaq,
+        resetPostpartumClassFaq,
+        birthPrepClassFaqData,
+        updateBirthPrepClassFaq,
+        resetBirthPrepClassFaq,
+        breastfeedingClassFaqData,
+        updateBreastfeedingClassFaq,
+        resetBreastfeedingClassFaq,
+        prenatalMovementClassFaqData,
+        updatePrenatalMovementClassFaq,
+        resetPrenatalMovementClassFaq,
+        nutritionClassFaqData,
+        updateNutritionClassFaq,
+        resetNutritionClassFaq,
+        familyHelperClassFaqData,
+        updateFamilyHelperClassFaq,
+        resetFamilyHelperClassFaq,
+        newbornPackageFaqData,
+        updateNewbornPackageFaq,
+        resetNewbornPackageFaq,
+        birthPostpartumPackageFaqData,
+        updateBirthPostpartumPackageFaq,
+        resetBirthPostpartumPackageFaq,
+        premiumPackageFaqData,
+        updatePremiumPackageFaq,
+        resetPremiumPackageFaq,
         nannyPageData,
         updateNannyPage,
         resetNannyPage,

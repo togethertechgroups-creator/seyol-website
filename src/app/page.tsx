@@ -287,15 +287,12 @@ export default function HomePage() {
         title={
           <span>
             Traditional Care.{' '}
-            <span
-              className="italic font-serif"
-              style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 400 }}
+            <strong
+              className="italic font-serif font-bold"
+              style={{ fontFamily: "'Times New Roman', Times, serif", fontWeight: 700 }}
             >
-              For Every New{' '}
-              <strong className="font-bold" style={{ fontWeight: 800 }}>
-                Beginning.
-              </strong>
-            </span>
+              For Every New Beginning.
+            </strong>
           </span>
         }
         scrollHint="Scroll to explore the journey"

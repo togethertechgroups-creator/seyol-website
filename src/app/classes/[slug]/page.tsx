@@ -20,12 +20,110 @@ import { classesData } from '../../../data/classes';
 import { useQuickEnquiry } from '../../../context/QuickEnquiryContext';
 import { useCmsContent } from '../../../context/CmsDynamicContext';
 import { ClassWorkshop, JourneyStage } from '../../../types';
+import BabyMassageClassSections from '../../../components/classes/BabyMassageClassSections';
+import NewbornCareClassSections from '../../../components/classes/NewbornCareClassSections';
+import PostpartumClassSections from '../../../components/classes/PostpartumClassSections';
+import BirthPrepClassSections from '../../../components/classes/BirthPrepClassSections';
+import BreastfeedingClassSections from '../../../components/classes/BreastfeedingClassSections';
+import PrenatalMovementClassSections from '../../../components/classes/PrenatalMovementClassSections';
+import NutritionClassSections from '../../../components/classes/NutritionClassSections';
+import FamilyHelperClassSections from '../../../components/classes/FamilyHelperClassSections';
+import NewbornPackageClassSections from '../../../components/classes/NewbornPackageClassSections';
+import BirthPostpartumPackageSections from '../../../components/classes/BirthPostpartumPackageSections';
+import PremiumPackageClassSections from '../../../components/classes/PremiumPackageClassSections';
 
 export default function ClassDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const { openEnquiry } = useQuickEnquiry();
   const { classesExploreData, classesPopularData } = useCmsContent();
+
+  if (
+    slug === 'traditional-baby-massage-and-bath-workshop' ||
+    slug === 'class-baby-massage' ||
+    slug === 'baby-massage'
+  ) {
+    return <BabyMassageClassSections />;
+  }
+
+  if (
+    slug === 'newborn-care-essentials-for-modern-parents' ||
+    slug === 'class-newborn-care' ||
+    slug === 'class-newborn-essentials' ||
+    slug === 'newborn-care'
+  ) {
+    return <NewbornCareClassSections />;
+  }
+
+  if (
+    slug === 'postpartum-and-confinement-preparation' ||
+    slug === 'planning-your-postpartum-confinement-recovery' ||
+    slug === 'class-postpartum-prep'
+  ) {
+    return <PostpartumClassSections />;
+  }
+
+  if (
+    slug === 'preparing-for-birth-with-seyol' ||
+    slug === 'class-birth-prep'
+  ) {
+    return <BirthPrepClassSections />;
+  }
+
+  if (
+    slug === 'breastfeeding-and-bottle-feeding-basics' ||
+    slug === 'class-breastfeeding' ||
+    slug === 'class-breastfeeding-basics' ||
+    slug === 'feeding-class'
+  ) {
+    return <BreastfeedingClassSections />;
+  }
+
+  if (
+    slug === 'prenatal-movement-and-pelvic-comfort' ||
+    slug === 'prenatal-movement-and-comfort' ||
+    slug === 'class-prenatal-movement'
+  ) {
+    return <PrenatalMovementClassSections />;
+  }
+
+  if (
+    slug === 'pregnancy-to-postpartum-traditional-nourishment' ||
+    slug === 'class-nutrition' ||
+    slug === 'class-nourishment'
+  ) {
+    return <NutritionClassSections />;
+  }
+
+  if (
+    slug === 'partner-and-family-preparation-for-baby' ||
+    slug === 'class-partner-prep' ||
+    slug === 'class-family-helper' ||
+    slug === 'family-and-helper-newborn-care'
+  ) {
+    return <FamilyHelperClassSections />;
+  }
+
+  if (
+    slug === 'newborn-care-massage-bath-and-feeding-class-package' ||
+    slug === 'package-newborn-massage-bath-feeding'
+  ) {
+    return <NewbornPackageClassSections />;
+  }
+
+  if (
+    slug === 'birth-newborn-care-and-postpartum-preparation-package' ||
+    slug === 'package-birth-newborn-postpartum'
+  ) {
+    return <BirthPostpartumPackageSections />;
+  }
+
+  if (
+    slug === 'premium-birth-newborn-care-and-postpartum-nutrition-package' ||
+    slug === 'package-premium-holistic'
+  ) {
+    return <PremiumPackageClassSections />;
+  }
 
   const staticMatch = classesData.find((c) => c.slug === slug || c.id === slug);
   const exploreMatch = classesExploreData?.classes?.find((c) => c.slug === slug || c.id === slug);

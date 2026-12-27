@@ -302,15 +302,6 @@ export function TellUsWhatYouNeedHelpWith() {
                 </Link>
               ))}
             </div>
-
-            <div className="pt-2 flex justify-start">
-              <Link
-                href={activeNeed.ctaHref}
-                className="px-7 py-3.5 rounded-full bg-[#7B1131] hover:bg-[#5E0C24] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center gap-2 cursor-pointer"
-              >
-                <span>See how we can help →</span>
-              </Link>
-            </div>
           </div>
         </div>
       </div>
