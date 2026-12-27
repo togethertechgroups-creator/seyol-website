@@ -18,6 +18,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
       id: product.id,
       title: product.title,
       price: product.price,
+      currency: product.currency === 'INR' ? 'INR' : 'SGD',
       volumeOrType: product.volume,
       image: product.image,
     });
@@ -76,7 +77,9 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
               <div className="text-[11px] text-neutral-500 font-semibold">{product.volume}</div>
             )}
             <div className="font-heading font-extrabold text-xl sm:text-2xl text-[#7B1131] leading-tight">
-              ₹{numericPrice.toLocaleString()}
+              {product.currency === 'SGD'
+                ? `S$${numericPrice.toFixed(2)}`
+                : `₹{numericPrice.toLocaleString()}`}
             </div>
           </div>
 

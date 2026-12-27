@@ -11,6 +11,7 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 type TimeZoneCode = 'SGT' | 'IST' | 'GMT' | 'GST';
 
@@ -219,16 +220,6 @@ const STAGE_OPTIONS = [
   'Others',
 ];
 
-const COUNTRY_CODES = [
-  { code: '+65', label: 'SG (+65)' },
-  { code: '+91', label: 'IN (+91)' },
-  { code: '+971', label: 'UAE (+971)' },
-  { code: '+44', label: 'UK (+44)' },
-  { code: '+60', label: 'MY (+60)' },
-  { code: '+61', label: 'AU (+61)' },
-  { code: '+1', label: 'US (+1)' },
-];
-
 type RegistrationModalState =
   | { open: false }
   | { open: true; mode: 'free'; session: ResolvedClassSession }
@@ -262,7 +253,7 @@ export const ClassCalendar: React.FC = () => {
     open: false,
   });
   const [fullName, setFullName] = useState('');
-  const [countryCode, setCountryCode] = useState('+65');
+  const [countryIso, setCountryIso] = useState('SG');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
   const [city, setCity] = useState('');
@@ -276,7 +267,7 @@ export const ClassCalendar: React.FC = () => {
 
   const resetFormFields = () => {
     setFullName('');
-    setCountryCode(activeTimeZone === 'IST' ? '+91' : activeTimeZone === 'GMT' ? '+44' : activeTimeZone === 'GST' ? '+971' : '+65');
+    setCountryIso(activeTimeZone === 'IST' ? 'IN' : activeTimeZone === 'GMT' ? 'GB' : activeTimeZone === 'GST' ? 'AE' : 'SG');
     setWhatsapp('');
     setEmail('');
     setCity('');
@@ -440,7 +431,7 @@ export const ClassCalendar: React.FC = () => {
           modalState.mode === 'waitlist' ? '' : modalState.session.timeFormatted,
         timezone: activeTimeZone,
         fullName: fullName.trim(),
-        countryCode,
+        countryCode: getCountryByIso(countryIso).code,
         whatsapp: whatsapp.trim(),
         email: email.trim(),
         city: city.trim(),
@@ -827,13 +818,13 @@ export const ClassCalendar: React.FC = () => {
                         <div className="flex gap-1.5">
                           <select
                             aria-label="Country code"
-                            value={countryCode}
-                            onChange={(e) => setCountryCode(e.target.value)}
-                            className="px-2 py-2.5 rounded-xl bg-white border border-[#EAE1D5] text-[#3A1D1D] text-xs focus:outline-none focus:ring-1 focus:ring-[#7B1131] shrink-0"
+                            value={countryIso}
+                            onChange={(e) => setCountryIso(e.target.value)}
+                            className="w-32 sm:w-36 px-2 py-2.5 rounded-xl bg-white border border-[#EAE1D5] text-[#3A1D1D] text-xs focus:outline-none focus:ring-1 focus:ring-[#7B1131] shrink-0"
                           >
-                            {COUNTRY_CODES.map((c) => (
-                              <option key={c.code} value={c.code}>
-                                {c.label}
+                            {ALL_COUNTRY_CODES.map((c) => (
+                              <option key={c.iso} value={c.iso}>
+                                {c.name} ({c.code})
                               </option>
                             ))}
                           </select>

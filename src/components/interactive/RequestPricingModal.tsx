@@ -5,29 +5,19 @@ import {
   CheckCircle2,
   FileText,
   Mail,
-  MessageCircle,
   Send,
-  Sparkles,
   User,
   X,
 } from 'lucide-react';
 import { useRequestPricing } from '../../context/RequestPricingContext';
-
-const DIAL_CODES = [
-  { code: '+65', label: 'Singapore (+65)' },
-  { code: '+60', label: 'Malaysia (+60)' },
-  { code: '+91', label: 'India (+91)' },
-  { code: '+61', label: 'Australia (+61)' },
-  { code: '+44', label: 'UK (+44)' },
-  { code: '+1', label: 'US / Canada (+1)' },
-];
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 export function RequestPricingModal() {
   const { isOpen, serviceTitle, closePricingModal, submitPricingRequest } =
     useRequestPricing();
 
   const [fullName, setFullName] = useState('');
-  const [countryCode, setCountryCode] = useState('+65');
+  const [countryIso, setCountryIso] = useState('SG');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,9 +64,10 @@ export function RequestPricingModal() {
 
     setIsSubmitting(true);
     try {
+      const dialCode = getCountryByIso(countryIso).code;
       await submitPricingRequest({
         fullName: cleanName,
-        whatsapp: `${countryCode} ${cleanPhone}`,
+        whatsapp: `${dialCode} ${cleanPhone}`,
         email: cleanEmail,
         serviceTitle,
       });
@@ -120,7 +111,8 @@ export function RequestPricingModal() {
           </div>
           <h2
             id="request-pricing-modal-title"
-            className="font-heading text-xl sm:text-2xl font-bold leading-snug pr-8"
+            className="font-heading text-xl sm:text-2xl font-bold leading-snug pr-8 !text-white"
+            style={{ color: '#FFFFFF' }}
           >
             Request Pricing
           </h2>
@@ -154,11 +146,8 @@ export function RequestPricingModal() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-xs text-[#6B4F43] leading-relaxed flex items-start gap-2 bg-white/70 border border-[#EAE0D0] rounded-xl px-3.5 py-2.5">
-                <Sparkles className="w-4 h-4 text-[#7B1131] shrink-0 mt-0.5" />
-                <span>
-                  Share your details below and we will send our detailed PDF Price List directly to your WhatsApp.
-                </span>
+              <p className="text-xs text-[#6B4F43] leading-relaxed bg-white/70 border border-[#EAE0D0] rounded-xl px-3.5 py-2.5">
+                Share your details below and we will send our detailed PDF Price List directly to your WhatsApp.
               </p>
 
               {/* Name */}
@@ -194,18 +183,17 @@ export function RequestPricingModal() {
                 <div className="flex gap-2">
                   <select
                     aria-label="WhatsApp country code"
-                    value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
-                    className="w-32 shrink-0 px-2.5 py-2.5 rounded-xl bg-white border border-[#DCCFBE] text-xs font-semibold text-[#3E2723] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/25 focus:border-[#7B1131]"
+                    value={countryIso}
+                    onChange={(e) => setCountryIso(e.target.value)}
+                    className="w-36 sm:w-44 shrink-0 px-2.5 py-2.5 rounded-xl bg-white border border-[#DCCFBE] text-xs font-semibold text-[#3E2723] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/25 focus:border-[#7B1131]"
                   >
-                    {DIAL_CODES.map((item) => (
-                      <option key={item.code} value={item.code}>
-                        {item.label}
+                    {ALL_COUNTRY_CODES.map((item) => (
+                      <option key={item.iso} value={item.iso}>
+                        {item.name} ({item.code})
                       </option>
                     ))}
                   </select>
-                  <div className="relative flex-1">
-                    <MessageCircle className="w-4 h-4 text-[#8D6E63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="flex-1 min-w-0">
                     <input
                       id="pricing-req-whatsapp"
                       type="tel"
@@ -213,7 +201,7 @@ export function RequestPricingModal() {
                       autoComplete="tel-national"
                       value={whatsappNumber}
                       onChange={(e) => setWhatsappNumber(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-[#DCCFBE] text-sm text-[#3E2723] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/25 focus:border-[#7B1131]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCCFBE] text-sm text-[#3E2723] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/25 focus:border-[#7B1131]"
                     />
                   </div>
                 </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Clock, Calendar, CheckCircle2, AlertCircle, Phone, Mail, Globe, User, MessageSquare } from 'lucide-react';
 import { useFifteenMinuteCall } from '../../context/FifteenMinuteCallContext';
 import { CallPreferredTime, CallStage, FifteenMinuteCallAppointment } from '../../types/appointment';
+import { ALL_COUNTRY_CODES, getCountryByIso, getCountryByName } from '../../data/countries';
 
 const preferredTimeOptions: CallPreferredTime[] = ['Morning', 'Afternoon', 'Evening', 'Flexible'];
 
@@ -20,6 +21,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
   const { isOpen, closeCallBooking } = useFifteenMinuteCall();
 
   const [fullName, setFullName] = useState('');
+  const [countryIso, setCountryIso] = useState('SG');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
   const [country, setCountry] = useState('Singapore');
@@ -55,6 +57,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
 
   const handleReset = () => {
     setFullName('');
+    setCountryIso('SG');
     setWhatsapp('');
     setEmail('');
     setCountry('Singapore');
@@ -104,6 +107,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
     setLoading(true);
 
     try {
+      const dialCode = getCountryByIso(countryIso).code;
       const res = await fetch('/api/appointments/book-call', {
         method: 'POST',
         headers: {
@@ -111,7 +115,7 @@ export const FifteenMinuteCallModal: React.FC = () => {
         },
         body: JSON.stringify({
           fullName,
-          whatsapp,
+          whatsapp: `${dialCode} ${whatsapp.trim()}`,
           email,
           country,
           preferredDate,
@@ -262,13 +266,25 @@ export const FifteenMinuteCallModal: React.FC = () => {
                     <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       WhatsApp Number <span className="text-[#7B1131]">*</span>
                     </label>
-                    <div className="relative">
+                    <div className="flex gap-1.5">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={countryIso}
+                        onChange={(e) => setCountryIso(e.target.value)}
+                        className="w-32 shrink-0 px-2 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs font-medium text-neutral-800 outline-none transition-all"
+                      >
+                        {ALL_COUNTRY_CODES.map((c) => (
+                          <option key={c.iso} value={c.iso}>
+                            {c.name} ({c.code})
+                          </option>
+                        ))}
+                      </select>
                       <input
                         type="tel"
                         required
                         value={whatsapp}
                         onChange={(e) => setWhatsapp(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
+                        className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -290,13 +306,24 @@ export const FifteenMinuteCallModal: React.FC = () => {
                     <label className="block text-xs font-semibold text-neutral-700 mb-1">
                       Country <span className="text-[#7B1131]">*</span>
                     </label>
-                    <input
-                      type="text"
+                    <select
+                      aria-label="Country"
                       required
                       value={country}
-                      onChange={(e) => setCountry(e.target.value)}
+                      onChange={(e) => {
+                        const selected = e.target.value;
+                        setCountry(selected);
+                        const match = getCountryByName(selected);
+                        if (match) setCountryIso(match.iso);
+                      }}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DCD3C4] focus:border-[#7B1131] focus:ring-1 focus:ring-[#7B1131] text-xs sm:text-sm outline-none transition-all"
-                    />
+                    >
+                      {ALL_COUNTRY_CODES.map((c) => (
+                        <option key={c.iso} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               </div>

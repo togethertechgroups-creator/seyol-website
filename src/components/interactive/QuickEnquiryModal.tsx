@@ -15,10 +15,12 @@ import {
   ArrowRight 
 } from 'lucide-react';
 import { useQuickEnquiry } from '../../context/QuickEnquiryContext';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 export const QuickEnquiryModal: React.FC = () => {
   const { isOpen, serviceTitle, classTitle, closeEnquiry } = useQuickEnquiry();
   const [name, setName] = useState('');
+  const [countryIso, setCountryIso] = useState('SG');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [stage, setStage] = useState('pregnancy');
@@ -66,7 +68,7 @@ export const QuickEnquiryModal: React.FC = () => {
         body: JSON.stringify({
           fullName: name.trim(),
           email: email.trim(),
-          whatsappCountryCode: '',
+          whatsappCountryCode: getCountryByIso(countryIso).code,
           whatsappNumber: phone.trim(),
           country: location.trim() || 'Singapore',
           journeyStage: stageLabels[stage] || stage,
@@ -216,13 +218,27 @@ export const QuickEnquiryModal: React.FC = () => {
                     <label className="block font-semibold text-brown mb-1">
                       Contact Telephone / WhatsApp *
                     </label>
-                    <input
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
-                    />
+                    <div className="flex gap-1.5">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={countryIso}
+                        onChange={(e) => setCountryIso(e.target.value)}
+                        className="w-28 shrink-0 px-2 py-2.5 rounded-xl bg-cream border border-cream-border text-brown text-xs focus:outline-none focus:ring-1 focus:ring-maroon"
+                      >
+                        {ALL_COUNTRY_CODES.map((c) => (
+                          <option key={c.iso} value={c.iso}>
+                            {c.name} ({c.code})
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-cream border border-cream-border text-brown focus:outline-none focus:ring-1 focus:ring-maroon text-xs"
+                      />
+                    </div>
                   </div>
                 </div>
 

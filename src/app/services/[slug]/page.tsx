@@ -649,7 +649,7 @@ export default function ServiceDetailPage() {
                             ? 'Lactation & Feeding Support'
                             : isHourlyPage
                               ? 'Hourly Newborn Support'
-                              : service.title,
+                              : service.shortTitle || service.title,
                       )
                     }
                     className="px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#7B1131] hover:bg-[#600D26] text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-warm-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
@@ -804,8 +804,8 @@ export default function ServiceDetailPage() {
                 onClick={() =>
                   openPricingModal(
                     isNannyPage
-                      ? `${service.title} (${selectedNannyDuration} Package)`
-                      : service.title,
+                      ? `${service.shortTitle || service.title} (${selectedNannyDuration} Package)`
+                      : service.shortTitle || service.title,
                   )
                 }
                 className="px-7 py-3.5 rounded-full bg-maroon hover:bg-maroon-dark text-cream-light font-bold text-xs sm:text-sm shadow-warm-md hover:scale-105 transition-all flex items-center justify-center space-x-2 cursor-pointer"

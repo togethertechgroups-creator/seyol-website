@@ -11,7 +11,7 @@ export type { BookingServiceConfig, BookingServiceId, BookingServicePackage };
 
 const SERVICES_STORAGE_KEY = 'seyol_admin_services_v3';
 const SERVICES_SETTINGS_STORAGE_KEY = 'seyol_admin_services_settings_v1';
-const PRODUCTS_STORAGE_KEY = 'seyol_admin_products_v2';
+const PRODUCTS_STORAGE_KEY = 'seyol_admin_products_v4';
 const HOME_SETTINGS_STORAGE_KEY = 'seyol_admin_home_settings_v2';
 const PRODUCTS_SETTINGS_STORAGE_KEY = 'seyol_admin_products_settings_v2';
 const PRODUCT_BANNERS_STORAGE_KEY = 'seyol_admin_product_banners_v2';

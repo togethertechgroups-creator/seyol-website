@@ -42,8 +42,33 @@ interface NavLinkItem {
   longName?: string;
 }
 
+const PRODUCT_DROPDOWN_ITEMS = [
+  { name: 'Soothing Baby Massage Oil', href: '/products/soothing-baby-massage-oil' },
+  {
+    name: 'Nourishing Baby Massage Oil',
+    href: '/products/nourishing-baby-massage-oil-traditional-herbal',
+  },
+  {
+    name: 'Gentle Baby Bath Powder',
+    href: '/products/gentle-baby-bath-powder-nalangu-maavu',
+  },
+  { name: 'Tummy Comfort Roll-On', href: '/products/colic-relief-tummy-roll-on' },
+  {
+    name: 'Restorative Mother Massage Oil',
+    href: '/products/restorative-mother-postpartum-massage-oil',
+  },
+  {
+    name: 'Rejuvenating Herbal Bath Sachet',
+    href: '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
+  },
+  { name: 'Traditional Prasava Legiyam', href: '/products/traditional-prasava-legiyam' },
+  { name: 'Traditional Sambirani Care Set', href: '/products/traditional-sambirani-care-set' },
+  { name: 'Ayurvedic Baby Kajal', href: '/products/ayurvedic-baby-kajal' },
+];
+
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
@@ -67,6 +92,7 @@ export const Header: React.FC = () => {
   // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
+    setMobileProductsOpen(false);
     setActiveDropdown(null);
   }, [pathname]);
 
@@ -270,16 +296,7 @@ export const Header: React.FC = () => {
                           style={{ backgroundColor: '#ffffff' }}
                         >
                           <div className="space-y-0.5 max-h-[480px] overflow-y-auto pr-1">
-                            {[
-                              { name: 'Soothing Baby Massage Oil', href: '/products/soothing-baby-massage-oil' },
-                              { name: 'Nourishing Baby Massage Oil', href: '/products/nourishing-baby-massage-oil-traditional-herbal' },
-                              { name: 'Gentle Baby Bath Powder (Nalangu Maavu)', href: '/products/gentle-baby-bath-powder-nalangu-maavu' },
-                              { name: 'Colic Relief Tummy Roll-On', href: '/products/colic-relief-tummy-roll-on' },
-                              { name: 'Restorative Mother Massage Oil', href: '/products/restorative-mother-postpartum-massage-oil' },
-                              { name: 'Warming Mother Herbal Bath Sachet (Vethu Kuli)', href: '/products/warming-mother-herbal-bath-sachet-vethu-kuli' },
-                              { name: 'Curated Routine Combos & Bundles', href: '/products#products-catalog' },
-                              { name: 'Explore All Products', href: '/products' },
-                            ].map((prod) => (
+                            {PRODUCT_DROPDOWN_ITEMS.map((prod) => (
                               <Link
                                 key={prod.name}
                                 href={prod.href}
@@ -481,6 +498,60 @@ export const Header: React.FC = () => {
             <div className="flex flex-col space-y-1.5 font-sans text-sm">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href)) || (link.href === '/' && pathname === '/start-here');
+                if (link.key === 'products') {
+                  return (
+                    <div key={link.name} className="flex flex-col space-y-1">
+                      <div
+                        className={`rounded-xl font-semibold transition-colors flex items-center justify-between ${
+                          isActive
+                            ? 'bg-[#7B1131] text-white shadow-xs'
+                            : 'text-neutral-800 hover:bg-[#FAF6EE] hover:text-[#7B1131]'
+                        }`}
+                      >
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex-1 px-3.5 py-2.5 text-[13.5px]"
+                        >
+                          {link.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileProductsOpen((prev) => !prev)}
+                          aria-label="Toggle Products Submenu"
+                          aria-expanded={mobileProductsOpen}
+                          className="px-3.5 py-2.5 cursor-pointer"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              mobileProductsOpen ? 'rotate-180' : ''
+                            } ${isActive ? 'text-white/90' : 'text-neutral-500'}`}
+                          />
+                        </button>
+                      </div>
+
+                      {mobileProductsOpen && (
+                        <div className="pl-3 ml-3 border-l border-[#EAE1D5] flex flex-col space-y-0.5 py-1">
+                          {PRODUCT_DROPDOWN_ITEMS.map((prod) => (
+                            <Link
+                              key={prod.name}
+                              href={prod.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                                pathname === prod.href
+                                  ? 'bg-[#FAF0EB] text-[#7B1131]'
+                                  : 'text-neutral-700 hover:bg-[#FAF6EE] hover:text-[#7B1131]'
+                              }`}
+                            >
+                              {prod.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={link.name}

@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { SeyolCareerPathwayId, CaregiverApplicationState } from '../../types';
 import { caregiverPathwaysList, inTrainingCoursesData } from '../../data/careers';
+import { ALL_COUNTRY_CODES, getCountryByIso, getCountryByName } from '../../data/countries';
 
 interface CaregiverApplicationWizardProps {
   initialPathwayId?: SeyolCareerPathwayId;
@@ -42,6 +43,7 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
 }) => {
   // Step state (1: About You, 2: Find Pathway, 3: Experience, 4: Work Interest, 5: Motivation & Interview, 6: Consent, 7: Done)
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const [countryIso, setCountryIso] = useState<string>('SG');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [appId, setAppId] = useState<string>('');
@@ -170,7 +172,7 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
     }
     if (!formData.whatsappNumber.trim()) {
       errs.whatsappNumber = 'Please enter your WhatsApp contact number';
-    } else if (formData.whatsappNumber.replace(/\D/g, '').length < 8) {
+    } else if (formData.whatsappNumber.replace(/\D/g, '').length < 6) {
       errs.whatsappNumber = 'Please enter a valid phone number';
     }
     if (!formData.emailAddress.trim()) {
@@ -451,13 +453,24 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     <label className="block text-xs font-bold uppercase tracking-wider text-brown mb-1.5">
                       WhatsApp Number <span className="text-maroon">*</span>
                     </label>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
+                    <div className="flex gap-1.5">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={countryIso}
+                        onChange={(e) => setCountryIso(e.target.value)}
+                        className="w-28 sm:w-32 shrink-0 px-2 py-3 rounded-xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold"
+                      >
+                        {ALL_COUNTRY_CODES.map((c) => (
+                          <option key={c.iso} value={c.iso}>
+                            {c.name} ({c.code})
+                          </option>
+                        ))}
+                      </select>
                       <input
                         type="tel"
                         value={formData.whatsappNumber}
                         onChange={(e) => handleInputChange('whatsappNumber', e.target.value)}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
+                        className={`w-full min-w-0 px-3.5 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold ${
                           errors.whatsappNumber ? 'border-maroon bg-maroon/5' : 'border-cream-border'
                         }`}
                       />
@@ -492,13 +505,19 @@ export const CaregiverApplicationWizard: React.FC<CaregiverApplicationWizardProp
                     </label>
                     <select
                       value={formData.countryOfResidence}
-                      onChange={(e) => handleInputChange('countryOfResidence', e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        handleInputChange('countryOfResidence', val);
+                        const match = getCountryByName(val);
+                        if (match) setCountryIso(match.iso);
+                      }}
                       className="w-full px-3.5 py-3 rounded-xl bg-cream border border-cream-border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold"
                     >
-                      <option value="Singapore">Singapore</option>
-                      <option value="Malaysia">Malaysia</option>
-                      <option value="India">India</option>
-                      <option value="Other">Other Country</option>
+                      {ALL_COUNTRY_CODES.map((c) => (
+                        <option key={c.iso} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

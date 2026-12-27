@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
+import { ALL_COUNTRY_CODES, getCountryByIso, getCountryByName } from "../../data/countries";
 import "./SeyolEnquiryForm.css";
 
 const categories: Record<string, string[]> = {
@@ -78,17 +79,7 @@ const journeyOptions = [
   "Supporting a parent or family",
 ];
 
-const countries = [
-  "Singapore",
-  "India",
-  "Malaysia",
-  "United Arab Emirates",
-  "United Kingdom",
-  "United States",
-  "Australia",
-  "Canada",
-  "Other",
-];
+const countries = ALL_COUNTRY_CODES.map((c) => c.name);
 
 interface FormState {
   fullName: string;
@@ -125,6 +116,8 @@ export function SeyolEnquiryForm({
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryIso, setCountryIso] = useState("SG");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -212,7 +205,7 @@ export function SeyolEnquiryForm({
         body: JSON.stringify({
           name: form.fullName,
           email: form.email,
-          phone: form.whatsapp,
+          phone: `${getCountryByIso(countryIso).code} ${form.whatsapp.trim()}`.trim(),
           country: form.country,
           supportType: form.services.join(', '),
           stage: form.journey,
@@ -305,13 +298,28 @@ export function SeyolEnquiryForm({
 
               <div className="form-group">
                 <label>WhatsApp Number *</label>
-                <input
-                  type="tel"
-                  value={form.whatsapp}
-                  onChange={(e) =>
-                    updateField("whatsapp", e.target.value)
-                  }
-                />
+                <div className="flex gap-2">
+                  <select
+                    aria-label="WhatsApp country code"
+                    value={countryIso}
+                    onChange={(e) => setCountryIso(e.target.value)}
+                    className="w-32 sm:w-36 shrink-0 px-2.5 py-2 rounded-lg border border-[#d9cfc1] bg-white text-xs font-medium text-[#3A1D1D]"
+                  >
+                    {ALL_COUNTRY_CODES.map((c) => (
+                      <option key={c.iso} value={c.iso}>
+                        {c.name} ({c.code})
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="tel"
+                    value={form.whatsapp}
+                    onChange={(e) =>
+                      updateField("whatsapp", e.target.value)
+                    }
+                    className="min-w-0 flex-1"
+                  />
+                </div>
                 {errors.whatsapp && (
                   <small>{errors.whatsapp}</small>
                 )}
@@ -347,7 +355,21 @@ export function SeyolEnquiryForm({
                       className="custom-dropdown-menu"
                       role="listbox"
                     >
-                      {countries.map((country) => {
+                      <div className="p-1.5 border-b border-[#EAE1D5]/70 sticky top-0 bg-white">
+                        <input
+                          type="text"
+                          value={countrySearch}
+                          onChange={(e) => setCountrySearch(e.target.value)}
+                          placeholder="Search country..."
+                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#EAE1D5] bg-[#FAF6EE]/50 text-[#3A1D1D] focus:outline-none"
+                        />
+                      </div>
+                      {countries
+                        .filter((c) =>
+                          !countrySearch.trim() ||
+                          c.toLowerCase().includes(countrySearch.trim().toLowerCase())
+                        )
+                        .map((country) => {
                         const isSelected = form.country === country;
                         return (
                           <button
@@ -360,6 +382,9 @@ export function SeyolEnquiryForm({
                             }`}
                             onClick={() => {
                               updateField("country", country);
+                              const match = getCountryByName(country);
+                              if (match) setCountryIso(match.iso);
+                              setCountrySearch("");
                               setCountryDropdownOpen(false);
                             }}
                           >

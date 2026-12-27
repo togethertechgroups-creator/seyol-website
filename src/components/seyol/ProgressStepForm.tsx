@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Check, ArrowRight, ArrowLeft, Calendar, User, Phone, MapPin, Sparkles } from 'lucide-react';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 export interface ProgressStepFormProps {
   title?: string;
@@ -13,6 +14,7 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
   onSuccess,
 }) => {
   const [step, setStep] = useState(1);
+  const [countryIso, setCountryIso] = useState('SG');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -35,7 +37,7 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
         body: JSON.stringify({
           fullName: formData.name.trim(),
           email: formData.email.trim() || 'not-provided@seyolcare.com',
-          whatsappCountryCode: '',
+          whatsappCountryCode: getCountryByIso(countryIso).code,
           whatsappNumber: formData.phone.trim(),
           country: formData.location.trim() || 'Not specified',
           journeyStage: formData.stage,
@@ -65,7 +67,7 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
         </div>
         <h3 className="font-heading text-2xl font-bold text-brown">Booking Request Received!</h3>
         <p className="text-xs sm:text-sm text-brown-muted max-w-md mx-auto">
-          Thank you, {formData.name || 'parent'}. Our senior SEYOL care matron will contact you at {formData.phone || 'your phone number'} within 2 to 4 business hours to finalize your schedule.
+          Thank you, {formData.name || 'parent'}. Our senior SEYOL care matron will contact you at {formData.phone ? `${getCountryByIso(countryIso).code} ${formData.phone}` : 'your phone number'} within 2 to 4 business hours to finalize your schedule.
         </p>
       </div>
     );
@@ -108,13 +110,27 @@ export const ProgressStepForm: React.FC<ProgressStepFormProps> = ({
             </div>
             <div>
               <label className="block text-xs font-bold text-brown mb-1">Phone Number (WhatsApp) *</label>
-              <input
-                type="tel"
-                required
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
-              />
+              <div className="flex gap-2">
+                <select
+                  aria-label="WhatsApp country code"
+                  value={countryIso}
+                  onChange={(e) => setCountryIso(e.target.value)}
+                  className="w-32 sm:w-36 shrink-0 px-2.5 py-3 rounded-xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:border-maroon"
+                >
+                  {ALL_COUNTRY_CODES.map((c) => (
+                    <option key={c.iso} value={c.iso}>
+                      {c.name} ({c.code})
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="tel"
+                  required
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full min-w-0 p-3 rounded-xl bg-cream border border-cream-border text-xs focus:outline-none focus:border-maroon"
+                />
+              </div>
             </div>
             <div>
               <label className="block text-xs font-bold text-brown mb-1">Email Address</label>

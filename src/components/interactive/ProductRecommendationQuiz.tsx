@@ -2,14 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { 
-  ArrowRight, 
-  ArrowLeft, 
-  RotateCcw, 
-  Check, 
-  ShoppingBag, 
-  Star,
-  CheckCircle2
+import {
+  ArrowRight,
+  ArrowLeft,
+  RotateCcw,
+  Check,
+  ShoppingBag,
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { productsData } from '../../data/products';
@@ -20,123 +18,89 @@ import { productsData } from '../../data/products';
 
 export type SupportTarget = 'baby' | 'mother' | 'both';
 
-export type RoutineRequirement = 
-  | 'baby-massage' 
-  | 'baby-tummy' 
-  | 'mother-massage' 
-  | 'traditional-postpartum' 
+export type RoutineRequirement =
+  | 'baby-massage'
+  | 'baby-tummy'
+  | 'mother-massage'
+  | 'traditional-postpartum'
   | 'complete-routine';
 
 interface BundleRecommendation {
   id: string;
   name: string;
-  badge: string;
-  subtitle: string;
-  shortDescription: string;
-  keyBenefits: string[];
-  price: number;
-  originalPrice: number;
-  savings: number;
-  image: string;
   productIds: string[];
-  link: string;
 }
 
-const BUNDLE_RECOMMENDATIONS: Record<string, BundleRecommendation> = {
-  'baby-essentials': {
-    id: 'bundle-baby-essentials',
-    name: 'Baby Care Essentials Bundle',
-    badge: 'NEWBORN & INFANT CARE',
-    subtitle: 'Daily infant massage and fast colic comfort ritual.',
-    shortDescription:
-      'A thoughtful pairing of cold-pressed soothing baby oil and pure Hing colic roll-on designed for peaceful digestion, calm sleep, and sacred daily bonding.',
-    keyBenefits: [
-      '100% edible-grade sweet almond & virgin coconut oil for delicate skin barrier hydration',
-      'Fast topical colic & gas relief roll-on formulated with pure Hing (Asafoetida) and Ajwain',
-      'Pediatrician approved, chemical-free and completely safe from newborn day one',
-      'Encourages deeper, longer night sleep cycles and calms fussy evening crying'
+const REQUIREMENT_RECOMMENDATIONS: Record<RoutineRequirement, BundleRecommendation> = {
+  'baby-massage': {
+    id: 'bundle-baby-massage-tummy',
+    name: 'Baby Massage & Tummy Care Essentials Bundle',
+    productIds: [
+      'product-soothing-baby-oil',
+      'product-bath-powder',
+      'product-nourishing-baby-oil',
+      'product-tummy-roll-on',
     ],
-    price: 1070,
-    originalPrice: 1250,
-    savings: 180,
-    image: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800',
-    productIds: ['product-soothing-baby-oil', 'product-tummy-roll-on'],
-    link: '/products',
   },
-  'mother-comfort': {
+  'baby-tummy': {
+    id: 'bundle-baby-tummy',
+    name: 'Baby Massage & Tummy Care Essentials Bundle',
+    productIds: [
+      'product-soothing-baby-oil',
+      'product-tummy-roll-on',
+    ],
+  },
+  'mother-massage': {
     id: 'bundle-mother-comfort',
-    name: "Mother's Postpartum Comfort Bundle",
-    badge: 'MATERNAL HEALING SUITE',
-    subtitle: 'Sacred 40-day confinement recovery & herbal bath ritual.',
-    shortDescription:
-      'Time-honoured South Indian confinement recovery suite featuring warming restorative abhyanga oil and authentic Vethu Kuli herbal sitz bath sachets.',
-    keyBenefits: [
-      'Fortified sesame base infused with 28 classical Ayurvedic herbs for uterine involution',
-      'Mess-free Vethu Kuli steeping sachets with Nirgundi & Neem soothe perineal soreness',
-      'Relieves intense nursing shoulder strain, lower back stiffness, and joint aches',
-      'Drives away postpartum bodily chills and promotes deep restorative sleep'
+    name: 'Mother’s Postpartum Comfort Bundle',
+    productIds: [
+      'traditional-prasava-legiyam',
+      'product-bath-sachet',
+      'product-restorative-oil',
+      'traditional-sambirani-set',
     ],
-    price: 1540,
-    originalPrice: 1790,
-    savings: 250,
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
-    productIds: ['product-restorative-oil', 'product-bath-sachet'],
-    link: '/products',
   },
-  'complete-care': {
+  'traditional-postpartum': {
+    id: 'bundle-mother-traditional',
+    name: 'Mother’s Postpartum Comfort Bundle',
+    productIds: [
+      'traditional-prasava-legiyam',
+      'product-bath-sachet',
+      'product-restorative-oil',
+      'traditional-sambirani-set',
+    ],
+  },
+  'complete-routine': {
     id: 'bundle-complete-care',
     name: 'Mother & Baby Complete Care Bundle',
-    badge: 'GRAND CONFINEMENT SUITE',
-    subtitle: 'All-in-one harmonious care for mother’s healing and baby’s first 100 days.',
-    shortDescription:
-      'The complete grandmother-perfected heirloom collection providing all essentials for infant massage, bath & colic relief paired with mother’s full physical postpartum recovery.',
-    keyBenefits: [
-      'All-in-one comprehensive solution for both mother and infant throughout the fourth trimester',
-      'Complete infant suite: Soothing Baby Massage Oil + Soap-Free Bath Powder + Colic Roll-On',
-      'Complete maternal suite: Restorative Mother Oil + Warming Herbal Bath Sachets',
-      'Substantial bundle savings packaged in our signature keepsake gift box'
-    ],
-    price: 2490,
-    originalPrice: 3130,
-    savings: 640,
-    image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&q=80&w=800',
     productIds: [
       'product-soothing-baby-oil',
       'product-bath-powder',
       'product-tummy-roll-on',
-      'product-restorative-oil',
+      'traditional-prasava-legiyam',
+      'ayurvedic-baby-kajal',
       'product-bath-sachet',
+      'product-restorative-oil',
+      'traditional-sambirani-set',
     ],
-    link: '/products',
   },
 };
 
-// =========================================================================
-// MAPPING LOGIC
-// =========================================================================
-
-function computeRecommendation(target: SupportTarget, requirement: RoutineRequirement): BundleRecommendation {
-  // If target is both, or requirement is complete-routine, recommend complete care bundle
-  if (target === 'both' || requirement === 'complete-routine') {
-    return BUNDLE_RECOMMENDATIONS['complete-care'];
+function computeRecommendation(
+  target: SupportTarget,
+  requirement: RoutineRequirement
+): BundleRecommendation {
+  if (REQUIREMENT_RECOMMENDATIONS[requirement]) {
+    return REQUIREMENT_RECOMMENDATIONS[requirement];
   }
-
-  // If target is mother, recommend mother's postpartum comfort bundle
   if (target === 'mother') {
-    return BUNDLE_RECOMMENDATIONS['mother-comfort'];
+    return REQUIREMENT_RECOMMENDATIONS['mother-massage'];
   }
-
-  // If target is baby, recommend baby essentials bundle
   if (target === 'baby') {
-    return BUNDLE_RECOMMENDATIONS['baby-essentials'];
+    return REQUIREMENT_RECOMMENDATIONS['baby-massage'];
   }
-
-  return BUNDLE_RECOMMENDATIONS['complete-care'];
+  return REQUIREMENT_RECOMMENDATIONS['complete-routine'];
 }
-
-// =========================================================================
-// MAIN COMPONENT
-// =========================================================================
 
 export function ProductRecommendationQuiz() {
   const { addToCart, openCart } = useCart();
@@ -165,50 +129,36 @@ export function ProductRecommendationQuiz() {
   const recommendedBundle: BundleRecommendation =
     selectedTarget && selectedRequirement
       ? computeRecommendation(selectedTarget, selectedRequirement)
-      : BUNDLE_RECOMMENDATIONS['complete-care'];
+      : REQUIREMENT_RECOMMENDATIONS['complete-routine'];
 
-  const handleAddBundleToCart = () => {
-    const productsInBundle = productsData.filter((p) =>
-      recommendedBundle.productIds.includes(p.id)
-    );
+  const recommendedProducts = recommendedBundle.productIds
+    .map((id) => productsData.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-    if (productsInBundle.length > 0) {
-      productsInBundle.forEach((prod) => {
-        addToCart(
-          {
-            id: prod.id,
-            title: prod.title,
-            price: prod.price,
-            volumeOrType: prod.volume,
-            image: prod.image,
-          },
-          1
-        );
-      });
-    } else {
-      // Fallback single bundle addition
+  const handleAddAllToCart = () => {
+    recommendedProducts.forEach((prod) => {
       addToCart(
         {
-          id: recommendedBundle.id,
-          title: recommendedBundle.name,
-          price: recommendedBundle.price,
-          volumeOrType: recommendedBundle.badge,
-          image: recommendedBundle.image,
+          id: prod.id,
+          title: prod.title,
+          price: prod.price,
+          currency: prod.currency === 'INR' ? 'INR' : 'SGD',
+          volumeOrType: prod.volume,
+          image: prod.image,
         },
         1
       );
-    }
+    });
 
     setAddedSuccess(true);
     setTimeout(() => {
       setAddedSuccess(false);
       openCart();
-    }, 700);
+    }, 500);
   };
 
   return (
     <div className="max-w-[1360px] mx-auto space-y-10 sm:space-y-12">
-      
       {/* 1. QUIZ INTRODUCTION HEADER */}
       <header className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
         <h2 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#3A1D1D] tracking-tight leading-[1.18]">
@@ -220,14 +170,13 @@ export function ProductRecommendationQuiz() {
             Routine
           </span>
         </h2>
-        <p className="font-sans text-sm sm:text-base md:text-lg text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-          Answer two simple questions to discover the right care routine for you and your baby.
+        <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-2xl mx-auto leading-relaxed">
+          Answer two quick questions to find the right combination of products for your routines.
         </p>
       </header>
 
       {/* QUIZ INTERACTIVE CONTAINER */}
-      <div className="max-w-3xl mx-auto bg-white rounded-3xl sm:rounded-[32px] border border-[#EAE1D5] p-6 sm:p-10 lg:p-12 shadow-[0_6px_30px_rgba(58,29,29,0.06)] relative overflow-hidden transition-all duration-300">
-        
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl sm:rounded-[32px] border border-[#EAE1D5] p-6 sm:p-10 lg:p-12 shadow-[0_6px_30px_rgba(58,29,29,0.06)] relative overflow-hidden transition-all duration-300">
         {/* TOP PROGRESS INDICATOR */}
         <div className="mb-8 sm:mb-10">
           <div className="flex items-center justify-between text-xs font-heading font-extrabold tracking-wider uppercase text-[#7A6363] mb-3">
@@ -244,12 +193,11 @@ export function ProductRecommendationQuiz() {
             </span>
           </div>
 
-          {/* 2-Step Progress Bar Track */}
           <div className="h-2 w-full bg-[#FAF0EB] rounded-full overflow-hidden border border-[#EAC8D2]/40">
-            <div 
+            <div
               className="h-full bg-[#7B1131] transition-all duration-500 ease-out rounded-full"
               style={{
-                width: step === 1 ? '50%' : '100%'
+                width: step === 1 ? '50%' : '100%',
               }}
             />
           </div>
@@ -269,93 +217,77 @@ export function ProductRecommendationQuiz() {
               </h3>
             </div>
 
-            {/* 3 Selectable Option Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-              
-              {/* Option A: Mainly Baby */}
               <button
                 type="button"
                 onClick={() => setSelectedTarget('baby')}
-                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-4 group ${
+                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                   selectedTarget === 'baby'
                     ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
                     : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
                 }`}
               >
-                <div className="flex items-center justify-end w-full">
-                  <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                    selectedTarget === 'baby' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                  }`}>
-                    {selectedTarget === 'baby' && <Check className="w-3 h-3 stroke-[3]" />}
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-heading font-extrabold text-base text-[#3A1D1D] mb-1">
-                    Mainly Baby
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] leading-relaxed">
-                    Gentle touch, daily massage, baby bath-time & colic relief.
-                  </p>
+                <h4 className="font-heading font-extrabold text-base text-[#3A1D1D]">
+                  Mainly Baby
+                </h4>
+                <div
+                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                    selectedTarget === 'baby'
+                      ? 'border-[#7B1131] bg-[#7B1131] text-white'
+                      : 'border-[#D1C2B5] bg-white'
+                  }`}
+                >
+                  {selectedTarget === 'baby' && <Check className="w-3 h-3 stroke-[3]" />}
                 </div>
               </button>
 
-              {/* Option B: Mainly Mother */}
               <button
                 type="button"
                 onClick={() => setSelectedTarget('mother')}
-                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-4 group ${
+                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                   selectedTarget === 'mother'
                     ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
                     : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
                 }`}
               >
-                <div className="flex items-center justify-end w-full">
-                  <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                    selectedTarget === 'mother' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                  }`}>
-                    {selectedTarget === 'mother' && <Check className="w-3 h-3 stroke-[3]" />}
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-heading font-extrabold text-base text-[#3A1D1D] mb-1">
-                    Mainly Mother
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] leading-relaxed">
-                    Postpartum recovery, uterine healing, herbal baths & abhyanga.
-                  </p>
+                <h4 className="font-heading font-extrabold text-base text-[#3A1D1D]">
+                  Mainly Mother
+                </h4>
+                <div
+                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                    selectedTarget === 'mother'
+                      ? 'border-[#7B1131] bg-[#7B1131] text-white'
+                      : 'border-[#D1C2B5] bg-white'
+                  }`}
+                >
+                  {selectedTarget === 'mother' && <Check className="w-3 h-3 stroke-[3]" />}
                 </div>
               </button>
 
-              {/* Option C: Both Mother and Baby */}
               <button
                 type="button"
                 onClick={() => setSelectedTarget('both')}
-                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-4 group ${
+                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                   selectedTarget === 'both'
                     ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
                     : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
                 }`}
               >
-                <div className="flex items-center justify-end w-full">
-                  <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                    selectedTarget === 'both' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                  }`}>
-                    {selectedTarget === 'both' && <Check className="w-3 h-3 stroke-[3]" />}
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-heading font-extrabold text-base text-[#3A1D1D] mb-1">
-                    Both Mother and Baby
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] leading-relaxed">
-                    A harmonious collection caring for newborn growth and mother’s healing.
-                  </p>
+                <h4 className="font-heading font-extrabold text-base text-[#3A1D1D]">
+                  Both Mother and Baby
+                </h4>
+                <div
+                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                    selectedTarget === 'both'
+                      ? 'border-[#7B1131] bg-[#7B1131] text-white'
+                      : 'border-[#D1C2B5] bg-white'
+                  }`}
+                >
+                  {selectedTarget === 'both' && <Check className="w-3 h-3 stroke-[3]" />}
                 </div>
               </button>
-
             </div>
 
-            {/* Navigation Footer */}
             <div className="pt-4 flex justify-end">
               <button
                 type="button"
@@ -388,137 +320,55 @@ export function ProductRecommendationQuiz() {
               </h3>
             </div>
 
-            {/* 5 Selectable Requirement Options */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              
-              {/* Option 1 */}
-              <button
-                type="button"
-                onClick={() => setSelectedRequirement('baby-massage')}
-                className={`p-4 sm:p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start justify-between gap-3.5 ${
-                  selectedRequirement === 'baby-massage'
-                    ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
-                    : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
-                }`}
-              >
-                <div className="flex-1">
-                  <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
-                    Baby massage and everyday care
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] mt-0.5 leading-relaxed">
-                    Daily baby touch rituals, skin barrier nourishment & sleep comfort.
-                  </p>
-                </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                  selectedRequirement === 'baby-massage' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                }`}>
-                  {selectedRequirement === 'baby-massage' && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-
-              {/* Option 2 */}
-              <button
-                type="button"
-                onClick={() => setSelectedRequirement('baby-tummy')}
-                className={`p-4 sm:p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start justify-between gap-3.5 ${
-                  selectedRequirement === 'baby-tummy'
-                    ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
-                    : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
-                }`}
-              >
-                <div className="flex-1">
-                  <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
-                    Baby tummy comfort
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] mt-0.5 leading-relaxed">
-                    Trapped gas relief, colic soothing & calming evening fussiness.
-                  </p>
-                </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                  selectedRequirement === 'baby-tummy' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                }`}>
-                  {selectedRequirement === 'baby-tummy' && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-
-              {/* Option 3 */}
-              <button
-                type="button"
-                onClick={() => setSelectedRequirement('mother-massage')}
-                className={`p-4 sm:p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start justify-between gap-3.5 ${
-                  selectedRequirement === 'mother-massage'
-                    ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
-                    : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
-                }`}
-              >
-                <div className="flex-1">
-                  <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
-                    Mother&apos;s postpartum massage and recovery
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] mt-0.5 leading-relaxed">
-                    Maternal abhyanga, nursing back relief & gentle uterine toning.
-                  </p>
-                </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                  selectedRequirement === 'mother-massage' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                }`}>
-                  {selectedRequirement === 'mother-massage' && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-
-              {/* Option 4 */}
-              <button
-                type="button"
-                onClick={() => setSelectedRequirement('traditional-postpartum')}
-                className={`p-4 sm:p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start justify-between gap-3.5 ${
-                  selectedRequirement === 'traditional-postpartum'
-                    ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
-                    : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
-                }`}
-              >
-                <div className="flex-1">
-                  <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
-                    Traditional postpartum care
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] mt-0.5 leading-relaxed">
-                    Warming herbal baths (Vethu Kuli), sitz steeping & sacred rest.
-                  </p>
-                </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                  selectedRequirement === 'traditional-postpartum' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                }`}>
-                  {selectedRequirement === 'traditional-postpartum' && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-
-              {/* Option 5: Span across columns */}
-              <button
-                type="button"
-                onClick={() => setSelectedRequirement('complete-routine')}
-                className={`sm:col-span-2 p-4 sm:p-4.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-start justify-between gap-3.5 ${
-                  selectedRequirement === 'complete-routine'
-                    ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
-                    : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
-                }`}
-              >
-                <div className="flex-1">
-                  <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
-                    A complete mother and baby routine
-                  </h4>
-                  <p className="font-sans text-xs text-[#6E5652] mt-0.5 leading-relaxed">
-                    Complete all-in-one routine harmonizing infant care with mother’s recovery.
-                  </p>
-                </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
-                  selectedRequirement === 'complete-routine' ? 'border-[#7B1131] bg-[#7B1131] text-white' : 'border-[#D1C2B5] bg-white'
-                }`}>
-                  {selectedRequirement === 'complete-routine' && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-
+              {[
+                { id: 'baby-massage' as RoutineRequirement, title: 'Baby massage and everyday care' },
+                { id: 'baby-tummy' as RoutineRequirement, title: 'Baby tummy comfort' },
+                {
+                  id: 'mother-massage' as RoutineRequirement,
+                  title: "Mother's postpartum massage and recovery",
+                },
+                {
+                  id: 'traditional-postpartum' as RoutineRequirement,
+                  title: 'Traditional postpartum care',
+                },
+                {
+                  id: 'complete-routine' as RoutineRequirement,
+                  title: 'A complete mother and baby routine',
+                  spanFull: true,
+                },
+              ].map((opt) => {
+                const isSelected = selectedRequirement === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setSelectedRequirement(opt.id)}
+                    className={`${
+                      opt.spanFull ? 'sm:col-span-2' : ''
+                    } p-4 sm:p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between gap-3.5 ${
+                      isSelected
+                        ? 'bg-[#FAF0EB] border-[#7B1131] shadow-warm-sm ring-2 ring-[#7B1131]/20 scale-[1.01]'
+                        : 'bg-[#FAF6EE]/50 hover:bg-[#FAF0EB]/60 border-[#EAE1D5] hover:border-[#7B1131]/40'
+                    }`}
+                  >
+                    <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#3A1D1D] leading-snug">
+                      {opt.title}
+                    </h4>
+                    <div
+                      className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                        isSelected
+                          ? 'border-[#7B1131] bg-[#7B1131] text-white'
+                          : 'border-[#D1C2B5] bg-white'
+                      }`}
+                    >
+                      {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Navigation Footer */}
             <div className="pt-4 flex items-center justify-between">
               <button
                 type="button"
@@ -547,104 +397,79 @@ export function ProductRecommendationQuiz() {
         )}
 
         {/* ========================================================================= */}
-        {/* STEP 3: RECOMMENDATION RESULTS – RECOMMENDED BUNDLE                       */}
+        {/* STEP 3: RECOMMENDATION RESULTS – INDIVIDUAL PRODUCTS IN BUNDLE            */}
         {/* ========================================================================= */}
         {step === 3 && (
           <div className="space-y-6 sm:space-y-8 animate-fadeIn">
-            
-            <div className="text-center space-y-1.5 pb-2">
-              <span className="text-xs font-heading font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-3.5 py-1 rounded-full inline-block">
-                Tailored for Your Answers
-              </span>
+            <div className="text-center space-y-2 pb-1">
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D]">
                 Your Recommended Care Bundle
               </h3>
+              <p className="font-serif italic font-bold text-xl sm:text-2xl text-[#7B1131]">
+                {recommendedBundle.name}
+              </p>
             </div>
 
-            {/* Recommended Bundle Card */}
-            <div className="bg-[#FAF6EE] rounded-3xl border border-[#EAE1D5] overflow-hidden p-6 sm:p-8 shadow-warm-sm flex flex-col md:flex-row gap-6 sm:gap-8 items-center">
-              
-              {/* Product Image */}
-              <div className="relative w-full md:w-5/12 aspect-square rounded-2xl overflow-hidden bg-white border border-[#EAE1D5] shrink-0">
-                <img
-                  src={recommendedBundle.image}
-                  alt={recommendedBundle.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Bundle Content */}
-              <div className="flex-1 space-y-4 text-left w-full">
-                <div>
-                  <h4 className="font-heading font-extrabold text-xl sm:text-2xl text-[#3A1D1D] leading-snug">
-                    {recommendedBundle.name}
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[#6E5652] mt-1 leading-relaxed">
-                    {recommendedBundle.shortDescription}
-                  </p>
-                </div>
-
-                {/* Key Benefits */}
-                <div className="space-y-2 pt-1 border-t border-[#EAE1D5]/70">
-                  <div className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-[#7B1131]">
-                    Key Routine Benefits:
+            {/* Individual Products Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {recommendedProducts.map((prod) => (
+                <Link
+                  key={prod.id}
+                  href={`/products/${prod.slug}`}
+                  className="bg-[#FAF6EE] rounded-2xl border border-[#EAE1D5] hover:border-[#7B1131]/40 p-4 flex items-start gap-4 transition-all duration-200 hover:shadow-warm-sm group"
+                >
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-white border border-[#EAE1D5] shrink-0">
+                    <img
+                      src={prod.image}
+                      alt={prod.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <ul className="space-y-1.5 text-xs text-[#55403D]">
-                    {recommendedBundle.keyBenefits.map((benefit, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#7B1131] shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Pricing & CTA Row */}
-                <div className="pt-3 border-t border-[#EAE1D5]/70 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="text-[10px] text-emerald-700 font-bold">
-                      Save ₹{recommendedBundle.savings} with Bundle
-                    </div>
-                    <div className="flex items-baseline space-x-2">
-                      <span className="font-heading font-extrabold text-2xl text-[#7B1131]">
-                        ₹{recommendedBundle.price}
-                      </span>
-                      <span className="text-xs text-neutral-400 line-through">
-                        ₹{recommendedBundle.originalPrice}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleAddBundleToCart}
-                      className={`px-6 sm:px-7 py-3 rounded-full font-heading font-bold text-xs sm:text-sm tracking-wide transition-all duration-200 cursor-pointer flex items-center gap-2 shadow-warm-md hover:scale-105 active:scale-95 ${
-                        addedSuccess
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#7B1131] hover:bg-[#5A0C24] text-white'
-                      }`}
-                    >
-                      {addedSuccess ? (
-                        <>
-                          <Check className="w-4 h-4 stroke-[3]" />
-                          <span>Added to Cart!</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag className="w-4 h-4" />
-                          <span>Shop Bundle Now</span>
-                        </>
+                  <div className="flex-1 min-w-0 space-y-1 text-left">
+                    <h4 className="font-heading font-bold text-sm sm:text-base text-[#3A1D1D] group-hover:text-[#7B1131] transition-colors leading-snug">
+                      {prod.title}
+                    </h4>
+                    <p className="font-sans text-xs text-[#6E5652] leading-relaxed">
+                      {prod.shortDescription}
+                    </p>
+                    <div className="pt-1 flex items-center gap-2 text-xs">
+                      {prod.volume && (
+                        <span className="font-semibold text-[#55403D]">{prod.volume}</span>
                       )}
-                    </button>
+                      {prod.volume && <span className="text-[#C8B9AE]">•</span>}
+                      <span className="font-heading font-extrabold text-[#7B1131]">
+                        S${Number(prod.price).toFixed(2)}
+                      </span>
+                    </div>
                   </div>
-                </div>
-
-              </div>
+                </Link>
+              ))}
             </div>
 
-            {/* Restart Quiz Option */}
-            <div className="pt-2 text-center flex items-center justify-center gap-4">
+            {/* Add All to Cart + Restart */}
+            <div className="pt-2 flex flex-col items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handleAddAllToCart}
+                className={`px-8 sm:px-10 py-3.5 rounded-full font-heading font-bold text-xs sm:text-sm tracking-wide transition-all duration-200 cursor-pointer flex items-center gap-2 shadow-warm-md hover:scale-105 active:scale-95 ${
+                  addedSuccess
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-[#7B1131] hover:bg-[#5A0C24] text-white'
+                }`}
+              >
+                {addedSuccess ? (
+                  <>
+                    <Check className="w-4 h-4 stroke-[3]" />
+                    <span>Added All to Cart!</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Add All to Cart</span>
+                  </>
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={handleRestart}
@@ -654,12 +479,9 @@ export function ProductRecommendationQuiz() {
                 <span>Start Again (Change Answers)</span>
               </button>
             </div>
-
           </div>
         )}
-
       </div>
-
     </div>
   );
 }

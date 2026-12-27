@@ -77,6 +77,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
   const [isDialCodeOpen, setIsDialCodeOpen] = useState(false);
   const [isCountryOpen, setIsCountryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [dialCodeSearch, setDialCodeSearch] = useState('');
+  const [countrySearch, setCountrySearch] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
   const dialCodeDropdownRef = useRef<HTMLDivElement>(null);
   const countryDropdownRef = useRef<HTMLDivElement>(null);
@@ -376,9 +378,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                           <div
                             role="listbox"
                             aria-label="WhatsApp Country Dialing Code"
-                            className="absolute top-full left-0 mt-2 w-64 sm:w-72 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-60 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
+                            className="absolute top-full left-0 mt-2 w-64 sm:w-72 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-64 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
                           >
-                            {COUNTRY_OPTIONS.map((c) => {
+                            <div className="sticky top-0 bg-white p-1.5 border-b border-[#EAE1D5]/60 mb-1">
+                              <input
+                                type="text"
+                                value={dialCodeSearch}
+                                onChange={(e) => setDialCodeSearch(e.target.value)}
+                                placeholder="Search country or code..."
+                                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#EAE1D5] bg-[#FAF6EE]/50 text-[#3A1D1D] focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                              />
+                            </div>
+                            {COUNTRY_OPTIONS.filter((c) => {
+                              const q = dialCodeSearch.trim().toLowerCase();
+                              if (!q) return true;
+                              return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+                            }).map((c) => {
                               const isSelected = dialingCountryName === c.name;
                               return (
                                 <button
@@ -389,6 +404,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                                   onClick={() => {
                                     setWhatsappCountryCode(c.code);
                                     setDialingCountryName(c.name);
+                                    setDialCodeSearch('');
                                     setIsDialCodeOpen(false);
                                   }}
                                   className={`w-full px-3 py-2 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
@@ -454,9 +470,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                         <div
                           role="listbox"
                           aria-labelledby="enquiry_country_label"
-                          className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-60 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
+                          className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-white border border-[#EAE1D5] shadow-warm-xl max-h-64 overflow-y-auto p-1.5 space-y-0.5 animate-fadeIn"
                         >
-                          {COUNTRY_OPTIONS.map((c) => {
+                          <div className="sticky top-0 bg-white p-1.5 border-b border-[#EAE1D5]/60 mb-1">
+                            <input
+                              type="text"
+                              value={countrySearch}
+                              onChange={(e) => setCountrySearch(e.target.value)}
+                              placeholder="Search country..."
+                              className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#EAE1D5] bg-[#FAF6EE]/50 text-[#3A1D1D] focus:outline-none focus:ring-1 focus:ring-[#7B1131]"
+                            />
+                          </div>
+                          {COUNTRY_OPTIONS.filter((c) => {
+                            const q = countrySearch.trim().toLowerCase();
+                            if (!q) return true;
+                            return c.name.toLowerCase().includes(q);
+                          }).map((c) => {
                             const isSelected = country === c.name;
                             return (
                               <button
@@ -466,6 +495,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ className = '' }) => {
                                 aria-selected={isSelected}
                                 onClick={() => {
                                   handleCountryChange(c.name);
+                                  setCountrySearch('');
                                   setIsCountryOpen(false);
                                 }}
                                 className={`w-full px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${

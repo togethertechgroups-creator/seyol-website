@@ -20,10 +20,72 @@ import {
 import { productsData } from '../../../data/products';
 import { useCart } from '../../../context/CartContext';
 import { useAdminData } from '../../../context/AdminDataContext';
+import SoothingBabyOilPageSections from '../../../components/products/SoothingBabyOilPageSections';
+import NourishingBabyOilPageSections from '../../../components/products/NourishingBabyOilPageSections';
+import GentleBathPowderPageSections from '../../../components/products/GentleBathPowderPageSections';
+import TummyRollOnPageSections from '../../../components/products/TummyRollOnPageSections';
+import RestorativeMotherOilPageSections from '../../../components/products/RestorativeMotherOilPageSections';
+import RejuvenatingBathSachetPageSections from '../../../components/products/RejuvenatingBathSachetPageSections';
+import PrasavaLegiyamPageSections from '../../../components/products/PrasavaLegiyamPageSections';
+import AyurvedicBabyKajalPageSections from '../../../components/products/AyurvedicBabyKajalPageSections';
+import TraditionalSambiraniPageSections from '../../../components/products/TraditionalSambiraniPageSections';
 
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
+
+  if (slug === 'soothing-baby-massage-oil' || slug === 'product-soothing-baby-oil') {
+    return <SoothingBabyOilPageSections />;
+  }
+
+  if (
+    slug === 'nourishing-baby-massage-oil-traditional-herbal' ||
+    slug === 'product-nourishing-baby-oil'
+  ) {
+    return <NourishingBabyOilPageSections />;
+  }
+
+  if (
+    slug === 'gentle-baby-bath-powder-nalangu-maavu' ||
+    slug === 'product-bath-powder'
+  ) {
+    return <GentleBathPowderPageSections />;
+  }
+
+  if (
+    slug === 'colic-relief-tummy-roll-on' ||
+    slug === 'tummy-comfort-roll-on' ||
+    slug === 'product-tummy-roll-on'
+  ) {
+    return <TummyRollOnPageSections />;
+  }
+
+  if (
+    slug === 'restorative-mother-postpartum-massage-oil' ||
+    slug === 'product-restorative-oil'
+  ) {
+    return <RestorativeMotherOilPageSections />;
+  }
+
+  if (
+    slug === 'warming-mother-herbal-bath-sachet-vethu-kuli' ||
+    slug === 'rejuvenating-herbal-bath-sachet' ||
+    slug === 'product-bath-sachet'
+  ) {
+    return <RejuvenatingBathSachetPageSections />;
+  }
+
+  if (slug === 'traditional-prasava-legiyam') {
+    return <PrasavaLegiyamPageSections />;
+  }
+
+  if (slug === 'ayurvedic-baby-kajal') {
+    return <AyurvedicBabyKajalPageSections />;
+  }
+
+  if (slug === 'traditional-sambirani-care-set' || slug === 'traditional-sambirani-set') {
+    return <TraditionalSambiraniPageSections />;
+  }
   const { addToCart, openCart } = useCart();
   const { products: adminProducts } = useAdminData();
   const [quantity, setQuantity] = useState(1);
@@ -51,6 +113,7 @@ export default function ProductDetailPage() {
         id: product.id,
         title: product.title,
         price: product.price,
+        currency: product.currency === 'INR' ? 'INR' : 'SGD',
         volumeOrType: product.volume,
         image: product.image,
       },
@@ -121,11 +184,15 @@ export default function ProductDetailPage() {
             {/* Price & Volume */}
             <div className="flex items-baseline space-x-3 pb-3 border-b border-cream-border">
               <span className="font-heading font-bold text-3xl text-maroon">
-                ₹{product.price}
+                {product.currency === 'SGD'
+                  ? `S$${Number(product.price).toFixed(2)}`
+                  : `₹${product.price}`}
               </span>
-              <span className="text-xs text-brown-muted font-medium">
-                (Net Volume: {product.volume})
-              </span>
+              {product.volume && (
+                <span className="text-xs text-brown-muted font-medium">
+                  (Net Volume: {product.volume})
+                </span>
+              )}
               <span className="text-[11px] font-bold text-gold-dark bg-gold-soft px-2 py-0.5 rounded-full border border-gold-border">
                 In Stock & Handcrafted
               </span>
@@ -184,7 +251,12 @@ export default function ProductDetailPage() {
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4 text-gold-light" />
-                    <span>Add to Basket • ₹{product.price * quantity}</span>
+                    <span>
+                      Add to Basket •{' '}
+                      {product.currency === 'SGD'
+                        ? `S$${(Number(product.price) * quantity).toFixed(2)}`
+                        : `₹${product.price * quantity}`}
+                    </span>
                   </>
                 )}
               </button>

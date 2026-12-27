@@ -13,26 +13,23 @@ import {
 // STORAGE KEYS
 // =============================================================================
 const CMS_KEYS = {
-  SHOP_BY_ROUTINE: 'seyol_cms_shop_by_routine_v3',
+  SHOP_BY_ROUTINE: 'seyol_cms_shop_by_routine_v4',
   SERVICES_CHOOSE_STAGE: 'seyol_cms_services_choose_stage_v3',
   SERVICES_EXPLORE: 'seyol_cms_services_explore_v3',
   SERVICES_POPULAR_WAYS: 'seyol_cms_services_popular_ways_v5',
   CLASSES_EXPLORE: 'seyol_cms_classes_explore_v3',
   CLASSES_POPULAR: 'seyol_cms_classes_popular_v3',
-  CLASSES_FAQ: 'seyol_cms_classes_faq_v1',
-  BABY_MASSAGE_CLASS_FAQ: 'seyol_cms_baby_massage_class_faq_v1',
-  NEWBORN_CARE_CLASS_FAQ: 'seyol_cms_newborn_care_class_faq_v1',
-  POSTPARTUM_CLASS_FAQ: 'seyol_cms_postpartum_class_faq_v1',
-  BIRTH_PREP_CLASS_FAQ: 'seyol_cms_birth_prep_class_faq_v1',
-  BREASTFEEDING_CLASS_FAQ: 'seyol_cms_breastfeeding_class_faq_v1',
-  PRENATAL_MOVEMENT_CLASS_FAQ: 'seyol_cms_prenatal_movement_class_faq_v1',
-  NUTRITION_CLASS_FAQ: 'seyol_cms_nutrition_class_faq_v1',
-  FAMILY_HELPER_CLASS_FAQ: 'seyol_cms_family_helper_class_faq_v1',
-  NEWBORN_PACKAGE_FAQ: 'seyol_cms_newborn_package_faq_v1',
-  BIRTH_POSTPARTUM_PACKAGE_FAQ: 'seyol_cms_birth_postpartum_package_faq_v1',
-  PREMIUM_PACKAGE_FAQ: 'seyol_cms_premium_package_faq_v1',
-  PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v2',
-  PRODUCTS_FAVOURITES: 'seyol_cms_products_favourites_v2',
+  PRODUCTS_CATALOG: 'seyol_cms_products_catalog_v3',
+  PRODUCTS_FAVOURITES: 'seyol_cms_products_favourites_v3',
+  SOOTHING_BABY_OIL_PAGE: 'seyol_cms_soothing_baby_oil_page_v1',
+  NOURISHING_BABY_OIL_PAGE: 'seyol_cms_nourishing_baby_oil_page_v1',
+  BATH_POWDER_PAGE: 'seyol_cms_bath_powder_page_v1',
+  TUMMY_ROLL_ON_PAGE: 'seyol_cms_tummy_roll_on_page_v1',
+  RESTORATIVE_MOTHER_OIL_PAGE: 'seyol_cms_restorative_mother_oil_page_v1',
+  BATH_SACHET_PAGE: 'seyol_cms_bath_sachet_page_v1',
+  PRASAVA_LEGIYAM_PAGE: 'seyol_cms_prasava_legiyam_page_v1',
+  AYURVEDIC_KAJAL_PAGE: 'seyol_cms_ayurvedic_kajal_page_v1',
+  SAMBIRANI_SET_PAGE: 'seyol_cms_sambirani_set_page_v1',
   CAREERS_LEARN_GROW: 'seyol_cms_careers_learn_grow_v2',
   RESOURCES_CHOOSE_STAGE: 'seyol_cms_resources_choose_stage_v4',
   RESOURCES_MOST_POPULAR: 'seyol_cms_resources_most_popular_v4',
@@ -40,17 +37,9 @@ const CMS_KEYS = {
   RESOURCES_BUNDLES: 'seyol_cms_resources_bundles_v4',
   RESOURCES_VIDEO_LIBRARY: 'seyol_cms_resources_video_library_v4',
   RESOURCES_FREE_LEARNING: 'seyol_cms_resources_free_learning_v4',
-  RESOURCES_FAQ: 'seyol_cms_resources_faq_v1',
   HER_STORY_FOUNDER: 'seyol_cms_her_story_founder_v3',
   HER_STORY_FAMILIES: 'seyol_cms_her_story_families_v3',
-  PRENATAL_FAQ: 'seyol_cms_prenatal_faq_v1',
-  DOULA_FAQ: 'seyol_cms_doula_faq_v1',
-  INFANT_FAQ: 'seyol_cms_infant_faq_v1',
   COMBO_PACKAGES: 'seyol_cms_combo_packages_v2',
-  COMBO_FAQ: 'seyol_cms_combo_faq_v1',
-  LACTATION_FAQ: 'seyol_cms_lactation_faq_v1',
-  CONSULTATION_FAQ: 'seyol_cms_consultation_faq_v1',
-  CAREER_FAQ: 'seyol_cms_career_faq_v1',
   NANNY_PAGE: 'seyol_cms_nanny_page_v1',
 };
 
@@ -521,6 +510,30 @@ export interface CmsClassesFaqData {
   faqs: ClassesFaqItem[];
 }
 
+export interface ProductsFaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface CmsProductsFaqData {
+  sectionTitle: string;
+  faqs: ProductsFaqItem[];
+}
+
+export interface ProductMediaSlide {
+  id: string;
+  type: 'image' | 'video';
+  src: string;
+  caption?: string;
+}
+
+export interface CmsSoothingOilPageData {
+  mediaSlides: ProductMediaSlide[];
+  faqTitle: string;
+  faqs: ProductsFaqItem[];
+}
+
 export interface NannyFeatureCardItem {
   id: string;
   title: string;
@@ -637,18 +650,18 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
   categories: [
     {
       id: 'baby-care',
-      title: 'Baby Care Routine',
+      title: 'Baby’s Care Routine',
       badge: 'NEWBORN & INFANT CARE',
       description: 'Gentle everyday rituals designed for your baby’s delicate skin, safe bath-time comfort, and peaceful sleep.',
       products: [
         {
           id: 'product-soothing-baby-oil',
           name: 'Soothing Baby Massage Oil',
-          shortBenefit: 'A gentle coconut-based massage oil for everyday baby massage and skin nourishment.',
+          shortBenefit: 'Coconut oil-based massage oil for everyday skin moisturisation and softness.',
           keyBenefit: '100% Edible-Grade Botanicals',
           categoryTag: 'Baby Massage',
-          price: '$680',
-          numericPrice: 680,
+          price: 'S$21.00',
+          numericPrice: 21,
           volume: '200 ml',
           image: '/images/soothing-baby-massage-oil.png',
           link: '/products/soothing-baby-massage-oil',
@@ -658,13 +671,13 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-nourishing-baby-oil',
           name: 'Nourishing Baby Massage Oil',
-          shortBenefit: 'An almond-based massage oil for a richer everyday baby massage routine.',
+          shortBenefit: 'Rich almond oil-based massage oil for skin nourishment and moisturisation.',
           keyBenefit: 'Supports Muscle & Bone Tone',
           categoryTag: 'Strengthening Massage',
-          price: '$740',
-          numericPrice: 740,
+          price: 'S$41.00',
+          numericPrice: 41,
           volume: '200 ml',
-          image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800',
+          image: '/images/product-massage.jpg',
           link: '/products/nourishing-baby-massage-oil-traditional-herbal',
           rating: 4.8,
           reviewCount: 215,
@@ -672,13 +685,13 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'product-bath-powder',
           name: 'Gentle Baby Bath Powder',
-          shortBenefit: 'A traditional herbal bath powder for gentle cleansing.',
+          shortBenefit: 'Plant-based baby bath powder for everyday skin cleansing and freshness.',
           keyBenefit: 'Soap-Free Nalangu Maavu',
           categoryTag: 'Daily Bathing',
-          price: '$520',
-          numericPrice: 520,
-          volume: '250 g',
-          image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800',
+          price: 'S$17.00',
+          numericPrice: 17,
+          volume: '250g',
+          image: '/images/product-bath.jpg',
           link: '/products/gentle-baby-bath-powder-nalangu-maavu',
           rating: 4.9,
           reviewCount: 198,
@@ -686,27 +699,27 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'traditional-sambirani-set',
           name: 'Traditional Sambirani Care Set',
-          shortBenefit: 'A traditional after-bath care set with charcoal, a sambrani holder and Paal Sambrani powder.',
+          shortBenefit: 'Complete Sambirani set for aromatic treatment and relaxation.',
           keyBenefit: 'Prevents Post-Bath Chills',
           categoryTag: 'Bath Drying Ritual',
-          price: '$580',
-          numericPrice: 580,
-          volume: 'Complete Kit',
-          image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=800',
-          link: '/products',
+          price: 'S$45.00',
+          numericPrice: 45,
+          volume: '',
+          image: '/images/routine-bedtime.jpg',
+          link: '/products/traditional-sambirani-care-set',
           rating: 4.7,
           reviewCount: 146,
         },
         {
           id: 'product-tummy-roll-on',
           name: 'Tummy Comfort Roll-On',
-          shortBenefit: 'An easy-to-use tummy roll-on to support colic relief and digestion.',
+          shortBenefit: 'Coconut oil-based herbal roll-on for tummy comfort and colic relief.',
           keyBenefit: 'Fast Colic & Gas Relief',
           categoryTag: 'Digestive Comfort',
-          price: '$390',
-          numericPrice: 390,
-          volume: '40 ml',
-          image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800',
+          price: 'S$18.00',
+          numericPrice: 18,
+          volume: '20 ml',
+          image: '/images/product-bedtime.jpg',
           link: '/products/colic-relief-tummy-roll-on',
           rating: 4.8,
           reviewCount: 289,
@@ -714,14 +727,14 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
         {
           id: 'ayurvedic-baby-kajal',
           name: 'Ayurvedic Baby Kajal',
-          shortBenefit: 'Natural kajal used by families as part of cultural practices for evil eye protection.',
+          shortBenefit: 'Castor oil and almond-based kajal for evil eye protection.',
           keyBenefit: '100% Herbal & Lead-Free',
           categoryTag: 'Traditional Eye Care',
-          price: '$350',
-          numericPrice: 350,
-          volume: '5 g',
-          image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800',
-          link: '/products',
+          price: 'S$18.00',
+          numericPrice: 18,
+          volume: '8g',
+          image: '/images/product-baby-care.jpg',
+          link: '/products/ayurvedic-baby-kajal',
           rating: 4.9,
           reviewCount: 172,
         },
@@ -729,51 +742,51 @@ export const defaultShopByRoutineData: CmsShopByRoutineData = {
     },
     {
       id: 'mother-recovery',
-      title: "Mother’s Postpartum Recovery Routine",
+      title: 'Mother’s Postpartum Recovery',
       badge: 'SACRED 40-DAY CONFINEMENT',
       description: 'Time-honoured South Indian herbal therapies formulated to restore physical strength, relieve muscular aches, and nourish new mothers.',
       products: [
         {
           id: 'traditional-prasava-legiyam',
           name: 'Traditional Prasava Legiyam',
-          shortBenefit: 'Ancient postpartum medicinal jam formulated to aid digestion & stimulate lactation.',
-          keyBenefit: 'Aids Digestion & Lactation',
+          shortBenefit: 'Herbal paste for improved digestive comfort and maternal well-being.',
+          keyBenefit: 'Digestive Comfort & Well-Being',
           categoryTag: 'Postpartum Nutrition',
-          price: '$750',
-          numericPrice: 750,
-          volume: '400 g',
-          image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&q=80&w=800',
-          link: '/products',
+          price: 'S$45.00',
+          numericPrice: 45,
+          volume: '250g',
+          image: '/images/sey-ingredients.jpg',
+          link: '/products/traditional-prasava-legiyam',
           rating: 4.9,
           reviewCount: 265,
         },
         {
-          id: 'product-restorative-oil',
-          name: 'Restorative Mother Massage Oil',
-          shortBenefit: 'Fortified herbal sesame oil with 28 classical herbs for maternal abhyanga & uterine toning.',
-          keyBenefit: '28 Classical Healing Herbs',
-          categoryTag: 'Mother Bodywork',
-          price: '$890',
-          numericPrice: 890,
-          volume: '300 ml',
-          image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
-          link: '/products/restorative-mother-postpartum-massage-oil',
-          rating: 4.8,
-          reviewCount: 318,
-        },
-        {
           id: 'product-bath-sachet',
           name: 'Rejuvenating Herbal Bath Sachet',
-          shortBenefit: 'Traditional Vethu Kuli steeping herbs (Nirgundi, Tamarind leaves) to soothe soreness & fatigue.',
+          shortBenefit: 'Herbal and floral blend for refreshing baths and postpartum rejuvenation.',
           keyBenefit: 'Authentic Vethu Kuli Fomentation',
           categoryTag: 'Postnatal Bath',
-          price: '$650',
-          numericPrice: 650,
-          volume: 'Pack of 10 Sachets',
-          image: 'https://images.unsplash.com/photo-1512290900672-1f5be1c6e1dc?auto=format&fit=crop&q=80&w=800',
+          price: 'S$45.00',
+          numericPrice: 45,
+          volume: '15 sachets',
+          image: '/images/routine-bath.jpg',
           link: '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
           rating: 4.7,
           reviewCount: 183,
+        },
+        {
+          id: 'product-restorative-oil',
+          name: 'Restorative Mother Massage Oil',
+          shortBenefit: 'Coconut and almond oil blend for skin nourishment and massage relaxation.',
+          keyBenefit: 'Skin Nourishment & Relaxation',
+          categoryTag: 'Mother Bodywork',
+          price: 'S$41.00',
+          numericPrice: 41,
+          volume: '200 ml',
+          image: '/images/product-mom.jpg',
+          link: '/products/restorative-mother-postpartum-massage-oil',
+          rating: 4.8,
+          reviewCount: 318,
         },
       ],
     },
@@ -1363,18 +1376,18 @@ export const defaultProductsCatalogData: CmsProductsCatalogData = {
 
 export const defaultProductsFavouritesData: CmsProductsFavouritesData = {
   sectionTitle: 'SEYOL Favourites',
-  sectionSubtitle: 'Product cards featuring bestsellers, new launches or hero products.',
+  sectionSubtitle: 'Discover our most beloved mother and baby care essentials.',
   products: [
     {
       id: 'product-soothing-baby-oil',
       title: 'Soothing Baby Massage Oil',
       badge: 'BESTSELLER',
       volume: '200 ml',
-      price: 680,
-      displayPrice: '₹680',
+      price: 21,
+      displayPrice: 'S$21.00',
       rating: 4.9,
       reviewCount: 342,
-      shortBenefit: '100% edible-grade sweet almond & virgin coconut oil that nourishes the skin barrier and promotes deeper sleep.',
+      shortBenefit: 'Coconut oil-based massage oil for everyday skin moisturisation and softness.',
       image: '/images/soothing-baby-massage-oil.png',
       link: '/products/soothing-baby-massage-oil',
     },
@@ -1382,40 +1395,440 @@ export const defaultProductsFavouritesData: CmsProductsFavouritesData = {
       id: 'product-tummy-roll-on',
       title: 'Tummy Comfort Roll-On',
       badge: 'HERO PRODUCT',
-      volume: '40 ml',
-      price: 390,
-      displayPrice: '₹390',
+      volume: '20 ml',
+      price: 18,
+      displayPrice: 'S$18.00',
       rating: 4.8,
       reviewCount: 289,
-      shortBenefit: 'Instant on-the-go relief from infant colic, trapped gas, and tummy tightness infused with pure Hing & Ajwain.',
-      image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Coconut oil-based herbal roll-on for tummy comfort and colic relief.',
+      image: '/images/product-bedtime.jpg',
       link: '/products/colic-relief-tummy-roll-on',
     },
     {
       id: 'product-restorative-oil',
       title: 'Restorative Mother Massage Oil',
       badge: 'HERO PRODUCT',
-      volume: '300 ml',
-      price: 890,
-      displayPrice: '₹890',
+      volume: '200 ml',
+      price: 41,
+      displayPrice: 'S$41.00',
       rating: 4.8,
       reviewCount: 318,
-      shortBenefit: 'Fortified sesame oil with 28 classical Ayurvedic herbs for sacred maternal abhyanga and relieving nursing aches.',
-      image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Coconut and almond oil blend for skin nourishment and massage relaxation.',
+      image: '/images/product-mom.jpg',
       link: '/products/restorative-mother-postpartum-massage-oil',
     },
     {
       id: 'product-bath-sachet',
       title: 'Rejuvenating Herbal Bath Sachet',
       badge: 'NEW LAUNCH',
-      volume: 'Pack of 10',
-      price: 650,
-      displayPrice: '₹650',
+      volume: '15 sachets',
+      price: 45,
+      displayPrice: 'S$45.00',
       rating: 4.7,
       reviewCount: 183,
-      shortBenefit: 'Authentic Vethu Kuli steeping sachets with Nirgundi & Tamarind leaves to soothe perineal soreness and fatigue.',
-      image: 'https://images.unsplash.com/photo-1512290900672-1f5be1c6e1dc?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Herbal and floral blend for refreshing baths and postpartum rejuvenation.',
+      image: '/images/routine-bath.jpg',
       link: '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
+    },
+  ],
+};
+
+export const defaultProductsFaqData: CmsProductsFaqData = {
+  sectionTitle: 'Questions Before You Buy?',
+  faqs: [
+    {
+      id: 'choose-right-product',
+      q: 'How do I choose the right product?',
+      a: 'Start by identifying your family’s current stage and immediate needs. We formulate targeted botanical routines: Baby Massage Oils for deeper sleep and muscle development, Gentle Bath Powders for sensitive skin cleansing, Colic & Tummy Roll-Ons for natural digestion and wind relief, and Restorative Oils for maternal postpartum recovery. If you need personal guidance, explore our "Shop by Routine" section or use our interactive routine builder above.',
+    },
+    {
+      id: 'use-and-store',
+      q: 'How should I use and store products?',
+      a: 'All SEY by SEYOL formulations are 100% natural, cold-pressed, and crafted according to classical Ayurvedic oil-curing methods without synthetic preservatives. Store in a cool, dry place away from direct sunlight. Keep caps securely fastened after each use. For maximum botanical vitality, use within 12 months of opening. A 24-hour patch test on the inner forearm is always recommended before full initial use on sensitive infant skin.',
+    },
+    {
+      id: 'shipping-returns',
+      q: 'What are the shipping and return policies?',
+      a: 'Orders are packaged with care and dispatched within 24 to 48 business hours. We deliver across Singapore and pan-India in 2–4 business days. Due to strict hygiene and clinical safety regulations for certified topical infant care and postpartum oils, we cannot accept returns once the tamper-evident seal is opened. If your package arrives damaged, reach out within 48 hours for an immediate, hassle-free replacement.',
+    },
+    {
+      id: 'infant-safety',
+      q: 'Are SEY formulations safe for newborns and sensitive skin?',
+      a: 'Yes. Our baby massage oils and bath powders are formulated with zero mineral oil, zero liquid paraffin, zero artificial dyes, and zero synthetic fragrances. They are dermatologically tested, certified by AYUSH, and made with 100% edible-grade botanical ingredients, ensuring complete safety even if a baby touches their mouth after massage.',
+    },
+    {
+      id: 'colic-difference',
+      q: 'How does SEY Colic Roll-On differ from raw kitchen remedies?',
+      a: 'Raw kitchen asafoetida (hing) mixed with water can be abrasive, unpredictable in concentration, and prone to staining clothing. SEY Colic Roll-On blends therapeutic steam-distilled Asafoetida, Bishop’s Weed (Ajwain), and sweet fennel in cold-pressed virgin coconut oil at precise infant-safe dilutions, delivered via a mess-free cooling stainless steel roller.',
+    },
+    {
+      id: 'c-section-safety',
+      q: 'Can the Restorative Mother Oil be used after a Caesarean (C-section) delivery?',
+      a: 'Yes. Restorative Mother Massage Oil can be used gently on the neck, shoulders, back, and legs right after birth to relieve nursing tension. For the abdominal area following a C-section, wait until your obstetrician confirms that the incision has completely healed and closed (typically 4–6 weeks) before applying directly.',
+    },
+  ],
+};
+
+export const defaultSoothingOilPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'soothing-slide-1',
+      type: 'image',
+      src: '/images/soothing-baby-massage-oil.png',
+      caption: 'Soothing Baby Massage Oil (200 ml)',
+    },
+    {
+      id: 'soothing-slide-2',
+      type: 'image',
+      src: '/images/ingredients/virgin-coconut-oil.jpg',
+      caption: 'Coconut oil base',
+    },
+    {
+      id: 'soothing-slide-3',
+      type: 'image',
+      src: '/images/training-infant-massage.jpg',
+      caption: 'Traditional baby massage routine',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'soothing-faq-1',
+      q: 'Can I use this oil every day?',
+      a: "Yes, it can be incorporated into your baby's daily massage routine if their skin tolerates coconut oil well.",
+    },
+    {
+      id: 'soothing-faq-2',
+      q: 'Can I warm the oil before applying it?',
+      a: 'Yes, gently warm the oil using a warm water bath and check the temperature before application.',
+    },
+    {
+      id: 'soothing-faq-3',
+      q: 'Should I apply the oil before or after bathing?',
+      a: 'We recommend using the oil before bathing as part of the traditional Indian baby massage and bath routine.',
+    },
+  ],
+};
+
+export const defaultNourishingOilPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'nourishing-slide-1',
+      type: 'image',
+      src: '/images/product-massage.jpg',
+      caption: 'Nourishing Baby Massage Oil (200 ml)',
+    },
+    {
+      id: 'nourishing-slide-2',
+      type: 'image',
+      src: '/images/ingredients/sweet-almond-oil.jpg',
+      caption: 'Almond oil base',
+    },
+    {
+      id: 'nourishing-slide-3',
+      type: 'image',
+      src: '/images/training-infant-massage.jpg',
+      caption: 'Traditional baby massage routine',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'nourishing-faq-1',
+      q: 'Can I use this oil every day?',
+      a: "Yes, it can be incorporated into your baby's daily massage routine if their skin tolerates coconut oil well.",
+    },
+    {
+      id: 'nourishing-faq-2',
+      q: 'Can I warm the oil before applying it?',
+      a: 'Yes, gently warm the oil using a warm water bath and check the temperature before application.',
+    },
+    {
+      id: 'nourishing-faq-3',
+      q: 'Should I apply the oil before or after bathing?',
+      a: 'We recommend using the oil before bathing as part of the traditional Indian baby massage and bath routine.',
+    },
+  ],
+};
+
+export const defaultBathPowderPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'bath-powder-slide-1',
+      type: 'image',
+      src: '/images/product-bath.jpg',
+      caption: 'Gentle Baby Bath Powder (250g)',
+    },
+    {
+      id: 'bath-powder-slide-2',
+      type: 'image',
+      src: '/images/routine-bath.jpg',
+      caption: 'Traditional bath routine',
+    },
+    {
+      id: 'bath-powder-slide-3',
+      type: 'image',
+      src: '/images/training-baby-bathing.jpg',
+      caption: 'Gentle baby bath',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'bath-faq-1',
+      q: 'Can I use this bath powder instead of baby soap?',
+      a: "Yes, it is designed as a soap-free alternative for cleansing your baby's skin.",
+    },
+    {
+      id: 'bath-faq-2',
+      q: 'Can I use the bath powder after an oil massage?',
+      a: 'Yes, it helps cleanse the skin and remove excess oil after a massage.',
+    },
+    {
+      id: 'bath-faq-3',
+      q: 'Can I prepare the paste in advance?',
+      a: 'We recommend preparing a fresh paste before each bath.',
+    },
+  ],
+};
+
+export const defaultTummyRollOnPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'tummy-slide-1',
+      type: 'image',
+      src: '/images/product-bedtime.jpg',
+      caption: 'Tummy Comfort Roll-On (20 ml)',
+    },
+    {
+      id: 'tummy-slide-2',
+      type: 'image',
+      src: '/images/ingredients/virgin-coconut-oil.jpg',
+      caption: 'Coconut oil herbal blend',
+    },
+    {
+      id: 'tummy-slide-3',
+      type: 'image',
+      src: '/images/baby-care-essentials.jpg',
+      caption: 'Gentle tummy comfort routine',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'tummy-faq-1',
+      q: 'Does the roll-on need to be warmed before use?',
+      a: 'No, the roll-on format is designed for direct external application.',
+    },
+    {
+      id: 'tummy-faq-2',
+      q: 'Can the roll-on be taken orally?',
+      a: 'No, it is intended for external use only.',
+    },
+    {
+      id: 'tummy-faq-3',
+      q: 'Is the Tummy Comfort Roll-On suitable for newborns?',
+      a: 'Yes, it can be used from 3 weeks onwards.',
+    },
+  ],
+};
+
+export const defaultRestorativeOilPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'restorative-slide-1',
+      type: 'image',
+      src: '/images/product-mom.jpg',
+      caption: 'Restorative Mother Massage Oil (200 ml)',
+    },
+    {
+      id: 'restorative-slide-2',
+      type: 'image',
+      src: '/images/routine-mom.jpg',
+      caption: 'Postpartum relaxation massage',
+    },
+    {
+      id: 'restorative-slide-3',
+      type: 'image',
+      src: '/images/sey-mother-care.jpg',
+      caption: 'Traditional maternal care',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'restorative-faq-1',
+      q: 'Can I use this oil during confinement?',
+      a: 'Yes, it is designed to complement traditional postpartum massage and confinement care routines.',
+    },
+    {
+      id: 'restorative-faq-2',
+      q: 'Can I warm the oil before massage?',
+      a: 'Yes, the oil can be warmed using a warm water bath before application.',
+    },
+    {
+      id: 'restorative-faq-3',
+      q: 'Should I use the oil before or after bathing?',
+      a: 'We recommend using the oil before bathing as part of your body massage routine.',
+    },
+  ],
+};
+
+export const defaultBathSachetPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'sachet-slide-1',
+      type: 'image',
+      src: '/images/routine-bath.jpg',
+      caption: 'Rejuvenating Herbal Bath Sachet (15 Sachets)',
+    },
+    {
+      id: 'sachet-slide-2',
+      type: 'image',
+      src: '/images/bundle-bath.jpg',
+      caption: 'Herbal and floral bath blend',
+    },
+    {
+      id: 'sachet-slide-3',
+      type: 'image',
+      src: '/images/preparing-postpartum.jpg',
+      caption: 'Postpartum bathing routine',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'sachet-faq-1',
+      q: 'Can I use the herbal bath sachet during confinement?',
+      a: 'Yes, it is designed to complement postpartum bathing and maternal self-care routines.',
+    },
+    {
+      id: 'sachet-faq-2',
+      q: 'Do I need to boil the herbal bath sachet?',
+      a: 'You can either steep the sachet in hot water for 30–40 minutes or boil it for 5 minutes.',
+    },
+    {
+      id: 'sachet-faq-3',
+      q: 'Do I need to cut open the sachet?',
+      a: 'No, simply remove the sachet from its protective pouch and place it directly into the water.',
+    },
+  ],
+};
+
+export const defaultPrasavaLegiyamPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'legiyam-slide-1',
+      type: 'image',
+      src: '/images/sey-ingredients.jpg',
+      caption: 'Traditional Prasava Legiyam (250 g)',
+    },
+    {
+      id: 'legiyam-slide-2',
+      type: 'image',
+      src: '/images/routine-morning.jpg',
+      caption: 'Postpartum digestive & maternal wellness',
+    },
+    {
+      id: 'legiyam-slide-3',
+      type: 'image',
+      src: '/images/preparing-postpartum.jpg',
+      caption: 'Confinement recovery care',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'legiyam-faq-1',
+      q: 'What is Prasava Legiyam?',
+      a: 'Prasava Legiyam is an Indian herbal preparation made from a blend of selected herbs and spices, prepared into a paste for postpartum care.',
+    },
+    {
+      id: 'legiyam-faq-2',
+      q: 'Do I need to mix the Legiyam with water or milk?',
+      a: 'No, it comes in a prepared paste form and does not require any additional preparation.',
+    },
+    {
+      id: 'legiyam-faq-3',
+      q: 'When is the recommended time to consume Prasava Legiyam?',
+      a: 'The intended serving time is in the afternoon after lunch.',
+    },
+  ],
+};
+
+export const defaultAyurvedicKajalPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'kajal-slide-1',
+      type: 'image',
+      src: '/images/product-baby-care.jpg',
+      caption: 'Ayurvedic Baby Kajal (8 g)',
+    },
+    {
+      id: 'kajal-slide-2',
+      type: 'image',
+      src: '/images/baby-care-essentials.jpg',
+      caption: 'Post-bath baby care routine',
+    },
+    {
+      id: 'kajal-slide-3',
+      type: 'image',
+      src: '/images/training-baby-dressing.jpg',
+      caption: 'Traditional newborn care',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'kajal-faq-1',
+      q: 'What is the purpose of applying kajal to the forehead?',
+      a: 'Applying a black dot to the forehead is an Indian cultural practice symbolising protection from the evil eye.',
+    },
+    {
+      id: 'kajal-faq-2',
+      q: 'When is the kajal intended to be applied?',
+      a: 'It is intended to complement the post-bath care routine.',
+    },
+    {
+      id: 'kajal-faq-3',
+      q: 'Can I apply the kajal around the eyes?',
+      a: 'No, this product is intended for forehead application only.',
+    },
+  ],
+};
+
+export const defaultSambiraniPageData: CmsSoothingOilPageData = {
+  mediaSlides: [
+    {
+      id: 'sambirani-slide-1',
+      type: 'image',
+      src: '/images/routine-bedtime.jpg',
+      caption: 'Traditional Sambirani Care Set',
+    },
+    {
+      id: 'sambirani-slide-2',
+      type: 'image',
+      src: '/images/bundle-bedtime.jpg',
+      caption: 'Complete Sambirani set',
+    },
+    {
+      id: 'sambirani-slide-3',
+      type: 'image',
+      src: '/images/routine-bath.jpg',
+      caption: 'Post-bath aromatic care ritual',
+    },
+  ],
+  faqTitle: 'Quick Answers Before You Buy',
+  faqs: [
+    {
+      id: 'sambirani-faq-1',
+      q: 'Do I need to purchase a Sambirani holder separately?',
+      a: 'No, the holder is included in the complete set.',
+    },
+    {
+      id: 'sambirani-faq-2',
+      q: 'Can I reuse the Sambirani holder?',
+      a: 'Yes, the holder can be cleaned and reused once it has completely cooled.',
     },
   ],
 };
@@ -2856,6 +3269,54 @@ interface CmsDynamicContextType {
   updateProductsFavourites: (data: Partial<CmsProductsFavouritesData>) => void;
   resetProductsFavourites: () => void;
 
+  // 4. Products: Questions Before You Buy FAQ (Static, non-editable)
+  productsFaqData: CmsProductsFaqData;
+
+  // 4. Products: Soothing Baby Massage Oil Page (Slideshow)
+  soothingOilPageData: CmsSoothingOilPageData;
+  updateSoothingOilPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetSoothingOilPage: () => void;
+
+  // 4. Products: Nourishing Baby Massage Oil Page (Slideshow + FAQ)
+  nourishingOilPageData: CmsSoothingOilPageData;
+  updateNourishingOilPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetNourishingOilPage: () => void;
+
+  // 4. Products: Gentle Baby Bath Powder Page (Slideshow + FAQ)
+  bathPowderPageData: CmsSoothingOilPageData;
+  updateBathPowderPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetBathPowderPage: () => void;
+
+  // 4. Products: Tummy Comfort Roll-On Page (Slideshow + FAQ)
+  tummyRollOnPageData: CmsSoothingOilPageData;
+  updateTummyRollOnPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetTummyRollOnPage: () => void;
+
+  // 4. Products: Restorative Mother Massage Oil Page (Slideshow + FAQ)
+  restorativeOilPageData: CmsSoothingOilPageData;
+  updateRestorativeOilPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetRestorativeOilPage: () => void;
+
+  // 4. Products: Rejuvenating Herbal Bath Sachet Page (Slideshow + FAQ)
+  bathSachetPageData: CmsSoothingOilPageData;
+  updateBathSachetPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetBathSachetPage: () => void;
+
+  // 4. Products: Traditional Prasava Legiyam Page (Slideshow + FAQ)
+  prasavaLegiyamPageData: CmsSoothingOilPageData;
+  updatePrasavaLegiyamPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetPrasavaLegiyamPage: () => void;
+
+  // 4. Products: Ayurvedic Baby Kajal Page (Slideshow + FAQ)
+  ayurvedicKajalPageData: CmsSoothingOilPageData;
+  updateAyurvedicKajalPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetAyurvedicKajalPage: () => void;
+
+  // 4. Products: Traditional Sambirani Care Set Page (Slideshow + FAQ)
+  sambiraniPageData: CmsSoothingOilPageData;
+  updateSambiraniPage: (data: Partial<CmsSoothingOilPageData>) => void;
+  resetSambiraniPage: () => void;
+
   // 5. Careers: Learn with SEYOL, Grow with SEYOL
   careersLearnGrowData: CmsCareersLearnGrowData;
   updateCareersLearnGrow: (data: Partial<CmsCareersLearnGrowData>) => void;
@@ -2908,109 +3369,33 @@ interface CmsDynamicContextType {
   ) => void;
   resetHerStoryFamilies: () => void;
 
-  // Prenatal Massage FAQs
+  // Static, non-editable FAQ Sections
   prenatalFaqData: CmsPrenatalFaqData;
-  updatePrenatalFaq: (data: Partial<CmsPrenatalFaqData>) => void;
-  resetPrenatalFaq: () => void;
-
-  // Birth Doula Support FAQs
   doulaFaqData: CmsDoulaFaqData;
-  updateDoulaFaq: (data: Partial<CmsDoulaFaqData>) => void;
-  resetDoulaFaq: () => void;
-
-  // Signature Infant Massage & Bath FAQs
   infantFaqData: CmsInfantFaqData;
-  updateInfantFaq: (data: Partial<CmsInfantFaqData>) => void;
-  resetInfantFaq: () => void;
 
-  // Mother & Baby Combo Packages & FAQs
+  // Mother & Baby Combo Packages
   comboPackagesData: CmsComboPackagesData;
   updateComboPackages: (data: Partial<CmsComboPackagesData>) => void;
   resetComboPackages: () => void;
 
   comboFaqData: CmsComboFaqData;
-  updateComboFaq: (data: Partial<CmsComboFaqData>) => void;
-  resetComboFaq: () => void;
-
-  // Lactation & Feeding Support FAQs
   lactationFaqData: CmsLactationFaqData;
-  updateLactationFaq: (data: Partial<CmsLactationFaqData>) => void;
-  resetLactationFaq: () => void;
-
-  // General Consultation FAQs
   consultationFaqData: CmsConsultationFaqData;
-  updateConsultationFaq: (data: Partial<CmsConsultationFaqData>) => void;
-  resetConsultationFaq: () => void;
-
-  // Career & Apply FAQs
   careerFaqData: CmsCareerFaqData;
-  updateCareerFaq: (data: Partial<CmsCareerFaqData>) => void;
-  resetCareerFaq: () => void;
-
-  // Resources Page FAQs
   resourcesFaqData: CmsResourcesFaqData;
-  updateResourcesFaq: (data: Partial<CmsResourcesFaqData>) => void;
-  resetResourcesFaq: () => void;
-
-  // Classes Page FAQs
   classesFaqData: CmsClassesFaqData;
-  updateClassesFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetClassesFaq: () => void;
-
-  // Traditional Baby Massage & Bath Class Page FAQs
   babyMassageClassFaqData: CmsClassesFaqData;
-  updateBabyMassageClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetBabyMassageClassFaq: () => void;
-
-  // Newborn Care Class Page FAQs
   newbornCareClassFaqData: CmsClassesFaqData;
-  updateNewbornCareClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetNewbornCareClassFaq: () => void;
-
-  // Postpartum & Confinement Preparation Class Page FAQs
   postpartumClassFaqData: CmsClassesFaqData;
-  updatePostpartumClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetPostpartumClassFaq: () => void;
-
-  // Birth Preparation Class Page FAQs
   birthPrepClassFaqData: CmsClassesFaqData;
-  updateBirthPrepClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetBirthPrepClassFaq: () => void;
-
-  // Breastfeeding & Bottle Feeding Class Page FAQs
   breastfeedingClassFaqData: CmsClassesFaqData;
-  updateBreastfeedingClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetBreastfeedingClassFaq: () => void;
-
-  // Prenatal Movement & Comfort Class Page FAQs
   prenatalMovementClassFaqData: CmsClassesFaqData;
-  updatePrenatalMovementClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetPrenatalMovementClassFaq: () => void;
-
-  // Pregnancy & Postpartum Nutrition Class Page FAQs
   nutritionClassFaqData: CmsClassesFaqData;
-  updateNutritionClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetNutritionClassFaq: () => void;
-
-  // Family & Helper Newborn Care Class Page FAQs
   familyHelperClassFaqData: CmsClassesFaqData;
-  updateFamilyHelperClassFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetFamilyHelperClassFaq: () => void;
-
-  // Newborn Care, Massage, Bath & Feeding Class Package Page FAQs
   newbornPackageFaqData: CmsClassesFaqData;
-  updateNewbornPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetNewbornPackageFaq: () => void;
-
-  // Birth, Newborn Care & Postpartum Preparation Package Page FAQs
   birthPostpartumPackageFaqData: CmsClassesFaqData;
-  updateBirthPostpartumPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetBirthPostpartumPackageFaq: () => void;
-
-  // Premium Birth, Newborn Care & Postpartum Nutrition Package Page FAQs
   premiumPackageFaqData: CmsClassesFaqData;
-  updatePremiumPackageFaq: (data: Partial<CmsClassesFaqData>) => void;
-  resetPremiumPackageFaq: () => void;
 
   // Stay-In Confinement Nanny Support Page CMS
   nannyPageData: CmsNannyPageData;
@@ -3103,6 +3488,15 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [classesPopularData, setClassesPopularData] = useState<CmsClassesPopularData>(defaultClassesPopularData);
   const [productsCatalogData, setProductsCatalogData] = useState<CmsProductsCatalogData>(defaultProductsCatalogData);
   const [productsFavouritesData, setProductsFavouritesData] = useState<CmsProductsFavouritesData>(defaultProductsFavouritesData);
+  const [soothingOilPageData, setSoothingOilPageData] = useState<CmsSoothingOilPageData>(defaultSoothingOilPageData);
+  const [nourishingOilPageData, setNourishingOilPageData] = useState<CmsSoothingOilPageData>(defaultNourishingOilPageData);
+  const [bathPowderPageData, setBathPowderPageData] = useState<CmsSoothingOilPageData>(defaultBathPowderPageData);
+  const [tummyRollOnPageData, setTummyRollOnPageData] = useState<CmsSoothingOilPageData>(defaultTummyRollOnPageData);
+  const [restorativeOilPageData, setRestorativeOilPageData] = useState<CmsSoothingOilPageData>(defaultRestorativeOilPageData);
+  const [bathSachetPageData, setBathSachetPageData] = useState<CmsSoothingOilPageData>(defaultBathSachetPageData);
+  const [prasavaLegiyamPageData, setPrasavaLegiyamPageData] = useState<CmsSoothingOilPageData>(defaultPrasavaLegiyamPageData);
+  const [ayurvedicKajalPageData, setAyurvedicKajalPageData] = useState<CmsSoothingOilPageData>(defaultAyurvedicKajalPageData);
+  const [sambiraniPageData, setSambiraniPageData] = useState<CmsSoothingOilPageData>(defaultSambiraniPageData);
   const [careersLearnGrowData, setCareersLearnGrowData] = useState<CmsCareersLearnGrowData>(defaultCareersLearnGrowData);
   const [resourcesChooseStageData, setResourcesChooseStageData] = useState<CmsResourcesChooseStageData>(defaultResourcesChooseStageData);
   const [resourcesMostPopularData, setResourcesMostPopularData] = useState<CmsResourcesMostPopularData>(defaultResourcesMostPopularData);
@@ -3112,47 +3506,7 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
   const [resourcesFreeLearningData, setResourcesFreeLearningData] = useState<CmsResourcesFreeLearningData>(defaultResourcesFreeLearningData);
   const [herStoryFounderData, setHerStoryFounderData] = useState<CmsHerStoryFounderData>(defaultHerStoryFounderData);
   const [herStoryFamiliesData, setHerStoryFamiliesData] = useState<CmsHerStoryFamiliesData>(defaultHerStoryFamiliesData);
-  const [prenatalFaqData, setPrenatalFaqData] = useState<CmsPrenatalFaqData>(defaultPrenatalFaqData);
-  const [doulaFaqData, setDoulaFaqData] = useState<CmsDoulaFaqData>(defaultDoulaFaqData);
-  const [infantFaqData, setInfantFaqData] = useState<CmsInfantFaqData>(defaultInfantFaqData);
   const [comboPackagesData, setComboPackagesData] = useState<CmsComboPackagesData>(defaultComboPackagesData);
-  const [comboFaqData, setComboFaqData] = useState<CmsComboFaqData>(defaultComboFaqData);
-  const [lactationFaqData, setLactationFaqData] = useState<CmsLactationFaqData>(defaultLactationFaqData);
-  const [consultationFaqData, setConsultationFaqData] = useState<CmsConsultationFaqData>(defaultConsultationFaqData);
-  const [careerFaqData, setCareerFaqData] = useState<CmsCareerFaqData>(defaultCareerFaqData);
-  const [resourcesFaqData, setResourcesFaqData] = useState<CmsResourcesFaqData>(defaultResourcesFaqData);
-  const [classesFaqData, setClassesFaqData] = useState<CmsClassesFaqData>(defaultClassesFaqData);
-  const [babyMassageClassFaqData, setBabyMassageClassFaqData] = useState<CmsClassesFaqData>(
-    defaultBabyMassageClassFaqData,
-  );
-  const [newbornCareClassFaqData, setNewbornCareClassFaqData] = useState<CmsClassesFaqData>(
-    defaultNewbornCareClassFaqData,
-  );
-  const [postpartumClassFaqData, setPostpartumClassFaqData] = useState<CmsClassesFaqData>(
-    defaultPostpartumClassFaqData,
-  );
-  const [birthPrepClassFaqData, setBirthPrepClassFaqData] = useState<CmsClassesFaqData>(
-    defaultBirthPrepClassFaqData,
-  );
-  const [breastfeedingClassFaqData, setBreastfeedingClassFaqData] = useState<CmsClassesFaqData>(
-    defaultBreastfeedingClassFaqData,
-  );
-  const [prenatalMovementClassFaqData, setPrenatalMovementClassFaqData] =
-    useState<CmsClassesFaqData>(defaultPrenatalMovementClassFaqData);
-  const [nutritionClassFaqData, setNutritionClassFaqData] = useState<CmsClassesFaqData>(
-    defaultNutritionClassFaqData,
-  );
-  const [familyHelperClassFaqData, setFamilyHelperClassFaqData] = useState<CmsClassesFaqData>(
-    defaultFamilyHelperClassFaqData,
-  );
-  const [newbornPackageFaqData, setNewbornPackageFaqData] = useState<CmsClassesFaqData>(
-    defaultNewbornPackageFaqData,
-  );
-  const [birthPostpartumPackageFaqData, setBirthPostpartumPackageFaqData] =
-    useState<CmsClassesFaqData>(defaultBirthPostpartumPackageFaqData);
-  const [premiumPackageFaqData, setPremiumPackageFaqData] = useState<CmsClassesFaqData>(
-    defaultPremiumPackageFaqData,
-  );
   const [nannyPageData, setNannyPageData] = useState<CmsNannyPageData>(defaultNannyPageData);
 
   // Load from localStorage & IndexedDB on mount & sync updates live across tabs
@@ -3186,6 +3540,78 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.PRODUCTS_FAVOURITES:
           setProductsFavouritesData({ ...defaultProductsFavouritesData, ...(val as any) });
           break;
+        case CMS_KEYS.SOOTHING_BABY_OIL_PAGE:
+          setSoothingOilPageData({
+            ...defaultSoothingOilPageData,
+            ...(val as any),
+            faqTitle: defaultSoothingOilPageData.faqTitle,
+            faqs: defaultSoothingOilPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.NOURISHING_BABY_OIL_PAGE:
+          setNourishingOilPageData({
+            ...defaultNourishingOilPageData,
+            ...(val as any),
+            faqTitle: defaultNourishingOilPageData.faqTitle,
+            faqs: defaultNourishingOilPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.BATH_POWDER_PAGE:
+          setBathPowderPageData({
+            ...defaultBathPowderPageData,
+            ...(val as any),
+            faqTitle: defaultBathPowderPageData.faqTitle,
+            faqs: defaultBathPowderPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.TUMMY_ROLL_ON_PAGE:
+          setTummyRollOnPageData({
+            ...defaultTummyRollOnPageData,
+            ...(val as any),
+            faqTitle: defaultTummyRollOnPageData.faqTitle,
+            faqs: defaultTummyRollOnPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.RESTORATIVE_MOTHER_OIL_PAGE:
+          setRestorativeOilPageData({
+            ...defaultRestorativeOilPageData,
+            ...(val as any),
+            faqTitle: defaultRestorativeOilPageData.faqTitle,
+            faqs: defaultRestorativeOilPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.BATH_SACHET_PAGE:
+          setBathSachetPageData({
+            ...defaultBathSachetPageData,
+            ...(val as any),
+            faqTitle: defaultBathSachetPageData.faqTitle,
+            faqs: defaultBathSachetPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.PRASAVA_LEGIYAM_PAGE:
+          setPrasavaLegiyamPageData({
+            ...defaultPrasavaLegiyamPageData,
+            ...(val as any),
+            faqTitle: defaultPrasavaLegiyamPageData.faqTitle,
+            faqs: defaultPrasavaLegiyamPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.AYURVEDIC_KAJAL_PAGE:
+          setAyurvedicKajalPageData({
+            ...defaultAyurvedicKajalPageData,
+            ...(val as any),
+            faqTitle: defaultAyurvedicKajalPageData.faqTitle,
+            faqs: defaultAyurvedicKajalPageData.faqs,
+          });
+          break;
+        case CMS_KEYS.SAMBIRANI_SET_PAGE:
+          setSambiraniPageData({
+            ...defaultSambiraniPageData,
+            ...(val as any),
+            faqTitle: defaultSambiraniPageData.faqTitle,
+            faqs: defaultSambiraniPageData.faqs,
+          });
+          break;
         case CMS_KEYS.CAREERS_LEARN_GROW:
           setCareersLearnGrowData({ ...defaultCareersLearnGrowData, ...(val as any) });
           break;
@@ -3213,89 +3639,15 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         case CMS_KEYS.HER_STORY_FAMILIES:
           setHerStoryFamiliesData({ ...defaultHerStoryFamiliesData, ...(val as any) });
           break;
-        case CMS_KEYS.PRENATAL_FAQ:
-          setPrenatalFaqData({ ...defaultPrenatalFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.DOULA_FAQ:
-          setDoulaFaqData({ ...defaultDoulaFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.INFANT_FAQ:
-          setInfantFaqData({ ...defaultInfantFaqData, ...(val as any) });
-          break;
         case CMS_KEYS.COMBO_PACKAGES:
           setComboPackagesData({ ...defaultComboPackagesData, ...(val as any) });
           break;
-        case CMS_KEYS.COMBO_FAQ:
-          setComboFaqData({ ...defaultComboFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.LACTATION_FAQ:
-          setLactationFaqData({ ...defaultLactationFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.CONSULTATION_FAQ:
-          setConsultationFaqData({ ...defaultConsultationFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.CAREER_FAQ:
-          setCareerFaqData({ ...defaultCareerFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.RESOURCES_FAQ:
-          setResourcesFaqData({ ...defaultResourcesFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.CLASSES_FAQ:
-          setClassesFaqData({ ...defaultClassesFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.BABY_MASSAGE_CLASS_FAQ:
-          setBabyMassageClassFaqData({ ...defaultBabyMassageClassFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.NEWBORN_CARE_CLASS_FAQ:
-          setNewbornCareClassFaqData({ ...defaultNewbornCareClassFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.POSTPARTUM_CLASS_FAQ:
-          setPostpartumClassFaqData({ ...defaultPostpartumClassFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.BIRTH_PREP_CLASS_FAQ:
-          setBirthPrepClassFaqData({ ...defaultBirthPrepClassFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.BREASTFEEDING_CLASS_FAQ:
-          setBreastfeedingClassFaqData({ ...defaultBreastfeedingClassFaqData, ...(val as any) });
-          break;
-        case CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ:
-          setPrenatalMovementClassFaqData({
-            ...defaultPrenatalMovementClassFaqData,
-            ...(val as any),
-          });
-          break;
-        case CMS_KEYS.NUTRITION_CLASS_FAQ:
-          setNutritionClassFaqData({
-            ...defaultNutritionClassFaqData,
-            ...(val as any),
-          });
-          break;
-        case CMS_KEYS.FAMILY_HELPER_CLASS_FAQ:
-          setFamilyHelperClassFaqData({
-            ...defaultFamilyHelperClassFaqData,
-            ...(val as any),
-          });
-          break;
-        case CMS_KEYS.NEWBORN_PACKAGE_FAQ:
-          setNewbornPackageFaqData({
-            ...defaultNewbornPackageFaqData,
-            ...(val as any),
-          });
-          break;
-        case CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ:
-          setBirthPostpartumPackageFaqData({
-            ...defaultBirthPostpartumPackageFaqData,
-            ...(val as any),
-          });
-          break;
-        case CMS_KEYS.PREMIUM_PACKAGE_FAQ:
-          setPremiumPackageFaqData({
-            ...defaultPremiumPackageFaqData,
-            ...(val as any),
-          });
-          break;
         case CMS_KEYS.NANNY_PAGE:
-          setNannyPageData({ ...defaultNannyPageData, ...(val as any) });
+          setNannyPageData({
+            ...defaultNannyPageData,
+            ...(val as any),
+            faqSection: defaultNannyPageData.faqSection,
+          });
           break;
         default:
           break;
@@ -3322,6 +3674,51 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setClassesPopularData(load(CMS_KEYS.CLASSES_POPULAR, defaultClassesPopularData));
         setProductsCatalogData(load(CMS_KEYS.PRODUCTS_CATALOG, defaultProductsCatalogData));
         setProductsFavouritesData(load(CMS_KEYS.PRODUCTS_FAVOURITES, defaultProductsFavouritesData));
+        setSoothingOilPageData({
+          ...load(CMS_KEYS.SOOTHING_BABY_OIL_PAGE, defaultSoothingOilPageData),
+          faqTitle: defaultSoothingOilPageData.faqTitle,
+          faqs: defaultSoothingOilPageData.faqs,
+        });
+        setNourishingOilPageData({
+          ...load(CMS_KEYS.NOURISHING_BABY_OIL_PAGE, defaultNourishingOilPageData),
+          faqTitle: defaultNourishingOilPageData.faqTitle,
+          faqs: defaultNourishingOilPageData.faqs,
+        });
+        setBathPowderPageData({
+          ...load(CMS_KEYS.BATH_POWDER_PAGE, defaultBathPowderPageData),
+          faqTitle: defaultBathPowderPageData.faqTitle,
+          faqs: defaultBathPowderPageData.faqs,
+        });
+        setTummyRollOnPageData({
+          ...load(CMS_KEYS.TUMMY_ROLL_ON_PAGE, defaultTummyRollOnPageData),
+          faqTitle: defaultTummyRollOnPageData.faqTitle,
+          faqs: defaultTummyRollOnPageData.faqs,
+        });
+        setRestorativeOilPageData({
+          ...load(CMS_KEYS.RESTORATIVE_MOTHER_OIL_PAGE, defaultRestorativeOilPageData),
+          faqTitle: defaultRestorativeOilPageData.faqTitle,
+          faqs: defaultRestorativeOilPageData.faqs,
+        });
+        setBathSachetPageData({
+          ...load(CMS_KEYS.BATH_SACHET_PAGE, defaultBathSachetPageData),
+          faqTitle: defaultBathSachetPageData.faqTitle,
+          faqs: defaultBathSachetPageData.faqs,
+        });
+        setPrasavaLegiyamPageData({
+          ...load(CMS_KEYS.PRASAVA_LEGIYAM_PAGE, defaultPrasavaLegiyamPageData),
+          faqTitle: defaultPrasavaLegiyamPageData.faqTitle,
+          faqs: defaultPrasavaLegiyamPageData.faqs,
+        });
+        setAyurvedicKajalPageData({
+          ...load(CMS_KEYS.AYURVEDIC_KAJAL_PAGE, defaultAyurvedicKajalPageData),
+          faqTitle: defaultAyurvedicKajalPageData.faqTitle,
+          faqs: defaultAyurvedicKajalPageData.faqs,
+        });
+        setSambiraniPageData({
+          ...load(CMS_KEYS.SAMBIRANI_SET_PAGE, defaultSambiraniPageData),
+          faqTitle: defaultSambiraniPageData.faqTitle,
+          faqs: defaultSambiraniPageData.faqs,
+        });
         setCareersLearnGrowData(load(CMS_KEYS.CAREERS_LEARN_GROW, defaultCareersLearnGrowData));
         setResourcesChooseStageData(load(CMS_KEYS.RESOURCES_CHOOSE_STAGE, defaultResourcesChooseStageData));
         setResourcesMostPopularData(load(CMS_KEYS.RESOURCES_MOST_POPULAR, defaultResourcesMostPopularData));
@@ -3331,50 +3728,11 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         setResourcesFreeLearningData(load(CMS_KEYS.RESOURCES_FREE_LEARNING, defaultResourcesFreeLearningData));
         setHerStoryFounderData(load(CMS_KEYS.HER_STORY_FOUNDER, defaultHerStoryFounderData));
         setHerStoryFamiliesData(load(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData));
-        setPrenatalFaqData(load(CMS_KEYS.PRENATAL_FAQ, defaultPrenatalFaqData));
-        setDoulaFaqData(load(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData));
-        setInfantFaqData(load(CMS_KEYS.INFANT_FAQ, defaultInfantFaqData));
         setComboPackagesData(load(CMS_KEYS.COMBO_PACKAGES, defaultComboPackagesData));
-        setComboFaqData(load(CMS_KEYS.COMBO_FAQ, defaultComboFaqData));
-        setLactationFaqData(load(CMS_KEYS.LACTATION_FAQ, defaultLactationFaqData));
-        setConsultationFaqData(load(CMS_KEYS.CONSULTATION_FAQ, defaultConsultationFaqData));
-        setCareerFaqData(load(CMS_KEYS.CAREER_FAQ, defaultCareerFaqData));
-        setResourcesFaqData(load(CMS_KEYS.RESOURCES_FAQ, defaultResourcesFaqData));
-        setClassesFaqData(load(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData));
-        setBabyMassageClassFaqData(
-          load(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, defaultBabyMassageClassFaqData),
-        );
-        setNewbornCareClassFaqData(
-          load(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, defaultNewbornCareClassFaqData),
-        );
-        setPostpartumClassFaqData(
-          load(CMS_KEYS.POSTPARTUM_CLASS_FAQ, defaultPostpartumClassFaqData),
-        );
-        setBirthPrepClassFaqData(
-          load(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, defaultBirthPrepClassFaqData),
-        );
-        setBreastfeedingClassFaqData(
-          load(CMS_KEYS.BREASTFEEDING_CLASS_FAQ, defaultBreastfeedingClassFaqData),
-        );
-        setPrenatalMovementClassFaqData(
-          load(CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ, defaultPrenatalMovementClassFaqData),
-        );
-        setNutritionClassFaqData(
-          load(CMS_KEYS.NUTRITION_CLASS_FAQ, defaultNutritionClassFaqData),
-        );
-        setFamilyHelperClassFaqData(
-          load(CMS_KEYS.FAMILY_HELPER_CLASS_FAQ, defaultFamilyHelperClassFaqData),
-        );
-        setNewbornPackageFaqData(
-          load(CMS_KEYS.NEWBORN_PACKAGE_FAQ, defaultNewbornPackageFaqData),
-        );
-        setBirthPostpartumPackageFaqData(
-          load(CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ, defaultBirthPostpartumPackageFaqData),
-        );
-        setPremiumPackageFaqData(
-          load(CMS_KEYS.PREMIUM_PACKAGE_FAQ, defaultPremiumPackageFaqData),
-        );
-        setNannyPageData(load(CMS_KEYS.NANNY_PAGE, defaultNannyPageData));
+        setNannyPageData({
+          ...load(CMS_KEYS.NANNY_PAGE, defaultNannyPageData),
+          faqSection: defaultNannyPageData.faqSection,
+        });
 
         // Hydrate from IndexedDB (survives large image uploads when localStorage exceeds 5MB quota)
         const idbEntries = await idbGetAll();
@@ -3617,30 +3975,6 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.HER_STORY_FAMILIES, defaultHerStoryFamiliesData, setHerStoryFamiliesData);
   };
 
-  const updatePrenatalFaq = (data: Partial<CmsPrenatalFaqData>) => {
-    const next = { ...prenatalFaqData, ...data };
-    persist(CMS_KEYS.PRENATAL_FAQ, next, setPrenatalFaqData);
-  };
-  const resetPrenatalFaq = () => {
-    persist(CMS_KEYS.PRENATAL_FAQ, defaultPrenatalFaqData, setPrenatalFaqData);
-  };
-
-  const updateDoulaFaq = (data: Partial<CmsDoulaFaqData>) => {
-    const next = { ...doulaFaqData, ...data };
-    persist(CMS_KEYS.DOULA_FAQ, next, setDoulaFaqData);
-  };
-  const resetDoulaFaq = () => {
-    persist(CMS_KEYS.DOULA_FAQ, defaultDoulaFaqData, setDoulaFaqData);
-  };
-
-  const updateInfantFaq = (data: Partial<CmsInfantFaqData>) => {
-    const next = { ...infantFaqData, ...data };
-    persist(CMS_KEYS.INFANT_FAQ, next, setInfantFaqData);
-  };
-  const resetInfantFaq = () => {
-    persist(CMS_KEYS.INFANT_FAQ, defaultInfantFaqData, setInfantFaqData);
-  };
-
   const updateComboPackages = (data: Partial<CmsComboPackagesData>) => {
     const next = { ...comboPackagesData, ...data };
     persist(CMS_KEYS.COMBO_PACKAGES, next, setComboPackagesData);
@@ -3649,164 +3983,149 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     persist(CMS_KEYS.COMBO_PACKAGES, defaultComboPackagesData, setComboPackagesData);
   };
 
-  const updateComboFaq = (data: Partial<CmsComboFaqData>) => {
-    const next = { ...comboFaqData, ...data };
-    persist(CMS_KEYS.COMBO_FAQ, next, setComboFaqData);
-  };
-  const resetComboFaq = () => {
-    persist(CMS_KEYS.COMBO_FAQ, defaultComboFaqData, setComboFaqData);
-  };
-
-  const updateLactationFaq = (data: Partial<CmsLactationFaqData>) => {
-    const next = { ...lactationFaqData, ...data };
-    persist(CMS_KEYS.LACTATION_FAQ, next, setLactationFaqData);
-  };
-  const resetLactationFaq = () => {
-    persist(CMS_KEYS.LACTATION_FAQ, defaultLactationFaqData, setLactationFaqData);
-  };
-
-  const updateConsultationFaq = (data: Partial<CmsConsultationFaqData>) => {
-    const next = { ...consultationFaqData, ...data };
-    persist(CMS_KEYS.CONSULTATION_FAQ, next, setConsultationFaqData);
-  };
-  const resetConsultationFaq = () => {
-    persist(CMS_KEYS.CONSULTATION_FAQ, defaultConsultationFaqData, setConsultationFaqData);
-  };
-
-  const updateCareerFaq = (data: Partial<CmsCareerFaqData>) => {
-    const next = { ...careerFaqData, ...data };
-    persist(CMS_KEYS.CAREER_FAQ, next, setCareerFaqData);
-  };
-  const resetCareerFaq = () => {
-    persist(CMS_KEYS.CAREER_FAQ, defaultCareerFaqData, setCareerFaqData);
-  };
-
-  const updateResourcesFaq = (data: Partial<CmsResourcesFaqData>) => {
-    const next = { ...resourcesFaqData, ...data };
-    persist(CMS_KEYS.RESOURCES_FAQ, next, setResourcesFaqData);
-  };
-  const resetResourcesFaq = () => {
-    persist(CMS_KEYS.RESOURCES_FAQ, defaultResourcesFaqData, setResourcesFaqData);
-  };
-
-  const updateClassesFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...classesFaqData, ...data };
-    persist(CMS_KEYS.CLASSES_FAQ, next, setClassesFaqData);
-  };
-  const resetClassesFaq = () => {
-    persist(CMS_KEYS.CLASSES_FAQ, defaultClassesFaqData, setClassesFaqData);
-  };
-
-  const updateBabyMassageClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...babyMassageClassFaqData, ...data };
-    persist(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, next, setBabyMassageClassFaqData);
-  };
-  const resetBabyMassageClassFaq = () => {
-    persist(CMS_KEYS.BABY_MASSAGE_CLASS_FAQ, defaultBabyMassageClassFaqData, setBabyMassageClassFaqData);
-  };
-
-  const updateNewbornCareClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...newbornCareClassFaqData, ...data };
-    persist(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, next, setNewbornCareClassFaqData);
-  };
-  const resetNewbornCareClassFaq = () => {
-    persist(CMS_KEYS.NEWBORN_CARE_CLASS_FAQ, defaultNewbornCareClassFaqData, setNewbornCareClassFaqData);
-  };
-
-  const updatePostpartumClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...postpartumClassFaqData, ...data };
-    persist(CMS_KEYS.POSTPARTUM_CLASS_FAQ, next, setPostpartumClassFaqData);
-  };
-  const resetPostpartumClassFaq = () => {
-    persist(CMS_KEYS.POSTPARTUM_CLASS_FAQ, defaultPostpartumClassFaqData, setPostpartumClassFaqData);
-  };
-
-  const updateBirthPrepClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...birthPrepClassFaqData, ...data };
-    persist(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, next, setBirthPrepClassFaqData);
-  };
-  const resetBirthPrepClassFaq = () => {
-    persist(CMS_KEYS.BIRTH_PREP_CLASS_FAQ, defaultBirthPrepClassFaqData, setBirthPrepClassFaqData);
-  };
-
-  const updateBreastfeedingClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...breastfeedingClassFaqData, ...data };
-    persist(CMS_KEYS.BREASTFEEDING_CLASS_FAQ, next, setBreastfeedingClassFaqData);
-  };
-  const resetBreastfeedingClassFaq = () => {
-    persist(
-      CMS_KEYS.BREASTFEEDING_CLASS_FAQ,
-      defaultBreastfeedingClassFaqData,
-      setBreastfeedingClassFaqData,
-    );
-  };
-
-  const updatePrenatalMovementClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...prenatalMovementClassFaqData, ...data };
-    persist(CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ, next, setPrenatalMovementClassFaqData);
-  };
-  const resetPrenatalMovementClassFaq = () => {
-    persist(
-      CMS_KEYS.PRENATAL_MOVEMENT_CLASS_FAQ,
-      defaultPrenatalMovementClassFaqData,
-      setPrenatalMovementClassFaqData,
-    );
-  };
-
-  const updateNutritionClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...nutritionClassFaqData, ...data };
-    persist(CMS_KEYS.NUTRITION_CLASS_FAQ, next, setNutritionClassFaqData);
-  };
-  const resetNutritionClassFaq = () => {
-    persist(CMS_KEYS.NUTRITION_CLASS_FAQ, defaultNutritionClassFaqData, setNutritionClassFaqData);
-  };
-
-  const updateFamilyHelperClassFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...familyHelperClassFaqData, ...data };
-    persist(CMS_KEYS.FAMILY_HELPER_CLASS_FAQ, next, setFamilyHelperClassFaqData);
-  };
-  const resetFamilyHelperClassFaq = () => {
-    persist(
-      CMS_KEYS.FAMILY_HELPER_CLASS_FAQ,
-      defaultFamilyHelperClassFaqData,
-      setFamilyHelperClassFaqData,
-    );
-  };
-
-  const updateNewbornPackageFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...newbornPackageFaqData, ...data };
-    persist(CMS_KEYS.NEWBORN_PACKAGE_FAQ, next, setNewbornPackageFaqData);
-  };
-  const resetNewbornPackageFaq = () => {
-    persist(CMS_KEYS.NEWBORN_PACKAGE_FAQ, defaultNewbornPackageFaqData, setNewbornPackageFaqData);
-  };
-
-  const updateBirthPostpartumPackageFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...birthPostpartumPackageFaqData, ...data };
-    persist(CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ, next, setBirthPostpartumPackageFaqData);
-  };
-  const resetBirthPostpartumPackageFaq = () => {
-    persist(
-      CMS_KEYS.BIRTH_POSTPARTUM_PACKAGE_FAQ,
-      defaultBirthPostpartumPackageFaqData,
-      setBirthPostpartumPackageFaqData,
-    );
-  };
-
-  const updatePremiumPackageFaq = (data: Partial<CmsClassesFaqData>) => {
-    const next = { ...premiumPackageFaqData, ...data };
-    persist(CMS_KEYS.PREMIUM_PACKAGE_FAQ, next, setPremiumPackageFaqData);
-  };
-  const resetPremiumPackageFaq = () => {
-    persist(CMS_KEYS.PREMIUM_PACKAGE_FAQ, defaultPremiumPackageFaqData, setPremiumPackageFaqData);
-  };
-
   const updateNannyPage = (data: Partial<CmsNannyPageData>) => {
-    const next = { ...nannyPageData, ...data };
+    const next = {
+      ...nannyPageData,
+      ...data,
+      faqSection: defaultNannyPageData.faqSection,
+    };
     persist(CMS_KEYS.NANNY_PAGE, next, setNannyPageData);
   };
   const resetNannyPage = () => {
     persist(CMS_KEYS.NANNY_PAGE, defaultNannyPageData, setNannyPageData);
+  };
+
+  const updateSoothingOilPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...soothingOilPageData,
+      ...data,
+      faqTitle: defaultSoothingOilPageData.faqTitle,
+      faqs: defaultSoothingOilPageData.faqs,
+    };
+    persist(CMS_KEYS.SOOTHING_BABY_OIL_PAGE, next, setSoothingOilPageData);
+  };
+  const resetSoothingOilPage = () => {
+    persist(CMS_KEYS.SOOTHING_BABY_OIL_PAGE, defaultSoothingOilPageData, setSoothingOilPageData);
+  };
+
+  const updateNourishingOilPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...nourishingOilPageData,
+      ...data,
+      faqTitle: defaultNourishingOilPageData.faqTitle,
+      faqs: defaultNourishingOilPageData.faqs,
+    };
+    persist(CMS_KEYS.NOURISHING_BABY_OIL_PAGE, next, setNourishingOilPageData);
+  };
+  const resetNourishingOilPage = () => {
+    persist(
+      CMS_KEYS.NOURISHING_BABY_OIL_PAGE,
+      defaultNourishingOilPageData,
+      setNourishingOilPageData,
+    );
+  };
+
+  const updateBathPowderPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...bathPowderPageData,
+      ...data,
+      faqTitle: defaultBathPowderPageData.faqTitle,
+      faqs: defaultBathPowderPageData.faqs,
+    };
+    persist(CMS_KEYS.BATH_POWDER_PAGE, next, setBathPowderPageData);
+  };
+  const resetBathPowderPage = () => {
+    persist(CMS_KEYS.BATH_POWDER_PAGE, defaultBathPowderPageData, setBathPowderPageData);
+  };
+
+  const updateTummyRollOnPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...tummyRollOnPageData,
+      ...data,
+      faqTitle: defaultTummyRollOnPageData.faqTitle,
+      faqs: defaultTummyRollOnPageData.faqs,
+    };
+    persist(CMS_KEYS.TUMMY_ROLL_ON_PAGE, next, setTummyRollOnPageData);
+  };
+  const resetTummyRollOnPage = () => {
+    persist(CMS_KEYS.TUMMY_ROLL_ON_PAGE, defaultTummyRollOnPageData, setTummyRollOnPageData);
+  };
+
+  const updateRestorativeOilPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...restorativeOilPageData,
+      ...data,
+      faqTitle: defaultRestorativeOilPageData.faqTitle,
+      faqs: defaultRestorativeOilPageData.faqs,
+    };
+    persist(CMS_KEYS.RESTORATIVE_MOTHER_OIL_PAGE, next, setRestorativeOilPageData);
+  };
+  const resetRestorativeOilPage = () => {
+    persist(
+      CMS_KEYS.RESTORATIVE_MOTHER_OIL_PAGE,
+      defaultRestorativeOilPageData,
+      setRestorativeOilPageData,
+    );
+  };
+
+  const updateBathSachetPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...bathSachetPageData,
+      ...data,
+      faqTitle: defaultBathSachetPageData.faqTitle,
+      faqs: defaultBathSachetPageData.faqs,
+    };
+    persist(CMS_KEYS.BATH_SACHET_PAGE, next, setBathSachetPageData);
+  };
+  const resetBathSachetPage = () => {
+    persist(CMS_KEYS.BATH_SACHET_PAGE, defaultBathSachetPageData, setBathSachetPageData);
+  };
+
+  const updatePrasavaLegiyamPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...prasavaLegiyamPageData,
+      ...data,
+      faqTitle: defaultPrasavaLegiyamPageData.faqTitle,
+      faqs: defaultPrasavaLegiyamPageData.faqs,
+    };
+    persist(CMS_KEYS.PRASAVA_LEGIYAM_PAGE, next, setPrasavaLegiyamPageData);
+  };
+  const resetPrasavaLegiyamPage = () => {
+    persist(
+      CMS_KEYS.PRASAVA_LEGIYAM_PAGE,
+      defaultPrasavaLegiyamPageData,
+      setPrasavaLegiyamPageData,
+    );
+  };
+
+  const updateAyurvedicKajalPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...ayurvedicKajalPageData,
+      ...data,
+      faqTitle: defaultAyurvedicKajalPageData.faqTitle,
+      faqs: defaultAyurvedicKajalPageData.faqs,
+    };
+    persist(CMS_KEYS.AYURVEDIC_KAJAL_PAGE, next, setAyurvedicKajalPageData);
+  };
+  const resetAyurvedicKajalPage = () => {
+    persist(
+      CMS_KEYS.AYURVEDIC_KAJAL_PAGE,
+      defaultAyurvedicKajalPageData,
+      setAyurvedicKajalPageData,
+    );
+  };
+
+  const updateSambiraniPage = (data: Partial<CmsSoothingOilPageData>) => {
+    const next = {
+      ...sambiraniPageData,
+      ...data,
+      faqTitle: defaultSambiraniPageData.faqTitle,
+      faqs: defaultSambiraniPageData.faqs,
+    };
+    persist(CMS_KEYS.SAMBIRANI_SET_PAGE, next, setSambiraniPageData);
+  };
+  const resetSambiraniPage = () => {
+    persist(CMS_KEYS.SAMBIRANI_SET_PAGE, defaultSambiraniPageData, setSambiraniPageData);
   };
 
   const resetAllCmsToDefault = () => {
@@ -3818,6 +4137,15 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetClassesPopular();
     resetProductsCatalog();
     resetProductsFavourites();
+    resetSoothingOilPage();
+    resetNourishingOilPage();
+    resetBathPowderPage();
+    resetTummyRollOnPage();
+    resetRestorativeOilPage();
+    resetBathSachetPage();
+    resetPrasavaLegiyamPage();
+    resetAyurvedicKajalPage();
+    resetSambiraniPage();
     resetCareersLearnGrow();
     resetResourcesChooseStage();
     resetResourcesMostPopular();
@@ -3827,27 +4155,7 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
     resetResourcesFreeLearning();
     resetHerStoryFounder();
     resetHerStoryFamilies();
-    resetPrenatalFaq();
-    resetDoulaFaq();
-    resetInfantFaq();
     resetComboPackages();
-    resetComboFaq();
-    resetLactationFaq();
-    resetConsultationFaq();
-    resetCareerFaq();
-    resetResourcesFaq();
-    resetClassesFaq();
-    resetBabyMassageClassFaq();
-    resetNewbornCareClassFaq();
-    resetPostpartumClassFaq();
-    resetBirthPrepClassFaq();
-    resetBreastfeedingClassFaq();
-    resetPrenatalMovementClassFaq();
-    resetNutritionClassFaq();
-    resetFamilyHelperClassFaq();
-    resetNewbornPackageFaq();
-    resetBirthPostpartumPackageFaq();
-    resetPremiumPackageFaq();
     resetNannyPage();
   };
 
@@ -3879,6 +4187,34 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         productsFavouritesData,
         updateProductsFavourites,
         resetProductsFavourites,
+        productsFaqData: defaultProductsFaqData,
+        soothingOilPageData,
+        updateSoothingOilPage,
+        resetSoothingOilPage,
+        nourishingOilPageData,
+        updateNourishingOilPage,
+        resetNourishingOilPage,
+        bathPowderPageData,
+        updateBathPowderPage,
+        resetBathPowderPage,
+        tummyRollOnPageData,
+        updateTummyRollOnPage,
+        resetTummyRollOnPage,
+        restorativeOilPageData,
+        updateRestorativeOilPage,
+        resetRestorativeOilPage,
+        bathSachetPageData,
+        updateBathSachetPage,
+        resetBathSachetPage,
+        prasavaLegiyamPageData,
+        updatePrasavaLegiyamPage,
+        resetPrasavaLegiyamPage,
+        ayurvedicKajalPageData,
+        updateAyurvedicKajalPage,
+        resetAyurvedicKajalPage,
+        sambiraniPageData,
+        updateSambiraniPage,
+        resetSambiraniPage,
         careersLearnGrowData,
         updateCareersLearnGrow,
         resetCareersLearnGrow,
@@ -3906,69 +4242,29 @@ export const CmsDynamicProvider: React.FC<{ children: ReactNode }> = ({ children
         herStoryFamiliesData,
         updateHerStoryFamilies,
         resetHerStoryFamilies,
-        prenatalFaqData,
-        updatePrenatalFaq,
-        resetPrenatalFaq,
-        doulaFaqData,
-        updateDoulaFaq,
-        resetDoulaFaq,
-        infantFaqData,
-        updateInfantFaq,
-        resetInfantFaq,
+        prenatalFaqData: defaultPrenatalFaqData,
+        doulaFaqData: defaultDoulaFaqData,
+        infantFaqData: defaultInfantFaqData,
         comboPackagesData,
         updateComboPackages,
         resetComboPackages,
-        comboFaqData,
-        updateComboFaq,
-        resetComboFaq,
-        lactationFaqData,
-        updateLactationFaq,
-        resetLactationFaq,
-        consultationFaqData,
-        updateConsultationFaq,
-        resetConsultationFaq,
-        careerFaqData,
-        updateCareerFaq,
-        resetCareerFaq,
-        resourcesFaqData,
-        updateResourcesFaq,
-        resetResourcesFaq,
-        classesFaqData,
-        updateClassesFaq,
-        resetClassesFaq,
-        babyMassageClassFaqData,
-        updateBabyMassageClassFaq,
-        resetBabyMassageClassFaq,
-        newbornCareClassFaqData,
-        updateNewbornCareClassFaq,
-        resetNewbornCareClassFaq,
-        postpartumClassFaqData,
-        updatePostpartumClassFaq,
-        resetPostpartumClassFaq,
-        birthPrepClassFaqData,
-        updateBirthPrepClassFaq,
-        resetBirthPrepClassFaq,
-        breastfeedingClassFaqData,
-        updateBreastfeedingClassFaq,
-        resetBreastfeedingClassFaq,
-        prenatalMovementClassFaqData,
-        updatePrenatalMovementClassFaq,
-        resetPrenatalMovementClassFaq,
-        nutritionClassFaqData,
-        updateNutritionClassFaq,
-        resetNutritionClassFaq,
-        familyHelperClassFaqData,
-        updateFamilyHelperClassFaq,
-        resetFamilyHelperClassFaq,
-        newbornPackageFaqData,
-        updateNewbornPackageFaq,
-        resetNewbornPackageFaq,
-        birthPostpartumPackageFaqData,
-        updateBirthPostpartumPackageFaq,
-        resetBirthPostpartumPackageFaq,
-        premiumPackageFaqData,
-        updatePremiumPackageFaq,
-        resetPremiumPackageFaq,
+        comboFaqData: defaultComboFaqData,
+        lactationFaqData: defaultLactationFaqData,
+        consultationFaqData: defaultConsultationFaqData,
+        careerFaqData: defaultCareerFaqData,
+        resourcesFaqData: defaultResourcesFaqData,
+        classesFaqData: defaultClassesFaqData,
+        babyMassageClassFaqData: defaultBabyMassageClassFaqData,
+        newbornCareClassFaqData: defaultNewbornCareClassFaqData,
+        postpartumClassFaqData: defaultPostpartumClassFaqData,
+        birthPrepClassFaqData: defaultBirthPrepClassFaqData,
+        breastfeedingClassFaqData: defaultBreastfeedingClassFaqData,
+        prenatalMovementClassFaqData: defaultPrenatalMovementClassFaqData,
+        nutritionClassFaqData: defaultNutritionClassFaqData,
+        familyHelperClassFaqData: defaultFamilyHelperClassFaqData,
+        newbornPackageFaqData: defaultNewbornPackageFaqData,
+        birthPostpartumPackageFaqData: defaultBirthPostpartumPackageFaqData,
+        premiumPackageFaqData: defaultPremiumPackageFaqData,
         nannyPageData,
         updateNannyPage,
         resetNannyPage,

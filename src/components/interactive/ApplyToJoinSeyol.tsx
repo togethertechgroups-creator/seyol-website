@@ -10,6 +10,7 @@ import {
   Loader2,
   Upload,
 } from 'lucide-react';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 interface ApplyToJoinSeyolProps {
   initialPathwayId?: string;
@@ -87,6 +88,7 @@ export default function ApplyToJoinSeyol({
   // Step 1: About You
   const [fullName, setFullName] = useState('');
   const [dob, setDob] = useState('');
+  const [countryIso, setCountryIso] = useState('SG');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [currentCityCountry, setCurrentCityCountry] = useState('');
@@ -350,7 +352,7 @@ export default function ApplyToJoinSeyol({
         fullName: fullName.trim(),
         dob,
         age: calculatedAge,
-        phone: phone.trim(),
+        phone: `${getCountryByIso(countryIso).code} ${phone.trim()}`.trim(),
         email: email.trim(),
         currentCityCountry: currentCityCountry.trim(),
         residencyStatus: residencyStatus.trim(),
@@ -501,12 +503,26 @@ export default function ApplyToJoinSeyol({
                       <label className="block text-xs font-bold text-[#3A1D1D]">
                         WhatsApp Number <span className="text-[#7B1131]">*</span>
                       </label>
-                      <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
-                      />
+                      <div className="flex gap-2">
+                        <select
+                          aria-label="WhatsApp country code"
+                          value={countryIso}
+                          onChange={(e) => setCountryIso(e.target.value)}
+                          className="w-32 sm:w-36 shrink-0 px-2.5 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-xs text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
+                        >
+                          {ALL_COUNTRY_CODES.map((c) => (
+                            <option key={c.iso} value={c.iso}>
+                              {c.name} ({c.code})
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="tel"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className="w-full min-w-0 px-4 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
+                        />
+                      </div>
                     </div>
 
                     <div className="space-y-1.5">

@@ -139,38 +139,14 @@ export const HELP_CATEGORIES: HelpCategoryGroup[] = [
   },
 ];
 
+import { ALL_COUNTRY_CODES } from '../data/countries';
+
 export interface CountryCodeItem {
+  iso?: string;
   name: string;
   code: string; // e.g. "+65"
   flag?: string;
 }
 
-export const COUNTRY_OPTIONS: CountryCodeItem[] = [
-  { name: 'Singapore', code: '+65' },
-  { name: 'India', code: '+91' },
-  { name: 'Malaysia', code: '+60' },
-  { name: 'United Arab Emirates', code: '+971' },
-  { name: 'United Kingdom', code: '+44' },
-  { name: 'United States', code: '+1' },
-  { name: 'Canada', code: '+1' },
-  { name: 'Australia', code: '+61' },
-  { name: 'New Zealand', code: '+64' },
-  { name: 'Germany', code: '+49' },
-  { name: 'Qatar', code: '+974' },
-  { name: 'Saudi Arabia', code: '+966' },
-  { name: 'Oman', code: '+968' },
-  { name: 'Kuwait', code: '+965' },
-  { name: 'Bahrain', code: '+973' },
-  { name: 'Sri Lanka', code: '+94' },
-  { name: 'Switzerland', code: '+41' },
-  { name: 'France', code: '+33' },
-  { name: 'Netherlands', code: '+31' },
-  { name: 'Ireland', code: '+353' },
-  { name: 'South Africa', code: '+27' },
-  { name: 'Hong Kong', code: '+852' },
-  { name: 'Japan', code: '+81' },
-  { name: 'Indonesia', code: '+62' },
-  { name: 'Thailand', code: '+66' },
-  { name: 'Other Country', code: '+1' },
-];
+export const COUNTRY_OPTIONS: CountryCodeItem[] = ALL_COUNTRY_CODES;
 

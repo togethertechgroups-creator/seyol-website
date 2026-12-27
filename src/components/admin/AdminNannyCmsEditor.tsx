@@ -119,7 +119,7 @@ export function AdminNannyCmsEditor({
 }: AdminNannyCmsEditorProps) {
   const { nannyPageData, updateNannyPage, resetNannyPage } = useCmsContent();
   const [activeSubSection, setActiveSubSection] = useState<
-    'hero-benefits' | 'care-right' | 'packages-journey' | 'faq-related-other'
+    'hero-benefits' | 'care-right' | 'packages-journey' | 'related-other'
   >('hero-benefits');
 
   const notify = (msg: string) => onNotify?.(msg);
@@ -132,7 +132,7 @@ export function AdminNannyCmsEditor({
             Stay-In Confinement Nanny Support (SCN) — Full Page CMS
           </h3>
           <p className="text-xs text-stone-500 mt-0.5">
-            Edit hero copy, images, 4 feature cards, SCN responsibilities, Right for Your Baby card, 5 packages, 5-step booking journey, FAQs, related cards, and Starter Pack copy.
+            Edit hero copy, images, 4 feature cards, SCN responsibilities, Right for Your Baby card, 5 packages, 5-step booking journey, related cards, and Starter Pack copy.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export function AdminNannyCmsEditor({
           { id: 'hero-benefits', label: '1. Hero & 4 Benefits' },
           { id: 'care-right', label: '2. What SCN Covers & Right For You' },
           { id: 'packages-journey', label: '3. Packages & Booking Journey' },
-          { id: 'faq-related-other', label: '4. FAQ, Related, Testimonials & Pack' },
+          { id: 'related-other', label: '4. Related, Testimonials & Pack' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -858,130 +858,9 @@ export function AdminNannyCmsEditor({
         </div>
       )}
 
-      {/* SUBTAB 4: FAQ, RELATED CARDS, TESTIMONIALS, STARTER PACK */}
-      {activeSubSection === 'faq-related-other' && (
+      {/* SUBTAB 4: RELATED CARDS, TESTIMONIALS, STARTER PACK */}
+      {activeSubSection === 'related-other' && (
         <div className="space-y-6">
-          {/* FAQ Editor */}
-          <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#7B1131]">
-                Section 7 — Quick Answers Before You Book (FAQs)
-              </h4>
-              <button
-                type="button"
-                onClick={() => {
-                  updateNannyPage({
-                    faqSection: {
-                      ...nannyPageData.faqSection,
-                      faqs: [
-                        ...nannyPageData.faqSection.faqs,
-                        {
-                          id: `nanny-faq-${Date.now()}`,
-                          q: 'New Confinement Nanny Question',
-                          a: 'Enter answer here...',
-                        },
-                      ],
-                    },
-                  });
-                  notify('Added new Nanny FAQ');
-                }}
-                className="px-3 py-1.5 rounded-lg bg-[#7B1131] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Question</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                type="text"
-                value={nannyPageData.faqSection.titlePrefix}
-                onChange={(e) =>
-                  updateNannyPage({
-                    faqSection: {
-                      ...nannyPageData.faqSection,
-                      titlePrefix: e.target.value,
-                    },
-                  })
-                }
-                className="px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white"
-              />
-              <input
-                type="text"
-                value={nannyPageData.faqSection.titleHighlight}
-                onChange={(e) =>
-                  updateNannyPage({
-                    faqSection: {
-                      ...nannyPageData.faqSection,
-                      titleHighlight: e.target.value,
-                    },
-                  })
-                }
-                className="px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white"
-              />
-            </div>
-
-            <div className="space-y-3">
-              {nannyPageData.faqSection.faqs.map((faq, idx) => (
-                <div
-                  key={faq.id}
-                  className="p-3 rounded-xl bg-white border border-stone-200 space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold text-[#7B1131]">
-                      Q{idx + 1}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateNannyPage({
-                          faqSection: {
-                            ...nannyPageData.faqSection,
-                            faqs: nannyPageData.faqSection.faqs.filter(
-                              (f) => f.id !== faq.id,
-                            ),
-                          },
-                        })
-                      }
-                      className="text-red-500 hover:text-red-700 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  <input
-                    type="text"
-                    value={faq.q}
-                    onChange={(e) =>
-                      updateNannyPage({
-                        faqSection: {
-                          ...nannyPageData.faqSection,
-                          faqs: nannyPageData.faqSection.faqs.map((f) =>
-                            f.id === faq.id ? { ...f, q: e.target.value } : f,
-                          ),
-                        },
-                      })
-                    }
-                    className="w-full px-2.5 py-1.5 text-xs font-bold border border-stone-200 rounded bg-white"
-                  />
-                  <textarea
-                    rows={2}
-                    value={faq.a}
-                    onChange={(e) =>
-                      updateNannyPage({
-                        faqSection: {
-                          ...nannyPageData.faqSection,
-                          faqs: nannyPageData.faqSection.faqs.map((f) =>
-                            f.id === faq.id ? { ...f, a: e.target.value } : f,
-                          ),
-                        },
-                      })
-                    }
-                    className="w-full px-2.5 py-1.5 text-xs border border-stone-200 rounded bg-white resize-none"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Related Services & Classes Cards */}
           <div className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#7B1131]">

@@ -25,7 +25,6 @@ import { ProductCard } from '../../components/shared/ProductCard';
 import { ProductRecommendationQuiz } from '../../components/interactive/ProductRecommendationQuiz';
 import { SeyolProductTrust } from '../../components/interactive/SeyolProductTrust';
 import { ShopByRoutine } from '../../components/interactive/ShopByRoutine';
-import { FindProductsForYourStage } from '../../components/interactive/FindProductsForYourStage';
 import { ShareSeyolPartnerSection } from '../../components/products/ShareSeyolPartnerSection';
 import { ProductQuestionsFAQ } from '../../components/products/ProductQuestionsFAQ';
 import { FirstSeyolResource } from '../../components/products/FirstSeyolResource';
@@ -51,11 +50,11 @@ export default function ProductsPage() {
       title: 'Soothing Baby Massage Oil',
       badge: 'BESTSELLER',
       volume: '200 ml',
-      price: 680,
-      displayPrice: '₹680',
+      price: 21,
+      displayPrice: 'S$21.00',
       rating: 4.9,
       reviewCount: 342,
-      shortBenefit: '100% edible-grade sweet almond & virgin coconut oil that nourishes the skin barrier and promotes deeper sleep.',
+      shortBenefit: 'Coconut oil-based massage oil for everyday skin moisturisation and softness.',
       image: '/images/soothing-baby-massage-oil.png',
       link: '/products/soothing-baby-massage-oil',
     },
@@ -63,39 +62,39 @@ export default function ProductsPage() {
       id: 'product-tummy-roll-on',
       title: 'Tummy Comfort Roll-On',
       badge: 'HERO PRODUCT',
-      volume: '40 ml',
-      price: 390,
-      displayPrice: '₹390',
+      volume: '20 ml',
+      price: 18,
+      displayPrice: 'S$18.00',
       rating: 4.8,
       reviewCount: 289,
-      shortBenefit: 'Instant on-the-go relief from infant colic, trapped gas, and tummy tightness infused with pure Hing & Ajwain.',
-      image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Coconut oil-based herbal roll-on for tummy comfort and colic relief.',
+      image: '/images/product-bedtime.jpg',
       link: '/products/colic-relief-tummy-roll-on',
     },
     {
       id: 'product-restorative-oil',
       title: 'Restorative Mother Massage Oil',
       badge: 'HERO PRODUCT',
-      volume: '300 ml',
-      price: 890,
-      displayPrice: '₹890',
+      volume: '200 ml',
+      price: 41,
+      displayPrice: 'S$41.00',
       rating: 4.8,
       reviewCount: 318,
-      shortBenefit: 'Fortified sesame oil with 28 classical Ayurvedic herbs for sacred maternal abhyanga and relieving nursing aches.',
-      image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Coconut and almond oil blend for skin nourishment and massage relaxation.',
+      image: '/images/product-mom.jpg',
       link: '/products/restorative-mother-postpartum-massage-oil',
     },
     {
       id: 'product-bath-sachet',
       title: 'Rejuvenating Herbal Bath Sachet',
       badge: 'NEW LAUNCH',
-      volume: 'Pack of 10',
-      price: 650,
-      displayPrice: '₹650',
+      volume: '15 sachets',
+      price: 45,
+      displayPrice: 'S$45.00',
       rating: 4.7,
       reviewCount: 183,
-      shortBenefit: 'Authentic Vethu Kuli steeping sachets with Nirgundi & Tamarind leaves to soothe perineal soreness and fatigue.',
-      image: 'https://images.unsplash.com/photo-1512290900672-1f5be1c6e1dc?auto=format&fit=crop&q=80&w=800',
+      shortBenefit: 'Herbal and floral blend for refreshing baths and postpartum rejuvenation.',
+      image: '/images/routine-bath.jpg',
       link: '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
     },
   ];
@@ -111,6 +110,7 @@ export default function ProductsPage() {
         id: product.id,
         title: product.title || product.name || 'SEYOL Product',
         price: numericPrice,
+        currency: 'SGD',
         volumeOrType: product.volume || product.volumeOrType || '',
         image: product.image || '/images/soothing-baby-massage-oil.png',
       },
@@ -224,7 +224,25 @@ export default function ProductsPage() {
           {/* Header Row */}
           <div className="text-center max-w-2xl mx-auto space-y-1 pb-4 border-b border-neutral-200">
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-extrabold text-[#3a1d1d] leading-[1.18]">
-              {selectedCategory === 'all' ? (productsCatalogData?.catalogTitle || 'Shop SEY by SEYOL') : categoryPills.find(c => c.id === selectedCategory)?.label}
+              {selectedCategory === 'all' ? (
+                productsCatalogData?.catalogTitle &&
+                productsCatalogData.catalogTitle !== 'Shop SEY by SEYOL' ? (
+                  productsCatalogData.catalogTitle
+                ) : (
+                  <>
+                    Shop{' '}
+                    <span
+                      className="italic font-serif font-bold text-[#7B1131]"
+                      style={{ fontFamily: "'Times New Roman', Times, serif" }}
+                    >
+                      SEY
+                    </span>{' '}
+                    by SEYOL
+                  </>
+                )
+              ) : (
+                categoryPills.find((c) => c.id === selectedCategory)?.label
+              )}
             </h2>
           </div>
 
@@ -285,7 +303,7 @@ export default function ProductsPage() {
               )}
             </h2>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#6E5652] max-w-2xl mx-auto leading-relaxed">
-              {productsFavouritesData?.sectionSubtitle || "Product cards featuring bestsellers, new launches or hero products."}
+              {productsFavouritesData?.sectionSubtitle || "Discover our most beloved mother and baby care essentials."}
             </p>
           </div>
 
@@ -373,16 +391,9 @@ export default function ProductsPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4B. FIND PRODUCTS FOR YOUR STAGE                                          */}
-      {/* ========================================================================= */}
-      <FindProductsForYourStage onSelectCategory={setSelectedCategory} />
-
-      
-
-      {/* ========================================================================= */}
       {/* 6. INTERACTIVE BUNDLE BUILDER                                             */}
       {/* ========================================================================= */}
-      <section id="build-your-routine" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF6EE] border-y border-[#EAE1D5] scroll-mt-20">
+      <section id="build-your-routine" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#EEDDE2] border-y border-[#E2CCD3] scroll-mt-20">
         <ProductRecommendationQuiz />
       </section>
 

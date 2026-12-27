@@ -32,11 +32,11 @@ interface RoutineCategory {
 
 const ROUTINE_CATEGORIES: RoutineCategory[] = [
   // =========================================================================
-  // 1. BABY CARE ROUTINE (6 PRODUCTS)
+  // 1. BABY'S CARE ROUTINE (6 PRODUCTS)
   // =========================================================================
   {
     id: 'baby-care',
-    title: 'Baby Care Routine',
+    title: 'Baby’s Care Routine',
     badge: 'NEWBORN & INFANT CARE',
     icon: Baby,
     description:
@@ -45,11 +45,11 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-soothing-baby-oil',
         name: 'Soothing Baby Massage Oil',
-        shortBenefit: 'A gentle coconut-based massage oil for everyday baby massage and skin nourishment.',
+        shortBenefit: 'Coconut oil-based massage oil for everyday skin moisturisation and softness.',
         keyBenefit: '100% Edible-Grade Botanicals',
         categoryTag: 'Baby Massage',
-        price: '$680',
-        numericPrice: 680,
+        price: 'S$21.00',
+        numericPrice: 21,
         volume: '200 ml',
         image: '/images/soothing-baby-massage-oil.png',
         link: '/products/soothing-baby-massage-oil',
@@ -59,13 +59,13 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-nourishing-baby-oil',
         name: 'Nourishing Baby Massage Oil',
-        shortBenefit: 'An almond-based massage oil for a richer everyday baby massage routine.',
+        shortBenefit: 'Rich almond oil-based massage oil for skin nourishment and moisturisation.',
         keyBenefit: 'Supports Muscle & Bone Tone',
         categoryTag: 'Strengthening Massage',
-        price: '$740',
-        numericPrice: 740,
+        price: 'S$41.00',
+        numericPrice: 41,
         volume: '200 ml',
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800',
+        image: '/images/product-massage.jpg',
         link: '/products/nourishing-baby-massage-oil-traditional-herbal',
         rating: 4.8,
         reviewCount: 215,
@@ -73,13 +73,13 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'product-bath-powder',
         name: 'Gentle Baby Bath Powder',
-        shortBenefit: 'A traditional herbal bath powder for gentle cleansing.',
+        shortBenefit: 'Plant-based baby bath powder for everyday skin cleansing and freshness.',
         keyBenefit: 'Soap-Free Nalangu Maavu',
         categoryTag: 'Daily Bathing',
-        price: '$520',
-        numericPrice: 520,
-        volume: '250 g',
-        image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=800',
+        price: 'S$17.00',
+        numericPrice: 17,
+        volume: '250g',
+        image: '/images/product-bath.jpg',
         link: '/products/gentle-baby-bath-powder-nalangu-maavu',
         rating: 4.9,
         reviewCount: 198,
@@ -87,27 +87,27 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'traditional-sambirani-set',
         name: 'Traditional Sambirani Care Set',
-        shortBenefit: 'A traditional after-bath care set with charcoal, a sambrani holder and Paal Sambrani powder.',
+        shortBenefit: 'Complete Sambirani set for aromatic treatment and relaxation.',
         keyBenefit: 'Prevents Post-Bath Chills',
         categoryTag: 'Bath Drying Ritual',
-        price: '$580',
-        numericPrice: 580,
-        volume: 'Complete Kit',
-        image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=800',
-        link: '/products',
+        price: 'S$45.00',
+        numericPrice: 45,
+        volume: '',
+        image: '/images/routine-bedtime.jpg',
+        link: '/products/traditional-sambirani-care-set',
         rating: 4.7,
         reviewCount: 146,
       },
       {
         id: 'product-tummy-roll-on',
         name: 'Tummy Comfort Roll-On',
-        shortBenefit: 'An easy-to-use tummy roll-on to support colic relief and digestion.',
+        shortBenefit: 'Coconut oil-based herbal roll-on for tummy comfort and colic relief.',
         keyBenefit: 'Fast Colic & Gas Relief',
         categoryTag: 'Digestive Comfort',
-        price: '$390',
-        numericPrice: 390,
-        volume: '40 ml',
-        image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800',
+        price: 'S$18.00',
+        numericPrice: 18,
+        volume: '20 ml',
+        image: '/images/product-bedtime.jpg',
         link: '/products/colic-relief-tummy-roll-on',
         rating: 4.8,
         reviewCount: 289,
@@ -115,14 +115,14 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'ayurvedic-baby-kajal',
         name: 'Ayurvedic Baby Kajal',
-        shortBenefit: 'Natural kajal used by families as part of cultural practices for evil eye protection.',
+        shortBenefit: 'Castor oil and almond-based kajal for evil eye protection.',
         keyBenefit: '100% Herbal & Lead-Free',
         categoryTag: 'Traditional Eye Care',
-        price: '$350',
-        numericPrice: 350,
-        volume: '5 g',
-        image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800',
-        link: '/products',
+        price: 'S$18.00',
+        numericPrice: 18,
+        volume: '8g',
+        image: '/images/product-baby-care.jpg',
+        link: '/products/ayurvedic-baby-kajal',
         rating: 4.9,
         reviewCount: 172,
       },
@@ -130,11 +130,11 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
   },
 
   // =========================================================================
-  // 2. MOTHER'S POSTPARTUM RECOVERY ROUTINE (3 PRODUCTS)
+  // 2. MOTHER'S POSTPARTUM RECOVERY (3 PRODUCTS)
   // =========================================================================
   {
     id: 'mother-recovery',
-    title: "Mother’s Postpartum Recovery Routine",
+    title: 'Mother’s Postpartum Recovery',
     badge: 'SACRED 40-DAY CONFINEMENT',
     icon: Heart,
     description:
@@ -143,44 +143,44 @@ const ROUTINE_CATEGORIES: RoutineCategory[] = [
       {
         id: 'traditional-prasava-legiyam',
         name: 'Traditional Prasava Legiyam',
-        shortBenefit: 'Ancient postpartum medicinal jam formulated to aid digestion & stimulate lactation.',
-        keyBenefit: 'Aids Digestion & Lactation',
+        shortBenefit: 'Herbal paste for improved digestive comfort and maternal well-being.',
+        keyBenefit: 'Digestive Comfort & Well-Being',
         categoryTag: 'Postpartum Nutrition',
-        price: '$750',
-        numericPrice: 750,
-        volume: '400 g',
-        image: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&q=80&w=800',
-        link: '/products',
+        price: 'S$45.00',
+        numericPrice: 45,
+        volume: '250g',
+        image: '/images/sey-ingredients.jpg',
+        link: '/products/traditional-prasava-legiyam',
         rating: 4.9,
         reviewCount: 265,
       },
       {
-        id: 'product-restorative-oil',
-        name: 'Restorative Mother Massage Oil',
-        shortBenefit: 'Fortified herbal sesame oil with 28 classical herbs for maternal abhyanga & uterine toning.',
-        keyBenefit: '28 Classical Healing Herbs',
-        categoryTag: 'Maternal Abhyanga',
-        price: '$890',
-        numericPrice: 890,
-        volume: '300 ml',
-        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
-        link: '/products/restorative-mother-postpartum-massage-oil',
-        rating: 4.8,
-        reviewCount: 318,
-      },
-      {
         id: 'product-bath-sachet',
         name: 'Rejuvenating Herbal Bath Sachet',
-        shortBenefit: 'Mess-free Vethu Kuli steeping sachets with Nirgundi & Neem to soothe perineal soreness.',
+        shortBenefit: 'Herbal and floral blend for refreshing baths and postpartum rejuvenation.',
         keyBenefit: 'Soothes Perineal Soreness',
         categoryTag: 'Herbal Sitz Bath',
-        price: '$650',
-        numericPrice: 650,
-        volume: 'Pack of 10',
-        image: 'https://images.unsplash.com/photo-1512290900672-1f5be1c6e1dc?auto=format&fit=crop&q=80&w=800',
+        price: 'S$45.00',
+        numericPrice: 45,
+        volume: '15 sachets',
+        image: '/images/routine-bath.jpg',
         link: '/products/warming-mother-herbal-bath-sachet-vethu-kuli',
         rating: 4.7,
         reviewCount: 183,
+      },
+      {
+        id: 'product-restorative-oil',
+        name: 'Restorative Mother Massage Oil',
+        shortBenefit: 'Coconut and almond oil blend for skin nourishment and massage relaxation.',
+        keyBenefit: 'Skin Nourishment & Relaxation',
+        categoryTag: 'Maternal Abhyanga',
+        price: 'S$41.00',
+        numericPrice: 41,
+        volume: '200 ml',
+        image: '/images/product-mom.jpg',
+        link: '/products/restorative-mother-postpartum-massage-oil',
+        rating: 4.8,
+        reviewCount: 318,
       },
     ],
   },
@@ -209,6 +209,7 @@ export function ShopByRoutine() {
       id: product.id,
       title: product.name || (product as any).title || 'SEYOL Product',
       price: parsedPrice,
+      currency: 'SGD',
       volumeOrType: product.volume || (product as any).volumeOrType || '',
       image: product.image || '/images/soothing-baby-massage-oil.png',
     });
@@ -254,7 +255,7 @@ export function ShopByRoutine() {
             aria-label="Routine Categories"
             className="inline-flex p-1.5 sm:p-2 bg-[#F0EBE1] rounded-2xl sm:rounded-full border border-[#E0D6C8] shadow-warm-xs gap-1.5 sm:gap-2 max-w-full overflow-x-auto scrollbar-none"
           >
-            {ROUTINE_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = activeTab === category.id;
               return (
                 <button
@@ -339,7 +340,7 @@ export function ShopByRoutine() {
                         <span className="block text-[11px] text-neutral-500 font-semibold">{product.volume}</span>
                       )}
                       <span className="text-base sm:text-lg font-bold text-[#3a1d1d]">
-                        {String(product.price || '').replace(/₹/g, '$')}
+                        {String(product.price || '').replace(/₹/g, 'S$')}
                       </span>
                     </div>
 
@@ -369,17 +370,6 @@ export function ShopByRoutine() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Section Footer: Solid Maroon CTA Button */}
-        <div className="pt-4 sm:pt-6 flex flex-col items-center justify-center gap-3 text-center">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 bg-[#7B1131] hover:bg-[#5A0C24] text-white px-8 sm:px-10 py-4 rounded-full text-xs sm:text-sm font-heading font-bold tracking-wide transition-all duration-200 shadow-warm-md hover:shadow-warm-lg hover:scale-[1.02] border-none cursor-pointer"
-          >
-            <span>Explore All Products</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
       </div>

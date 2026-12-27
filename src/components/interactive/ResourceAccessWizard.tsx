@@ -33,6 +33,7 @@ import {
 import { ResourceBundle, ResourceIntendedUser, ResourceAccessFormState } from '../../types';
 import { resourceBundlesData } from '../../data/resources';
 import { useAuth } from '../../context/AuthContext';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 interface ResourceAccessWizardProps {
   initialBundleId?: string;
@@ -66,6 +67,7 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
 
   // Wizard Step State (1: Contact, 2: Access, 3: Consent, 4: Review & Checkout, 5: Unlocked Locker)
   const [currentStep, setCurrentStep] = useState<number>(1);
+  const [countryIso, setCountryIso] = useState<string>('SG');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isComplete, setIsComplete] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
@@ -129,8 +131,8 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
     }
     if (!formData.phone.trim()) {
       newErrors.phone = 'Please enter your WhatsApp number';
-    } else if (formData.phone.replace(/\D/g, '').length < 10) {
-      newErrors.phone = 'Please enter a valid 10-digit WhatsApp number';
+    } else if (formData.phone.replace(/\D/g, '').length < 6) {
+      newErrors.phone = 'Please enter a valid WhatsApp number';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -358,13 +360,24 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                   <label className="block text-xs font-bold uppercase tracking-wider text-brown mb-1.5">
                     WhatsApp Number <span className="text-maroon">*</span>
                   </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 absolute left-3.5 top-3.5 text-brown-muted" />
+                  <div className="flex gap-2">
+                    <select
+                      aria-label="WhatsApp country code"
+                      value={countryIso}
+                      onChange={(e) => setCountryIso(e.target.value)}
+                      className="w-32 sm:w-36 shrink-0 px-2.5 py-3 rounded-xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold"
+                    >
+                      {ALL_COUNTRY_CODES.map((c) => (
+                        <option key={c.iso} value={c.iso}>
+                          {c.name} ({c.code})
+                        </option>
+                      ))}
+                    </select>
                     <input
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => handleInputChange('phone', e.target.value)}
-                      className={`w-full pl-10 pr-4 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
+                      className={`w-full min-w-0 px-3.5 py-3 rounded-xl bg-cream border text-sm font-medium text-brown focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
                         errors.phone ? 'border-maroon bg-maroon/5' : 'border-cream-border'
                       }`}
                     />
@@ -1112,7 +1125,7 @@ export const ResourceAccessWizard: React.FC<ResourceAccessWizardProps> = ({
                   Thank you, <strong className="text-brown">{formData.fullName}</strong>. Your copy of{' '}
                   <strong className="text-maroon">{selectedBundle.title}</strong> is ready for instant download and has been dispatched to{' '}
                   <strong className="text-brown">{formData.email}</strong> and your WhatsApp{' '}
-                  <strong className="text-brown">{formData.phone}</strong>.
+                  <strong className="text-brown">{getCountryByIso(countryIso).code} {formData.phone}</strong>.
                 </p>
               </div>
 

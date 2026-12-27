@@ -66,9 +66,6 @@ export function CreatedFromPractice() {
                     Not Trends.
                   </span>
                 </h2>
-                <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
-                  A brand trust approach explaining why SEY products exist — developed directly from everyday clinical and maternal care routines, never transient trends.
-                </p>
               </div>
 
               {/* Authentic Care Photo */}
@@ -288,7 +285,7 @@ export function LovedByFamilies() {
           </span>
         </h2>
         <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-2xl mx-auto leading-relaxed">
-          Product reviews, parent feedback, usage routines and authentic quotes from families who trust SEY formulations.
+          Hear from parents, families and caregivers who have chosen SEYOL to be part of their learning journey.
         </p>
       </div>
 

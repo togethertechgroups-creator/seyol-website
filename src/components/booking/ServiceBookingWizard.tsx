@@ -39,6 +39,7 @@ import { buildSeyolInvoiceFromOrder } from '../../lib/invoiceUtils';
 import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
 import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
 import { SeyolInvoice } from '../../types';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 import {
   BookingServiceId,
   BookingFormData,
@@ -154,6 +155,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
   const { addOrder, addGeneratedInvoice } = useAdminData();
   const [activeServiceId, setActiveServiceId] = useState<BookingServiceId>(initialServiceId);
   const [currentStep, setCurrentStep] = useState(1);
+  const [countryIso, setCountryIso] = useState('SG');
   const [formData, setFormData] = useState<BookingFormData>({
     ...initialBookingFormData,
     ...initialData
@@ -393,7 +395,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
       orderNumber: refCode,
       createdAt: new Date().toISOString(),
       customerName: formData.fullName.trim() || 'Valued Client',
-      customerPhone: formData.whatsapp.trim(),
+      customerPhone: `${getCountryByIso(countryIso).code} ${formData.whatsapp.trim()}`.trim(),
       customerEmail: formData.email.trim() || 'client@seyolcare.com',
       shippingAddress: {
         street: formData.address?.trim() || `${serviceConfig.title} In-Home Therapy`,
@@ -460,7 +462,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
       `*🌟 SEYOL Booking Request [${bookingRefId || 'NEW'}]*`,
       `*Service:* ${serviceConfig.title}`,
       `*Name:* ${formData.fullName}`,
-      `*WhatsApp:* ${formData.whatsapp}`,
+      `*WhatsApp:* ${getCountryByIso(countryIso).code} ${formData.whatsapp}`,
       `*Email:* ${formData.email}`,
       `*Location / Country:* ${formData.country} ${formData.postalCode ? `(${formData.postalCode})` : ''}`,
       `*Booking For:* ${formData.bookingFor}`,
@@ -759,14 +761,25 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                     <label className="block text-xs font-bold text-brown">
                       WhatsApp Number <span className="text-maroon">*</span>
                     </label>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-brown-muted absolute left-3.5 top-3.5" />
+                    <div className="flex gap-1.5">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={countryIso}
+                        onChange={(e) => setCountryIso(e.target.value)}
+                        className="w-28 sm:w-32 shrink-0 px-2 py-3 rounded-2xl bg-cream border border-cream-border text-xs font-medium text-brown focus:outline-none focus:border-maroon focus:bg-white transition-all"
+                      >
+                        {ALL_COUNTRY_CODES.map((c) => (
+                          <option key={c.iso} value={c.iso}>
+                            {c.name} ({c.code})
+                          </option>
+                        ))}
+                      </select>
                       <input
                         type="tel"
                         required
                         value={formData.whatsapp}
                         onChange={(e) => updateFormData({ whatsapp: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
+                        className="w-full min-w-0 px-3.5 py-3 rounded-2xl bg-cream border border-cream-border text-xs sm:text-sm text-brown font-medium focus:outline-none focus:border-maroon focus:bg-white transition-all"
                       />
                     </div>
                   </div>
@@ -4203,7 +4216,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
 
                     <div>
                       <span className="text-brown-muted font-semibold block">WhatsApp &amp; Email</span>
-                      <strong className="text-brown">{formData.whatsapp} | {formData.email}</strong>
+                      <strong className="text-brown">{getCountryByIso(countryIso).code} {formData.whatsapp} | {formData.email}</strong>
                     </div>
 
                     <div>
@@ -4321,7 +4334,7 @@ export const ServiceBookingWizard: React.FC<ServiceBookingWizardProps> = ({
                           subtitle: `${paymentPlan === 'full' ? 'Full Package Investment' : 'Initial Booking Deposit'} • Location: ${formData.country}`,
                           customerName: formData.fullName.trim() || 'Valued Client',
                           customerEmail: formData.email.trim() || 'client@seyolcare.com',
-                          customerPhone: formData.whatsapp.trim(),
+                          customerPhone: `${getCountryByIso(countryIso).code} ${formData.whatsapp.trim()}`.trim(),
                           shippingAddress: {
                             street: formData.address?.trim() || `${serviceConfig.title} In-Home Therapy`,
                             city: formData.country === 'Singapore' ? 'Singapore' : 'Chennai',

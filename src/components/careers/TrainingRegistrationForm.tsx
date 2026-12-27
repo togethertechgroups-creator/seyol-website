@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { StripePaymentModal } from '../payment/StripePaymentModal';
+import { ALL_COUNTRY_CODES, getCountryByIso, getCountryByName } from '../../data/countries';
 
 const COURSE_TITLE = 'Indian Caregiver (Confinement Nanny) Course';
 const COURSE_PRICE = 680;
@@ -32,6 +33,7 @@ export function TrainingRegistrationForm() {
 
   // Step 1: About You
   const [fullName, setFullName] = useState(user?.name || '');
+  const [countryIso, setCountryIso] = useState('SG');
   const [whatsappNumber, setWhatsappNumber] = useState(user?.phone || '');
   const [emailAddress, setEmailAddress] = useState(user?.email || '');
   const [country, setCountry] = useState('Singapore');
@@ -135,7 +137,7 @@ export function TrainingRegistrationForm() {
         body: JSON.stringify({
           fullName: fullName.trim(),
           email: emailAddress.trim(),
-          whatsappCountryCode: '',
+          whatsappCountryCode: getCountryByIso(countryIso).code,
           whatsappNumber: whatsappNumber.trim(),
           country: country.trim(),
           selectedHelpOptions: [
@@ -255,12 +257,26 @@ export function TrainingRegistrationForm() {
                   <label className="block text-xs font-bold text-[#3A1D1D]">
                     WhatsApp Number <span className="text-[#7B1131]">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    value={whatsappNumber}
-                    onChange={(e) => setWhatsappNumber(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
-                  />
+                  <div className="flex gap-2">
+                    <select
+                      aria-label="WhatsApp country code"
+                      value={countryIso}
+                      onChange={(e) => setCountryIso(e.target.value)}
+                      className="w-32 sm:w-36 shrink-0 px-2.5 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-xs text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
+                    >
+                      {ALL_COUNTRY_CODES.map((c) => (
+                        <option key={c.iso} value={c.iso}>
+                          {c.name} ({c.code})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      value={whatsappNumber}
+                      onChange={(e) => setWhatsappNumber(e.target.value)}
+                      className="w-full min-w-0 px-4 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
+                    />
+                  </div>
                 </div>
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold text-[#3A1D1D]">
@@ -279,13 +295,19 @@ export function TrainingRegistrationForm() {
                   </label>
                   <select
                     value={country}
-                    onChange={(e) => setCountry(e.target.value)}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCountry(val);
+                      const match = getCountryByName(val);
+                      if (match) setCountryIso(match.iso);
+                    }}
                     className="w-full px-4 py-3 rounded-xl border border-[#EAE1D5] bg-[#FAF6EE]/40 text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]"
                   >
-                    <option value="Singapore">Singapore</option>
-                    <option value="Malaysia">Malaysia</option>
-                    <option value="India">India</option>
-                    <option value="Other">Other</option>
+                    {ALL_COUNTRY_CODES.map((c) => (
+                      <option key={c.iso} value={c.name}>
+                        {c.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>

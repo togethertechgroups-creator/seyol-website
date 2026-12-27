@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, ArrowRight, ArrowUpRight, Check, Sparkles, Send } from 'lucide-react';
 import { useAdminData } from '../../context/AdminDataContext';
+import { ALL_COUNTRY_CODES, getCountryByIso, getCountryByName } from '../../data/countries';
 
 const PLATFORM_OPTIONS = [
   'Instagram',
@@ -36,26 +37,18 @@ const HOW_IT_WORKS_STEPS = [
   {
     step: '1',
     title: 'Apply',
-    description:
-      'Fill out our simple affiliate application form with your details, channels and audience in less than 2 minutes. It is completely free to apply.',
   },
   {
     step: '2',
     title: 'Get Approved',
-    description:
-      'Our team reviews your application within 2–3 business days to ensure a mutual values alignment with traditional mother and baby care.',
   },
   {
     step: '3',
     title: 'Share SEY',
-    description:
-      'Once accepted, you’ll receive your own tracking links, high-res assets, product guides and gifting kits to start sharing with your community.',
   },
   {
     step: '4',
     title: 'Earn & Collaborate',
-    description:
-      'Earn competitive commissions on every SEY purchase made through your unique link, plus opportunities for special co-branded campaigns.',
   },
 ];
 
@@ -65,6 +58,7 @@ export const ShareSeyolPartnerSection: React.FC = () => {
   // Form Fields
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [countryIso, setCountryIso] = useState('SG');
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [country, setCountry] = useState('Singapore');
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
@@ -101,10 +95,11 @@ export const ShareSeyolPartnerSection: React.FC = () => {
     setIsSubmitting(true);
 
     setTimeout(() => {
+      const dialCode = getCountryByIso(countryIso).code;
       const applicationData = {
         fullName: fullName.trim(),
         email: email.trim(),
-        whatsappNumber: whatsappNumber.trim(),
+        whatsappNumber: `${dialCode} ${whatsappNumber.trim()}`.trim(),
         country: country.trim(),
         platforms: selectedPlatforms,
         socialProfile: socialProfile.trim(),
@@ -148,7 +143,7 @@ export const ShareSeyolPartnerSection: React.FC = () => {
           body: JSON.stringify({
             fullName: fullName.trim(),
             email: email.trim(),
-            whatsappCountryCode: '',
+            whatsappCountryCode: getCountryByIso(countryIso).code,
             whatsappNumber: whatsappNumber.trim() || '000000',
             country: country.trim() || 'Singapore',
             journeyStage: 'Partner / Affiliate Collaboration',
@@ -196,30 +191,18 @@ export const ShareSeyolPartnerSection: React.FC = () => {
               </span>{' '}
               by SEYOL
             </h2>
-            <p className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#7B1131]">
-              Section for product affiliates, content creators and brand ambassadors
-            </p>
             <p className="font-sans text-sm sm:text-base md:text-lg text-[#55403D] max-w-2xl mx-auto leading-relaxed">
               Join the SEY by SEYOL Affiliate Programme and share products you genuinely connect with through your community, content or everyday recommendations.
             </p>
           </div>
 
-          {/* ===================================================================== */}
-          {/* HOW TO GET STARTED (4-Step Cards matching Reference Image Format)     */}
-          {/* ===================================================================== */}
           <div className="space-y-8 sm:space-y-10">
-            <div className="text-center">
-              <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#3A1D1D] tracking-tight">
-                How To Get Started
-              </h3>
-            </div>
-
             {/* 4 Cards Grid: Apply → Get Approved → Share SEY → Earn & Collaborate */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {HOW_IT_WORKS_STEPS.map((step) => (
                 <div
                   key={step.step}
-                  className="rounded-3xl p-6 sm:p-7 text-center transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 border border-[#E4D8CD] shadow-sm hover:shadow-md"
+                  className="rounded-3xl p-6 sm:p-7 text-center transition-all duration-300 flex flex-col justify-center group hover:-translate-y-1 border border-[#E4D8CD] shadow-sm hover:shadow-md"
                   style={{ backgroundColor: '#EAE2D7' }}
                 >
                   <div className="space-y-4">
@@ -232,11 +215,6 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                     <h4 className="font-heading text-xl sm:text-[22px] font-bold text-[#3A1D1D] tracking-tight">
                       {step.title}
                     </h4>
-
-                    {/* Step Description */}
-                    <p className="font-sans text-xs sm:text-[13.5px] text-[#55403D] leading-relaxed">
-                      {step.description}
-                    </p>
                   </div>
                 </div>
               ))}
@@ -293,11 +271,8 @@ export const ShareSeyolPartnerSection: React.FC = () => {
 
               {/* Modal Header */}
               <div className="mb-6 pr-10 space-y-1">
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#7B1131] bg-[#FAF0EB] border border-[#EAC8D2] px-3 py-1 rounded-full inline-block">
-                  Affiliate &amp; Creator Partnership
-                </span>
                 <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#3A1D1D] tracking-tight">
-                  Join SEY by SEYOL Partner Network
+                  Join SEY by SEYOL Affiliate Programme
                 </h3>
                 <p className="text-xs sm:text-sm text-[#6E5652]">
                   Fill out this application to collaborate, share genuine recommendations, and earn with SEYOL.
@@ -368,13 +343,27 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                         <label className="block text-xs font-bold text-[#3A1D1D]">
                           WhatsApp Number <span className="text-[#7B1131]">*</span>
                         </label>
-                        <input
-                          type="tel"
-                          required
-                          value={whatsappNumber}
-                          onChange={(e) => setWhatsappNumber(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
-                        />
+                        <div className="flex gap-2">
+                          <select
+                            aria-label="WhatsApp country code"
+                            value={countryIso}
+                            onChange={(e) => setCountryIso(e.target.value)}
+                            className="w-32 sm:w-36 shrink-0 px-2.5 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
+                          >
+                            {ALL_COUNTRY_CODES.map((c) => (
+                              <option key={c.iso} value={c.iso}>
+                                {c.name} ({c.code})
+                              </option>
+                            ))}
+                          </select>
+                          <input
+                            type="tel"
+                            required
+                            value={whatsappNumber}
+                            onChange={(e) => setWhatsappNumber(e.target.value)}
+                            className="w-full min-w-0 px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all"
+                          />
+                        </div>
                       </div>
 
                       {/* Country */}
@@ -384,17 +373,19 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                         </label>
                         <select
                           value={country}
-                          onChange={(e) => setCountry(e.target.value)}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setCountry(val);
+                            const match = getCountryByName(val);
+                            if (match) setCountryIso(match.iso);
+                          }}
                           className="w-full px-4 py-2.5 rounded-xl border border-[#ECE5DD] bg-white text-xs sm:text-sm text-[#3A1D1D] focus:outline-none focus:ring-2 focus:ring-[#7B1131]/20 focus:border-[#7B1131] transition-all cursor-pointer"
                         >
-                          <option value="Singapore">Singapore</option>
-                          <option value="Malaysia">Malaysia</option>
-                          <option value="India">India</option>
-                          <option value="United Arab Emirates">United Arab Emirates</option>
-                          <option value="United Kingdom">United Kingdom</option>
-                          <option value="United States">United States</option>
-                          <option value="Australia">Australia</option>
-                          <option value="Other">Other</option>
+                          {ALL_COUNTRY_CODES.map((c) => (
+                            <option key={c.iso} value={c.name}>
+                              {c.name}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>
@@ -539,10 +530,10 @@ export const ShareSeyolPartnerSection: React.FC = () => {
                       className="w-full py-3.5 sm:py-4 px-6 rounded-full bg-[#7B1131] hover:bg-[#5A0C24] text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
                     >
                       <Send className="w-4 h-4" />
-                      <span>{isSubmitting ? 'Submitting Application...' : 'Submit Partner Application'}</span>
+                      <span>{isSubmitting ? 'Submitting Application...' : 'Submit Application'}</span>
                     </button>
                     <p className="text-[11px] text-[#8A7D78] leading-tight text-center pt-2">
-                      By applying, you agree to represent SEY with authentic care practices and transparent recommendations.
+                      By submitting your application, you agree to our Terms &amp; Conditions and acknowledge our Privacy Policy.
                     </p>
                   </div>
 

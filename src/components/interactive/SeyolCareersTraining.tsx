@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from "react";
+import { ALL_COUNTRY_CODES, getCountryByIso } from "../../data/countries";
 import "./SeyolCareersTraining.css";
 
 const benefits = [
@@ -76,6 +77,7 @@ const initialForm = {
 
 export function SeyolCareersTraining() {
   const [form, setForm] = useState(initialForm);
+  const [countryIso, setCountryIso] = useState("SG");
   const [activeStep, setActiveStep] = useState(0);
   const [status, setStatus] = useState("idle");
 
@@ -109,7 +111,10 @@ export function SeyolCareersTraining() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          phone: `${getCountryByIso(countryIso).code} ${form.phone.trim()}`.trim(),
+        }),
       });
 
       if (!response.ok) {
@@ -193,16 +198,30 @@ export function SeyolCareersTraining() {
 
               <div className="ct-field">
                 <label htmlFor="ct-phone">Contact Number *</label>
-                <input
-                  id="ct-phone"
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={updateField}
-
-                  autoComplete="tel"
-                  required
-                />
+                <div className="flex gap-2">
+                  <select
+                    aria-label="Contact country code"
+                    value={countryIso}
+                    onChange={(e) => setCountryIso(e.target.value)}
+                    className="w-32 sm:w-36 shrink-0 px-2 py-2 rounded-lg border border-[#d9cfc1] bg-white text-xs font-medium text-[#3A1D1D]"
+                  >
+                    {ALL_COUNTRY_CODES.map((c) => (
+                      <option key={c.iso} value={c.iso}>
+                        {c.name} ({c.code})
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    id="ct-phone"
+                    type="tel"
+                    name="phone"
+                    value={form.phone}
+                    onChange={updateField}
+                    autoComplete="tel"
+                    required
+                    className="min-w-0 flex-1"
+                  />
+                </div>
               </div>
 
               <div className="ct-field ct-full">

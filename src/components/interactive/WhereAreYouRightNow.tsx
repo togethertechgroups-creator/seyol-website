@@ -82,7 +82,7 @@ const RECOMMENDATIONS: Record<StageId, RecommendationPath> = {
   planning: {
     stageName: 'Planning for Pregnancy',
     headline: 'Planning for Pregnancy',
-    summary: 'Personalised support to help you prepare for pregnancy through cycle awareness, lifestyle guidance and traditional women’s wellness practices.',
+    summary: '',
     items: [
       {
         title: 'Preconception Support',

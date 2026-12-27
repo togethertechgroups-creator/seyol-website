@@ -31,6 +31,7 @@ import { ProductOrder, SeyolInvoice } from '../../types';
 import { buildSeyolInvoiceFromOrder } from '../../lib/invoiceUtils';
 import { downloadSeyolInvoicePdf } from '../../lib/invoicePdf';
 import { SeyolInvoiceModal } from '../invoice/SeyolInvoiceModal';
+import { ALL_COUNTRY_CODES, getCountryByIso } from '../../data/countries';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -52,6 +53,7 @@ export const CartDrawer: React.FC = () => {
   const { addOrder, addGeneratedInvoice } = useAdminData();
 
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
+  const [countryIso, setCountryIso] = useState('SG');
   const bodyRef = useRef<HTMLDivElement>(null);
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState(false);
@@ -123,7 +125,9 @@ export const CartDrawer: React.FC = () => {
         orderNumber: orderNum,
         createdAt: new Date().toISOString(),
         customerName: formData.name.trim(),
-        customerPhone: formData.phone.trim() || '-',
+        customerPhone: formData.phone.trim()
+          ? `${getCountryByIso(countryIso).code} ${formData.phone.trim()}`.trim()
+          : '-',
         customerEmail: formData.email.trim() || 'customer@seyolcare.com',
         shippingAddress: {
           street: formData.street.trim() || 'Digital Delivery',
@@ -182,7 +186,9 @@ export const CartDrawer: React.FC = () => {
           subtitle: cart.map((i) => `${i.title} (${i.volumeOrType}) x${i.quantity}`).join(', '),
           customerName: formData.name.trim(),
           customerEmail: formData.email.trim() || 'customer@seyolcare.com',
-          customerPhone: formData.phone.trim(),
+          customerPhone: formData.phone.trim()
+            ? `${getCountryByIso(countryIso).code} ${formData.phone.trim()}`.trim()
+            : '',
           orderType: 'product',
           shippingAddress: {
             street: formData.street.trim() || (isDigitalOnly ? 'Digital Delivery' : ''),
@@ -231,7 +237,7 @@ export const CartDrawer: React.FC = () => {
         orderNumber: orderNum,
         createdAt: new Date().toISOString(),
         customerName: formData.name.trim(),
-        customerPhone: formData.phone.trim(),
+        customerPhone: `${getCountryByIso(countryIso).code} ${formData.phone.trim()}`.trim(),
         customerEmail: formData.email.trim() || 'customer@seyolcare.com',
         shippingAddress: {
           street: formData.street.trim(),
@@ -302,7 +308,9 @@ export const CartDrawer: React.FC = () => {
       orderNumber: orderNum,
       createdAt: new Date().toISOString(),
       customerName: formData.name.trim(),
-      customerPhone: formData.phone.trim(),
+      customerPhone: formData.phone.trim()
+        ? `${getCountryByIso(countryIso).code} ${formData.phone.trim()}`.trim()
+        : '',
       customerEmail: formData.email.trim() || 'customer@seyolcare.com',
       shippingAddress: {
         street: formData.street.trim(),
@@ -554,13 +562,27 @@ export const CartDrawer: React.FC = () => {
                       <label className="font-bold text-brown block mb-1">
                         Phone Number {isDigitalOnly ? '(Optional)' : '*'}
                       </label>
-                      <input
-                        type="tel"
-                        required={!isDigitalOnly}
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-medium"
-                      />
+                      <div className="flex gap-1.5">
+                        <select
+                          aria-label="Phone country code"
+                          value={countryIso}
+                          onChange={(e) => setCountryIso(e.target.value)}
+                          className="w-24 sm:w-28 shrink-0 px-1.5 py-2 rounded-xl bg-cream-light border border-cream-border text-brown text-[11px] font-medium focus:ring-1 focus:ring-maroon"
+                        >
+                          {ALL_COUNTRY_CODES.map((c) => (
+                            <option key={c.iso} value={c.iso}>
+                              {c.name} ({c.code})
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="tel"
+                          required={!isDigitalOnly}
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          className="w-full min-w-0 px-3 py-2 rounded-xl bg-cream-light border border-cream-border focus:ring-1 focus:ring-maroon font-mono font-medium"
+                        />
+                      </div>
                     </div>
                     <div>
                       <label className="font-bold text-brown block mb-1">
