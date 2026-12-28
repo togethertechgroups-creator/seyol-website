@@ -230,8 +230,14 @@ export function InfantRoutineSection() {
       <div className="max-w-5xl mx-auto space-y-14 sm:space-y-16">
         {/* Heading + Intro */}
         <div className="text-center max-w-2xl mx-auto space-y-3.5">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-extrabold text-[#7B1131] tracking-tight leading-tight">
-            Inside Your Signature Care Routine
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-extrabold text-[#3A1D1D] tracking-tight leading-tight">
+            Inside Your{' '}
+            <span
+              className="italic font-serif font-bold text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Signature Care Routine
+            </span>
           </h2>
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed">
             Rooted in traditional Indian postpartum practices, our treatments bring together massage, abdominal wrapping and curated traditional herbal treatments to support mothers during their confinement period.
@@ -414,8 +420,17 @@ export function InfantRightForYouSection({
 
           {/* Right Maroon Content Box (Green circle removed) */}
           <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-[#7B1131] text-white p-8 sm:p-10 lg:p-12 shadow-lg flex flex-col justify-center space-y-5">
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight tracking-tight max-w-lg">
-              Infant Massage &amp; Bath – Right for Your Baby?
+            <h2
+              className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight tracking-tight max-w-lg"
+              style={{ color: '#FFFFFF' }}
+            >
+              Is Infant Massage &amp; Bath{' '}
+              <span
+                className="italic font-serif font-bold text-[#F2D59B]"
+                style={{ fontFamily: "'Times New Roman', Times, serif", color: '#F2D59B' }}
+              >
+                Right for Your Baby?
+              </span>
             </h2>
 
             <div className="space-y-4 text-xs sm:text-sm md:text-[15px] text-white/95 leading-relaxed font-sans">

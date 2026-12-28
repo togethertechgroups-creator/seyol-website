@@ -305,8 +305,14 @@ export function PreconceptionExploreSection() {
       <div className="max-w-5xl mx-auto space-y-14 sm:space-y-16">
         {/* Main Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3.5">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-extrabold text-[#7B1131] tracking-tight leading-tight">
-            What We&apos;ll Explore Together
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] font-extrabold text-[#3A1D1D] tracking-tight leading-tight">
+            What We&apos;ll{' '}
+            <span
+              className="italic font-serif font-bold text-[#7B1131]"
+              style={{ fontFamily: "'Times New Roman', Times, serif" }}
+            >
+              Explore Together
+            </span>
           </h2>
           <p className="font-sans text-xs sm:text-sm md:text-base text-[#55403D] leading-relaxed">
             Every pregnancy has a beginning, even before the positive test. Discover what you can do today to prepare for the changes tomorrow may bring.

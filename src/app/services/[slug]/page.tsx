@@ -609,34 +609,6 @@ export default function ServiceDetailPage() {
                                 : service.summary}
                 </p>
 
-                {/* Compact Meta Info Row (omitted on full Services-hero service pages) */}
-                {!isPrenatalPage &&
-                  !isDoulaPage &&
-                  !isPostpartumMassagePage &&
-                  !isInfantBathPage &&
-                  !isMotherBabyComboPage &&
-                  !isNannyPage &&
-                  !isHourlyPage &&
-                  !isLactationPage &&
-                  !isConsultationPage && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg bg-white/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#EAE1D5] text-xs">
-                    <div>
-                      <div className="text-[10px] uppercase font-bold text-[#7B1131] tracking-wider">
-                        Session Duration
-                      </div>
-                      <div className="font-semibold text-[#3A1D1D] mt-0.5">{service.duration}</div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase font-bold text-[#7B1131] tracking-wider">
-                        When Can You Start
-                      </div>
-                      <div className="font-semibold text-[#3A1D1D] mt-0.5">
-                        {service.recommendedTimeline}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 {/* CTA Buttons (Matching Services Page Hero) */}
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <button

@@ -38,8 +38,17 @@ export function PreconceptionRightForYouSection({
 
           {/* Right Maroon Box */}
           <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-[#7B1131] text-white p-8 sm:p-10 lg:p-12 shadow-lg flex flex-col justify-center space-y-6">
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight tracking-tight max-w-lg">
-              Is Preconception Consultation Right for You?
+            <h2
+              className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight tracking-tight max-w-lg"
+              style={{ color: '#FFFFFF' }}
+            >
+              Is Preconception Consultation{' '}
+              <span
+                className="italic font-serif font-bold text-[#F2D59B]"
+                style={{ fontFamily: "'Times New Roman', Times, serif", color: '#F2D59B' }}
+              >
+                Right for You?
+              </span>
             </h2>
 
             <div className="space-y-4 text-xs sm:text-sm md:text-[15px] text-white/95 leading-relaxed font-sans">
